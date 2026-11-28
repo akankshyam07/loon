@@ -421,3 +421,8 @@ test('redaction hides a password with no separator and a three digit security co
   }
   for (const s of ['password 2024 update', 'password reset link']) assert.strictEqual(redact(s).count, 0);
 });
+
+test('redact hides a whole passphrase, not just its first word', () => {
+  assert.strictEqual(redact('passphrase: correct horse battery').text, 'passphrase: [redacted:secret]');
+  assert.strictEqual(redact('password: hunter2').text, 'password: [redacted:secret]');
+});

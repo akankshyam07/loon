@@ -77,6 +77,12 @@ const RULES = [
   { kind: 'token', re: /\bBasic\s+[A-Za-z0-9+\/]{12,}={0,2}/g },
   {
     kind: 'secret',
+    re: /\b(passphrase)(\s*[:=]\s*)(?!\[redacted)([^\n]{3,})/gi,
+    // a phrase is several words, so the one-word rule below would leave the rest of it showing
+    replace: (m, name, sep) => `${name}${sep}[redacted:secret]`,
+  },
+  {
+    kind: 'secret',
     re: /\b(password|passcode|passphrase|mot de passe|mdp|contraseña|clave|passwort|kennwort|pw|pin|cvv|cvc)(\s+(?:is|est|es|ist)\s*[:=]?\s*|\s*[:=]\s*)(?:(["'])(?!\[redacted)([^"'\n]{3,})\3|(?!\[redacted)([^\s"',;]{3,}))/gi,
     // "password is incorrect" is an error message, not a password
     valid: (m) => !/\s(?:is|est|es|ist)\s+(?:incorrect|invalid|required|wrong|missing|empty|expired|too|not|weak|strong|correct|valid|blank|mandatory|optional|changed|updated|reset|saved|set|case|hidden)$/i.test(m),

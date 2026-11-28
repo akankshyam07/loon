@@ -4115,3 +4115,13 @@ As a user, "forget me" and "forget the last thing" searched memories for words t
 Fixed: these vague targets now get a reply asking what to forget, with a pointer to Settings → Memory. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "remmeber" typos, "save that", "forget that" and "unremember my name" are still not understood. "what's my name" and "my name is Sam" go to the model. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-28 — memory and privacy, redaction (twenty-second pass)
+
+Tried 27 snippets such as "my password is swordfish", "pw: hunter2", "cvv 123", SSNs with spaces, cards, IBANs, API keys, private key blocks, connection strings and German and Spanish password lines. Earlier left-for-later items are now covered.
+
+As a user, the one leak was a multi-word passphrase. "passphrase: correct horse battery" became "passphrase: [redacted:secret] horse battery", so most of the secret still went to the model.
+
+Fixed: a passphrase after a colon or equals sign is now redacted to the end of the line. Test added in test/browser.test.js. I left "passphrase is ..." and "seed phrase is ..." alone because the existing test wants "the recovery phrase is shown once" to stay readable.
+
+Left for later: a spoken "my passphrase is correct horse battery" still leaks everything after the first word. The failures in `npm test` are the usual page kind and WordNet ones from the sandbox install.
