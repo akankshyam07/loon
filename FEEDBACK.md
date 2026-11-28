@@ -4105,3 +4105,13 @@ As a user, the worst problem was that time words other than today and yesterday 
 Fixed: recallQuery drops "the other day", "N days ago" style phrases and full weekday names, and the "past, previous, recent" history search also accepts "chats" and "conversations". Tests added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "what was my first question", "how many questions have i asked" and "what have i been looking at" are not matched. History search still has no real date filter. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-11-28 — memory commands (eleventh pass)
+
+Tried 41 phrasings such as "remember I'm vegan 🌱", "please remember that I work nights", "forget me", "forget the last thing", "forget what I just said", "forget i said that", "stop remembering that I like tea" and "remmeber that I like tea".
+
+As a user, "forget me" and "forget the last thing" searched memories for words that match nothing and answered "I didn't have anything like that saved". That reads as if I had no memories, which is not true.
+
+Fixed: these vague targets now get a reply asking what to forget, with a pointer to Settings → Memory. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "remmeber" typos, "save that", "forget that" and "unremember my name" are still not understood. "what's my name" and "my name is Sam" go to the model. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

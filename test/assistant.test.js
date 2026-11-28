@@ -596,3 +596,9 @@ test('commands: "forget everything about me" is a wipe request, not a search for
   for (const t of ['forget everything about me', 'forget all about myself']) assert.strictEqual(parseCommand(t).all, true, t);
   assert.strictEqual(parseCommand('forget everything about pork').all, false);
 });
+
+test('commands: "forget me" and "forget the last thing" ask what to forget instead of searching memory', () => {
+  for (const t of ['forget me', 'forget the last thing', 'forget what I just said', 'forget i said that']) assert.strictEqual(parseCommand(t).vague, true, t);
+  assert.strictEqual(parseCommand('forget about pork').vague, undefined);
+  assert.strictEqual(parseCommand('forget my last name').vague, undefined);
+});

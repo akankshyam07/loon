@@ -212,7 +212,9 @@ function parseCommand(input, now = new Date()) {
     const all = /^(?:about )?(?:everything|all|all of it|it all)$/i.test(tidy(m[1])) || /^(?:everything|all) about (?:me|myself)$/i.test(tidy(m[1]));
     // "forget everything about pork" is one topic, not a wipe.
     const topic = tidy(m[1]).replace(/^(?:(?:everything|all) )?about (?=\S)/i, '');
-    return { action: 'forget', text: all ? tidy(m[1]) : topic, all };
+    // "forget me" or "forget the last thing" names nothing to match, so the action asks instead of reporting an empty search.
+    const vague = !all && /^(?:me|myself|(?:the )?(?:last|previous) (?:thing|one)(?: (?:i|we) (?:said|told you))?|what (?:i|we) (?:just )?(?:said|told you)|i (?:just )?(?:said|told you)(?: that)?)$/i.test(topic);
+    return vague ? { action: 'forget', text: topic, all: false, vague: true } : { action: 'forget', text: all ? tidy(m[1]) : topic, all };
   }
   if (/^(?:good morning|(?:what'?s|what is) (?:on )?my (?:day|schedule|agenda)(?: (?:like )?today)?|my day|plan my day|what do i have today)\??$/i.test(text)) return { action: 'today' };
   if ((m = text.match(/^(?:start (?:a )?)?focus(?: mode| timer| session)?(?: for)? (\d+(?:\.\d+)?|an?)\s*(m|mins?|minutes?|h|hrs?|hours?)?$/i)) || (m = text.match(/^(?:start |set )?(?:a |an )?(\d+(?:\.\d+)?)[\s-]*(m|mins?|minutes?|h|hrs?|hours?)? (?:focus(?: mode| timer| session)?|pomodoro)$/i))) {
