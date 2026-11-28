@@ -549,3 +549,17 @@ test('dictionaryTerm accepts a three-word phrase', () => {
   assert.strictEqual(dictionaryTerm('define in vitro fertilization'), 'in vitro fertilization');
   assert.strictEqual(dictionaryTerm('what does this error mean'), null);
 });
+
+test('ladder: cancel, snooze and list requests for reminders say they live in Reminders instead of reaching the model', async () => {
+  let asked = 0;
+  const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  for (const q of ['cancel my timer', 'delete the reminder', 'snooze', 'snooze 10 minutes', 'show my reminders', 'what reminders do i have', 'list my alarms']) {
+    const r = await resolver.ask(q, { onText: () => {}, firstInThread: true });
+    assert.strictEqual(r.tier, 'code', q);
+    assert.match(r.text, /Reminders/, q);
+  }
+  assert.strictEqual(asked, 0);
+  for (const q of ['stop', 'clear', 'what is a reminder in swift']) assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: true })).tier, 'code', q);
+});

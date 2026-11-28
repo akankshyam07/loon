@@ -4085,3 +4085,13 @@ As a user, the worst problem was that Loon did not look away on a login form who
 Fixed: the password-name check in extension/lib/page-kind.js also matches the names "pw" and "pass", and a placeholder or aria label that contains "password". Added santander.com.br, dbs.com, dbs.com.sg, maybank2u.com.my, mufg.jp, my.gov.au and mercadopago. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: the host list is still fixed, so rakuten-bank.co.jp, bancodechile.cl, nhs.uk login and a password in a textarea are only caught by a field rule. The failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-28 — reminders, timers and focus (twenty-second pass)
+
+Tried 34 phrasings such as "remind me in half an hour", "5 minute timer", "set alarm 6:30am", "focus for 25 minutes", "stop focus", "cancel my timer", "show my reminders", "snooze 10 minutes" and "put lunch with anna on my calendar thursday noon".
+
+As a user, setting things worked well. The problem was managing them. "cancel my timer", "snooze 10 minutes" and "what reminders do i have" fell through to the language model, which cannot touch the Reminders app and would likely say it had cancelled or snoozed something.
+
+Fixed: an instant answer in brain/resolve.js now says timers and reminders live in the Reminders app, that Loon cannot list, cancel or snooze them, and shows how to set a new one. A bare "stop" or "clear" is left alone. Test added in test/brain.test.js.
+
+Left for later: Loon could answer "what reminders do i have" from the Reminders app through the existing due reminders lookup. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.

@@ -143,6 +143,11 @@ const CODE_ANSWERS = [
     }),
   },
   {
+    // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
+    match: /^(?:(?:cancel|delete|remove|clear|turn off|dismiss)(?: all)?(?: (?:my|the|that|this))? (?:timer|alarm|reminder)s?|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?)$/,
+    answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),
+  },
+  {
     // The model cannot change settings, so it must not be left to promise "okay, I'll stop remembering".
     match: /^(?:stop (?:remembering|saving|learning)(?: (?:things|stuff|anything|everything|about me))?|(?:do not|don'?t) (?:remember|save|learn)(?: (?:things|stuff|anything|everything|about me|that|this|it))?|(?:turn|switch) off (?:your )?(?:memory|learning)|(?:disable|pause) (?:your )?memory)$/,
     answer: () => ({
