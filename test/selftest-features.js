@@ -121,10 +121,14 @@ async function duo(ctx, check, h, sw) {
     check('duo: each cat captures clicks, the transparent space between passes them through', otherCaptures && emptyPasses && ctx.catIgnore().requested === false, `${onOther} · ${onEmpty} · ${onHelper}`);
     let at;
 
-    at = await point(other);
-    await h.click(at.x, at.y);
+    // Same as the hover above: a click that lands on a transparent pixel is tried again from a fresh point.
     let said = '';
-    const petted = await waitFor(async () => PERSONAS[other].lines.pet.includes(said = await cat('window.__loon.say')), 2000);
+    let petted = false;
+    for (let attempt = 0; attempt < 3 && !petted; attempt++) {
+      at = await point(other);
+      await h.click(at.x, at.y);
+      petted = await waitFor(async () => PERSONAS[other].lines.pet.includes(said = await cat('window.__loon.say')), 2000);
+    }
     await wait(500);
     const noBubble = !ctx.bubbleWin.isVisible();
     at = await point(helper);
