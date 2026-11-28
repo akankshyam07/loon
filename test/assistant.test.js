@@ -405,6 +405,8 @@ test('history questions drop time words and "you" instead of searching for them'
   for (const q of ['what were we talking about', 'what were we talking about yesterday']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '' }, q);
   for (const q of ['remember when I asked about docker', 'remember when we talked about docker?', 'chat history for docker']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker' }, q);
   for (const q of ['look up my past searches about docker', 'show me everything I asked about docker']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker' }, q);
+  for (const q of ['past chats about docker', 'previous conversations on docker', 'what did I ask you about docker the other day', 'what did I look up about docker on monday', 'what did i search for docker 2 days ago']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker' }, q);
+  assert.deepStrictEqual(parseCommand('what did I ask about the sun'), { action: 'recall', query: 'the sun' });
   for (const q of ['look at my past questions', 'show my chat history from last week', 'show me everything i asked today']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '' }, q);
   for (const q of ['delete my chats', 'clear my past conversations', 'wipe my searches']) assert.deepStrictEqual(parseCommand(q), { action: 'forget', text: 'history', all: true, history: true }, q);
   // "history of Rome" is a real question for the model, not a history search.

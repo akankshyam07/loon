@@ -4095,3 +4095,13 @@ As a user, setting things worked well. The problem was managing them. "cancel my
 Fixed: an instant answer in brain/resolve.js now says timers and reminders live in the Reminders app, that Loon cannot list, cancel or snooze them, and shows how to set a new one. A bare "stop" or "clear" is left alone. Test added in test/brain.test.js.
 
 Left for later: Loon could answer "what reminders do i have" from the Reminders app through the existing due reminders lookup. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-11-28 — history (twenty-second pass)
+
+Tried 56 phrasings such as "past chats about rust", "what did I look up on monday", "what did I ask you about docker the other day", "what did i search for 2 days ago", "what was my first question" and "how many questions have i asked".
+
+As a user, the worst problem was that time words other than today and yesterday became the search term. "The other day", "2 days ago" and "on monday" made the history search look for those words, so it found nothing even when the topic was in the history. "Past chats about rust" was not understood at all and went to the language model.
+
+Fixed: recallQuery drops "the other day", "N days ago" style phrases and full weekday names, and the "past, previous, recent" history search also accepts "chats" and "conversations". Tests added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "what was my first question", "how many questions have i asked" and "what have i been looking at" are not matched. History search still has no real date filter. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.

@@ -107,7 +107,7 @@ function parseCommand(input, now = new Date()) {
   }
   if ((m = text.match(/^(?:(?:set|create|add|make)(?: me)? (?:an? )?)?reminder(?: for| to| about|:)?\s+(.+)$/i))) return parseCommand(`remind me ${m[1]}`, now);
   // "show me what I asked about css" and "remind me what we discussed about docker" want the history too.
-  if ((m = text.match(/^(?:show|tell|remind|find|remember)(?: me)?(?: of)? what (?:i|we) (?:asked|searched(?: for)?|looked up|read|talked|chatted|discussed|said)(?: about| on| for)? (.+?)\??$/i)) || (m = text.match(/^what did (?:we|i) (?:say|talk|chat|discuss)(?: about| on) (.+?)\??$/i)) || (m = text.match(/^what (?:did|have) you (?:tell|told|say|said)(?: me)?(?: about| on) (.+?)\??$/i)) || (m = text.match(/^(?:what was )?that thing (?:i|we) (?:asked|looked up|searched(?: for)?|talked|discussed)(?: you)?(?: about| on| for)? (.+?)\??$/i)) || (m = text.match(/^(?:recent|past|previous) (?:questions|searches|lookups) (?:about|on|for) (.+?)\??$/i)) || (m = text.match(/^recall:? (.+?)\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
+  if ((m = text.match(/^(?:show|tell|remind|find|remember)(?: me)?(?: of)? what (?:i|we) (?:asked|searched(?: for)?|looked up|read|talked|chatted|discussed|said)(?: about| on| for)? (.+?)\??$/i)) || (m = text.match(/^what did (?:we|i) (?:say|talk|chat|discuss)(?: about| on) (.+?)\??$/i)) || (m = text.match(/^what (?:did|have) you (?:tell|told|say|said)(?: me)?(?: about| on) (.+?)\??$/i)) || (m = text.match(/^(?:what was )?that thing (?:i|we) (?:asked|looked up|searched(?: for)?|talked|discussed)(?: you)?(?: about| on| for)? (.+?)\??$/i)) || (m = text.match(/^(?:recent|past|previous|old) (?:questions|searches|lookups|chats|conversations) (?:about|on|for) (.+?)\??$/i)) || (m = text.match(/^recall:? (.+?)\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
   // "remember when I asked about kafka" is a question about the past. Without this it saved a memory.
   if ((m = text.match(/^remember when (?:i|we) (?:asked|searched(?: for)?|looked up|talked|chatted|discussed|said)(?: you)?(?: about| on| for)? (.+?)\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
   if ((m = text.match(/^(?:did we|have we) (?:ever )?(?:talk(?:ed)?|chat(?:ted)?|discuss(?:ed)?) (?:about |on )?(.+?)(?: before)?\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
@@ -227,7 +227,7 @@ function parseCommand(input, now = new Date()) {
 // History search has no date filter, so "yesterday" or "last week" as a search word only finds nothing. Drop the
 // time words and the "you (about)" of "what did I ask you about X".
 function recallQuery(raw) {
-  return tidy(raw.replace(/\p{Extended_Pictographic}/gu, ' ').replace(/\b(?:today|yesterday|recently|lately|earlier|before|(?:last|this) (?:week|month|night|morning|time)|last)\b/gi, ' ').replace(/\s+/g, ' ')
+  return tidy(raw.replace(/\p{Extended_Pictographic}/gu, ' ').replace(/\b(?:today|yesterday|recently|lately|earlier|before|the (?:other|previous) day|the day before yesterday|(?:last|this) (?:week|month|night|morning|time)|last|(?:(?:on|last) )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d+ (?:minutes?|hours?|days?|weeks?|months?) ago)\b/gi, ' ').replace(/\s+/g, ' ')
     .replace(/^\s*(?:(?:you|u|loon)(?: (?:about|on|for))?|about|on|for)\b/i, ' ').replace(/\s+/g, ' '));
 }
 
