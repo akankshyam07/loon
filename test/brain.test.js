@@ -580,3 +580,18 @@ test('ladder: cancel, snooze and list requests for reminders say they live in Re
   assert.strictEqual(asked, 0);
   for (const q of ['stop', 'clear', 'what is a reminder in swift']) assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: true })).tier, 'code', q);
 });
+
+test('ladder: start over and new chat explain the real reset, and "what is your name again" is instant', async () => {
+  let asked = 0;
+  const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  for (const q of ['start over', 'new chat', 'clear chat', 'can you reset this conversation', 'reset']) {
+    const r = await resolver.ask(q, { onText: () => {}, firstInThread: false });
+    assert.strictEqual(r.tier, 'code', q);
+    assert.match(r.text, /Esc/, q);
+  }
+  assert.strictEqual((await resolver.ask("what's your name again", { onText: () => {}, firstInThread: true })).tier, 'code');
+  assert.strictEqual(asked, 0);
+  assert.notStrictEqual((await resolver.ask('how do i reset a git branch', { onText: () => {}, firstInThread: true })).tier, 'code');
+});

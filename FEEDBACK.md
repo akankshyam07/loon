@@ -4185,3 +4185,13 @@ As a user, "email that to me", "text that to me", "print that" and "send that to
 Fixed: a new instant rule in brain/resolve.js answers send, email, text, share, print and forward asks about "that", "this" or "it" and points at the Copy button and Save to notes. Plain questions like "print hello world in python" still go to the model. Test added in test/brain.test.js.
 
 Left for later: "clear chat", "new chat" and "start over" go to the model, which has no way to reset the thread. "what's your name again" also reaches the model. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-29 — follow-up conversations, start over and new chat (twenty-second pass)
+
+Tried 25 asks inside a thread, such as "start over", "new chat", "clear chat", "reset", "can you reset this conversation", "begin a fresh conversation" and "what's your name again".
+
+As a user, "start over" and "clear chat" went to the language model. Loon has no reset command, so the model could say it cleared the thread when nothing changed. "what's your name again" also went to the model.
+
+Fixed: a new instant rule in brain/resolve.js explains the real reset (close the bubble with Esc or ✕, then ask again) and points at Settings → Memory. The name rule accepts "again". Plain questions like "how do i reset a git branch" still go to the model. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "undo" and "go back" in a thread are not handled. The failures in `npm test` are the usual WordNet ones from the sandbox install.

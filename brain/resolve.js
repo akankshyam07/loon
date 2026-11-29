@@ -148,6 +148,11 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: "I can't send, print or share things myself. Use the **Copy** button under my answer and paste it where you want it, or **Save to notes**." }),
   },
   {
+    // There is no reset command, so the model would pretend to clear the thread. Closing the bubble is the real reset.
+    match: /^(?:(?:can|could) you )?(?:start (?:over|again|fresh)|(?:start|begin) a? ?(?:new|fresh) (?:chat|conversation|thread)|(?:new|fresh) (?:chat|conversation|thread)|(?:clear|reset|wipe)(?: (?:the|this|our))? (?:chat|conversation|thread)|reset)$/,
+    answer: () => ({ mood: 'happy', text: 'Close my bubble (**Esc** or the ✕) and ask again for a fresh start. To wipe what I remember about you, open Settings → Memory.' }),
+  },
+  {
     // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
     match: /^(?:(?:cancel|delete|remove|clear|turn off|dismiss)(?: all)?(?: (?:my|the|that|this))? (?:timer|alarm|reminder)s?|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?)$/,
     answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),
@@ -166,7 +171,7 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: "I'm an AI, not a real cat, though I try. I'm Loon, a screen companion. My answers come from a language model on your Mac, unless you switched on Smarter answers in Settings." }),
   },
   {
-    match: /^(?:(?:who|what) are you|what(?:'s| is|s) (?:your|ur) name|who are you again)$/,
+    match: /^(?:(?:who|what) are you|what(?:'s| is|s) (?:your|ur) name(?: again)?|who are you again)$/,
     answer: () => ({ mood: 'happy', text: "I'm Loon, a small black cat who lives on your screen. I run on your Mac, and nothing you ask leaves it unless you switch on Smarter answers in Settings." }),
   },
 ];
