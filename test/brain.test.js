@@ -124,6 +124,23 @@ test('ladder: "copy that", "save that" and "read that out loud" point at the rea
   assert.notStrictEqual((await resolver.ask('save money on groceries', { onText: () => {}, firstInThread: true })).tier, 'code');
 });
 
+test('ladder: "email that to me", "print that" and "send it to john" point at Copy instead of the model', async () => {
+  let asked = 0;
+  const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  const history = [{ question: 'explain big o', answer: 'It measures growth.', target: 'fast' }];
+  for (const q of ['email that to me', 'Send that to John', 'text this to my mom', 'can you print that?', 'share it with Sam', 'mail it to me']) {
+    const r = await resolver.ask(q, { onText: () => {}, firstInThread: false, history });
+    assert.strictEqual(r.tier, 'code', q);
+    assert.match(r.text, /Copy/, q);
+  }
+  assert.strictEqual(asked, 0);
+  for (const q of ['send that error to the model', 'share price of apple', 'print hello world in python']) {
+    assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: true })).tier, 'code', q);
+  }
+});
+
 test('ladder: "are you an ai" and "who made you" get an honest instant answer', async () => {
   let asked = 0;
   const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };

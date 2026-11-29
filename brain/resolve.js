@@ -143,6 +143,11 @@ const CODE_ANSWERS = [
     }),
   },
   {
+    // Loon has no way to send, print or share an answer; the model would say it did. Copy is the real route out.
+    match: /^(?:(?:can|could) you )?(?:e-?mail|mail|text|message|send|share|print|airdrop|forward|post)(?: (?:that|this|it|the answer))(?: (?:to|with) .+)?$/,
+    answer: () => ({ mood: 'happy', text: "I can't send, print or share things myself. Use the **Copy** button under my answer and paste it where you want it, or **Save to notes**." }),
+  },
+  {
     // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
     match: /^(?:(?:cancel|delete|remove|clear|turn off|dismiss)(?: all)?(?: (?:my|the|that|this))? (?:timer|alarm|reminder)s?|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?)$/,
     answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),

@@ -4175,3 +4175,13 @@ As a user, the worst problem was a "$0.00" placeholder listing. It was read as a
 Fixed: analyze drops items without a positive price, and the "each" size rule now knows bars, packets, pouches, sticks, packs, cups and cookies after a weight. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a price range ("$5.00 - $7.00") reads as 5 and "Buy 2 get 1 free $6" reads as 2. In this sandbox `npm test` has many failures from missing dependencies and built data, the same count with and without the change except for the new test.
+
+## 2026-11-29 — follow-up conversations, send and share asks (twenty-first pass)
+
+Tried 60 short follow-ups after an answer, such as "email that to me", "send that to john", "print that", "share that", "try again", "are you sure", "never mind", "what did you just say", "start over" and "?".
+
+As a user, "email that to me", "text that to me", "print that" and "send that to john" went to the language model. Loon cannot send, print or share anything, so the model could say it did and nothing would happen.
+
+Fixed: a new instant rule in brain/resolve.js answers send, email, text, share, print and forward asks about "that", "this" or "it" and points at the Copy button and Save to notes. Plain questions like "print hello world in python" still go to the model. Test added in test/brain.test.js.
+
+Left for later: "clear chat", "new chat" and "start over" go to the model, which has no way to reset the thread. "what's your name again" also reaches the model. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
