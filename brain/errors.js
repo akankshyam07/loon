@@ -113,7 +113,7 @@ const KNOWN = [
     fix: ['Run `npm install` (check it’s in package.json).', 'For relative imports, check the path and file extension (ESM needs `.js`).'],
   },
   {
-    match: /EADDRINUSE|BindException: Address already in use|Port \d+ (was )?already in use/i,
+    match: /EADDRINUSE|Address already in use|Port \d+ (was )?already in use/i,
     title: 'Port already in use',
     explain: 'Another process is already listening on that port.',
     fix: ['Find it: `lsof -i :PORT`.', 'Stop that process, or run yours on a different port.'],
@@ -131,7 +131,7 @@ const KNOWN = [
     fix: ['Print the absolute path being used.', 'Paths are relative to the working directory, not the script, unless you use `__dirname`.'],
   },
   {
-    match: /EACCES|permission denied(?! \(publickey)/i,
+    match: /EACCES|permission denied(?! \(publickey| while trying to connect to the Docker)/i,
     title: 'Permission denied',
     explain: 'The process isn’t allowed to read, write, or execute that path or port.',
     fix: ['Check file ownership/permissions (`ls -l`).', 'Avoid `sudo npm install -g`; fix npm’s prefix instead.', 'Ports below 1024 need privileges: use a higher port.'],
@@ -227,7 +227,7 @@ const KNOWN = [
     fix: ['Close files or streams when done, or limit how many run at once.', 'Raise the limit for the shell with `ulimit -n 10240`.'],
   },
   {
-    match: /Segmentation fault|SIGSEGV/i,
+    match: /Segmentation fault|SIGSEGV|exit(?:ed)? (?:with )?code 139/i,
     title: 'Segmentation fault',
     explain: 'The program touched memory it does not own and the OS killed it. It is almost always a bug in native code (C, C++, Rust unsafe, a native addon).',
     fix: ['Run it in a debugger (`lldb` or `gdb`) or with AddressSanitizer to see the line.', 'Check for null pointers, freed memory and out of range array access.', 'If it comes from a package, update it or try another version.'],
@@ -401,7 +401,7 @@ const KNOWN = [
     fix: ['Read the message: it names the actual class and the one it was cast to.', 'Check the code that produced the object, not the cast itself.', 'Use `instanceof` or fix the generic type instead of casting.'],
   },
   {
-    match: /Cannot connect to the Docker daemon|docker daemon is not running/i,
+    match: /Cannot connect to the Docker daemon|docker daemon is not running|permission denied while trying to connect to the Docker/i,
     title: 'Docker daemon not reachable',
     explain: 'The docker command could not talk to the Docker engine, so it is probably not running or you lack access to its socket.',
     fix: ['Start Docker Desktop (or `sudo systemctl start docker` on Linux).', 'On Linux, add your user to the `docker` group and log in again.'],
@@ -521,7 +521,7 @@ const KNOWN = [
     fix: ['Read the `Caused by:` line, it names the constraint or column.', 'Check the entity has the field set and the value is not already in the table.', 'For a foreign key, save the parent row first.'],
   },
   {
-    match: /UnsupportedClassVersionError|class file version \d+/,
+    match: /UnsupportedClassVersionError|class file (?:major )?version \d+/,
     title: 'Java version too old for this code',
     explain: 'The class was compiled with a newer Java than the one running it.',
     fix: ['Run `java -version` and compare it with the version your build targets.', 'Switch `JAVA_HOME` to the newer JDK, or compile for the older one.'],

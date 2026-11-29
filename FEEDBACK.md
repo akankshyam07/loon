@@ -4125,3 +4125,13 @@ As a user, the one leak was a multi-word passphrase. "passphrase: correct horse 
 Fixed: a passphrase after a colon or equals sign is now redacted to the end of the line. Test added in test/browser.test.js. I left "passphrase is ..." and "seed phrase is ..." alone because the existing test wants "the recovery phrase is shown once" to stay readable.
 
 Left for later: a spoken "my passphrase is correct horse battery" still leaks everything after the first word. The failures in `npm test` are the usual page kind and WordNet ones from the sandbox install.
+
+## 2026-11-29 — developer help, error table (twenty-third pass)
+
+Tried 65 pasted errors such as pnpm and zsh command not found, Rust borrow errors, ELIFECYCLE, segfaults, Python tracebacks, Docker socket failures, nginx bind errors, Java class version errors, git states and exit codes.
+
+As a user, most were recognized. The worst miss was a wrong answer. "permission denied while trying to connect to the Docker daemon socket" was explained as a file permission problem, when the fix is the docker group. "Unsupported class file major version 65" (the common Java error) found nothing, and neither did the nginx "Address already in use" or "exited with code 139".
+
+Fixed: the Docker socket message now gets the Docker entry, the port rule matches "Address already in use" in any program, the Java rule accepts "class file major version", and exit code 139 is a segmentation fault. Tests added in test/modes.test.js and checked to fail before the change.
+
+Left for later: no entries for ERR_PNPM_PEER_DEP_ISSUES, UnhandledPromiseRejectionWarning, TS7006, "cannot pull with rebase", Gradle dependency resolution and a bare "Killed". The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.

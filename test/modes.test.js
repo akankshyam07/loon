@@ -284,6 +284,10 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory'), /Node ran out of memory/);
   assert.match(lookupKnown('java.lang.ClassCastException: class A cannot be cast to class B'), /ClassCastException/);
   assert.match(lookupKnown('Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?'), /Docker daemon/);
+  assert.match(lookupKnown('permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock'), /Docker daemon/);
+  assert.match(lookupKnown('nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)'), /Port already in use/);
+  assert.match(lookupKnown('Unsupported class file major version 65'), /Java version/);
+  assert.match(lookupKnown('Process finished with exit code 139'), /Segmentation fault/);
   assert.match(lookupKnown("src/app.ts(12,5): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'."), /TypeScript/);
   assert.match(lookupKnown("TypeError: 'int' object is not subscriptable"), /Python/);
   assert.match(lookupKnown('Warning: Each child in a list should have a unique "key" prop.'), /React/);
