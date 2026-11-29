@@ -4235,3 +4235,13 @@ As a user, most phrasings reached the dictionary. The one that failed was "what 
 Fixed: DICTIONARY_ASK in brain/define.js now skips a stray "mean" after "what does". Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "what does ephemeral stand for" is read as the term "ephemeral stand for". "define ephemeral in spanish" is read as an English lookup of a three word term and falls through to the model. "what is ephemeral" still goes to the model on purpose, so tech terms do not get animal definitions. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-29 — food and menu (twenty-fifth pass)
+
+Tried a 20 dish menu and 17 line shapes such as "Quinoa Bowl 14 | 450 cal", "Caesar Salad $12 (520 cal)", "Caesar Salad 520 cal $12", "Grilled Chicken Wrap 13.50", "Tacos x3 $11" and "Soup Du Jour $6.5 add bread +$1".
+
+As a user, the biggest miss was a menu that prints calories. Loon kept the "520 cal" text inside the dish name and ranked the lightest picks only by wording like "grilled" and "fried", so a dish listed at 900 cal could beat one listed at 410. Numbers should come from code, not a guess.
+
+Fixed: extractMenu in brain/food.js now reads "(520 cal)", "520 kcal" and "520 calories" into a calories field and removes it from the name. When at least two dishes list calories, the lightest picks sort by those numbers, show "N cal listed", and say the numbers come from the menu. Dishes without a number come last. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "Quinoa Bowl 14 | 450 cal" and "Burger 12.5" without a symbol are still dropped. The protein and vegetarian picks do not use listed numbers. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

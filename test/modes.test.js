@@ -732,3 +732,11 @@ test('a $0.00 placeholder never wins the ranking, and "20 count 1.5 oz bars" cou
   assert.equal(a.cheapest.name, 'Muesli 1 lb');
   assert.equal(Math.round(shopping.parseQuantity('20 count 1.5 oz bars').amount), 850);
 });
+
+test('food: calories printed on the menu are read as numbers and rank the lightest picks', () => {
+  const items = food.extractMenu('Caesar Salad $12 (520 cal)\nFried Chicken $14 900 cal\nGrilled Fish $15 410 kcal\nSoup $6');
+  assert.deepEqual(items.map((i) => [i.name, i.price, i.calories]), [['Caesar Salad', 12, 520], ['Fried Chicken', 14, 900], ['Grilled Fish', 15, 410], ['Soup', 6, undefined]]);
+  const text = food.recommend(items, 'lightest').text;
+  assert.ok(text.indexOf('Grilled Fish') < text.indexOf('Caesar Salad') && text.indexOf('Caesar Salad') < text.indexOf('Fried Chicken'));
+  assert.match(text, /410 cal listed/);
+});

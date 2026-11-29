@@ -7,6 +7,8 @@ const PRICE = /([$€£])\s?(\d+(?:[.,]\d{1,2})?)(?:\s?[-–—]\s?\d+(?:[.,]\d{
 const NOT_A_DISH = /\b(off|(?<!-)free|delivery|tax|tip|service charge|discount|coupon|minimum|surcharge)\b|^\s*(add|extra|\+)/i;
 // A bare whole number after these words is a table, page or serving count, not a price
 const NOT_A_PRICE_NUMBER = /\b(table|section|page|step|serves?|size|no|number|pcs|pieces|day|days|menu|part|course|item|call|tel|phone|open|level|floor)\s+\d+\s*$/i;
+// "(520 cal)", "520 kcal" or "520 calories": a number the menu states, so code can use it as it is
+const CALORIES = /\s*\(?\b(\d{2,4})\s?(?:kcal|cal(?:ories)?)\b\.?\)?/i;
 const HEAVY = { fried: 3, 'deep-fried': 4, crispy: 2, battered: 3, breaded: 2, creamy: 2, cream: 2, cheese: 1.5, cheesy: 2, alfredo: 3, aioli: 2, mayo: 2, butter: 1.5, bacon: 2, sausage: 2, loaded: 2, smothered: 2, gravy: 2, carbonara: 3, ranch: 1.5, hollandaise: 2, tempura: 3, gratin: 2, korma: 2, fries: 2, chips: 2, poutine: 3, katsu: 3, tonkatsu: 3, masala: 2, parmigiana: 2, 'double': 1.5, pastry: 2, 'pork belly': 3, 'chicken parmesan': 2, 'veal parmesan': 2 };
 const LIGHT = { grilled: -2, steamed: -3, baked: -1, roasted: -1, poached: -2, salad: -2, broth: -2, 'raw': -1, sashimi: -2, vinaigrette: -1, greens: -1, vegetable: -1, veggie: -1, lean: -2 };
 const PROTEIN = /\b(chicken|turkey|salmon|tuna|shrimp|prawns?|beef|steak|pork|tofu|tempeh|egg whites?|eggs?|lentils?|chickpeas?|beans|edamame|greek yogurt|cod|fish|seitan|falafel|lamb|duck|paneer|dal|chana)\b/gi;
@@ -34,14 +36,16 @@ function extractMenu(text) {
   const lines = text.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
   const items = [];
   for (let i = 0; i < lines.length; i++) {
-    const m = lines[i].match(PRICE);
-    if (!m || NOT_A_DISH.test(lines[i]) || NOT_A_PRICE_NUMBER.test(lines[i])) continue;
+    const cal = lines[i].match(CALORIES);
+    const line = cal ? lines[i].replace(CALORIES, '').trim() : lines[i];
+    const m = line.match(PRICE);
+    if (!m || NOT_A_DISH.test(line) || NOT_A_PRICE_NUMBER.test(line)) continue;
     // "Soup $6 | Bowl $8": the dish is the text before the first price
-    const name = (lines[i].match(new RegExp(PRICE.source, 'g')).length > 1 ? lines[i].slice(0, m.index) : lines[i].replace(PRICE, '')).replace(/\s\d{1,3}\s*\/\s*$/, '').replace(/[.,·…\-–—|/*†]+\s*$/, '').replace(/^[.·…\-–—|\s]+/, '').replace(/\s{2,}/g, ' ').trim();
+    const name = (line.match(new RegExp(PRICE.source, 'g')).length > 1 ? line.slice(0, m.index) : line.replace(PRICE, '')).replace(/\s\d{1,3}\s*\/\s*$/, '').replace(/[.,·…\-–—|/*†]+\s*$/, '').replace(/^[.·…\-–—|\s]+/, '').replace(/\s{2,}/g, ' ').trim();
     if (!name || name.length > 80) continue;
     const next = lines[i + 1];
     const description = next && !PRICE.test(next) && next.length > 15 ? next : '';
-    items.push({ name, price: Number((m[2] || m[3] || m[5]).replace(',', '.')), currency: m[1] || m[4] || '$', description });
+    items.push({ name, price: Number((m[2] || m[3] || m[5]).replace(',', '.')), currency: m[1] || m[4] || '$', description, ...(cal && { calories: Number(cal[1]) }) });
   }
   return items;
 }
@@ -67,11 +71,14 @@ function score(item) {
 
 const GOALS = {
   lightest: { title: 'Lightest picks', sort: (a, b) => a.heaviness - b.heaviness },
+  // Calories the menu lists beat guessing from the wording
+  listed: { title: 'Lightest picks (by listed calories)', sort: (a, b) => (a.calories ?? Infinity) - (b.calories ?? Infinity) || a.heaviness - b.heaviness },
   protein: { title: 'Probably highest protein', sort: (a, b) => b.proteins.length - a.proteins.length || a.heaviness - b.heaviness, filter: (i) => i.proteins.length },
   vegetarian: { title: 'Likely vegetarian', sort: (a, b) => a.heaviness - b.heaviness, filter: (i) => i.likelyVegetarian },
 };
 
 function recommend(items, goal = 'lightest', { count = 3, vegetarianOnly = false, judgmental = true } = {}) {
+  if (goal === 'lightest' && items.filter((i) => i.calories).length >= 2) goal = 'listed';
   const { title, sort, filter } = GOALS[goal];
   const picks = items.map(score).filter(filter || (() => true)).filter((i) => !vegetarianOnly || i.likelyVegetarian).sort(sort).slice(0, count);
   if (!picks.length) return { text: `Nothing on this menu looks ${goal === 'vegetarian' ? 'vegetarian' : 'like a match'}.`, mood: 'confused' };
@@ -79,11 +86,12 @@ function recommend(items, goal = 'lightest', { count = 3, vegetarianOnly = false
     const why = p.reasons.length ? ` (${p.reasons.join(', ')})` : '';
     const protein = goal === 'protein' ? ` · protein from ${p.proteins.join(', ')}` : '';
     const tip = p.tips[0] ? `\n  _Tip: ${p.tips[0]}_` : '';
-    return `- **${p.name}**${p.price ? ` ${p.currency || '$'}${p.price.toFixed(2)}` : ''}${why}${protein}${tip}`;
+    const listed = p.calories ? ` · ${p.calories} cal listed` : '';
+    return `- **${p.name}**${p.price ? ` ${p.currency || '$'}${p.price.toFixed(2)}` : ''}${listed}${why}${protein}${tip}`;
   });
-  const note = goal === 'vegetarian' ? '\n\nBased on ingredients listed; ask the restaurant about allergens and hidden meat stocks.' : '\n\nFrom menu wording only: no numbers here. Tap "Estimate calories" for rough estimates.';
+  const note = goal === 'vegetarian' ? '\n\nBased on ingredients listed; ask the restaurant about allergens and hidden meat stocks.' : goal === 'listed' ? '\n\nCalories are the ones printed on the menu. Dishes without a number come last.' : '\n\nFrom menu wording only: no numbers here. Tap "Estimate calories" for rough estimates.';
   const heavy = items.map(score).sort((a, b) => b.heaviness - a.heaviness)[0];
-  const quip = judgmental && goal === 'lightest' && heavy && heavy.heaviness >= 5 && (!vegetarianOnly || heavy.likelyVegetarian) ? `\n\nTiny warning: ${heavy.name} is probably doing crimes.` : '';
+  const quip = judgmental && ['lightest', 'listed'].includes(goal) && heavy && heavy.heaviness >= 5 && (!vegetarianOnly || heavy.likelyVegetarian) ? `\n\nTiny warning: ${heavy.name} is probably doing crimes.` : '';
   const filtered = vegetarianOnly && goal !== 'vegetarian' ? '\n\n_Only vegetarian picks, because you asked me to remember that._' : '';
   return { text: `**${title}**\n${lines.join('\n')}${note}${filtered}${quip}`, mood: quip ? 'judgy' : 'happy' };
 }
