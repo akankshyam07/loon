@@ -28,6 +28,12 @@ test('bare javac, zsh, HTTP and Chrome error names get the error chips, and an e
   assert.strictEqual(classifySelection('Wait... what?'), 'sentence');
 });
 
+test('dates, amounts and unpunctuated questions are not words to define', () => {
+  for (const t of ['Jan 5, 2025', '5 January 2025', '10 kg', '2 hours ago', 'what is this']) assert.strictEqual(classifySelection(t), 'sentence', t);
+  assert.strictEqual(classifySelection('ephemeral'), 'word');
+  assert.strictEqual(classifySelection('March'), 'word');
+});
+
 test('redaction catches spoken passwords, PINs and Basic auth headers', () => {
   const { text, count } = redact('my password is hunter2, PIN: 4829, Authorization: Basic dXNlcjpwYXNzd29yZA==');
   assert.doesNotMatch(text, /hunter2|4829|dXNlcjpw/);

@@ -4195,3 +4195,13 @@ As a user, "start over" and "clear chat" went to the language model. Loon has no
 Fixed: a new instant rule in brain/resolve.js explains the real reset (close the bubble with Esc or ✕, then ask again) and points at Settings → Memory. The name rule accepts "again". Plain questions like "how do i reset a git branch" still go to the model. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "undo" and "go back" in a thread are not handled. The failures in `npm test` are the usual WordNet ones from the sandbox install.
+
+## 2026-11-29 — selection chips and classification (twenty-second pass)
+
+Tried 30 selections such as "Jan 5, 2025", "5 January 2025", "10 kg", "200 ml", "2 hours ago", "what is this", "$12.99", "v1.2.3", emoji, links and single words.
+
+As a user, selecting a date, an amount or an unpunctuated question like "what is this" offered the Define chip, which looks up a dictionary entry that does not exist.
+
+Fixed: dates, a number with its unit and short questions that start with what, why, how, who, where, when or which now get the sentence chips in extension/lib/classify.js. Single words such as "March" still get Define. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "wtf is this" and "tbh idk" still count as words. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
