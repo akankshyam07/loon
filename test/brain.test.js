@@ -595,3 +595,10 @@ test('ladder: start over and new chat explain the real reset, and "what is your 
   assert.strictEqual(asked, 0);
   assert.notStrictEqual((await resolver.ask('how do i reset a git branch', { onText: () => {}, firstInThread: true })).tier, 'code');
 });
+
+test('dictionaryTerm drops the stray "mean" in "what does mean X"', () => {
+  const { dictionaryTerm } = require('../brain/define');
+  assert.strictEqual(dictionaryTerm('what does mean ephemeral'), 'ephemeral');
+  assert.strictEqual(dictionaryTerm('what does mean serendipity?'), 'serendipity');
+  assert.strictEqual(dictionaryTerm('what does ephemeral mean'), 'ephemeral');
+});

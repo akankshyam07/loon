@@ -4225,3 +4225,13 @@ As a user, a bare "explain", "tell me what this means", "short version" and "gra
 Fixed: the explain, shorter and fix-grammar templates in brain/intents.js accept those forms. I left "too long" alone on purpose, because it is reply style feedback in brain/personal.js. Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "what does this say", "what is this saying", "make it sound smarter" and "summarize in 3 bullets" still go to the model, which is fine for the last two. Asks in French and Spanish ("résume ça", "traduce esto") are not matched. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-29 — translation and definitions (twenty-third pass)
+
+Tried 34 typed asks such as "what does mean ephemeral", "whats ephemeral", "define: ephemeral", "what does ephemeral mean lol", "what's the meaning of ephemeral 🤔", "explain the word ephemeral", "what do you mean by ephemeral" and "define ephemeral in spanish".
+
+As a user, most phrasings reached the dictionary. The one that failed was "what does mean ephemeral", a common slip when typing fast. The term came out as "mean ephemeral", so WordNet found nothing and the ask went to the model.
+
+Fixed: DICTIONARY_ASK in brain/define.js now skips a stray "mean" after "what does". Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "what does ephemeral stand for" is read as the term "ephemeral stand for". "define ephemeral in spanish" is read as an English lookup of a three word term and falls through to the model. "what is ephemeral" still goes to the model on purpose, so tech terms do not get animal definitions. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
