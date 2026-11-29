@@ -69,6 +69,9 @@ test('spoken edits and explanations of a selection are templates', () => {
   // Bare one-word asks about a selection run the chip, not a model question.
   for (const said of ['sum up', 'summary', 'a quick summary']) assert.strictEqual(route(said).task, 'summarize', said);
   for (const said of ['clearer', 'more clearly']) assert.strictEqual(route(said).task, 'rewrite', said);
+  for (const said of ['explain', 'tell me what this means']) assert.strictEqual(route(said).task, 'explain', said);
+  for (const said of ['short version', 'the short version please']) assert.strictEqual(route(said).task, 'shorter', said);
+  for (const said of ['grammar check', 'spellcheck', 'spelling check this']) assert.strictEqual(route(said).task, 'fix_grammar', said);
   const pageTasks = { 'turn this page into notes': 'page_notes', 'make a checklist from this page': 'page_checklist', 'summarize the reviews': 'shop_reviews', 'what do people say in the reviews': 'shop_reviews' };
   for (const [said, task] of Object.entries(pageTasks)) assert.deepStrictEqual(route(said), { type: 'task', task }, said);
   for (const said of ['explain this page', 'tell me what this page is about']) assert.strictEqual(route(said).task, 'page_summary', said);

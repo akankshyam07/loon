@@ -4215,3 +4215,13 @@ As a user, "remind myself to…" and "don't let me forget to…" were not unders
 Fixed: the reminder rule in brain/commands.js accepts "myself", "of" and "let me forget". Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "reminde me … tomorow" (typos), "alarm 6am weekdays", "enable do not disturb for 30 minutes" and "quiet mode" still go to the model. "set a timer for 0 minutes" fires at once. `npm test` still shows the 5 WordNet and demo failures from the sandbox install.
+
+## 2026-11-29 — writing tools by voice and typed edits (nineteenth pass)
+
+Tried 80 short asks about a selection such as "explain", "tell me what this means", "short version", "grammar check", "spellcheck", "make this punchier", "rewrite it nicely" and some in French and Spanish.
+
+As a user, a bare "explain", "tell me what this means", "short version" and "grammar check" went to the language model as free questions, while near twins like "explain this" and "fix my grammar" ran the chip with its code and cache tiers.
+
+Fixed: the explain, shorter and fix-grammar templates in brain/intents.js accept those forms. I left "too long" alone on purpose, because it is reply style feedback in brain/personal.js. Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "what does this say", "what is this saying", "make it sound smarter" and "summarize in 3 bullets" still go to the model, which is fine for the last two. Asks in French and Spanish ("résume ça", "traduce esto") are not matched. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
