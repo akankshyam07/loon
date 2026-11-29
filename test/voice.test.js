@@ -250,3 +250,9 @@ test('spoken plain-language, summary and best-deal phrasings run the chip task',
   assert.strictEqual(route('which one is the best deal').task, 'shop_value');
   assert.strictEqual(route('give me a summary of the war of 1812').type, 'question');
 });
+
+test('"note this down" with nothing after it is not saved as a note reading "down"', () => {
+  for (const t of ['note this down', 'jot this down', 'write this down']) assert.notStrictEqual(route(t).command && route(t).command.action, 'note', t);
+  assert.strictEqual(route('note this down: buy milk').command.text, 'buy milk');
+  assert.strictEqual(route("what's this page about").task, 'page_summary');
+});

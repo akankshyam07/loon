@@ -4155,3 +4155,13 @@ As a user, the Kotlin answer still marked fields `required=true` when the paste 
 Fixed: the Kotlin trim step now drops the bare `@get:JsonProperty(required=true)@field:JsonProperty(required=true)` line too. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a 20 digit integer is still typed as double. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-29 — voice intents, notes and page asks (eighteenth pass)
+
+Tried 48 spoken phrasings such as "note this down", "save this to notes", "read this out loud", "what's this page about", "tldr", "eli5", "translate this to spanish", "copy this" and "is this overpriced".
+
+As a user, the worst problem was that saying "note this down" saved a note that read "down". "What's this page about" with the contraction did not run the page summary.
+
+Fixed: the note command no longer takes "down" as the note text and accepts "note this down: buy milk". The page summary template accepts "what's this page about". Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "what does this word mean", "which one is the healthiest", "read this out loud", "save this to notes", "make it longer", "expand on this", "copy this", "repeat that" and "translate this to spanish" still go to the model, which cannot copy, save or read aloud and may claim it did. "can you explain this more simply" is also not matched. `npm test` still shows the 5 WordNet and demo failures from the sandbox install.
