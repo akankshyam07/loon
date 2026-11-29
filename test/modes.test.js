@@ -687,6 +687,13 @@ test('menu: eggs benedict is not listed as vegetarian, a veggie benedict is', ()
   assert.strictEqual(food.score({ name: 'Veggie Benedict', description: '' }).likelyVegetarian, true);
 });
 
+test('Kotlin DTOs leave plain fields optional when a sibling key needs a JSON name', async () => {
+  const kt = await jsonToDto('{"is_active":true,"price":9.99,"items":[{"sku":"a"}]}', 'kotlin');
+  assert.ok(!/required=true/.test(kt), kt);
+  assert.match(kt, /val price: Double/);
+  assert.match(kt, /@get:JsonProperty\("is_active"/);
+});
+
 test('Kotlin DTOs keep the JSON names of keys that are not plain camelCase', async () => {
   const kt = await jsonToDto('{"first-name":"a","user_id":1,"class":"x"}', 'kotlin');
   assert.match(kt, /@get:JsonProperty\("first-name"/);

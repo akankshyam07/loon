@@ -151,6 +151,7 @@ const KOTLIN_KEYWORDS = new Set('as break class continue do else false for fun i
 // With Jackson, quicktype wraps the classes in a mapper, converters and fromJson helpers. Only the annotated classes are wanted.
 // quicktype also marks every field in the sample required=true, which makes Jackson reject any payload that omits one.
 const trimKotlinJackson = (code) => code
+  .replace(/^[ \t]*@get:JsonProperty\(required=true\)@field:JsonProperty\(required=true\)\n/gm, '')
   .replace(/, required=true/g, '')
   .replace(/^\/\/ [\s\S]*?(?=^package )/m, '')
   .replace(/^package .*\n\n?/m, '')

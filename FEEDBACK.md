@@ -4145,3 +4145,13 @@ As a user, nearly all of them answered instantly. Three natural phrasings fell t
 Fixed: calc now answers a fraction of a number (and says so when the fraction divides by zero) and reads "to the power N" and "to the Nth power". Tests added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "cube 3", "what's 1e3" and "15 percent of 200 plus 5" still go to the model. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-11-29 — developer help, JSON to DTO, Kotlin required fields (nineteenth pass)
+
+Tried 10 pastes in Java, Kotlin and TypeScript, including a 20 digit id, date keys, an empty array, a null field, keys such as `1st` and `my key`, upper case keys like `URL`, and arrays with optional keys.
+
+As a user, the Kotlin answer still marked fields `required=true` when the paste had one key that needed a JSON name (`is_active`) next to plain keys (`price`, `items`). The earlier fix only removed the flag where a name was also given, so a payload that left out `price` would still fail in Jackson. Java and TypeScript outputs looked right.
+
+Fixed: the Kotlin trim step now drops the bare `@get:JsonProperty(required=true)@field:JsonProperty(required=true)` line too. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a 20 digit integer is still typed as double. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
