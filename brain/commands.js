@@ -117,15 +117,15 @@ function parseCommand(input, now = new Date()) {
   if (/^remind me (?:of )?what i (?:asked|searched(?: for)?|looked up)(?: you)?\??$/i.test(text)) return { action: 'recall', query: '' };
   // "in 10 minutes remind me to stretch" puts the time first. Only a head that is purely a time counts.
   if ((m = text.match(/^(.+?),?\s+remind ?me (?:to |about )?(.+)$/i)) && !extractWhen(m[1], now).rest && extractWhen(m[1], now).date) return parseCommand(`remind me to ${m[2]} ${m[1]}`, now);
-  if ((m = text.match(/^remind ?me (?:to |about )?(.+)$/i))) {
+  if ((m = text.match(/^remind ?(?:me|myself) (?:to |about |of )?(.+)$/i))) {
     const { date, rest } = extractWhen(m[1], now);
     // "remind me tomorrow to buy milk" and "next friday about the dentist" leave the "to"/"about" in front of the task.
     // "remind me on friday" has no task; a reminder titled "on friday" would be noise.
     // "remind me about this tomorrow" has no task text either; "this" alone says nothing when the reminder fires.
-    const task = tidy(rest.replace(/^(?:to|about)\s+/i, ''));
+    const task = tidy(rest.replace(/^(?:to|about|of)\s+/i, ''));
     const title = task && !/^(?:this|that|it)$/i.test(task) ? task : (date ? 'Reminder' : tidy(m[1]));
     // A time already gone ("yesterday", "last friday") would fire at once or never; leave it blank so the card shows "no time".
-    return /^(?:to|about)$/i.test(title) ? null : { action: 'reminder', title, when: date && date > now ? date : null };
+    return /^(?:to|about|of)$/i.test(title) ? null : { action: 'reminder', title, when: date && date > now ? date : null };
   }
   if ((m = text.match(/^(?:add|create|schedule|put|book) (?:an? )?(.+)$/i))) {
     const { date, rest, end } = extractWhen(m[1], now);
@@ -191,7 +191,7 @@ function parseCommand(input, now = new Date()) {
   // A bare "note" needs a cue ("note: ...", "note that ..."), so "note taking tips" still goes to the model.
   if ((m = text.match(/^(?:(?:take|save|make|add) (?:a |this )?note|jot (?:this )?down|write (?:this )?down|note(?= *:| that\b| this\b| to self\b))(?:\s+(?:of|that|this|to self))?(?:\s+down)?[:\s]+(.+)$/i)) && !/^(?:that|this|of|to self|down)$/i.test(tidy(m[1])) && tidy(m[1])) return { action: 'note', text: tidy(m[1]) };
   // "remember to buy milk" is a to-do, so it becomes a reminder. A bare "remember to" or "remember me" saves nothing.
-  if ((m = text.match(/^(?:remember|(?:do not|don'?t|never) forget) to\s+(.+)$/i))) return parseCommand(`remind me to ${m[1]}`, now);
+  if ((m = text.match(/^(?:remember|(?:do not|don'?t|never) (?:let me )?forget) to\s+(.+)$/i))) return parseCommand(`remind me to ${m[1]}`, now);
   if (/^(?:remember|(?:do not|don'?t|never) forget)(?: to| me| that| this)?[:,]?$/i.test(text)) return null;
   // History is wiped in Settings only, like memory. Without this "forget my history" searched memories and the others reached the model, which might claim it cleared them.
   // Privacy mode is a Settings switch. Without this "stop remembering my stuff" reached the model, which might claim it had stopped.

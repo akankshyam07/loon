@@ -186,6 +186,12 @@ test('commands: remember to is a reminder, empty remembers save nothing, clearin
   for (const t of ['clear your memory', 'delete my memories', 'wipe all memory']) assert.strictEqual(parseCommand(t).all, true, t);
 });
 
+test('commands: "remind myself", "don\'t let me forget to" and "remind me of X" are reminders without a stray "of"', () => {
+  assert.strictEqual(parseCommand('remind myself to call dad').title, 'call dad');
+  assert.strictEqual(parseCommand("don't let me forget to buy eggs").title, 'buy eggs');
+  assert.strictEqual(parseCommand('remind me of the meeting tomorrow at 4pm').title, 'the meeting');
+});
+
 test('commands: "remove X from memory" forgets X and "remember everything I say" saves nothing', () => {
   assert.deepStrictEqual(parseCommand('remove my name from memory'), { action: 'forget', text: 'my name', all: false });
   assert.deepStrictEqual(parseCommand('delete the pork thing out of your memory'), { action: 'forget', text: 'the pork thing', all: false });

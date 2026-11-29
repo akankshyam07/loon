@@ -4205,3 +4205,13 @@ As a user, selecting a date, an amount or an unpunctuated question like "what is
 Fixed: dates, a number with its unit and short questions that start with what, why, how, who, where, when or which now get the sentence chips in extension/lib/classify.js. Single words such as "March" still get Define. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "wtf is this" and "tbh idk" still count as words. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-29 — reminders and timers (twenty-fifth pass)
+
+Tried 80 typed and spoken asks such as "remind myself to sleep at 11pm", "don't let me forget to buy eggs", "remind me of the meeting at 4pm", "timer 90 seconds", "set an alarm for 7am", "remind me to stretch every 2 hours" and "focus for 45". Recurring phrasings already go to the routine parser and came out right.
+
+As a user, "remind myself to…" and "don't let me forget to…" were not understood, so they went to the model, which could say it set a reminder when nothing was saved. "remind me of the meeting at 4pm" made a reminder titled "of the meeting".
+
+Fixed: the reminder rule in brain/commands.js accepts "myself", "of" and "let me forget". Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "reminde me … tomorow" (typos), "alarm 6am weekdays", "enable do not disturb for 30 minutes" and "quiet mode" still go to the model. "set a timer for 0 minutes" fires at once. `npm test` still shows the 5 WordNet and demo failures from the sandbox install.
