@@ -4135,3 +4135,13 @@ As a user, most were recognized. The worst miss was a wrong answer. "permission 
 Fixed: the Docker socket message now gets the Docker entry, the port rule matches "Address already in use" in any program, the Java rule accepts "class file major version", and exit code 139 is a segmentation fault. Tests added in test/modes.test.js and checked to fail before the change.
 
 Left for later: no entries for ERR_PNPM_PEER_DEP_ISSUES, UnhandledPromiseRejectionWarning, TS7006, "cannot pull with rebase", Gradle dependency resolution and a bare "Killed". The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-11-29 — typed questions and instant answers, fractions and powers (twenty-third pass)
+
+Tried 44 typed maths and unit questions such as "what's 15% of 80", "2 + 2?!", "how many oz in a lb", "tip on $52.30 at 20%", "what is 3/4 of 100", "2 to the power 3" and "what's 5 to the 3rd power".
+
+As a user, nearly all of them answered instantly. Three natural phrasings fell through to the model, which is slower and can get arithmetic wrong. They were "3/4 of 100", "2 to the power 3" without the word "of", and "5 to the 3rd power".
+
+Fixed: calc now answers a fraction of a number (and says so when the fraction divides by zero) and reads "to the power N" and "to the Nth power". Tests added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "cube 3", "what's 1e3" and "15 percent of 200 plus 5" still go to the model. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.

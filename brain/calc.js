@@ -95,7 +95,7 @@ function calc(question) {
     .replace(/^(?:(\d+)\s*(?:factorial|!)|factorial of\s+(\d+))$/, (_, a, b) => `${a || b} factorial`)
     .replace(/(\d)\s*(?:times|multiplied by)\s*(?=[\d(])/g, '$1*').replace(/(\d)\s*plus\s*(?=[\d(])/g, '$1+')
     .replace(/(\d)\s*minus\s*(?=[\d(])/g, '$1 - ').replace(/(\d)\s*(?:divided by|over)\s*(?=[\d(])/g, '$1/')
-    .replace(/(\d)\s*to the power of\s*(?=[\d(])/g, '$1^').replace(/(\d)\s*\*\*\s*(?=[\d(])/g, '$1^')
+    .replace(/(\d)\s*to the (?:power(?: of)?\s*|(?=\d+(?:st|nd|rd|th) power))(?=[\d(])/g, '$1^').replace(/\^(\d+)(?:st|nd|rd|th) power\b/g, '^$1').replace(/(\d)\s*\*\*\s*(?=[\d(])/g, '$1^')
     .replace(/(\d)\s*mod(?:ulo)?\s*(?=\d)/g, '$1 mod ').replace(/(\d)\s*squared\b/g, '$1^2')
     .replace(/(\d(?:\^2)?)\s*plus\s*(?=[\d(])/g, '$1+')
     .replace(/^(double|twice|triple)\s+(\d+(?:\.\d+)?)$/, (_, word, n) => `${n} * ${word === 'triple' ? 3 : 2}`)
@@ -135,6 +135,10 @@ function calc(question) {
 
   m = body.match(/^(\d+) mod (\d+)$/);
   if (m) return +m[2] ? `${m[1]} mod ${m[2]} = ${+m[1] % +m[2]}` : 'That divides by zero, which has no answer.';
+
+  // "3/4 of 100": a fraction is not the "/" division below, so ask for its "of" first
+  m = body.match(/^(\d+)\s*\/\s*(\d+) of (\d+(?:\.\d+)?)$/);
+  if (m) return +m[2] ? `${cash(m[1] / m[2] * m[3])}.` : 'That divides by zero, which has no answer.';
 
   m = body.match(/^(half|a third|a quarter|one third|one quarter) of (\d+(?:\.\d+)?)$/);
   if (m) return `${cash(m[2] / { half: 2, 'a third': 3, 'one third': 3, 'a quarter': 4, 'one quarter': 4 }[m[1]])}.`;
