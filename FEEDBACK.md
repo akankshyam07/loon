@@ -4165,3 +4165,13 @@ As a user, the worst problem was that saying "note this down" saved a note that 
 Fixed: the note command no longer takes "down" as the note text and accepts "note this down: buy milk". The page summary template accepts "what's this page about". Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "what does this word mean", "which one is the healthiest", "read this out loud", "save this to notes", "make it longer", "expand on this", "copy this", "repeat that" and "translate this to spanish" still go to the model, which cannot copy, save or read aloud and may claim it did. "can you explain this more simply" is also not matched. `npm test` still shows the 5 WordNet and demo failures from the sandbox install.
+
+## 2026-11-29 — shopping and unit price (twenty-fourth pass)
+
+Tried 15 price strings and 13 size strings, including "$5.00 - $7.00", "$0.00", "Buy 2 get 1 free $6", "20 count 1.5 oz bars", "18 ct 2 oz bars", "1 pint" and "3 pk 8 oz".
+
+As a user, the worst problem was a "$0.00" placeholder listing. It was read as a real price, so it became the cheapest item and the best value on the page. A box of "20 count 1.5 oz bars" was priced as one bar, which made it look about 20 times too expensive per gram.
+
+Fixed: analyze drops items without a positive price, and the "each" size rule now knows bars, packets, pouches, sticks, packs, cups and cookies after a weight. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a price range ("$5.00 - $7.00") reads as 5 and "Buy 2 get 1 free $6" reads as 2. In this sandbox `npm test` has many failures from missing dependencies and built data, the same count with and without the change except for the new test.

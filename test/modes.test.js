@@ -725,3 +725,10 @@ test('grammar fixer still fixes English with typos when it has no common word', 
   const german = await fixGrammar('Guten Morgen, wie geht es dir');
   assert.ok(german.notEnglish);
 });
+
+test('a $0.00 placeholder never wins the ranking, and "20 count 1.5 oz bars" counts every bar', () => {
+  const a = shopping.analyze([{ name: 'Oat Bars 20 count 1.5 oz bars', price: 8, currency: 'USD' }, { name: 'Granola 1 lb', price: 0, currency: 'USD' }, { name: 'Muesli 1 lb', price: 5, currency: 'USD' }]);
+  assert.equal(a.items.length, 2);
+  assert.equal(a.cheapest.name, 'Muesli 1 lb');
+  assert.equal(Math.round(shopping.parseQuantity('20 count 1.5 oz bars').amount), 850);
+});

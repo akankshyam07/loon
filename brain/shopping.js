@@ -49,7 +49,7 @@ function parseQuantity(text) {
     }
     const size = multi && /x/.test(multi[0]) ? first.amount : run.reduce((sum, m) => sum + m.amount, 0);
     // "24 ct, 12 oz each" and "24 count 12 fl oz" are twenty-four of the size, not one.
-    const each = !multi && t.match(/(\d+)[\s-]?(?:ct|count|pcs|pieces|cans|bottles)\b[\s,;(]*(?:\d+(?:\.\d+)?\s*(?:fl\.?\s?oz|ml|cl|l)\b|\d+(?:\.\d+)?\s*[a-z.]+\s*(?:each|per)\b)/);
+    const each = !multi && t.match(/(\d+)[\s-]?(?:ct|count|pcs|pieces|cans|bottles)\b[\s,;(]*(?:\d+(?:\.\d+)?\s*(?:fl\.?\s?oz|ml|cl|l)\b|\d+(?:\.\d+)?\s*[a-z.]+\s*(?:each|per)\b|\d+(?:\.\d+)?\s*(?:oz|g)\s+(?:bars?|packets?|pouches|sticks|packs?|cups?|cookies)\b)/);
     if (each) count = Number(each[1]);
     return { amount: size * count, unit: first.base };
   }
@@ -240,7 +240,8 @@ const UNIT_LABEL = { g: 'per 100 g', ml: 'per 100 ml', count: 'each' };
 const UNIT_FACTOR = { g: 100, ml: 100, count: 1 };
 
 function analyze(items, pageText = '') {
-  const enriched = items.map((item) => {
+  // A "$0.00" placeholder is not a price and would win every ranking.
+  const enriched = items.filter((i) => i.price > 0).map((item) => {
     const quantity = parseQuantity(item.sizeText || item.name);
     return { ...item, quantity, unitPrice: quantity ? item.price / quantity.amount : null };
   });
