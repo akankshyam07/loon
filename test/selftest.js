@@ -244,10 +244,16 @@ async function core(ctx, check, h) {
   catWin.webContents.send('debug', { nap: true });
   const napping = await waitFor(async () => (await cat('window.__loon.state')) === 'napping', 1500);
   const pose = await cat('window.__loon.pose');
-  mouse('mouseDown', head.x, head.y + 40);
-  await wait(60);
-  mouse('mouseUp', head.x, head.y + 40);
-  const awake = await waitFor(async () => (await cat('window.__loon.state')) === 'idle', 3000);
+  // The loaf is smaller than the sitting cat the head point was measured on, so each click goes to a point read from the
+  // cat as she is now; one that lands on a transparent pixel is tried again (at most three times).
+  let awake = false;
+  for (let attempt = 0; attempt < 3 && !awake; attempt++) {
+    const at = (await cat('window.__loon.catPoint()')) || { x: head.x, y: head.y + 40 };
+    mouse('mouseDown', at.x, at.y);
+    await wait(60);
+    mouse('mouseUp', at.x, at.y);
+    awake = await waitFor(async () => (await cat('window.__loon.state')) === 'idle', 2000);
+  }
   check('nap: loaf pose, click wakes', napping && pose === 'loaf' && awake, `napping ${napping} · pose ${pose} · awake ${awake}`);
   await waitFor(() => !bubbleWin.isVisible(), 500);
 
