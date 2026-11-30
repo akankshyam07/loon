@@ -299,7 +299,7 @@ function parseAction(rest, { pageUrl = null } = {}) {
     const message = /^(?:to|about|of)$/i.test(m[1]) ? '' : tidyMessage(m[1]); // "remind me to" with nothing after it
     return { action: 'reminder', payload: { message }, understood: Boolean(message) };
   }
-  if ((m = text.match(/^(?:tell|ask) me to (.+)$/i))) return { action: 'notify', payload: { message: `Time to ${tidyMessage(m[1])}` }, understood: true };
+  if ((m = text.match(/^(?:tell|ask|notify|ping) me to (.+)$/i))) return { action: 'notify', payload: { message: `Time to ${tidyMessage(m[1])}` }, understood: true };
   for (const [action, re] of ACTION_RULES) {
     if (!re.test(text)) continue;
     if (action === 'priceWatch') return { action, payload: { url: pageUrl || '' }, understood: Boolean(pageUrl) };

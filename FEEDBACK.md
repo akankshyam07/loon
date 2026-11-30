@@ -4245,3 +4245,13 @@ As a user, the biggest miss was a menu that prints calories. Loon kept the "520 
 Fixed: extractMenu in brain/food.js now reads "(520 cal)", "520 kcal" and "520 calories" into a calories field and removes it from the name. When at least two dishes list calories, the lightest picks sort by those numbers, show "N cal listed", and say the numbers come from the menu. Dishes without a number come last. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "Quinoa Bowl 14 | 450 cal" and "Burger 12.5" without a symbol are still dropped. The protein and vegetarian picks do not use listed numbers. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-30 — routines, notify and ping wording (ninth pass)
+
+Tried 30 schedule phrasings and 17 full routine sentences such as "everyday at 6 am take vitamins", "every other day at 9 water plants", "every hour on the hour stand up", "every sunday evening remind me to plan the week", "every day at 25:00 test", "every day at 8 ping me to stretch" and "every day at 8 open https://…".
+
+As a user, "every day at 8 notify me to stretch" and "ping me to stretch" were saved as a message reading "To stretch", while "tell me to stretch" gave "Time to stretch". The notification would read like a fragment.
+
+Fixed: the "tell me to" rule in parseRoutine's action reader now also covers "notify me to" and "ping me to". Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: "every day at 7 pm tonight remind me to stretch" keeps "Tonight" in front and misses the reminder wording. "every day at 8 open mail and calendar" and "open https://…" are saved as plain messages and marked not understood, so Loon asks. "check price of https://…" gets an empty URL when no page is open. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.

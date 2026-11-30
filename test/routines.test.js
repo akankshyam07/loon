@@ -69,6 +69,7 @@ test('routines: ~20 phrasings parse in code, and their wording reads back to the
   const water = R.parseRoutine('remind me to drink water every 2 hours (between 10 and 6)', { now: NOW });
   assert.deepStrictEqual([water.label, water.payload, water.schedule.window], ['Drink water', { message: 'drink water' }, { start: '10:00', end: '18:00' }]);
   assert.deepStrictEqual(R.parseRoutine('every night at 10 tell me to sleep 😴', { now: NOW }).payload, { message: 'Time to sleep 😴' });
+  for (const verb of ['notify', 'ping']) assert.strictEqual(R.parseRoutine('every day at 8 ' + verb + ' me to stretch', { now: NOW }).payload.message, 'Time to stretch');
   assert.deepStrictEqual(R.parseRoutine('every Monday check the price of this page', { now: NOW, pageUrl: PAGE }).payload, { url: PAGE });
   assert.strictEqual(R.parseRoutine('every Monday check the price of this page', { now: NOW }).understood, false); // no page open
   // politeness must not turn a routine into a one-time reminder titled "every to email bob"
