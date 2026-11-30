@@ -4275,3 +4275,13 @@ As a user, the table was good. 54 of 57 were answered in code with the right tit
 Fixed: added a "Column not found (SQL)" entry to brain/errors.js that covers the three database wordings. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "error: linker `cc` not found" (Rust without a C toolchain) and "go: cannot find main module" are not in the table. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-30 — page kinds, card and one-time code fields (sixteenth pass)
+
+Tried 31 hosts and 45 field names, such as `ccv`, `credit-card`, `expiry_date`, `card_expiry_date`, `exp-month`, `otp_code`, `sms_code`, `two_factor_code`, `nino` and `sort_code`, by name and by id.
+
+As a user, the worst problem was that Loon did not look away on a card form whose fields are named `ccv`, `credit-card`, `card_expiry_date` or `expiry_date`, or whose CVV box is only marked by its id. Text boxes for an SMS or two-factor code were also read as an ordinary form.
+
+Fixed: the card field rule in extension/lib/page-kind.js also matches those names and ids, and the identity rule matches `otp_code`, `sms_code` and `two_factor`. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: `exp-month`, `sort_code`, `nino`, `passport_number` and `security_answer` are still not caught. Hosts such as rakuten-bank.co.jp and nhs.uk login are still missing. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
