@@ -743,3 +743,9 @@ test('food: calories printed on the menu are read as numbers and rank the lighte
   assert.ok(text.indexOf('Grilled Fish') < text.indexOf('Caesar Salad') && text.indexOf('Caesar Salad') < text.indexOf('Fried Chicken'));
   assert.match(text, /410 cal listed/);
 });
+
+test('parsePrice ignores the numbers in a buy-and-get deal', () => {
+  assert.strictEqual(shopping.parsePrice('Buy 2 get 1 free $6'), 6);
+  assert.strictEqual(shopping.parsePrice('$6 Buy 2 get 1 50% off'), 6);
+  assert.strictEqual(shopping.parsePrice('Buy 1 Get 1 Free'), null);
+});

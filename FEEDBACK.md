@@ -4345,3 +4345,13 @@ As a user, "rewrite shorter", "rewrite this to be shorter" and "make it politer"
 Fixed: the shorter and professional templates in brain/intents.js accept those forms. Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: bullet points, "make it longer", "expand this", "tone it down" and reply drafts have no chip, so they stay model questions. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-30 — shopping and unit price, deal wording (twenty-fifth pass)
+
+Tried 27 price strings such as "$5.00 - $7.00", "5 for $10", "Buy 2 get 1 free $6", "Save $5 $20", "$12.99 ($0.43/oz)", "USD 12.50", "Starting at $199" and "3 x $4".
+
+As a user, the worst problem was "Buy 2 get 1 free $6" being read as a price of 2, which would make that product the cheapest on the page.
+
+Fixed: parsePrice drops "buy N get N free" and "buy N get N at X% off" before reading the price. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "3 x $4" reads as 3 and "$4 x 3" as 4. A price range uses the low end and "$20 $15" with no label uses the first number. `npm test` shows the same 5 WordNet and demo failures as without the change, from the sandbox install.

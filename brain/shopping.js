@@ -79,8 +79,8 @@ function parsePrice(value) {
   const forN = String(value).match(/\b(\d+)\s*for\s*\D*?(\d+(?:\.\d{1,2})?)/i);
   if (forN) return Number(forN[2]) / Number(forN[1]);
   // Indian grouping ("₹1,29,999") puts commas every two digits before the last three.
-  // A saving ("Save $5", "$5 off", "15% off") is not the price.
-  const text = String(value).replace(/\b(?:you\s+)?save\s*\D{0,3}\d[\d.,]*%?|\d[\d.,]*%?\s*off\b/gi, '').replace(/\b(?:(?:list|typical|original)\s+price|msrp|rrp)\W{0,3}[$£€¥₹]?\s?\d[\d.,]*/gi, (g, i, str) => (/\d/.test(str.slice(i + g.length)) ? '' : g)).replace(/^.*\b(?:now|sale(?:\s+price)?|current\s+price|our\s+price)\b(?=\D{0,12}\d)/i, '').replace(/(\d),(?=\d{2},\d)/g, '$1').replace(/(\d)[.\s](?=\d{3},\d{1,2}\b)/g, '$1')
+  // A saving ("Save $5", "$5 off", "15% off") and a deal ("Buy 2 get 1 free") are not the price.
+  const text = String(value).replace(/\bbuy\s+\d+\s+get\s+\d+\s+(?:free|(?:at\s+)?\d+%\s*off|half\s+off)/gi, '').replace(/\b(?:you\s+)?save\s*\D{0,3}\d[\d.,]*%?|\d[\d.,]*%?\s*off\b/gi, '').replace(/\b(?:(?:list|typical|original)\s+price|msrp|rrp)\W{0,3}[$£€¥₹]?\s?\d[\d.,]*/gi, (g, i, str) => (/\d/.test(str.slice(i + g.length)) ? '' : g)).replace(/^.*\b(?:now|sale(?:\s+price)?|current\s+price|our\s+price)\b(?=\D{0,12}\d)/i, '').replace(/(\d),(?=\d{2},\d)/g, '$1').replace(/(\d)[.\s](?=\d{3},\d{1,2}\b)/g, '$1')
     // "$1 299.00" groups with a space and still has a decimal point.
     .replace(/([$£€¥₹]\s?\d{1,3})[ \u00a0\u202f](?=\d{3}\.\d{2}\b)/g, '$1')
     // "1 000 Kč" and "12 500 Ft" group thousands with a space and no decimals.
