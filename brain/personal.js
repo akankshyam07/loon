@@ -217,7 +217,7 @@ const ROLES = {
 const DIETS = { vegetarian: "I'm vegetarian", vegan: "I'm vegan", pescatarian: "I'm pescatarian", gluten_free: "I'm gluten-free", halal: 'I eat halal', kosher: 'I keep kosher', lactose: "I'm lactose intolerant" };
 const tidy = (text, max = 80) => String(text || '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 // "None" and "n/a" are answers, not allergies; "I'm allergic to peanuts" is typed often, so the lead-in is dropped.
-const NO_ANSWER = /^(?:i (?:have|got|don'?t have)(?: any)? )?(?:(?:none|no|nope?|nah|nada|nil|nothing|n\/?a|na|-+|idk|skip|pass|thanks?|prefer not to say|all good|ningun[ao]|keine|aucune?|nessun[ao])(?: (?:known |food )?(?:allerg(?:y|ies)|really|at all|thanks?|that i know of?))*|none that i know(?: of)?|not (?:that i know of|really|sure)|(?:i'?m )?not allergic(?: to anything)?|i don'?t have any(?: allergies)?|i don'?t have (?:any )?(?:known |food )?allerg(?:y|ies))$/i;
+const NO_ANSWER = /^(?:i (?:have|got|don'?t have)(?: any)? )?(?:(?:none|no|nope?|nah|nada|nil|nothing|n\/?a|na|-+|idk|skip|pass|thanks?|prefer not to say|(?:i(?:'d| would) )?rather not(?: say)?|never|nkda|unsure|dunno|(?:i )?don'?t know|no name|anonymous|all good|ningun[ao]|keine|aucune?|nessun[ao])(?: (?:known |food )?(?:allerg(?:y|ies)|really|at all|thanks?|that i know of?))*|none that i know(?: of)?|not (?:that i know of|really|sure)|(?:i'?m )?not allergic(?: to anything)?|i don'?t have any(?: allergies)?|i don'?t have (?:any )?(?:known |food )?allerg(?:y|ies))$/i;
 const list = (text, split = /\s*(?:[,;]\s*&?|\band(?: also)?\b| & )\s*/i) => (NO_ANSWER.test(tidy(text, 200).replace(/[\u2018\u2019]/g, "'").replace(/[.!]+$/, '')) ? '' : tidy(text, 200)).replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').replace(/\s*[:;=]-?[()DPp]+(?=\s|$)/g, '').trim().replace(/^(?:(?:i(?:'m| am)\s+)?(?:allergic to|interested in|into)|i (?:like|love|enjoy)(?: to)?|i (?:have|got)(?: an?)?|(?:my )?(?:allergies|interests|hobbies) (?:(?:is|are|include)\b:?|:)|(?:my )?(?:allergies|interests|hobbies):|i(?:'m| am))\s*/i, '').split(split)
   .map((x) => x.replace(/[.!]+$/, '').trim()).filter((x) => x && !NO_ANSWER.test(x))
   .filter((x, i, all) => all.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i).slice(0, 12);
@@ -230,7 +230,7 @@ const NAME_LEAD = /^(?:(?:(?:hi|hello|hey|yo)\b[\s,!.]*|(?:you can |please |just
 // shows: { facts: [text] (saved pinned), personal: patch for cleanPersonal, role }. Plain code, no model.
 function onboardingResult(answers = {}) {
   const facts = [];
-  const name = tidy(answers.name, 40).replace(/<[^>]*>/g, '').replace(/\s*\([^)]*\)/g, '').replace(/[\u2018\u2019]/g, "'").replace(NAME_LEAD, '').replace(/\s*,.*$|\s+(?:and|but|nice|pleased|glad)\b.*$/i, '').replace(/[^\p{L}\p{N} .'-]/gu, '').replace(/ (?:please|pls|thanks?|here)$/i, '').replace(/[. ]+$/, '').trim();
+  const name = tidy(answers.name, 40).replace(/<[^>]*>/g, '').replace(/\s*\([^)]*\)/g, '').replace(/[\u2018\u2019]/g, "'").replace(NAME_LEAD, '').replace(/\s*,.*$|\s+(?:and|but|nice|pleased|glad)\b.*$/i, '').replace(/[^\p{L}\p{N} .'-]/gu, '').replace(/ (?:please|pls|thanks?|here)$/i, '').replace(/\s{2,}/g, ' ').replace(/[. ]+$/, '').trim();
   if (name && !NO_ANSWER.test(name)) facts.push(`Call me ${name}`);
   const role = Object.hasOwn(ROLES, answers.role) ? answers.role : '';
   if (role && ROLES[role].fact) facts.push(ROLES[role].fact);

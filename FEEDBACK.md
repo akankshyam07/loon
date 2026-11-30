@@ -4305,3 +4305,13 @@ As a user, the clearest miss was shopping math. "$19.99 + 8% tax" and "100 + 20%
 Fixed: the percent add and subtract rule in brain/calc.js now accepts a trailing "tax", "sales tax", "vat" or "gst", and "less". A tax total without a currency symbol is rounded to cents. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "average of 10 20 30", "sum of 1 2 3", "add 3 and 4", "seven times eight", "ten percent of 50", "20% more than 50" and "1/2 cup in ml" still go to the model. A product above 1e15 prints as "1.00000e+19" with lost digits. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-30 — onboarding first run, declined answers (twenty-first pass)
+
+Tried 18 names and 15 allergy or interest answers, such as "no name", "anonymous", "I would rather not say", "Ada & Bob", "never", "NKDA", "unsure", "dont know" and "no, but I hate cilantro".
+
+As a user, declining to answer pinned a wrong fact that goes into every prompt. "anonymous" and "I would rather not say" became "Call me …", "never", "NKDA" and "dont know" became allergies and interests, and "Ada & Bob" became "Ada  Bob" with a double space.
+
+Fixed: the shared no-answer rule in brain/personal.js now knows never, NKDA, unsure, dunno, don't know, rather not (say), no name and anonymous, and the name cleanup collapses repeated spaces. Test added in test/conversations.test.js and checked to fail before the change.
+
+Left for later: "no, but I hate cilantro" is still saved as "I'm allergic to but I hate cilantro". Names such as "Mr. T" and "ada lovelace" keep their case as typed. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

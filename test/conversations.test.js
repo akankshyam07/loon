@@ -197,6 +197,12 @@ test('"Get to know you": other ways of saying "no allergies" are not pinned as a
   assert.deepStrictEqual(onboardingResult({ allergies: 'nuts, none' }).facts, ["I'm allergic to nuts"]);
 });
 
+test('"Get to know you": "never", "NKDA" and "I would rather not say" are declined answers, not a name or an allergy', () => {
+  for (const none of ['never', 'NKDA', 'unsure', "don't know", 'rather not']) assert.deepStrictEqual(onboardingResult({ allergies: none }).facts, [], none);
+  for (const none of ['no name', 'anonymous', 'I would rather not say']) assert.deepStrictEqual(onboardingResult({ name: none }).facts, [], none);
+  assert.deepStrictEqual(onboardingResult({ name: 'Ada & Bob' }).facts, ['Call me Ada Bob']);
+});
+
 test('"Get to know you": answers map to pinned facts and reply settings; only ticked facts are saved', () => {
   assert.deepStrictEqual(onboardingResult({}), { facts: [], personal: {}, role: '' });
   assert.deepStrictEqual(onboardingResult({ name: '  Ada <script>  ', role: 'hacker', length: 'huge', tone: 'formal', diets: ['vegan', 'bogus'], allergies: 'peanuts, shellfish and sesame', interests: 'jazz' }), {
