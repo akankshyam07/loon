@@ -4285,3 +4285,13 @@ As a user, the worst problem was that Loon did not look away on a card form whos
 Fixed: the card field rule in extension/lib/page-kind.js also matches those names and ids, and the identity rule matches `otp_code`, `sms_code` and `two_factor`. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: `exp-month`, `sort_code`, `nino`, `passport_number` and `security_answer` are still not caught. Hosts such as rakuten-bank.co.jp and nhs.uk login are still missing. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-30 — history (twenty-third pass)
+
+Tried 30 phrasings such as "what did i search for in october", "what did I ask you before this", "what did i ask you just now", "what did i just ask", "my last question", "what was my first question" and "how many chats have we had".
+
+As a user, the worst problem was that time words became the search term. "In october", "just now" and "before this" were searched as topics in the history, so they found nothing. "What did i just ask" was not understood at all and went to the language model.
+
+Fixed: recallQuery drops "just now", "before this" and "in <month>", and "what did I just ask" now opens the recent history. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "what was my first question", "how many questions have i asked", "what was i asking about" and "go back to my last question" are not matched. Spanish phrasings go to the model. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
