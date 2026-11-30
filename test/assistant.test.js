@@ -589,6 +589,9 @@ test('commands: "for the record", "I want you to remember" and "from now on reme
   assert.strictEqual(parseCommand('fyi the meeting moved to 3'), null);
   assert.deepStrictEqual(parseCommand('I want you to remember that I am vegan'), { action: 'remember', text: 'I am vegan' });
   assert.deepStrictEqual(parseCommand('from now on remember I like tea'), { action: 'remember', text: 'I like tea' });
+  assert.deepStrictEqual(parseCommand('you should remember that I use a Mac'), { action: 'remember', text: 'I use a Mac' });
+  assert.deepStrictEqual(parseCommand('you need to always remember I am a nurse'), { action: 'remember', text: 'I am a nurse' });
+  assert.deepStrictEqual(parseCommand('you can forget that I like tea'), { action: 'forget', text: 'I like tea', all: false });
   assert.deepStrictEqual(parseCommand('remember about me that I am 30'), { action: 'remember', text: 'I am 30' });
 });
 

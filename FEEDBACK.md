@@ -4355,3 +4355,13 @@ As a user, the worst problem was "Buy 2 get 1 free $6" being read as a price of 
 Fixed: parsePrice drops "buy N get N free" and "buy N get N at X% off" before reading the price. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "3 x $4" reads as 3 and "$4 x 3" as 4. A price range uses the low end and "$20 $15" with no label uses the first number. `npm test` shows the same 5 WordNet and demo failures as without the change, from the sandbox install.
+
+## 2026-11-30 — memory commands, "you should remember" (twelfth pass)
+
+Tried 40 phrasings such as "remember I hate mornings", "don't forget I'm vegetarian", "keep in mind I'm a beginner", "please remember I live in Berlin", "forget about my job", "wipe your memory", "what do you remember about my diet", "remember 🍕" and "remember to take my pills at 8".
+
+As a user, most forms worked. The one that missed was "you should remember that I use a Mac". It went to the model, which may say it will remember while nothing is saved.
+
+Fixed: a lead-in of "you should", "you must", "you need to", "you have to", "you ought to", "you can" or "you could" is now dropped before "remember", "forget" and "memorize". Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: a typo like "remembr that I like cats" is not matched. "what's my name" and "who am i" go to the model, which is fine when memory is injected. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
