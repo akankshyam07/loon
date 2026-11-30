@@ -4315,3 +4315,13 @@ As a user, declining to answer pinned a wrong fact that goes into every prompt. 
 Fixed: the shared no-answer rule in brain/personal.js now knows never, NKDA, unsure, dunno, don't know, rather not (say), no name and anonymous, and the name cleanup collapses repeated spaces. Test added in test/conversations.test.js and checked to fail before the change.
 
 Left for later: "no, but I hate cilantro" is still saved as "I'm allergic to but I hate cilantro". Names such as "Mr. T" and "ada lovelace" keep their case as typed. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-30 — open and launch commands (thirteenth pass)
+
+Tried 62 phrasings such as "open slack", "open maps for pizza", "open Safari in private", "open chrome incognito", "open notes on my iphone", "open the camera", "open gdocs" and "open spotify and play".
+
+As a user, "open maps for pizza" and "open chrome incognito" showed a confirm card to launch an app with that whole phrase as its name, which macOS cannot find, so it failed only after I pressed confirm.
+
+Fixed: an app name followed by "for", "with", "in", "to", "at", "on" or "from" and a word, or ending in "incognito" or "private", now goes to the chat instead of a confirm card. Test added in test/assistant.test.js.
+
+Left for later: "open the camera" and "open gdocs" still offer apps that do not exist (Photo Booth and Google Docs are the likely meaning). The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install and also fail on main.

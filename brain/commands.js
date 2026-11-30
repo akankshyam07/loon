@@ -150,6 +150,8 @@ function parseCommand(input, now = new Date()) {
     if (/^(?!https?:)[a-z][a-z0-9+.-]*:\/?\/?/i.test(target) && !/^[\w.-]+:\d+/.test(target) || /^(?:trash|bin|home(?: folder| directory)?)$/i.test(target)) return null;
     // Not app names: "a new tab", "the file report.pdf", "the link", and two apps in one request. The chat explains what Loon can open.
     if (/^(?:an? |file |link$|app$|page$|website$|site$)| (?:and|&) /i.test(target)) return null;
+    // "maps for pizza" and "chrome incognito" are an app plus a request, not an app name, so `open -a` would fail after the confirm card.
+    if (/ (?:for |with |in |to |at |on |from )\S| (?:incognito|private)$/i.test(target)) return null;
     // "settings" is not an app name on macOS, and a pane like "wifi settings" has no app to launch, so the chat explains.
     if (/^.+ settings$/i.test(target) && !/^system settings$/i.test(target)) return null;
     const alias = { settings: 'System Settings', 'system settings': 'System Settings', 'system preferences': 'System Settings', preferences: 'System Settings', vscode: 'Visual Studio Code', code: 'Visual Studio Code', vs: 'Visual Studio Code', 'vs code': 'Visual Studio Code', email: 'Mail', calc: 'Calculator', 'task manager': 'Activity Monitor', cmd: 'Terminal', 'command prompt': 'Terminal', explorer: 'Finder', 'control panel': 'System Settings', notepad: 'TextEdit' }[target.toLowerCase()];
