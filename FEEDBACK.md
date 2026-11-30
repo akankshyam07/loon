@@ -4255,3 +4255,13 @@ As a user, "every day at 8 notify me to stretch" and "ping me to stretch" were s
 Fixed: the "tell me to" rule in parseRoutine's action reader now also covers "notify me to" and "ping me to". Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: "every day at 7 pm tonight remind me to stretch" keeps "Tonight" in front and misses the reminder wording. "every day at 8 open mail and calendar" and "open https://…" are saved as plain messages and marked not understood, so Loon asks. "check price of https://…" gets an empty URL when no page is open. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-11-30 — memory and privacy, redaction (twenty-third pass)
+
+Tried 9 passphrase phrasings such as "my passphrase is correct horse battery", the same followed by a question, "passphrase is: blue cheese wheel", "the passphrase is required", "passphrase is incorrect" and "what is a passphrase".
+
+As a user, the spoken form leaked. Only the first word after "is" was hidden, so "my passphrase is correct horse battery" went on to the model nearly whole. The same happened with "passphrase is: blue cheese wheel".
+
+Fixed: a passphrase after "is" is now hidden up to the end of the sentence. Messages about a passphrase ("is required", "is too short", "is incorrect", "is correct") stay readable. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "passphrase is weak and needs work" is hidden, which errs on the safe side. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install and fail the same way without this change.

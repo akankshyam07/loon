@@ -77,8 +77,10 @@ const RULES = [
   { kind: 'token', re: /\bBasic\s+[A-Za-z0-9+\/]{12,}={0,2}/g },
   {
     kind: 'secret',
-    re: /\b(passphrase)(\s*[:=]\s*)(?!\[redacted)([^\n]{3,})/gi,
+    re: /\b(passphrase)(\s*[:=]\s*|\s+is\s*:?\s*)(?!\[redacted)([^\n.!?]{3,})/gi,
     // a phrase is several words, so the one-word rule below would leave the rest of it showing
+    // "is correct horse battery" is a phrase, but "is correct" alone is a message
+    valid: (m) => !/\sis\s+(?:(?:too|not|a|an|the|required|used|stored|hashed|encrypted)\b|(?:incorrect|invalid|wrong|missing|empty|expired|weak|strong|correct|valid|blank|mandatory|optional|changed|updated|reset|saved|set|hidden)\s*$)/i.test(m),
     replace: (m, name, sep) => `${name}${sep}[redacted:secret]`,
   },
   {
