@@ -602,3 +602,11 @@ test('dictionaryTerm drops the stray "mean" in "what does mean X"', () => {
   assert.strictEqual(dictionaryTerm('what does mean serendipity?'), 'serendipity');
   assert.strictEqual(dictionaryTerm('what does ephemeral mean'), 'ephemeral');
 });
+
+test('calc adds sales tax and takes a percent "less" in code', () => {
+  const { calc } = require('../brain/calc');
+  assert.strictEqual(calc('$19.99 + 8% tax'), '$21.59.');
+  assert.strictEqual(calc('19.99 plus 8.5% tax'), '21.69.');
+  assert.strictEqual(calc('50 + 7% vat'), '53.5.');
+  assert.strictEqual(calc('80 less 25%'), '60.');
+});

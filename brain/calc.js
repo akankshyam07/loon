@@ -104,9 +104,12 @@ function calc(question) {
   let m = body.match(/^(\d+(?:\.\d+)?)\s*%\s*of\s+(\d+(?:\.\d+)?)$/);
   if (m) return `${cash(m[1] * m[2] / 100)}.`;
 
-  // "250 plus 10%" and "250 minus 10%"
-  m = body.match(/^(\d+(?:\.\d+)?)\s*(\+|-|plus|minus)\s*(\d+(?:\.\d+)?)\s*%$/);
-  if (m) return `${cash(m[1] * (1 + (/^(?:\+|plus)$/.test(m[2]) ? 1 : -1) * m[3] / 100))}.`;
+  // "250 plus 10%", "250 minus 10%", "80 less 25%" and "19.99 + 8.5% tax"; a price stops at cents
+  m = body.match(/^(\d+(?:\.\d+)?)\s*(\+|-|plus|minus|less)\s*(\d+(?:\.\d+)?)\s*%(\s+(?:sales\s+)?(?:tax|vat|gst))?$/);
+  if (m) {
+    const out = m[1] * (1 + (/^(?:\+|plus)$/.test(m[2]) ? 1 : -1) * m[3] / 100);
+    return `${m[4] && !money ? fmt(Math.round(out * 100) / 100) : cash(out)}.`;
+  }
 
   // "tip on 45 at 18%", "18% tip on 45", "tip 18% on 45", "tip of 18% on 45" and "45 with 18% tip"
   m = body.match(/^(?:(?:a|the)\s+)?(?:(\d+(?:\.\d+)?)\s*%\s*)?tip\s+(?:(?:of\s+)?(\d+(?:\.\d+)?)\s*%\s+)?(?:on|for)\s+(?:a\s+)?(\d+(?:\.\d+)?)(?:\s+(?:bill|check|meal))?(?:\s+at\s+(\d+(?:\.\d+)?)\s*%)?$/);

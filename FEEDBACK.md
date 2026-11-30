@@ -4295,3 +4295,13 @@ As a user, the worst problem was that time words became the search term. "In oct
 Fixed: recallQuery drops "just now", "before this" and "in <month>", and "what did I just ask" now opens the recent history. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "what was my first question", "how many questions have i asked", "what was i asking about" and "go back to my last question" are not matched. Spanish phrasings go to the model. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-30 — typed questions and instant answers, tax and "less" (twenty-fourth pass)
+
+Tried 120 typed sums, percentages, tips, splits and conversions such as "what's 15% of $80", "20% tip on 63", "1 kg in lbs", "$19.99 + 8% tax", "80 less 25%", "average of 10 20 30" and "seven times eight".
+
+As a user, the clearest miss was shopping math. "$19.99 + 8% tax" and "100 + 20% tax" went to the language model, although "250 plus 10%" was already answered in code. "80 less 25%" did the same.
+
+Fixed: the percent add and subtract rule in brain/calc.js now accepts a trailing "tax", "sales tax", "vat" or "gst", and "less". A tax total without a currency symbol is rounded to cents. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "average of 10 20 30", "sum of 1 2 3", "add 3 and 4", "seven times eight", "ten percent of 50", "20% more than 50" and "1/2 cup in ml" still go to the model. A product above 1e15 prints as "1.00000e+19" with lost digits. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
