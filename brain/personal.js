@@ -49,7 +49,7 @@ const sensesFor = (length) => ({ short: 1, detailed: 6 }[length] || 4);
 
 // ---------- feedback: "shorter please", "less emoji", "be more formal" ----------
 const FEEDBACK = [
-  [/^(?:be |make (?:it|them|answers|replies|your (?:answers|replies)) |keep (?:it|them|answers|replies) |give (?:me )?)?(?:shorter|more concise|concise|terse|briefer|(?:more )?brief|less wordy|less verbose|short(?: answers| replies)?|(?:that was |that's |thats |it's |its |answers are |you're |youre |way )?too (?:long|wordy|verbose|detailed|detail|many words)|tl;?dr|(?:you )?talk(?:ing)? too(?: much)?|less text|less words|(?:stop|less) rambling|talk less|fewer words|less detail(?:ed)?|(?:(?:stop being|don'?t be|do not be) |you(?:'re| are) )?(?:so |too )?(?:wordy|chatty|verbose)|(?:answers|replies) (?:are |is )?too long|not (?:so|that) long)(?: answers| replies)?$/,
+  [/^(?:be |make (?:it|them|answers|replies|your (?:answers|replies)) |keep (?:it|them|answers|replies) |give (?:me )?)?(?:shorter|more concise|concise|terse|briefer|(?:more )?brief|less wordy|less verbose|short(?: answers| replies)?|(?:that was |that's |thats |it's |its |answers are |you're |youre |way )?too (?:long|wordy|verbose|detailed|detail|many words)|tl;?dr|(?:you )?talk(?:ing)? too(?: much)?|less text|less words|(?:stop|less) rambling|talk less|fewer words|less detail(?:ed)?|(?:(?:stop being|don'?t be|do not be) |you(?:'re| are) )?(?:so |too )?(?:wordy|chatty|verbose)|(?:answers|replies) (?:are |is )?too long|not (?:so|that) long|too (?:much )?(?:text|reading)|(?:just |only )?(?:the )?(?:short|quick|brief) (?:version|answer)s?(?: only)?|just the answers?|(?:one|1)[- ](?:sentence|line|liner)(?: answers| replies)?|(?:answer|reply) in (?:one|1) (?:sentence|line)|less waffle|tl;?dr only)(?: answers| replies)?$/,
     (p) => ({ length: p.length === 'detailed' ? 'normal' : 'short' })],
   [/^(?:be |make (?:it|them) |give (?:me )?|i want |i need |answer in |reply in )?(?:more detail(?:ed|s)?|longer(?: answers| replies)?|more thorough|(?:that was |that's |thats |it's |its |answers are |answers |replies are |replies |way )?too short|go into more detail|detailed(?: answers| replies)?|more in[- ]depth|not (?:so|that) short)(?: answers| replies)?$/,
     (p) => ({ length: p.length === 'short' ? 'normal' : 'detailed' })],
@@ -73,7 +73,7 @@ function parseFeedback(text, current = PERSONAL_DEFAULTS) {
   const raw = String(text || '').toLowerCase();
   if (!raw.trim() || raw.length > 80) return null;
   const t = raw.replace(/[!.?]+\s*$/, '')
-    .replace(/\b(?:please|pls|plz|loon|hey|ok(?:ay)?|can you|could you|would you|try to|a bit|a little|a lot|way|far|much|kinda|tbh|honestly|lol|slightly|from now on|going forward|next time|in (?:the )?future|always)\b/g, ' ')
+    .replace(/\b(?:please|pls|plz|loon|hey|ok(?:ay)?|can you|could you|would you|try to|a bit|a little|a lot|way+|far|much|kinda|tbh|honestly|lol|slightly|from now on|going forward|next time|in (?:the )?future|always)\b/g, ' ')
     .replace(/[,]|\p{Extended_Pictographic}/gu, ' ').replace(/\s+/g, ' ').trim();
   const p = cleanPersonal(current);
   for (const [re, patchFor] of FEEDBACK) {

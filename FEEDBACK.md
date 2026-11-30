@@ -4325,3 +4325,13 @@ As a user, "open maps for pizza" and "open chrome incognito" showed a confirm ca
 Fixed: an app name followed by "for", "with", "in", "to", "at", "on" or "from" and a word, or ending in "incognito" or "private", now goes to the chat instead of a confirm card. Test added in test/assistant.test.js.
 
 Left for later: "open the camera" and "open gdocs" still offer apps that do not exist (Photo Booth and Google Docs are the likely meaning). The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install and also fail on main.
+
+## 2026-11-30 — settings UI, reply style feedback (eighteenth pass)
+
+Tried 47 style requests such as "be nicer", "ELI5", "just the answer", "one sentence answers", "too much text", "wayyy shorter", "less waffle", "tl;dr only", "give me the short version", "reply in español" and "no bullet points".
+
+As a user, the plainest ways to say "make it shorter" were ignored and went to the model, so the setting stayed unchanged. "wayyy shorter" failed because only "way" was ignored.
+
+Fixed: parseFeedback in brain/personal.js now reads "too much text", "just the answer", "one sentence answers", "answer in one line", "less waffle", "tl;dr only" and "the short version" as short replies, and "wayyy" with any number of y's is ignored. Test added in test/personal.test.js.
+
+Left for later: "be nicer", "ELI5", bullet point requests and language names in other languages have no rule, since there is no matching setting. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
