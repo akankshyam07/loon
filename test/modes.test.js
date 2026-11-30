@@ -283,6 +283,9 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('Main.java:5: error: cannot find symbol'), /Cannot find symbol/);
   assert.match(lookupKnown('FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory'), /Node ran out of memory/);
   assert.match(lookupKnown('java.lang.ClassCastException: class A cannot be cast to class B'), /ClassCastException/);
+  assert.match(lookupKnown("java.sql.SQLSyntaxErrorException: Unknown column 'email' in 'field list'"), /Column not found/);
+  assert.match(lookupKnown('ERROR:  column "emial" does not exist\nLINE 1: SELECT emial FROM users'), /Column not found/);
+  assert.match(lookupKnown('sqlite3.OperationalError: no such column: emial'), /Column not found/);
   assert.match(lookupKnown('Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?'), /Docker daemon/);
   assert.match(lookupKnown('permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock'), /Docker daemon/);
   assert.match(lookupKnown('nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)'), /Port already in use/);

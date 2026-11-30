@@ -4265,3 +4265,13 @@ As a user, the spoken form leaked. Only the first word after "is" was hidden, so
 Fixed: a passphrase after "is" is now hidden up to the end of the sentence. Messages about a passphrase ("is required", "is too short", "is incorrect", "is correct") stay readable. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "passphrase is weak and needs work" is hidden, which errs on the safe side. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install and fail the same way without this change.
+
+## 2026-11-30 — developer help, error table (twenty-fourth pass)
+
+Tried 57 pasted errors such as Python ValueError and KeyError, segfaults, npm ELIFECYCLE, React key and hook warnings, 429 and 503, "command not found", Rust borrow errors, Docker and Postgres failures, TypeScript TS2322 and TS2339, and Go and linker errors.
+
+As a user, the table was good. 54 of 57 were answered in code with the right title. The clear gap was a mistyped column in a SQL query. "Unknown column 'email' in 'field list'" (MySQL), `column "emial" does not exist` (Postgres) and "no such column" (SQLite) all went to the model, while a missing table already had an entry.
+
+Fixed: added a "Column not found (SQL)" entry to brain/errors.js that covers the three database wordings. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "error: linker `cc` not found" (Rust without a C toolchain) and "go: cannot find main module" are not in the table. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

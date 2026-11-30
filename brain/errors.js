@@ -581,6 +581,12 @@ const KNOWN = [
     fix: ['Run your migrations, or check the table exists with `\\dt` (Postgres) or `SHOW TABLES` (MySQL).', 'Check you are connected to the right database, and that the schema is on the search path or named in the query.'],
   },
   {
+    match: /Unknown column '[^']+'|column "[^"]+" does not exist|no such column/i,
+    title: 'Column not found (SQL)',
+    explain: 'The query names a column the table does not have. Usually a typo, a column that was renamed or never migrated, or a table alias that points at the wrong table.',
+    fix: ['Check the real column names with `\\d table` (Postgres), `DESCRIBE table` (MySQL) or `PRAGMA table_info(table)` (SQLite).', 'Run your migrations if the column is new.', 'In Postgres, a column with capital letters must be double quoted.'],
+  },
+  {
     match: /AbortError|DOMException: The user aborted a request|The operation was aborted/,
     title: 'Request was aborted',
     explain: 'The request was cancelled on purpose, by an `AbortController`, a timeout, or the page or component going away. It is not a server failure.',
