@@ -41,7 +41,7 @@ test('spoken edits and explanations of a selection are templates', () => {
     'summarize this for me': 'summarize', 'sum this up': 'summarize', 'rewrite this warmer': 'warmer', 'make it short': 'shorter',
     'give me examples': 'examples', 'give me the gist': 'summarize', "what's the gist": 'summarize',
     'summarize': 'summarize', 'tldr': 'summarize', 'tl;dr this': 'summarize',
-    'make it way shorter': 'shorter', 'cut this down': 'shorter', 'make it more polite': 'professional',
+    'make it way shorter': 'shorter', 'rewrite shorter': 'shorter', 'rewrite this to be shorter': 'shorter', 'make it politer': 'professional', 'cut this down': 'shorter', 'make it more polite': 'professional',
     'rewrite this to be more polite': 'professional', 'rewrite it in a friendlier tone': 'warmer',
     'make this sound more friendly': 'warmer', 'proofread this for me': 'fix_grammar', 'check this for typos': 'fix_grammar',
     'simplify this paragraph': 'simplify', 'rewrite this email': 'rewrite', 'explain this sentence': 'explain',

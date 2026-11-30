@@ -4335,3 +4335,13 @@ As a user, the plainest ways to say "make it shorter" were ignored and went to t
 Fixed: parseFeedback in brain/personal.js now reads "too much text", "just the answer", "one sentence answers", "answer in one line", "less waffle", "tl;dr only" and "the short version" as short replies, and "wayyy" with any number of y's is ignored. Test added in test/personal.test.js.
 
 Left for later: "be nicer", "ELI5", bullet point requests and language names in other languages have no rule, since there is no matching setting. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-11-30 — writing tools, rewrite wording (thirteenth pass)
+
+Tried 48 typed writing asks such as "make it less wordy", "turn this into bullet points", "rewrite shorter", "rewrite this to be shorter", "make it politer", "tone it down", "draft a reply to this" and "make this punchier".
+
+As a user, "rewrite shorter", "rewrite this to be shorter" and "make it politer" went to the model as free questions, while "make it shorter" and "make it more polite" ran the chip with its code and cache tiers.
+
+Fixed: the shorter and professional templates in brain/intents.js accept those forms. Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: bullet points, "make it longer", "expand this", "tone it down" and reply drafts have no chip, so they stay model questions. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
