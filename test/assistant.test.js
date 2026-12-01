@@ -614,3 +614,9 @@ test('commands: "forget me" and "forget the last thing" ask what to forget inste
   assert.strictEqual(parseCommand('forget about pork').vague, undefined);
   assert.strictEqual(parseCommand('forget my last name').vague, undefined);
 });
+
+test('commands: a zero-length timer is not a reminder that fires at once', () => {
+  assert.strictEqual(parseCommand('set a timer for 0 minutes', NOW), null);
+  assert.strictEqual(parseCommand('egg timer 0 minutes', NOW), null);
+  assert.strictEqual(parseCommand('set a timer for 1 minute', NOW).when.getTime() - NOW.getTime(), 60000);
+});

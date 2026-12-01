@@ -4415,3 +4415,13 @@ As a user, the Kotlin answer for any JSON with a date or timestamp was broken. T
 Fixed: the Kotlin trim step now keeps `java.time` imports and removes the converter helper. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a 20 digit integer is still typed as double. A Kotlin class with dates still needs the Jackson JavaTimeModule at runtime, which the answer does not mention. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-01 — reminders, timers and focus (twenty-sixth pass)
+
+Tried 33 typed asks such as "set a timer for 0 minutes", "timer 1h30", "remind me in half an hour to call mom", "remind me next monday to pay rent", "wake me up at 7", "start a 25 minute pomodoro", "end focus mode", "remind me tomorrow at 13pm to x" and "reminde me tomorow to buy milk". Almost all of them came out right.
+
+As a user, "set a timer for 0 minutes" produced a reminder that fires at the same moment, so the confirm card offered a timer that is already over.
+
+Fixed: both timer rules in brain/commands.js now return nothing when the length is not in the future. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "remind me tomorrow at 13pm to x" keeps "13pm to x" as the title and uses 10:00. "alarm 6am weekdays", "cancel my timer" and typos in "remind" still go to the model. `npm test` still shows the 5 WordNet and demo failures from the sandbox install.

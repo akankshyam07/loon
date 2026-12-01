@@ -93,13 +93,13 @@ function parseCommand(input, now = new Date()) {
   // "egg timer 5 minutes" names the timer before its length.
   if ((m = text.match(/^(?:set |start )?(?:an? )?(?!(?:an?|the|my|set|start) )([a-z]+) timer (?:for |of )?(\d.*)$/i))) {
     const { date } = extractWhen(`in ${m[2].replace(/^\d+$/, '$& minutes')}`, now);
-    return date ? { action: 'reminder', title: `Timer is up for ${m[1]}`, when: date } : null;
+    return date > now ? { action: 'reminder', title: `Timer is up for ${m[1]}`, when: date } : null;
   }
   if ((m = text.match(/^(?:set |start )?(?:an? )?(?:timer|countdown)(?: for| of)? (?:in )?(.+)$/i)) || (m = text.match(/^(?:set |start )?(?:an? )?(.+?)[\s-]timer(?: for (.+))?$/i))) {
     // "timer 1h30" and "timer 5" (minutes) are how people type it.
     const length = m[1].replace(/^in /i, '').replace(/^(\d+):(\d{2})$/, '$1 minutes $2 seconds').replace(/^(\d+)h(?:ours?|rs?)?\s*(\d+)(?:m(?:ins?)?)?$/i, '$1 hours $2 minutes').replace(/^(\d+)$/, '$1 minutes');
     const { date } = extractWhen(`in ${length}`, now);
-    return date ? { action: 'reminder', title: m[2] ? `Timer is up for ${tidy(m[2])}` : 'Timer is up', when: date } : null;
+    return date > now ? { action: 'reminder', title: m[2] ? `Timer is up for ${tidy(m[2])}` : 'Timer is up', when: date } : null;
   }
   if ((m = text.match(/^(?:set (?:an? )?alarm(?: for| at)?|wake me(?: up)?) (.+)$/i))) {
     const { date } = extractWhen(m[1], now, { morning: true });
