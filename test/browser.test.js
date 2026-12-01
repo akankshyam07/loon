@@ -34,6 +34,11 @@ test('dates, amounts and unpunctuated questions are not words to define', () => 
   assert.strictEqual(classifySelection('March'), 'word');
 });
 
+test('short questions, requests and full stops are sentences, names and words are not', () => {
+  for (const t of ['wtf is this', 'Is it safe', 'explain this', 'this is confusing.']) assert.strictEqual(classifySelection(t), 'sentence', t);
+  for (const t of ['ephemeral.', 'Dr. Smith', 'can opener', 'U.S.']) assert.strictEqual(classifySelection(t), 'word', t);
+});
+
 test('redaction catches spoken passwords, PINs and Basic auth headers', () => {
   const { text, count } = redact('my password is hunter2, PIN: 4829, Authorization: Basic dXNlcjpwYXNzd29yZA==');
   assert.doesNotMatch(text, /hunter2|4829|dXNlcjpw/);

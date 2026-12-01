@@ -66,7 +66,7 @@
   const DATE_OR_AMOUNT = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(st|nd|rd|th)?(,?\s+\d{4})?$|^\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(,?\s+\d{4})?$|^\d[\d.,]*\s*[^\s\d]+(\s+[^\s\d]+)?$/i;
 
   // Question openers: "what is this" without the question mark is still a question, not a word
-  const QUESTION_OPENER = /^(what|why|how|who|where|when|which|whats|what's)\s+\S+/i;
+  const QUESTION_OPENER = /^((what|why|how|who|where|when|which|whats|what's|wtf|wth)\s+\S+|(is|are|was|were|can|could|do|does|did|should|will|would|has|have)\s+(it|this|that|there|these|those|they|he|she|i|you|we)\b|(explain|summari[sz]e|simplify|translate|define)\s+(this|that|it)\b)/i;
 
   function classifySelection(text, { editable = false, monospace = false } = {}) {
     const t = text.trim();
@@ -80,7 +80,8 @@
     const words = t.split(/\s+/).filter(Boolean);
     const wordCount = cjk > 0 ? words.length + Math.floor(cjk / 2) : words.length;
     // A short question such as "What is this?" is not a word to define
-    const isQuestion = words.length > 1 && (/\?$|^¿/.test(t) || QUESTION_OPENER.test(t));
+    // A few words ending in a full stop, such as "this is confusing.", are a sentence too
+    const isQuestion = words.length > 1 && (/\?$|^¿/.test(t) || QUESTION_OPENER.test(t) || /[.!]$/.test(t));
     // Prices, dates, emoji, links and paths have no dictionary entry, so they get Explain instead of Define
     const lookup = /\p{L}/u.test(t) && !NOT_A_WORD.test(t) && !DATE_OR_AMOUNT.test(t);
     if (wordCount <= 3 && !isQuestion && lookup) return 'word';

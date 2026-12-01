@@ -4385,3 +4385,13 @@ As a user, most phrasings reached the dictionary. Two missed. "def of ephemeral"
 Fixed: "def of" and "def for" now work like "definition of" in brain/define.js, and the synonym and antonym cleanup drops the same trailing fillers as the dictionary ask. Test added in test/brain.test.js.
 
 Left for later: "fancy word for big" and "what means happy" are not matched. "what does ephemeral stand for" and "define ephemeral in spanish" produce a junk term and fall through to the model, which is acceptable. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-01 — selection chips and classification (twenty-third pass)
+
+Tried 75 selections such as "wtf is this", "this is confusing.", "Is it safe", "explain this", "Is it safe?", identifiers, emoji, hashtags, abbreviations and accented words.
+
+As a user, selecting a short question or request that does not start with what or how still offered Define, which looks up a dictionary entry that does not exist. Examples were "Is it safe", "explain this" and "this is confusing.".
+
+Fixed: extension/lib/classify.js now treats wtf and wth openers, a yes or no question opener followed by a pronoun, "explain this" style requests, and a few words ending in a full stop as sentences. A single word with a full stop and names such as "Dr. Smith" stay words. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: code identifiers such as `fooBar` and `some_variable_name` still get Define. "tbh idk" and "lol" still count as words. Failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
