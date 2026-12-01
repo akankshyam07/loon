@@ -617,3 +617,18 @@ test('"def of X" is a dictionary ask and synonym asks drop a trailing "lol"', ()
   assert.strictEqual(antonymTerm('what is the opposite of hot lol'), 'hot');
   assert.strictEqual(synonymTerm('another word for big, thx'), 'big');
 });
+
+test('ladder: weather, news and prices and "undo" get an honest instant answer, not a model guess', async () => {
+  let asked = 0;
+  const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  for (const q of ["what's the weather", 'weather in Paris', 'weather tomorrow?', 'is it going to rain', 'latest news', 'bitcoin price', 'stock price', 'undo', 'undo that', 'go back', 'take that back']) {
+    const out = await resolver.ask(q, { onText: () => {}, firstInThread: false });
+    assert.strictEqual(out.tier, 'code', q);
+  }
+  assert.strictEqual(asked, 0);
+  for (const q of ['how do I undo a git commit', 'weather api in python', 'news article summary please']) {
+    assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false })).tier, 'code', q);
+  }
+});

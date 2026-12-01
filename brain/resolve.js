@@ -153,6 +153,16 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: 'Close my bubble (**Esc** or the ✕) and ask again for a fresh start. To wipe what I remember about you, open Settings → Memory.' }),
   },
   {
+    // Loon has no live data. A small model asked for the weather or a price would invent a number.
+    match: /^(?:(?:what(?:'s| is)|how(?:'s| is)|check|show me|tell me|get) (?:the |today'?s |tomorrow'?s )?)?(?:(?:weather|forecast|temperature)(?: (?:today|tonight|tomorrow|this week|outside|like))?(?: (?:in|for|at) [\p{L} .,'-]+)?|(?:latest |today'?s |top )?(?:news|headlines)|(?:bitcoin|btc|ethereum|eth|stock|share) price)$|^(?:is it|will it|is it going to) (?:rain|snow|be (?:sunny|cold|hot|raining))(?: (?:today|tonight|tomorrow|outside))?$/u,
+    answer: () => ({ mood: 'happy', text: "I can't look up live things like weather, news or prices. I only know what's on your screen and what you tell me. Open a weather or news page and highlight it, and I'll explain it." }),
+  },
+  {
+    // Nothing Loon says changes the screen, so the model would pretend to take a reply back.
+    match: /^(?:undo|undo (?:that|it|this)|go back|revert(?: that| it)?|take (?:that|it) back|reverse (?:that|it))$/,
+    answer: () => ({ mood: 'happy', text: "I can't undo things. My answers don't change your screen. If I saved a memory, tap **Undo** on its toast or delete it in Settings → Memory. Reminders live in your **Reminders** app." }),
+  },
+  {
     // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
     match: /^(?:(?:cancel|delete|remove|clear|turn off|dismiss)(?: all)?(?: (?:my|the|that|this))? (?:timer|alarm|reminder)s?|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?)$/,
     answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),

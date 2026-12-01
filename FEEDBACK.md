@@ -4395,3 +4395,13 @@ As a user, selecting a short question or request that does not start with what o
 Fixed: extension/lib/classify.js now treats wtf and wth openers, a yes or no question opener followed by a pronoun, "explain this" style requests, and a few words ending in a full stop as sentences. A single word with a full stop and names such as "Dr. Smith" stay words. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: code identifiers such as `fooBar` and `some_variable_name` still get Define. "tbh idk" and "lol" still count as words. Failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-01 — follow-up conversations, honest limits (twenty-third pass)
+
+Tried 33 asks inside a thread such as "undo", "go back", "delete that", "regenerate", "what's the weather", "search the web for cats", "play some music", "bitcoin price", "latest news" and "are you sure".
+
+As a user, "what's the weather", "latest news" and "bitcoin price" went to the small local model, which has no live data and would invent a forecast or a number. "undo" and "go back" also went to the model, which could claim it reverted something.
+
+Fixed: two instant rules in brain/resolve.js. One says Loon cannot look up live weather, news or prices and offers to explain a page the user opens. The other explains that nothing can be undone in a chat and points at the memory Undo toast, Settings → Memory and the Reminders app. Questions like "how do I undo a git commit" and "weather api in python" still go to the model. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "search the web", "play music", "turn the volume up" and "take a screenshot" still go to the model, which may pretend. "delete this chat" and "delete that" also go to the model. The 5 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
