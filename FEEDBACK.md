@@ -4405,3 +4405,13 @@ As a user, "what's the weather", "latest news" and "bitcoin price" went to the s
 Fixed: two instant rules in brain/resolve.js. One says Loon cannot look up live weather, news or prices and offers to explain a page the user opens. The other explains that nothing can be undone in a chat and points at the memory Undo toast, Settings → Memory and the Reminders app. Questions like "how do I undo a git commit" and "weather api in python" still go to the model. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "search the web", "play music", "turn the volume up" and "take a screenshot" still go to the model, which may pretend. "delete this chat" and "delete that" also go to the model. The 5 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-01 — developer help, JSON to DTO, Kotlin dates (twentieth pass)
+
+Tried 16 pastes in Java, Kotlin and TypeScript, including a 20 digit id, an id past 32 bits, ISO dates and timestamps, empty arrays, null fields, mixed arrays, nested objects, accented keys, duplicate keys and a key named `Root`.
+
+As a user, the Kotlin answer for any JSON with a date or timestamp was broken. The `java.time` imports were stripped, so `OffsetDateTime` and `LocalDate` would not compile, and the Jackson `convert` helper from quicktype was left in the answer above the data class.
+
+Fixed: the Kotlin trim step now keeps `java.time` imports and removes the converter helper. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a 20 digit integer is still typed as double. A Kotlin class with dates still needs the Jackson JavaTimeModule at runtime, which the answer does not mention. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

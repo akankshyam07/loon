@@ -708,6 +708,13 @@ test('Kotlin DTOs keep the JSON names of keys that are not plain camelCase', asy
   assert.ok(!/JsonProperty/.test(plain));
 });
 
+test('Kotlin DTOs with date fields keep their java.time imports and drop the converter helper', async () => {
+  const kt = await jsonToDto('{"when":"2024-01-01T10:00:00Z","d":"2024-01-01"}', 'kotlin');
+  assert.match(kt, /^import java\.time\.OffsetDateTime$/m);
+  assert.match(kt, /^import java\.time\.LocalDate$/m);
+  assert.ok(!/ObjectMapper|Suppress|StdSerializer/.test(kt), kt);
+});
+
 test('error table: Spring startup report, Postgres login and missing Xcode tools', () => {
   assert.match(lookupKnown("APPLICATION FAILED TO START\n\nDescription:\n\nParameter 0 of constructor in com.x.Foo required a bean of type 'com.x.Bar' that could not be found."), /Spring can’t find a bean/);
   assert.match(lookupKnown('psql: error: connection to server at "localhost" failed: FATAL:  password authentication failed for user "postgres"'), /Database login refused/);

@@ -155,7 +155,8 @@ const trimKotlinJackson = (code) => code
   .replace(/, required=true/g, '')
   .replace(/^\/\/ [\s\S]*?(?=^package )/m, '')
   .replace(/^package .*\n\n?/m, '')
-  .replace(/^import (?!com\.fasterxml\.jackson\.annotation\.\*).*\n/gm, '')
+  .replace(/^import (?!com\.fasterxml\.jackson\.annotation\.\*|java\.time\.).*\n/gm, '')
+  .replace(/^@Suppress\("UNCHECKED_CAST"\)\n[\s\S]*?^\}\)\n\n?/m, '')
   .replace(/^val mapper = [\s\S]*?^}\n\n?/m, '')
   .replace(/^\) \{\n[\s\S]*?^}\n/gm, ')\n')
   .trim();
