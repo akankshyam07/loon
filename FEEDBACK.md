@@ -4445,3 +4445,13 @@ As a user, the main annoyance was that a full stop or ellipsis after the time st
 Fixed: tidyMessage in brain/routines.js now also strips leading full stops, semicolons and ellipses. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: several times in one routine ("at 8am and 8pm") is declined on purpose and goes to the model, which cannot create it. "every day at 8" with no action is saved with an empty message. "evry day" and "tmrw at 5" are not matched. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-01 — memory and privacy, redaction (twenty-fourth pass)
+
+Tried 30 snippets such as card numbers in several shapes, .env lines, connection strings, SSNs, IBANs, cookies, spoken passwords and form labels copied from a sign-up page.
+
+As a user, the worst leak was a filled form. A selection like "Password (required): Abc12345!" or "New password (again): Xk29!mm" went to the model untouched, because a note in brackets between the label and the colon broke the match. A bare "ssh key passphrase hunter22" also stayed visible.
+
+Fixed: the password label rule accepts a short note in brackets before the separator, and the bare-space rule that needs a letter and a digit now covers passphrase too. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: email addresses and phone numbers are not redacted, which may be intended. "login with hunter2 as password" stays visible. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

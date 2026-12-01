@@ -446,6 +446,13 @@ test('redact hides a spoken passphrase after "is" but not messages about it', ()
   for (const ok of ['the passphrase is required', 'passphrase is incorrect', 'Passphrase is too short', 'passphrase is correct']) assert.strictEqual(redact(ok).text, ok);
 });
 
+test('redact hides a value after a form label with a note in brackets, and a bare passphrase with a digit', () => {
+  assert.strictEqual(redact('Password (required): Abc12345!').text, 'Password (required): [redacted:secret]');
+  assert.strictEqual(redact('New password (again): Xk29!mm').text, 'New password (again): [redacted:secret]');
+  assert.strictEqual(redact('ssh key passphrase hunter22 for prod').text, 'ssh key passphrase [redacted:secret] for prod');
+  for (const ok of ['Password (required)', 'password reset email sent', 'passphrase rules']) assert.strictEqual(redact(ok).text, ok);
+});
+
 test('redact hides a whole passphrase, not just its first word', () => {
   assert.strictEqual(redact('passphrase: correct horse battery').text, 'passphrase: [redacted:secret]');
   assert.strictEqual(redact('password: hunter2').text, 'password: [redacted:secret]');
