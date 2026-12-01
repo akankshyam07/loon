@@ -4465,3 +4465,13 @@ As a user, the worst problem was other languages being rewritten into nonsense. 
 Fixed: the check no longer treats "a", "no" and "me" as English evidence, reads accented letters as part of a word, and skips a text when half of its words are misspelled. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "Your right", "who's car", "less apples then you", "I seen him" and "He dont know nothing" (only the first half is fixed) are not flagged. "effect vs affect: it will effect me" swaps the wrong word. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-01 — voice intents, page and menu asks (nineteenth pass)
+
+Tried 40 spoken phrasings such as "which is highest protein", "what's vegetarian here", "what am I supposed to do on this page", "draft a reply", "is this overpriced", "read this to me" and "stop listening".
+
+As a user, "what am I supposed to do on this page" is a spec example, yet it went to the model like a free question. The same happened to "what do I need to do here", "which is highest protein" and "what's vegetarian here", although the Highest protein and Vegetarian chips exist and answer in code.
+
+Fixed: the page to-do template accepts "need to do", "have to do" and "supposed to do", and two new templates route the protein and vegetarian asks to the existing chip tasks. Test added in test/voice.test.js, and the old intents file has no protein template so it fails there. The 5 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+Left for later: "draft a reply", "is this overpriced", "explain this chart", "what's the price per ounce" and "read this to me" still go to the model with no template. "go away" and "be quiet cat" do not stop speech.

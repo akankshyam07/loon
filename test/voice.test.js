@@ -259,3 +259,10 @@ test('"note this down" with nothing after it is not saved as a note reading "dow
   assert.strictEqual(route('note this down: buy milk').command.text, 'buy milk');
   assert.strictEqual(route("what's this page about").task, 'page_summary');
 });
+
+test('spoken page-to-do and menu asks run the chip task', () => {
+  for (const t of ['what am I supposed to do on this page', 'what do I need to do here', 'what do I have to do on this page']) assert.strictEqual(route(t).task, 'page_todo', t);
+  for (const t of ['which is highest protein', "what's the highest protein option", 'which one has the most protein']) assert.strictEqual(route(t).task, 'food_protein', t);
+  for (const t of ["what's vegetarian here", 'which ones are vegetarian']) assert.strictEqual(route(t).task, 'food_veg', t);
+  assert.strictEqual(route('what do I need to do to get a visa').type, 'question');
+});
