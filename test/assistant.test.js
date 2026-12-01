@@ -41,7 +41,7 @@ test('commands: reminders, events, open, find, notes, memory; questions fall thr
   assert.deepStrictEqual(parseCommand('open Spotify', NOW), { action: 'open', target: 'Spotify', kind: 'app' });
   // App names lose "the" and "app", file names are not websites, and "open it" has nothing to open.
   assert.deepStrictEqual(parseCommand('open the Calculator app', NOW), { action: 'open', target: 'Calculator', kind: 'app' });
-  assert.deepStrictEqual(parseCommand('launch chrome', NOW), { action: 'open', target: 'chrome', kind: 'app' });
+  assert.deepStrictEqual(parseCommand('launch chrome', NOW), { action: 'open', target: 'Google Chrome', kind: 'app' });
   assert.strictEqual(parseCommand('open notes.txt', NOW), null);
   assert.deepStrictEqual(parseCommand('open reddit.com/r/cats', NOW), { action: 'open', target: 'https://reddit.com/r/cats', kind: 'url' });
   assert.strictEqual(parseCommand('open that link', NOW), null);
@@ -55,15 +55,17 @@ test('commands: reminders, events, open, find, notes, memory; questions fall thr
   assert.deepStrictEqual(parseCommand('open http://127.0.0.1:8080/app', NOW), { action: 'open', target: 'http://127.0.0.1:8080/app', kind: 'url' });
   assert.deepStrictEqual(parseCommand('open "Visual Studio Code"', NOW), { action: 'open', target: 'Visual Studio Code', kind: 'app' });
   // Trailing filler and emoji aren't part of the app name, and "music app" is the Music app, not the folder.
-  for (const [q, t] of [['open chrome 🙂', 'chrome'], ['open slack for me', 'slack'], ['open Slack now', 'Slack'], ['open the music app', 'music']]) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'open', target: t, kind: 'app' }, q);
+  for (const [q, t] of [['open chrome 🙂', 'Google Chrome'], ['open slack for me', 'slack'], ['open Slack now', 'Slack'], ['open the music app', 'music']]) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'open', target: t, kind: 'app' }, q);
   // Web services have no Mac app to launch, and spaced links and dotfiles go to the chat.
   assert.deepStrictEqual(parseCommand('open gmail', NOW), { action: 'open', target: 'https://mail.google.com', kind: 'url' });
   for (const [q, t] of [['open task manager', 'Activity Monitor'], ['open cmd', 'Terminal'], ['open explorer', 'Finder'], ['open notepad', 'TextEdit']]) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'open', target: t, kind: 'app' }, q);
+  // macOS `open -a` needs the real app name, not what people say.
+  for (const [q, t] of [['open chrome', 'Google Chrome'], ['open ms word', 'Microsoft Word'], ['open excel', 'Microsoft Excel'], ['open teams', 'Microsoft Teams'], ['open iterm', 'iTerm']]) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'open', target: t, kind: 'app' }, q);
   for (const [q, t] of [['open system settings', 'System Settings'], ['open code', 'Visual Studio Code'], ['open vs', 'Visual Studio Code']]) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'open', target: t, kind: 'app' }, q);
   for (const [q, t] of [['open github', 'https://github.com'], ['open chatgpt', 'https://chatgpt.com'], ['open google', 'https://www.google.com'], ['open yt', 'https://www.youtube.com']]) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'open', target: t, kind: 'url' }, q);
   assert.strictEqual(parseCommand('open wifi settings', NOW), null);
   for (const q of ['open maps for pizza', 'open Safari in private', 'open chrome incognito', 'open notes on my iphone']) assert.strictEqual(parseCommand(q, NOW), null, q);
-  for (const [q, t] of [['open chrome browser', 'chrome'], ['open music', 'music']]) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'open', target: t, kind: 'app' }, q);
+  for (const [q, t] of [['open chrome browser', 'Google Chrome'], ['open music', 'music']]) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'open', target: t, kind: 'app' }, q);
   for (const [q, t] of [['open google meet', 'https://meet.google.com'], ['open drive', 'https://drive.google.com']]) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'open', target: t, kind: 'url' }, q);
   assert.deepStrictEqual(parseCommand('open music folder', NOW), { action: 'open', target: '~/Music', kind: 'folder' });
   for (const [q, t] of [['open reddit', 'https://www.reddit.com'],['open twitter', 'https://x.com'], ['open amazon', 'https://www.amazon.com']]) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'open', target: t, kind: 'url' }, q);

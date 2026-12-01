@@ -4475,3 +4475,13 @@ As a user, "what am I supposed to do on this page" is a spec example, yet it wen
 Fixed: the page to-do template accepts "need to do", "have to do" and "supposed to do", and two new templates route the protein and vegetarian asks to the existing chip tasks. Test added in test/voice.test.js, and the old intents file has no protein template so it fails there. The 5 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
 
 Left for later: "draft a reply", "is this overpriced", "explain this chart", "what's the price per ounce" and "read this to me" still go to the model with no template. "go away" and "be quiet cat" do not stop speech.
+
+## 2026-12-01 — open and launch commands (fourteenth pass)
+
+Tried 55 phrasings such as "open chrome", "open ms word", "open excel", "open teams", "open iterm", "open vscode", "open facebook.com", "open spotify 🎵", "open my documents folder" and "open the terminal app".
+
+As a user, "open chrome", "open ms word", "open excel", "open outlook" and "open teams" showed a confirm card for an app name that macOS `open -a` cannot find, so it failed only after I pressed confirm.
+
+Fixed: common short names now map to the real app names (Google Chrome, Microsoft Edge, Word, Excel, PowerPoint, Outlook, Teams, iTerm). Test added in test/assistant.test.js. Three older expectations that used the bare "chrome" target were updated to "Google Chrome".
+
+Left for later: "open x" offers an app called x. Apps whose names differ from what people say are only covered by the alias list, so new ones need adding as they turn up. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
