@@ -319,7 +319,7 @@ function parseAction(rest, { pageUrl = null } = {}) {
   return { action: 'notify', payload: { message: cap(tidyMessage(text)) }, understood: false };
 }
 
-const tidyMessage = (s) => String(s).trim().replace(/^[\s,:-]+|[\s,.!?:;-]+$/gu, '').replace(/[\s,]+$/u, '');
+const tidyMessage = (s) => String(s).trim().replace(/^[\s,.;:…-]+|[\s,.!?:;-]+$/gu, '').replace(/[\s,]+$/u, '');
 
 function hostOf(url) {
   try {

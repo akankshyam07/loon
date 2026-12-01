@@ -595,3 +595,9 @@ test('"first monday of every month" is declined instead of becoming today\'s dat
   assert.equal(R.parseRoutine('remind me the last friday of each month to invoice', { now: NOW }), null);
   assert.equal(R.parseRoutine('the 15th of every month at 9 pay rent', { now: NOW }).schedule.monthDay, 15);
 });
+
+test('a full stop or ellipsis after the time does not stay in the message', () => {
+  const m = (t) => R.parseRoutine(t, { now: NOW }).payload.message;
+  assert.equal(m('every day at 5pm. email boss'), 'Email boss');
+  assert.equal(m('every day at 9am … stretch'), 'Stretch');
+});

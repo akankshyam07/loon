@@ -4435,3 +4435,13 @@ As a user, the worst miss was that Loon stayed awake on forms asking for a card 
 Fixed: extension/lib/page-kind.js now treats those names as card or identity fields, and id.me and account.live.com as sensitive hosts. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: `token`, `pan`, `swift`, `cardholder` and `date_of_birth` are too common or too ambiguous to match by name. nhs.uk, lastpass.eu and login.microsoft.com are still missing. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-01 — routines, punctuation after the time (tenth pass)
+
+Tried 32 routine sentences such as "every weekday at 9am standup", "every night at midnight backup", "every first monday of the month pay rent", "every day at 8am and 8pm take pills", "every day at 5pm. email boss", "twice a day take pills" and "evry day at 9 stretch".
+
+As a user, the main annoyance was that a full stop or ellipsis after the time stayed in the message, so "every day at 5pm. email boss" would notify me with ". email boss".
+
+Fixed: tidyMessage in brain/routines.js now also strips leading full stops, semicolons and ellipses. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: several times in one routine ("at 8am and 8pm") is declined on purpose and goes to the model, which cannot create it. "every day at 8" with no action is saved with an empty message. "evry day" and "tmrw at 5" are not matched. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
