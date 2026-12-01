@@ -610,3 +610,10 @@ test('calc adds sales tax and takes a percent "less" in code', () => {
   assert.strictEqual(calc('50 + 7% vat'), '53.5.');
   assert.strictEqual(calc('80 less 25%'), '60.');
 });
+
+test('"def of X" is a dictionary ask and synonym asks drop a trailing "lol"', () => {
+  const { dictionaryTerm, antonymTerm, synonymTerm } = require('../brain/define');
+  assert.strictEqual(dictionaryTerm('def of ephemeral'), 'ephemeral');
+  assert.strictEqual(antonymTerm('what is the opposite of hot lol'), 'hot');
+  assert.strictEqual(synonymTerm('another word for big, thx'), 'big');
+});

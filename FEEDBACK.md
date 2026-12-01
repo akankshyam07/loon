@@ -4375,3 +4375,13 @@ As a user, the worst miss was a thousand-plus calorie dish. "1,150 cal" was read
 Fixed: CALORIES in brain/food.js reads numbers with a thousands separator, and extractMenu drops a trailing divider left behind once the calories are removed. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "Burger 12.5" (one decimal, no symbol) and "Pad Thai 13 (GF)" are still dropped. The protein and vegetarian picks do not use listed numbers. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-01 — translation and definitions (twenty-fourth pass)
+
+Tried 52 typed asks such as "def of ephemeral", "what does ephemeral stand for", "define ephemeral in spanish", "synonyms of happy", "fancy word for big", "what is the opposite of hot lol" and "what's another word for big, thx".
+
+As a user, most phrasings reached the dictionary. Two missed. "def of ephemeral" was read as the term "of ephemeral", so the lookup found nothing and the ask went to the model. A trailing "lol" or "btw" stopped synonym and antonym asks from matching, although the dictionary ask already ignored them.
+
+Fixed: "def of" and "def for" now work like "definition of" in brain/define.js, and the synonym and antonym cleanup drops the same trailing fillers as the dictionary ask. Test added in test/brain.test.js.
+
+Left for later: "fancy word for big" and "what means happy" are not matched. "what does ephemeral stand for" and "define ephemeral in spanish" produce a junk term and fall through to the model, which is acceptable. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
