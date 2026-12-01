@@ -4365,3 +4365,13 @@ As a user, most forms worked. The one that missed was "you should remember that 
 Fixed: a lead-in of "you should", "you must", "you need to", "you have to", "you ought to", "you can" or "you could" is now dropped before "remember", "forget" and "memorize". Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: a typo like "remembr that I like cats" is not matched. "what's my name" and "who am i" go to the model, which is fine when memory is injected. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-01 — food and menu (twenty-sixth pass)
+
+Tried 13 menu line shapes with calories, such as "Quinoa Bowl 14 | 450 cal", "Steak Frites $28 • 1,150 cal", "Ramen 14 / 550 cal", "Soup of the day $6 · 150 Cal" and "Fries $4, 380 cal".
+
+As a user, the worst miss was a thousand-plus calorie dish. "1,150 cal" was read as 150, so the steak looked like the lightest pick on the menu, and "• 1" stayed in its name. A divider before the calories ("14 | 450 cal") also hid the price, so the dish was dropped.
+
+Fixed: CALORIES in brain/food.js reads numbers with a thousands separator, and extractMenu drops a trailing divider left behind once the calories are removed. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "Burger 12.5" (one decimal, no symbol) and "Pad Thai 13 (GF)" are still dropped. The protein and vegetarian picks do not use listed numbers. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

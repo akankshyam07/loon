@@ -744,6 +744,11 @@ test('food: calories printed on the menu are read as numbers and rank the lighte
   assert.match(text, /410 cal listed/);
 });
 
+test('food: "1,150 cal" is read whole and a divider before the calories does not hide the price', () => {
+  const items = food.extractMenu('Steak Frites $28 • 1,150 cal\nQuinoa Bowl 14 | 450 cal\nRamen 14 / 550 cal');
+  assert.deepEqual(items.map((i) => [i.name, i.price, i.calories]), [['Steak Frites', 28, 1150], ['Quinoa Bowl', 14, 450], ['Ramen', 14, 550]]);
+});
+
 test('parsePrice ignores the numbers in a buy-and-get deal', () => {
   assert.strictEqual(shopping.parsePrice('Buy 2 get 1 free $6'), 6);
   assert.strictEqual(shopping.parsePrice('$6 Buy 2 get 1 50% off'), 6);
