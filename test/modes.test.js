@@ -397,6 +397,11 @@ test('grammar fixer leaves other languages and chat shorthand alone', async () =
   const spanish = await fixGrammar('Hola, como estas? Quiero un cafe por favor.');
   assert.strictEqual(spanish.fixed, 'Hola, como estas? Quiero un cafe por favor.');
   assert.ok(spanish.notEnglish);
+  for (const text of ['Buenos días a todos los amigos', 'Ciao, come stai oggi?']) {
+    const r = await fixGrammar(text);
+    assert.strictEqual(r.fixed, text);
+    assert.ok(r.notEnglish);
+  }
   const chat = await fixGrammar('can u send me teh report');
   assert.strictEqual(chat.fixed, 'can u send me the report');
   for (const text of ['omg that was fun', 'thx for the help', 'lol that is funny', 'ok see you', 'brb in a sec']) {

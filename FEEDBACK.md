@@ -4455,3 +4455,13 @@ As a user, the worst leak was a filled form. A selection like "Password (require
 Fixed: the password label rule accepts a short note in brackets before the separator, and the bare-space rule that needs a letter and a digit now covers passphrase too. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: email addresses and phone numbers are not redacted, which may be intended. "login with hunter2 as password" stays visible. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-01 — writing tools, fix grammar (thirteenth pass)
+
+Tried 30 texts such as "Buenos días a todos los amigos", "Ciao, come stai oggi?", "Your right about that", "I seen him yesterday", "Their going to be late", "alot of ppl think so", "Where is you're car" and a long line with several typos.
+
+As a user, the worst problem was other languages being rewritten into nonsense. "Buenos días a todos los amigos" became "Ben's dais a to-dos Los amigos" and "Ciao, come stai oggi?" became "Ciao, come stain obi?". The language check counted "a" as proof of English, split "días" into "d" and "as", and needed more than half of the words to be misspelled.
+
+Fixed: the check no longer treats "a", "no" and "me" as English evidence, reads accented letters as part of a word, and skips a text when half of its words are misspelled. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "Your right", "who's car", "less apples then you", "I seen him" and "He dont know nothing" (only the first half is fixed) are not flagged. "effect vs affect: it will effect me" swaps the wrong word. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

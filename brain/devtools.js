@@ -212,10 +212,10 @@ const CHAT_SHORTHAND = new Set('u ur ok k lol omg ty thx pls plz idk imo brb sec
 
 // Harper only knows English and "fixes" other languages into nonsense (Hola → Hold), so a text of three or more words
 // with no common English word in it is left alone, unless most of its words are one typo away from a real English word
-// ("teh quick brown fox").
-const ENGLISH_WORDS = new Set('the a an and or but of to in on at for with is are was were be been am i you he she it we they me my your this that these those not no do does did have has had will would can could should there their from as if so what when'.split(' '));
+// ("teh quick brown fox"). "a", "no" and "me" are left out because Spanish and Italian use them too.
+const ENGLISH_WORDS = new Set('the an and or but of to in on at for with is are was were be been am i you he she it we they my your this that these those not no do does did have has had will would can could should there their from as if so what when'.split(' '));
 function looksEnglish(text) {
-  const words = String(text).toLowerCase().match(/[a-z']+/g) || [];
+  const words = String(text).toLowerCase().match(/[\p{L}']+/gu) || [];
   return words.length < 3 || words.some((w) => ENGLISH_WORDS.has(w));
 }
 
@@ -242,7 +242,7 @@ async function fixGrammar(text) {
   if (!looksEnglish(text)) {
     const words = text.match(/[A-Za-z']+/g) || [];
     const misspelled = (await harper.lint(text)).filter((l) => ['Spelling', 'Typo'].includes(l.lint_kind())).length;
-    if (misspelled * 2 > words.length || !words.length) return { fixed: text, changes: [], notEnglish: true };
+    if (misspelled * 2 >= words.length || !words.length) return { fixed: text, changes: [], notEnglish: true };
   }
   let fixed = text;
   const changes = [];
