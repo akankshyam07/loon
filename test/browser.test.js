@@ -166,6 +166,10 @@ test('page kinds: sensitive wins, shops and articles are recognized', async () =
   for (const field of ['name="ccv"', 'name="credit-card"', 'id="credit_card_number"', 'name="card_expiry_date"', 'name="expiry_date"', 'id="cvv2"', 'name="otp_code"', 'name="sms_code"', 'name="two_factor_code"']) {
     assert.strictEqual(page(`<form><input ${field}></form>`).kind, 'sensitive', field);
   }
+  for (const field of ['name="exp-month"', 'id="expMonth"', 'name="cc-csc"', 'name="sort_code"', 'name="nino"', 'name="bsb"', 'name="passport_number"', 'name="security_answer"', 'name="mnemonic"', 'name="api_key"', 'name="auth_code"', 'name="aadhaar"']) {
+    assert.strictEqual(page(`<form><input type="text" ${field}></form>`).kind, 'sensitive', field);
+  }
+  for (const host of ['id.me', 'account.live.com']) assert.strictEqual(page('<p>hi</p>', `https://${host}/`).kind, 'sensitive', host);
   for (const host of ['patient.labcorp.com', 'myquest.questdiagnostics.com', 'pay.stripe.com', 'billing.stripe.com']) {
     assert.strictEqual(page('<p>hi</p>', `https://${host}/`).kind, 'sensitive', host);
   }

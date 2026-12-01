@@ -4425,3 +4425,13 @@ As a user, "set a timer for 0 minutes" produced a reminder that fires at the sam
 Fixed: both timer rules in brain/commands.js now return nothing when the length is not in the future. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "remind me tomorrow at 13pm to x" keeps "13pm to x" as the title and uses 10:00. "alarm 6am weekdays", "cancel my timer" and typos in "remind" still go to the model. `npm test` still shows the 5 WordNet and demo failures from the sandbox install.
+
+## 2026-12-01 — page kinds, card and identity fields (seventeenth pass)
+
+Tried 34 field names and 25 hosts, such as `exp-month`, `expMonth`, `cc-csc`, `sort_code`, `nino`, `bsb`, `passport_number`, `security_answer`, `mnemonic`, `api_key`, `auth_code`, `aadhaar`, `token`, `pan` and hosts like id.me and account.live.com.
+
+As a user, the worst miss was that Loon stayed awake on forms asking for a card expiry month, a UK sort code or national insurance number, a passport number, a security answer, a wallet seed phrase named `mnemonic` or an API key. Those fields are named differently from the ones already caught. The Microsoft account page and id.me were also treated as ordinary pages.
+
+Fixed: extension/lib/page-kind.js now treats those names as card or identity fields, and id.me and account.live.com as sensitive hosts. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: `token`, `pan`, `swift`, `cardholder` and `date_of_birth` are too common or too ambiguous to match by name. nhs.uk, lastpass.eu and login.microsoft.com are still missing. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
