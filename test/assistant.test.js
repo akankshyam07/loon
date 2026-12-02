@@ -628,3 +628,9 @@ test('commands: a zero-length timer is not a reminder that fires at once', () =>
   assert.strictEqual(parseCommand('egg timer 0 minutes', NOW), null);
   assert.strictEqual(parseCommand('set a timer for 1 minute', NOW).when.getTime() - NOW.getTime(), 60000);
 });
+
+test('hyphenated timers and a bare alarm hour set a reminder', () => {
+  assert.strictEqual(parseCommand('set a 10-minute timer', NOW).when.getTime() - NOW.getTime(), 10 * 60000);
+  assert.strictEqual(parseCommand('start a 1-hour timer', NOW).when.getTime() - NOW.getTime(), 3600000);
+  assert.strictEqual(parseCommand('set alarm for 7', NOW).when.getHours(), 7);
+});

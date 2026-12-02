@@ -4595,3 +4595,13 @@ As a user, dictionary asks held up well. "fancy word for big" and "a fancier wor
 Fixed: the synonym ask in brain/define.js accepts "fancy", "fancier", "smarter", "simpler", "stronger", "cooler", "nicer", "formal", "polite" and "casual" before "word for". Test added in test/brain.test.js. The test file also hits the missing WordNet data in this sandbox, so the new lines were checked directly against synonymTerm.
 
 Left for later: "what means happy", "how do you define love", "reverse of hot" and "what's another way to say very good" are not matched. A bare "what is ephemeral" is left to the model on purpose. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-02 — reminders, timers and focus (twenty-seventh pass)
+
+Tried 32 typed asks such as "set a 10-minute timer", "timer 90 seconds", "remind me in an hour and a half", "wake me up at 6:30am", "set alarm for 7", "remind me end of day", "remind me tmrw 9am gym" and "focus for 45 minutes".
+
+As a user, almost everything gave the right time. Two common phrasings did nothing and went to the model. "set a 10-minute timer" with a hyphen was not read as a timer, and "set alarm for 7" with no am or pm found no time.
+
+Fixed: parseCommand in brain/commands.js turns "10-minute" and "1-hour" into a length, and an alarm with a bare hour reads it as "at 7". Test added in test/assistant.test.js. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+Left for later: "cancel my timer" and "how much time is left on the timer" are not commands, since timers are plain Reminders.
