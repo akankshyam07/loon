@@ -426,6 +426,10 @@ test('routines: "show my routines", "pause the water reminder", "delete the Frid
   assert.strictEqual(await routines.handleText(8, 'turn off all notifications', bubble, { execute }), false);
   assert.strictEqual(await routines.handleText(6, 'turn off privacy mode', bubble, { execute }), false); // not about routines
   assert.deepStrictEqual(R.parseRoutineCommand('list my routines'), { action: 'routines' });
+  // A duration is not part of the routine name ("for a week" would match the weekly summary).
+  assert.deepStrictEqual(R.parseRoutineCommand('pause my routines for a week'), { action: 'routinePause', on: false, query: 'my routines', timed: true });
+  assert.deepStrictEqual(R.parseRoutineCommand('mute reminders until tomorrow'), { action: 'routinePause', on: false, query: 'reminders', timed: true });
+  assert.strictEqual(R.parseRoutineCommand('pause the weekly summary').timed, undefined);
   assert.deepStrictEqual(R.parseRoutineCommand('stop the vitamins routine'), { action: 'routinePause', on: false, query: 'the vitamins routine' });
   assert.deepStrictEqual(R.parseRoutineCommand('stop reminding me to stretch'), { action: 'routinePause', on: false, query: 'stretch' });
   assert.deepStrictEqual(R.parseRoutineCommand('stop telling me to stretch again'), { action: 'routinePause', on: false, query: 'stretch' });

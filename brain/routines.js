@@ -425,12 +425,17 @@ const ACTION_WORDS = {
   weekSummary: 'week weekly summary recap', briefing: 'briefing catch projects', priceWatch: 'price watch deal', ask: 'question ask',
 };
 
+const TIMED_PAUSE = /\s+(?:for (?:today|tonight|the (?:day|night|week|weekend)|(?:a|an|\d+|one|two|three) (?:minute|hour|day|week|month)s?)|until\b.*)$/i;
+
 function parseRoutineCommand(input) {
   const text = String(input).trim().replace(/[.!?]+$/, '');
   if (/^(?:(?:show|list|see|view)(?: me)?(?: all)?(?: of)? my routines|(?:what are )?my routines|(?:show|list) (?:all )?routines|what routines do i have)$/i.test(text)) return { action: 'routines' };
   let m;
   if ((m = text.match(/^(pause|resume|unpause|disable|enable|turn off|turn on|switch off|switch on|mute|unmute) (.+)$/i))) {
-    return { action: 'routinePause', on: /^(?:resume|unpause|enable|turn on|switch on|unmute)$/i.test(m[1]), query: m[2] };
+    const on = /^(?:resume|unpause|enable|turn on|switch on|unmute)$/i.test(m[1]);
+    // Pauses have no timer, so "for a week" must not be read as a routine name (the weekly summary).
+    if (!on && TIMED_PAUSE.test(m[2])) return { action: 'routinePause', on, query: m[2].replace(TIMED_PAUSE, '').trim(), timed: true };
+    return { action: 'routinePause', on, query: m[2] };
   }
   // "turn the stretch routine back on": the verb comes before the routine and the switch after it.
   if ((m = text.match(/^turn (.+?) (?:back )?(on|off)$/i)) && mentionsRoutine(m[1])) return { action: 'routinePause', on: /^on$/i.test(m[2]), query: m[1] };

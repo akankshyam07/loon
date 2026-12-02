@@ -4565,3 +4565,13 @@ As a user, short natural forms of the shorter, professional, casual, warmer and 
 Fixed: the templates in brain/intents.js accept those forms, including "more polite and professional". Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "make it longer", "expand this", "make it more direct", "make it punchier" and "summarize in one sentence" have no chip, so they stay model questions. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-02 — routines, pausing with a duration (eleventh pass)
+
+Tried 30 routine phrasings ("every other day…", "twice a day…", "nightly…", "every first monday…") and 28 management commands such as "pause all routines", "delete the 9am one" and "pause my routines for a week".
+
+As a user, creating routines held up well. The worst problem was "pause my routines for a week". The words "for a week" were matched against routine names, so the weekly summary routine got paused, and Loon never said that pauses have no timer.
+
+Fixed: parseRoutineCommand marks pauses that end in a duration ("for today", "for 2 hours", "until tomorrow") and the hub answers that a pause lasts until the user resumes. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: "every day at 9 tell me" becomes an ask routine with the question "tell me". "every first monday at 9 …" and "every last friday…" are not supported and go to the model. "clear my routines" and "how many routines do I have" are not routine commands. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
