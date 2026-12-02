@@ -160,12 +160,17 @@ function calc(question) {
   m = body.match(/^(log|ln)\s*\(?(?:of\s+)?(\d+(?:\.\d+)?)\)?$/);
   if (m) return +m[2] > 0 ? `${m[1]} ${m[2]} = ${fmt((m[1] === 'ln' ? Math.log : Math.log10)(m[2]))}` : 'That has no answer, a log needs a number above zero.';
 
-  // "average of 4, 8, 15" and "mean of 2 and 4"
-  m = body.match(/^(?:the\s+)?(?:average|mean)\s+of\s+(-?\d+(?:\.\d+)?(?:\s*(?:,|and|&)\s*(?:and\s+)?-?\d+(?:\.\d+)?)+)$/);
+  // "average of 4, 8, 15", "mean of 2 and 4", "average of 10 20 30" and "sum of 1 2 3"
+  m = body.match(/^(?:the\s+)?(average|mean|sum|total)\s+of\s+(-?\d+(?:\.\d+)?(?:\s*(?:,|and|&|\s)\s*(?:and\s+)?-?\d+(?:\.\d+)?)+)$/);
   if (m) {
-    const nums = m[1].match(/-?\d+(?:\.\d+)?/g).map(Number);
-    return `The average of ${nums.map(fmt).join(', ')} is ${fmt(nums.reduce((a, b) => a + b, 0) / nums.length)}.`;
+    const nums = m[2].match(/-?\d+(?:\.\d+)?/g).map(Number);
+    const total = nums.reduce((a, b) => a + b, 0);
+    return m[1] === 'sum' || m[1] === 'total' ? `The sum of ${nums.map(fmt).join(', ')} is ${fmt(total)}.` : `The average of ${nums.map(fmt).join(', ')} is ${fmt(total / nums.length)}.`;
   }
+
+  // "20% more than 50", "20% less than 50"
+  m = body.match(/^(\d+(?:\.\d+)?)\s*%\s*(more|less|fewer)\s+than\s+(\d+(?:\.\d+)?)$/);
+  if (m) return `${cash(m[3] * (1 + (m[2] === 'more' ? 1 : -1) * m[1] / 100))}.`;
 
   m = body.match(/^(?:the\s+)?cube root of\s+(-?\d+(?:\.\d+)?)$/);
   if (m) return `∛${m[1]} = ${fmt(Math.cbrt(m[1]))}`;

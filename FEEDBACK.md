@@ -4485,3 +4485,13 @@ As a user, "open chrome", "open ms word", "open excel", "open outlook" and "open
 Fixed: common short names now map to the real app names (Google Chrome, Microsoft Edge, Word, Excel, PowerPoint, Outlook, Teams, iTerm). Test added in test/assistant.test.js. Three older expectations that used the bare "chrome" target were updated to "Google Chrome".
 
 Left for later: "open x" offers an app called x. Apps whose names differ from what people say are only covered by the alias list, so new ones need adding as they turn up. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-02 — typed questions and instant answers, sums and averages (twenty-fifth pass)
+
+Tried 40 typed sums and conversions such as "average of 10 20 30", "sum of 1 2 3", "add 3 and 4", "20% more than 50", "seven times eight", "ten percent of 50", "1/2 cup in ml" and "100 usd to eur".
+
+As a user, the clearest miss was that a list of numbers without commas went to the language model. "average of 10 20 30" and "sum of 1 2 3" are quick sums that code should answer. "20% more than 50" had the same problem.
+
+Fixed: the average rule in brain/calc.js now accepts spaces between numbers, and "sum of" and "total of" use the same rule. A new rule answers "N% more than X" and "N% less than X". Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "add 3 and 4", "seven times eight", "ten percent of 50", "product of 4 and 5", "cube of 3", "1/2 cup in ml" and "3 and a half times 2" still go to the model. Currency conversion has no live rates, so "100 usd to eur" also goes to the model. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

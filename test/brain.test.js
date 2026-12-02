@@ -611,6 +611,16 @@ test('calc adds sales tax and takes a percent "less" in code', () => {
   assert.strictEqual(calc('80 less 25%'), '60.');
 });
 
+test('calc takes sums, averages without commas and "% more than" in code', () => {
+  const { calc } = require('../brain/calc');
+  assert.strictEqual(calc('average of 10 20 30'), 'The average of 10, 20, 30 is 20.');
+  assert.strictEqual(calc('sum of 1 2 3'), 'The sum of 1, 2, 3 is 6.');
+  assert.strictEqual(calc('total of 4 and 6'), 'The sum of 4, 6 is 10.');
+  assert.strictEqual(calc('20% more than 50'), '60.');
+  assert.strictEqual(calc('$20 less than 50'), null);
+  assert.strictEqual(calc('25% less than $80'), '$60.00.');
+});
+
 test('"def of X" is a dictionary ask and synonym asks drop a trailing "lol"', () => {
   const { dictionaryTerm, antonymTerm, synonymTerm } = require('../brain/define');
   assert.strictEqual(dictionaryTerm('def of ephemeral'), 'ephemeral');
