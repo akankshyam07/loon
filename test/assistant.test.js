@@ -377,6 +377,9 @@ test('history questions drop time words and "you" instead of searching for them'
   assert.deepStrictEqual(parseCommand('what did i read about taxes yesterday'), { action: 'recall', query: 'taxes' });
   assert.deepStrictEqual(parseCommand('what did i ask you about the laptop'), { action: 'recall', query: 'the laptop' });
   assert.deepStrictEqual(parseCommand('show my history'), { action: 'recall', query: '' });
+  // A pronoun is not a topic. "what did you say about it" is a follow-up in the chat, and "wat" is a typo of "what".
+  for (const q of ['what did you say about it', 'what did you tell me about that', 'what did we say about this']) assert.strictEqual(parseCommand(q), null, q);
+  assert.deepStrictEqual(parseCommand('wat did i ask about python'), { action: 'recall', query: 'python' });
   for (const t of ['show me my last question', 'pull up my history', 'what did i ask u']) assert.deepStrictEqual(parseCommand(t), { action: 'recall', query: '' }, t);
   assert.deepStrictEqual(parseCommand('pull up history for docker'), { action: 'recall', query: 'docker' });
   for (const q of ['what did I ask', 'what have I asked you', "what's my history", 'what are my recent questions', 'what did we talk about yesterday']) {

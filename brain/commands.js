@@ -87,6 +87,8 @@ function stripPoliteness(input) {
 function parseCommand(input, now = new Date()) {
   const text = stripPoliteness(input);
   let m;
+  // "what did you say about it" refers to the chat, not to a topic in the history.
+  if (/^what (?:did|have) (?:you|we|i) (?:say|said|tell|told|talk|talked|discuss|discussed)(?: me)? (?:about|on) (?:it|that|this|them|those|these)\??$/i.test(text)) return null;
   // Before the timer rules below, which would read "stop the focus timer" as a timer and give up.
   if (/^(?:(?:stop|end|cancel|exit|quit|disable|leave)|(?:turn|switch) off) (?:the )?focus(?: mode| timer| session)?$|^focus(?: mode| timer| session)? off$/i.test(text)) return { action: 'focus', minutes: 0 };
   // Loon has no alarm clock of its own. Timers, alarms and "wake me" become Reminders, which the confirm card names.
@@ -184,7 +186,7 @@ function parseCommand(input, now = new Date()) {
   if (/^what do (?:you|u) (?:know|remember) about me\??$/i.test(text) || /^what do (?:you|u) remember\??$/i.test(text) || /^(?:what(?:'?s| is) (?:in|saved in|stored in) (?:your|my) memor(?:y|ies)|(?:show|list|open) (?:me )?(?:my |your )?(?:memory|memories|saved facts)|what (?:have|did) you (?:saved?|stored?|remembered?)(?: about me)?)\??$/i.test(text)) return { action: 'recall', facts: true };
   if ((m = text.match(/^(?:what do you (?:know|remember) about (?:my |the )?|do you (?:remember|know) (?:my |the ))(.+?)\??$/i))) return { action: 'recall', about: tidy(m[1]) };
   if (/^what (?:did|have) i (?:ask(?:ed)?|look(?:ed)? up|search(?:ed)?(?: for)?|do(?:ne)?) (?:today|recently|lately)\??$/i.test(text)) return { action: 'recall', query: '' };
-  if ((m = text.match(/^(?:what (?:did|have) i (?:ask(?:ed)?|look(?:ed)? up|search(?:ed)?(?: for)?|google[d]?|read|learn(?:ed)?|find out)|when did i (?:ask|look up|read)|find my (?:question|search)) (?:about |on |for )?(.+?)\??$/i))) {
+  if ((m = text.match(/^(?:(?:what|wat|wut) (?:did|have) i (?:ask(?:ed)?|look(?:ed)? up|search(?:ed)?(?: for)?|google[d]?|read|learn(?:ed)?|find out)|when did i (?:ask|look up|read)|find my (?:question|search)) (?:about |on |for )?(.+?)\??$/i))) {
     return { action: 'recall', query: recallQuery(m[1]) };
   }
   if ((m = text.match(/^(?:did i|have i) (?:ever )?(?:look(?:ed)? up|search(?:ed)?(?: for)?|ask(?:ed)?(?: about)?|read about) (.+?)(?: before)?\??$/i))) {

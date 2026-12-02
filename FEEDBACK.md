@@ -4495,3 +4495,13 @@ As a user, the clearest miss was that a list of numbers without commas went to t
 Fixed: the average rule in brain/calc.js now accepts spaces between numbers, and "sum of" and "total of" use the same rule. A new rule answers "N% more than X" and "N% less than X". Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "add 3 and 4", "seven times eight", "ten percent of 50", "product of 4 and 5", "cube of 3", "1/2 cup in ml" and "3 and a half times 2" still go to the model. Currency conversion has no live rates, so "100 usd to eur" also goes to the model. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-02 — history (twenty-fourth pass)
+
+Tried 31 phrasings such as "what was my first question", "how many questions have i asked", "go back to my last question", "what did you say about it", "wat did i ask about python", "history of rome" and "show past conversations".
+
+As a user, the worst problem was that "what did you say about it" searched the history for the word "it", so I got an empty result instead of an answer about the chat I was in. A typo like "wat did i ask about python" skipped the history and went to the language model, which cannot see the history.
+
+Fixed: a pronoun topic ("it", "that", "this", "them") now leaves the question to the follow-up path, and "wat" and "wut" are accepted in the topic form of the history question. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "what was my first question", "how many questions have i asked" and "go back to my last question" are not matched and go to the model, which has no way to know the answer. They need a small history lookup (oldest entry, count). The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
