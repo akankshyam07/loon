@@ -89,6 +89,12 @@ const KNOWN = [
     fix: ['Log the value right before the call.', 'Check default vs named imports (`import x` vs `import { x }`).'],
   },
   {
+    match: /Assignment to constant variable/,
+    title: 'Assignment to a const (JavaScript)',
+    explain: 'The code gave a new value to a variable declared with `const`. A `const` name cannot be pointed at something else, though an object or array it holds can still be changed.',
+    fix: ['Declare it with `let` if it really needs a new value.', 'Or change the contents instead (`arr.push(x)`, `obj.key = v`) and keep the `const`.', 'Check you did not mean to compare with `===` instead of assigning with `=`.'],
+  },
+  {
     match: /ReferenceError: \w+ is not defined/,
     title: 'ReferenceError: not defined',
     explain: 'A variable name is used that doesn’t exist in this scope.',
@@ -417,6 +423,18 @@ const KNOWN = [
     title: 'Use of a moved value (Rust)',
     explain: 'A value was moved to another owner and then used again.',
     fix: ['Pass a reference (`&value`) instead of moving it.', 'Call `.clone()` if you really need two owners.'],
+  },
+  {
+    match: new RegExp(`${status(405)}|Method Not Allowed`, 'i'),
+    title: '405 Method Not Allowed',
+    explain: 'The URL exists, but not for that HTTP method. For example a POST was sent to a route that only accepts GET.',
+    fix: ['Compare the method you send with the one the route declares (`@GetMapping` vs `@PostMapping`, `app.get` vs `app.post`).', 'A redirect from http to https or a missing trailing slash can turn a POST into a GET, so check the final URL.', 'The `Allow` response header lists the methods the server accepts.'],
+  },
+  {
+    match: /database is locked|SQLITE_BUSY/i,
+    title: 'SQLite database is locked',
+    explain: 'Another connection or process is writing to the same SQLite file, and this one gave up waiting.',
+    fix: ['Close other programs that have the file open (a DB browser is a common one).', 'Keep transactions short and always commit or close connections.', 'Raise the wait time (`timeout=30` in Python, `PRAGMA busy_timeout`) or turn on WAL mode with `PRAGMA journal_mode=WAL`.'],
   },
   {
     match: new RegExp(`${status(502)}|Bad Gateway`),

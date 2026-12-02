@@ -4535,3 +4535,13 @@ As a user, the worst problem was "3 x $4" reading as 3 and "4 payments of $25" r
 Fixed: parsePrice skips a bare number that sits before the currency symbol and reads the amount after it. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a price range uses the low end, "$20 $15" with no label uses the first number, and "4 payments of $25" gives 25 and not the 100 total. `npm test` shows the same 5 WordNet and demo failures as without the change, from the sandbox install.
+
+## 2026-12-02 — developer help, error table (twenty-fifth pass)
+
+Tried 78 pasted errors across JavaScript, Python, Java, Spring, Rust, Go, git, npm, Docker, databases and HTTP codes.
+
+As a user, almost everything was answered from the table. The common ones that still went to the model were `TypeError: Assignment to constant variable.` (a daily JavaScript error), `HTTP Status 405 – Method Not Allowed` (Spring and Tomcat) and SQLite's `database is locked`.
+
+Fixed: added table entries for the three, each with short fixes. Test added in test/modes.test.js, and it also checks that a line number like `app.js:405:3` is not read as a 405. `npm test` shows 5 failures that are the WordNet and demo ones from the sandbox install.
+
+Left for later: `Can't connect to MySQL server`, `gyp ERR! find Python`, `could not lock config file .git/config`, `linker cc not found` (Rust), `go: cannot find main module` and the Spring Whitelabel error page still go to the model.

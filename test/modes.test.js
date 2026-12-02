@@ -773,3 +773,10 @@ test('parsePrice skips a count that sits before the currency symbol', () => {
   assert.strictEqual(shopping.parsePrice('12 ct $4.99'), 4.99);
   assert.strictEqual(shopping.parsePrice('R$ 29,90'), 29.9);
 });
+
+test('errors: const reassignment, 405 and a locked SQLite file are answered from the table', () => {
+  assert.match(lookupKnown('TypeError: Assignment to constant variable.\n    at app.js:4:3'), /Assignment to a const/);
+  assert.match(lookupKnown('HTTP Status 405 – Method Not Allowed'), /405 Method Not Allowed/);
+  assert.match(lookupKnown('sqlite3.OperationalError: database is locked'), /SQLite database is locked/);
+  assert.doesNotMatch(lookupKnown('Error at app.js:405:3 something failed') || '', /405 Method/);
+});
