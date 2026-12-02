@@ -433,6 +433,8 @@ test('synonymTerm reads "synonym for X" and "another word for X"; synonyms lists
   assert.strictEqual(synonymTerm('words like happy'), 'happy');
   assert.strictEqual(synonymTerm('a better word for said'), 'said');
   assert.strictEqual(synonymTerm('other ways to say happy'), 'happy');
+  assert.strictEqual(synonymTerm('fancy word for big'), 'big');
+  assert.strictEqual(synonymTerm('a smarter word for said?'), 'said');
   assert.strictEqual(synonymTerm('words that mean happy'), 'happy');
   assert.strictEqual(require('../brain/define').antonymTerm('opposite word for hot'), 'hot');
   assert.strictEqual(require('../brain/define').antonymTerm('contrary of hot'), 'hot');

@@ -4585,3 +4585,13 @@ As a user, several plain ways to ask for shorter replies were ignored and went t
 Fixed: parseFeedback in brain/personal.js now reads "short and sweet", "get to the point", "be less chatty", "no fluff", "skip the fluff", "more succinct" and "use fewer words" as short replies, "cut the emoji" and "skip the emoji" as no emoji, and "more depth" as detailed replies. Test added in test/personal.test.js.
 
 Left for later: "elaborate" is left alone on purpose because it is also a follow-up. "lighten up", "simpler language" and "talk like a pirate" have no matching setting. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-02 — translation and definitions, "fancy word for" (twenty-fifth pass)
+
+Tried 41 typed asks such as "what means happy", "fancy word for big", "a smarter word for big", "reverse of hot", "what does ephemeral mean in english", "define ice cream" and "how do you define love".
+
+As a user, dictionary asks held up well. "fancy word for big" and "a fancier word for big" were not matched, so they went to the model instead of the instant WordNet list.
+
+Fixed: the synonym ask in brain/define.js accepts "fancy", "fancier", "smarter", "simpler", "stronger", "cooler", "nicer", "formal", "polite" and "casual" before "word for". Test added in test/brain.test.js. The test file also hits the missing WordNet data in this sandbox, so the new lines were checked directly against synonymTerm.
+
+Left for later: "what means happy", "how do you define love", "reverse of hot" and "what's another way to say very good" are not matched. A bare "what is ephemeral" is left to the model on purpose. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
