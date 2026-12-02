@@ -4505,3 +4505,13 @@ As a user, the worst problem was that "what did you say about it" searched the h
 Fixed: a pronoun topic ("it", "that", "this", "them") now leaves the question to the follow-up path, and "wat" and "wut" are accepted in the topic form of the history question. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "what was my first question", "how many questions have i asked" and "go back to my last question" are not matched and go to the model, which has no way to know the answer. They need a small history lookup (oldest entry, count). The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-02 — typed questions and instant answers, word-form sums (twenty-sixth pass)
+
+Tried 25 typed sums such as "add 3 and 4", "product of 4 and 5", "cube of 3", "square of 5", "multiply 6 by 7", "half of 90", "tip on 45 at 20%", "17 mod 5" and "75 is what percent of 300".
+
+As a user, most of these worked. The gaps were the spoken forms of the same sums. "add 3 and 4", "product of 4 and 5", "cube of 3" and "square of 5" all went to the language model.
+
+Fixed: brain/calc.js now rewrites "add A and B", "multiply A by B", "product of A and B", "cube of N" and "square of N" into the forms it already solves. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "seven times eight" and "ten percent of 50" (number words), "1/2 cup in ml" and currency conversion still go to the model. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

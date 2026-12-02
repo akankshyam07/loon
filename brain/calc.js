@@ -98,6 +98,8 @@ function calc(question) {
     .replace(/(\d)\s*to the (?:power(?: of)?\s*|(?=\d+(?:st|nd|rd|th) power))(?=[\d(])/g, '$1^').replace(/\^(\d+)(?:st|nd|rd|th) power\b/g, '^$1').replace(/(\d)\s*\*\*\s*(?=[\d(])/g, '$1^')
     .replace(/(\d)\s*mod(?:ulo)?\s*(?=\d)/g, '$1 mod ').replace(/(\d)\s*squared\b/g, '$1^2')
     .replace(/(\d(?:\^2)?)\s*plus\s*(?=[\d(])/g, '$1+')
+    .replace(/^add\s+(-?\d+(?:\.\d+)?)\s+(?:and|to)\s+(-?\d+(?:\.\d+)?)$/, '$1+$2').replace(/^(?:multiply\s+|(?:the\s+)?product of\s+)(\d+(?:\.\d+)?)\s+(?:and|by)\s+(\d+(?:\.\d+)?)$/, '$1*$2')
+    .replace(/^(?:the\s+)?cube of\s+(\d+(?:\.\d+)?)$/, '$1 cubed').replace(/^(?:the\s+)?square of\s+(\d+(?:\.\d+)?)$/, '$1^2')
     .replace(/^(double|twice|triple)\s+(\d+(?:\.\d+)?)$/, (_, word, n) => `${n} * ${word === 'triple' ? 3 : 2}`)
     .replace(/^(\d+(?:\.\d+)?)\s+with\s+(?:a\s+)?(\d+(?:\.\d+)?)\s*%\s*tip$/, '$2% tip on $1').trim();
 

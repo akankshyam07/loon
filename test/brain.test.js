@@ -621,6 +621,15 @@ test('calc takes sums, averages without commas and "% more than" in code', () =>
   assert.strictEqual(calc('25% less than $80'), '$60.00.');
 });
 
+test('calc takes "add A and B", "product of", "cube of" and "square of" in code', () => {
+  const { calc } = require('../brain/calc');
+  assert.match(calc('add 3 and 4'), /= 7$/);
+  assert.match(calc('product of 4 and 5'), /= 20$/);
+  assert.match(calc('multiply 6 by 7'), /= 42$/);
+  assert.match(calc('cube of 3'), /= 27$/);
+  assert.match(calc('the square of 5'), /= 25$/);
+});
+
 test('"def of X" is a dictionary ask and synonym asks drop a trailing "lol"', () => {
   const { dictionaryTerm, antonymTerm, synonymTerm } = require('../brain/define');
   assert.strictEqual(dictionaryTerm('def of ephemeral'), 'ephemeral');
