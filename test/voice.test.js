@@ -84,6 +84,11 @@ test('spoken edits and explanations of a selection are templates', () => {
   assert.strictEqual(route('give me a summary of this page').task, 'page_summary');
 });
 
+test('short tone and trim asks map to their chip task', () => {
+  const cases = { shorter: ['condense this', 'trim it down'], professional: ['more professionally', 'politer', 'make this more polite and professional'], casual: ['sound more casual'], warmer: ['be more friendly'], fix_grammar: ['fix spelling mistakes'] };
+  for (const [task, said] of Object.entries(cases)) for (const x of said) assert.strictEqual(selectionTask(x), task, x);
+});
+
 test('typed edits of a selection map to the chip task, other questions do not', () => {
   assert.strictEqual(selectionTask('Fix my grammar'), 'fix_grammar');
   assert.strictEqual(selectionTask('make it shorter pls'), 'shorter');

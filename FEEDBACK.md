@@ -4555,3 +4555,13 @@ As a user, almost everything worked, and secrets are refused when the action run
 Fixed: the lead-ins "you will", "you'll", "you'd better", "you better" and "you gotta" are now dropped before "remember", "forget" and "memorize", like "you should" already was. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: a typo like "remembr that I like cats" and "wat do u remember" are still not matched. "don't remember this" and "keep my allergy in mind: shellfish" reach the model. "remember me as Sam" saves the text "me as Sam", which reads oddly. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-02 — writing tools, typed edits of a selection (twentieth pass)
+
+Tried 70 typed writing asks such as "condense this", "trim it down", "more professionally", "politer", "sound more casual", "be more friendly", "fix spelling mistakes", "make it punchier" and "expand this".
+
+As a user, short natural forms of the shorter, professional, casual, warmer and grammar asks went to the model as free questions instead of running the chip with its code and cache tiers.
+
+Fixed: the templates in brain/intents.js accept those forms, including "more polite and professional". Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "make it longer", "expand this", "make it more direct", "make it punchier" and "summarize in one sentence" have no chip, so they stay model questions. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
