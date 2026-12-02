@@ -79,7 +79,7 @@ function stripPoliteness(input) {
   return String(input).trim()
     .replace(/^(?:(?:hey|ok|okay) )?loon[,\s]+(?=\S)/i, '')
     .replace(/^(?:(?:hey|ok|okay) )?(?:loon[,\s]+)?(?:(?:please|pls|plz|can you|could you|would you|will you)\s+)+/i, '')
-    .replace(/^(?:(?:i (?:want|need|would like)|i'?d like) you to|you (?:should|must|need to|have to|ought to|can|could|may)(?: also)?|(?:from now on|also|and|oh and|btw),?)\s+(?=(?:always )?(?:remember|forget|memori[sz]e)\b)/i, '')
+    .replace(/^(?:(?:i (?:want|need|would like)|i'?d like) you to|you (?:should|must|need to|have to|ought to|can|could|may|will|better|gotta)(?: also)?|you['’](?:ll|d better)(?: also)?|(?:from now on|also|and|oh and|btw),?)\s+(?=(?:always )?(?:remember|forget|memori[sz]e)\b)/i, '')
     .replace(/[,\s]+(?:please|pls|plz|thanks|thank you)[.!?]*$/i, '')
     .trim();
 }

@@ -4545,3 +4545,13 @@ As a user, almost everything was answered from the table. The common ones that s
 Fixed: added table entries for the three, each with short fixes. Test added in test/modes.test.js, and it also checks that a line number like `app.js:405:3` is not read as a 405. `npm test` shows 5 failures that are the WordNet and demo ones from the sandbox install.
 
 Left for later: `Can't connect to MySQL server`, `gyp ERR! find Python`, `could not lock config file .git/config`, `linker cc not found` (Rust), `go: cannot find main module` and the Spring Whitelabel error page still go to the model.
+
+## 2026-12-02 — memory commands, lead-ins (thirteenth pass)
+
+Tried 34 phrasings such as "remember my wifi password is hunter2", "can you remember I'm left handed?", "pls remember i'm vegan", "note to self I prefer dark mode", "forget I said that", "remember me as Sam", "stop remembering" and "you'll remember that I use Windows, ok?".
+
+As a user, almost everything worked, and secrets are refused when the action runs. The one natural phrasing that missed was "you'll remember that I use Windows". It went to the model, which may say it will remember while nothing is saved.
+
+Fixed: the lead-ins "you will", "you'll", "you'd better", "you better" and "you gotta" are now dropped before "remember", "forget" and "memorize", like "you should" already was. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: a typo like "remembr that I like cats" and "wat do u remember" are still not matched. "don't remember this" and "keep my allergy in mind: shellfish" reach the model. "remember me as Sam" saves the text "me as Sam", which reads oddly. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
