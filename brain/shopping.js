@@ -85,7 +85,9 @@ function parsePrice(value) {
     .replace(/([$£€¥₹]\s?\d{1,3})[ \u00a0\u202f](?=\d{3}\.\d{2}\b)/g, '$1')
     // "1 000 Kč" and "12 500 Ft" group thousands with a space and no decimals.
     .replace(/(?<![\d.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?![\d.,])/g, (g) => g.replace(/\D/g, ''));
-  const m = text.replace(/,(?=\d{3}\b)/g, '').match(/(\d+(?:[.,]\d{1,2})?|[.,]\d{2})/);
+  // A bare number before the symbol is a count ("3 x $4", "4 payments of $25", "12 ct $4.99"), not the price.
+  const symbol = text.search(/[$£€¥₹]\s?[.,]?\d/);
+  const m = (symbol > 0 && /\d/.test(text.slice(0, symbol)) ? text.slice(symbol) : text).replace(/,(?=\d{3}\b)/g, '').match(/(\d+(?:[.,]\d{1,2})?|[.,]\d{2})/);
   return m ? Number(m[1].replace(',', '.')) : null;
 }
 

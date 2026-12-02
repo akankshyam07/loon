@@ -4525,3 +4525,13 @@ As a user, saying no and then adding a remark pinned a wrong fact that goes into
 Fixed: the shared list reader in brain/personal.js treats a decline word followed by "but", "except", "just" or "I" as a declined answer. "none, peanuts" and "peanuts, no dairy" still work. Test added in test/conversations.test.js and checked to fail before the change.
 
 Left for later: the remark itself is dropped, so "nope, just a little lactose intolerant" saves nothing. Splitting it into a decline plus a fact needs a deliberate rule. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-02 — shopping and unit price, counts before the price (twenty-sixth pass)
+
+Tried 28 price strings and 24 size strings, including "3 x $4", "4 payments of $25", "$4.99 per lb", "R$ 29,90", "$.99" and "Sale $15.00 $20.00".
+
+As a user, the worst problem was "3 x $4" reading as 3 and "4 payments of $25" reading as 4, which would make those products look cheapest on the page.
+
+Fixed: parsePrice skips a bare number that sits before the currency symbol and reads the amount after it. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a price range uses the low end, "$20 $15" with no label uses the first number, and "4 payments of $25" gives 25 and not the 100 total. `npm test` shows the same 5 WordNet and demo failures as without the change, from the sandbox install.

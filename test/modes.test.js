@@ -766,3 +766,10 @@ test('parsePrice ignores the numbers in a buy-and-get deal', () => {
   assert.strictEqual(shopping.parsePrice('$6 Buy 2 get 1 50% off'), 6);
   assert.strictEqual(shopping.parsePrice('Buy 1 Get 1 Free'), null);
 });
+
+test('parsePrice skips a count that sits before the currency symbol', () => {
+  assert.strictEqual(shopping.parsePrice('3 x $4'), 4);
+  assert.strictEqual(shopping.parsePrice('4 payments of $25'), 25);
+  assert.strictEqual(shopping.parsePrice('12 ct $4.99'), 4.99);
+  assert.strictEqual(shopping.parsePrice('R$ 29,90'), 29.9);
+});
