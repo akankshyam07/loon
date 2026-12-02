@@ -185,6 +185,11 @@ test('style feedback: reset, "be chill" and "tbh" filler', () => {
   const cur = { length: 'short', tone: 'plain', emoji: false };
   assert.deepStrictEqual(parseFeedback('reset style', cur).patch, { length: 'normal', tone: 'playful', emoji: true });
   assert.strictEqual(parseFeedback('reset'), null);
+  for (const t of ['short and sweet', 'get to the point', 'be less chatty', 'skip the fluff', 'more succinct', 'use fewer words']) {
+    assert.deepStrictEqual(parseFeedback(t).patch, { length: 'short' }, t);
+  }
+  assert.deepStrictEqual(parseFeedback('cut the emoji').patch, { emoji: false });
+  assert.deepStrictEqual(parseFeedback('more depth', { length: 'normal' }).patch, { length: 'detailed' });
   assert.deepStrictEqual(parseFeedback("don't be so wordy").patch, { length: 'short' });
   for (const q of ['too much text', 'just the answer', 'one sentence answers', 'wayyy shorter', 'less waffle', 'give me the short version']) {
     assert.deepStrictEqual(parseFeedback(q)?.patch, { length: 'short' }, q);

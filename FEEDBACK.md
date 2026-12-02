@@ -4575,3 +4575,13 @@ As a user, creating routines held up well. The worst problem was "pause my routi
 Fixed: parseRoutineCommand marks pauses that end in a duration ("for today", "for 2 hours", "until tomorrow") and the hub answers that a pause lasts until the user resumes. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: "every day at 9 tell me" becomes an ask routine with the question "tell me". "every first monday at 9 …" and "every last friday…" are not supported and go to the model. "clear my routines" and "how many routines do I have" are not routine commands. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-02 — settings UI, reply style feedback (nineteenth pass)
+
+Tried 51 style requests such as "short and sweet", "get to the point", "be less chatty", "skip the fluff", "more succinct", "use fewer words", "cut the emoji", "lighten up", "explain in more depth", "respond in french" and "talk like a pirate".
+
+As a user, several plain ways to ask for shorter replies were ignored and went to the model, so the setting never changed. "cut the emoji" also did nothing.
+
+Fixed: parseFeedback in brain/personal.js now reads "short and sweet", "get to the point", "be less chatty", "no fluff", "skip the fluff", "more succinct" and "use fewer words" as short replies, "cut the emoji" and "skip the emoji" as no emoji, and "more depth" as detailed replies. Test added in test/personal.test.js.
+
+Left for later: "elaborate" is left alone on purpose because it is also a follow-up. "lighten up", "simpler language" and "talk like a pirate" have no matching setting. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
