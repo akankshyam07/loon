@@ -203,6 +203,12 @@ test('"Get to know you": "never", "NKDA" and "I would rather not say" are declin
   assert.deepStrictEqual(onboardingResult({ name: 'Ada & Bob' }).facts, ['Call me Ada Bob']);
 });
 
+test('"Get to know you": a decline followed by a remark is not pinned as an allergy or interest', () => {
+  for (const a of ['no, but I hate cilantro', 'none, but I dislike mushrooms', 'no allergies, but I don\'t eat pork', 'none. I love sushi']) assert.deepStrictEqual(onboardingResult({ allergies: a }).facts, [], a);
+  assert.deepStrictEqual(onboardingResult({ interests: 'no, I just like chess' }).facts, []);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'peanuts, no dairy' }).facts, ["I'm allergic to peanuts", 'I avoid dairy']);
+});
+
 test('"Get to know you": answers map to pinned facts and reply settings; only ticked facts are saved', () => {
   assert.deepStrictEqual(onboardingResult({}), { facts: [], personal: {}, role: '' });
   assert.deepStrictEqual(onboardingResult({ name: '  Ada <script>  ', role: 'hacker', length: 'huge', tone: 'formal', diets: ['vegan', 'bogus'], allergies: 'peanuts, shellfish and sesame', interests: 'jazz' }), {

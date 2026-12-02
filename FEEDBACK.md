@@ -4515,3 +4515,13 @@ As a user, most of these worked. The gaps were the spoken forms of the same sums
 Fixed: brain/calc.js now rewrites "add A and B", "multiply A by B", "product of A and B", "cube of N" and "square of N" into the forms it already solves. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "seven times eight" and "ten percent of 50" (number words), "1/2 cup in ml" and currency conversion still go to the model. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-02 — onboarding first run, declines with a remark (twenty-second pass)
+
+Tried 11 allergy answers such as "no, but I hate cilantro", "none. I love sushi", "no allergies, but I don't eat pork", "nope, just a little lactose intolerant", "no, I don't think so" and "peanuts, no dairy".
+
+As a user, saying no and then adding a remark pinned a wrong fact that goes into every prompt. "no, but I hate cilantro" was saved as "I'm allergic to but I hate cilantro", and "no, I don't think so" as an allergy to "I don't think so".
+
+Fixed: the shared list reader in brain/personal.js treats a decline word followed by "but", "except", "just" or "I" as a declined answer. "none, peanuts" and "peanuts, no dairy" still work. Test added in test/conversations.test.js and checked to fail before the change.
+
+Left for later: the remark itself is dropped, so "nope, just a little lactose intolerant" saves nothing. Splitting it into a decline plus a fact needs a deliberate rule. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
