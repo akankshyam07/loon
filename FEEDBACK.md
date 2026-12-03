@@ -4705,3 +4705,13 @@ As a user, most conversions and sums answered instantly. The wrong path was the 
 Fixed: the pattern in brain/worldtime.js now accepts "whats", "X time" and "time now in X". Words like "bedtime" and "lunch time" still do not match. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "seven times eight", "ten percent of 50", "twenty plus thirty", "tbsp in a cup", currency conversion, "what day is 2026-12-25", "how many weeks until january 1", "is it a leap year" and percent change between two numbers still go to the model. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install and are the same without this change.
+
+## 2026-12-03 — open and launch commands (fifteenth pass)
+
+Tried 66 phrasings such as "open quicktime", "open imessage", "open apple music", "open ms teams", "open vs code", "open app store", "open my downloads", "open youtube.com", "open sptify" and "open spotify and play jazz".
+
+As a user, "open quicktime", "open imessage", "open apple music", "open ms teams" and "open ms outlook" showed a confirm card for an app name that macOS `open -a` cannot find, so it failed only after I pressed confirm.
+
+Fixed: those names now map to QuickTime Player, Messages, Music, Microsoft Teams and Microsoft Outlook. Test extended in test/assistant.test.js.
+
+Left for later: "open docs" offers an app called docs, and a typo like "open sptify" still gets a confirm card. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
