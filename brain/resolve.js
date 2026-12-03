@@ -158,6 +158,15 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: "I can't look up live things like weather, news or prices. I only know what's on your screen and what you tell me. Open a weather or news page and highlight it, and I'll explain it." }),
   },
   {
+    // Loon cannot browse, control media or read mail and calendars; the model would say it did.
+    match: /^(?:(?:can|could) you )?(?:(?:search|browse|look (?:it |that )?up|google(?: it| that| this)?)(?: (?:on )?the (?:web|internet)| online)(?: for .+)?|google (?:it|that|this)|(?:play|pause|resume|skip|mute|unmute)(?: (?:the |some |my |a )?(?:music|song|songs|playlist|podcast))|(?:next|previous) (?:song|track)|(?:turn |set )?(?:the )?volume (?:up|down)|(?:turn|set) (?:the )?(?:volume|sound) (?:up|down)|(?:check|read|open) my (?:e-?mail|emails|inbox|calendar|messages)|what(?:'s| is) on my (?:calendar|schedule)(?: (?:today|tomorrow|this week))?)$/,
+    answer: () => ({ mood: 'happy', text: "I can't search the web, control music or volume, or read your email and calendar. I only see what you highlight or share. I can set a reminder, open an app, or explain a page you open." }),
+  },
+  {
+    match: /^(?:(?:can|could) you )?(?:take|grab|capture) (?:a |the )?(?:screenshot|screen ?shot|screen capture)$/,
+    answer: () => ({ mood: 'happy', text: 'Press **⌥⇧S** and I read your screen. I keep nothing I don\'t need.' }),
+  },
+  {
     // Nothing Loon says changes the screen, so the model would pretend to take a reply back.
     match: /^(?:undo|undo (?:that|it|this)|go back|revert(?: that| it)?|take (?:that|it) back|reverse (?:that|it))$/,
     answer: () => ({ mood: 'happy', text: "I can't undo things. My answers don't change your screen. If I saved a memory, tap **Undo** on its toast or delete it in Settings → Memory. Reminders live in your **Reminders** app." }),

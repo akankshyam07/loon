@@ -4635,3 +4635,13 @@ As a user, the Microsoft sign-in host login.microsoft.com, the LastPass EU vault
 Fixed: those four hosts are now in the sensitive list in extension/lib/page-kind.js. Test added in test/browser.test.js.
 
 Left for later: nhs.uk is mostly public health information, so it stays an ordinary page on purpose. cra-arc.gc.ca, portal.office.com and accounts.spotify.com are not covered. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-03 — follow-up conversations, honest limits (twenty-fourth pass)
+
+Tried 32 asks inside a thread such as "search the web for cats", "google it", "play some music", "next song", "turn the volume up", "take a screenshot", "check my email", "what's on my calendar", "call mom", "tell me a joke" and "are you sure".
+
+As a user, web search, music and volume, email and calendar asks all went to the small local model, which would say it did them. "take a screenshot" also went to the model even though ⌥⇧S does exactly that.
+
+Fixed: two instant rules in brain/resolve.js. One says Loon cannot search the web, control media or read mail and calendars, and names what it can do. The other points "take a screenshot" at ⌥⇧S. Coding questions such as "how do I play a sound in python" still go to the model. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "call mom", "text sarah", "order a pizza", "lock my screen", "open a new tab" and "delete this chat" still go to the model. "play X on spotify" is also not handled. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

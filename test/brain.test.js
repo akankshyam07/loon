@@ -639,6 +639,21 @@ test('"def of X" is a dictionary ask and synonym asks drop a trailing "lol"', ()
   assert.strictEqual(synonymTerm('another word for big, thx'), 'big');
 });
 
+test('ladder: web search, media, mail and screenshot asks get an honest instant answer', async () => {
+  let asked = 0;
+  const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  for (const q of ['search the web for cats', 'can you google it', 'play some music', 'pause the music', 'next song', 'turn the volume up', 'check my email', "what's on my calendar today", 'take a screenshot']) {
+    const out = await resolver.ask(q, { onText: () => {}, firstInThread: false });
+    assert.strictEqual(out.tier, 'code', q);
+  }
+  assert.strictEqual(asked, 0);
+  for (const q of ['how do I play a sound in python', 'what is a volume in docker', 'explain google cloud storage']) {
+    assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false })).tier, 'code', q);
+  }
+});
+
 test('ladder: weather, news and prices and "undo" get an honest instant answer, not a model guess', async () => {
   let asked = 0;
   const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
