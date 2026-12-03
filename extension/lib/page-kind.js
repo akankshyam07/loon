@@ -23,6 +23,7 @@
     'kaiserpermanente.org', '23andme.com', 'portal.azure.com', 'console.cloud.google.com',
     'crypto.com', 'gemini.com', 'metamask.io', 'ledger.com', 'workday.com', 'myworkday.com', 'adp.com', 'doctolib.fr', 'doctolib.de', 'etoro.com', 'bnpparibas.com', 'bnpparibas.net', 'mercury.com', 'gusto.com',
     'santander.com.br', 'dbs.com', 'dbs.com.sg', 'maybank2u.com.my', 'mufg.jp', 'my.gov.au', 'mercadopago.com', 'mercadopago.com.ar', 'id.me', 'account.live.com',
+    'login.microsoft.com', 'lastpass.eu', 'elster.de', 'mycigna.com',
   ];
   // Country sites of the same banks (wellsfargo.com.au, hsbc.co.uk, chase.co.uk); a look-alike such as
   // bankofamerica.com.evil.com does not match because only a two or three letter suffix may follow.

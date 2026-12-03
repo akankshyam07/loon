@@ -4625,3 +4625,13 @@ As a user, the worst problem was a wrong vegetarian answer. "Sashimi Platter" wa
 Fixed: the meat list in brain/food.js now knows sashimi, sushi, nigiri, maki, crudo, carpaccio, tartare, yellowtail, hamachi and dashi. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: vegetarian sushi rolls such as "Veggie Sushi Roll" are now listed as not vegetarian, which errs on the safe side. "Wings x10" gets no protein credit. "Tempura Udon" stays vegetarian because tempura can be vegetables. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-03 — page kinds, sensitive hosts (eighteenth pass)
+
+Tried 28 hosts such as www.nhs.uk, login.microsoft.com, lastpass.eu, www.elster.de, www.mycigna.com, secure.chase.com, chase.com.evil.com, www.paypal.me and online.citi.com.
+
+As a user, the Microsoft sign-in host login.microsoft.com, the LastPass EU vault, the German tax portal elster.de and the Cigna member site were treated as ordinary pages, so Loon stayed awake on them.
+
+Fixed: those four hosts are now in the sensitive list in extension/lib/page-kind.js. Test added in test/browser.test.js.
+
+Left for later: nhs.uk is mostly public health information, so it stays an ordinary page on purpose. cra-arc.gc.ca, portal.office.com and accounts.spotify.com are not covered. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
