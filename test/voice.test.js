@@ -271,3 +271,9 @@ test('spoken page-to-do and menu asks run the chip task', () => {
   for (const t of ["what's vegetarian here", 'which ones are vegetarian']) assert.strictEqual(route(t).task, 'food_veg', t);
   assert.strictEqual(route('what do I need to do to get a visa').type, 'question');
 });
+
+test('typed "make a DTO" next to a selection runs the code tier, other class requests stay questions', () => {
+  const cases = { make_dto_java: ['make a java class from this json', 'Make me a DTO', 'json to java', 'turn this into a java class', 'generate a pojo'], make_dto_ts: ['make typescript interfaces from this json', 'json to ts', 'make this json into typescript types'] };
+  for (const [task, said] of Object.entries(cases)) for (const x of said) assert.strictEqual(selectionTask(x), task, x);
+  for (const x of ['make a class that sorts a list', 'create a class diagram', 'what are types', 'make a python dataclass']) assert.strictEqual(selectionTask(x), null, x);
+});

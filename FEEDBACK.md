@@ -4665,3 +4665,13 @@ As a user, nearly everything was hidden. The one leak was a value named as the p
 Fixed: a token with a digit followed by "as (the/my/your) password, passcode or passphrase" is redacted. Test added in test/browser.test.js. Prose like "use Chrome as password manager" stays readable.
 
 Left for later: "pwd=abc" stays visible because the value is under 4 characters. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-03 — developer help, JSON to DTO typed asks (twenty-first pass)
+
+Tried 10 JSON samples through the DTO code (dashed and numeric keys, empty arrays, nulls, arrays of objects, single-quoted JSON, comments, duplicate keys) and 18 typed asks such as "make a java class from this json", "json to ts" and "make a DTO".
+
+As a user, the generated types looked right. The problem was typing the ask. Only the chips reached the DTO code, so "make a java class from this json" went to the language model, which can invent fields and skips the tested generator.
+
+Fixed: typed asks for a Java class, DTO or POJO and for TypeScript interfaces or types now run the same code tier as the chips when text is selected. Asks like "make a class that sorts a list" and "create a class diagram" still go to the model. Test added in test/voice.test.js.
+
+Left for later: Kotlin has a generator but no chip or typed route. "typescript types for this" with the language first is not matched. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
