@@ -4685,3 +4685,13 @@ As a user, most history asks worked. The one wrong answer was "find the chat abo
 Fixed: "the", "that" and "a" now work like "my" in the find-a-chat rule in brain/commands.js. Test extended in test/assistant.test.js. Asks like "find the file about chats" still search files.
 
 Left for later: "find the question i asked about css" still searches files. "what did you say last time about docker" and "how many questions have i asked" go to the model. There is still no real date filter. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-03 — translation and definitions, past tense forms (twenty-sixth pass)
+
+Tried 32 asks such as "define the word ephemeral", "what does bonjour mean", "synonym for big", "say this in french", "what language is this" and "what does ASAP stand for", then looked at the dictionary output for inflected words.
+
+As a user, the wrong answer was "define went". It said "go: a time period for working", and "ran" gave a baseball score and "walked" gave the noun "walk". The lookup found the base word and then listed noun senses first, even though I had typed a verb form.
+
+Fixed: when the typed word is an irregular verb form or ends in -ed or -ing and resolves to a different base word, verb senses now come first in brain/define.js. Words that are entries themselves ("running", "better") and plural nouns ("mice") are unchanged. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "translate into spanish", "say this in french" and "what language is this" go to the model, and "what does ASAP stand for" looks up "ASAP stand for" and finds nothing. "better" and "worse" show the noun sense before the adjective. Build the WordNet index with `npm run postinstall` inside node_modules/wordpos to get all tests passing in this sandbox.

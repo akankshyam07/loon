@@ -1,7 +1,7 @@
 // Word definitions from bundled WordNet 3.1 (Princeton license): instant, offline, no model, no made-up senses.
 let wordpos = null;
 // Irregular forms WordNet's morphy would resolve via its *.exc files (not shipped in wordnet-db).
-const IRREGULAR = Object.fromEntries(`arose:arise awoke:awake was:be were:be bore:bear beat:beat became:become began:begin
+const IRREGULAR_VERBS = `arose:arise awoke:awake was:be were:be bore:bear beat:beat became:become began:begin
 bent:bend bet:bet bit:bite bled:bleed blew:blow broke:break brought:bring built:build burnt:burn bought:buy caught:catch
 chose:choose came:come cost:cost crept:creep cut:cut dealt:deal dug:dig did:do done:do drew:draw dreamt:dream drank:drink
 drove:drive driven:drive ate:eat eaten:eat fell:fall fallen:fall fed:feed felt:feel fought:fight found:find fled:flee
@@ -15,10 +15,14 @@ sung:sing sank:sink sunk:sink sat:sit slept:sleep slid:slide spoke:speak spoken:
 sprang:spring stood:stand stole:steal stolen:steal stuck:stick stung:sting struck:strike swore:swear sworn:swear swept:sweep
 swam:swim swum:swim swung:swing took:take taken:take taught:teach tore:tear torn:tear told:tell thought:think threw:throw
 thrown:throw understood:understand woke:wake woken:wake wore:wear worn:wear wove:weave woven:weave wept:weep won:win
-wound:wind wrote:write written:write children:child men:man women:woman feet:foot teeth:tooth geese:goose mice:mouse
+wound:wind wrote:write written:write`;
+const IRREGULAR_OTHER = `children:child men:man women:woman feet:foot teeth:tooth geese:goose mice:mouse
 lice:louse oxen:ox people:person dice:die criteria:criterion phenomena:phenomenon data:datum analyses:analysis
 theses:thesis crises:crisis cacti:cactus fungi:fungus nuclei:nucleus radii:radius indices:index matrices:matrix
-better:good best:good worse:bad worst:bad`.split(/\s+/).map((pair) => pair.split(':')));
+better:good best:good worse:bad worst:bad`;
+const pairs = (text) => text.split(/\s+/).map((pair) => pair.split(':'));
+const IRREGULAR = Object.fromEntries([...pairs(IRREGULAR_VERBS), ...pairs(IRREGULAR_OTHER)]);
+const VERB_FORMS = new Set(pairs(IRREGULAR_VERBS).map(([form]) => form));
 const POS_ORDER = { n: 0, a: 1, s: 1, v: 2, r: 3 };
 
 const POS_NAMES = { n: 'noun', v: 'verb', a: 'adjective', s: 'adjective', r: 'adverb' };
@@ -42,8 +46,11 @@ async function define(phrase, { maxSenses = 4 } = {}) {
   }
   const cleaned = phrase.trim().replace(/[^\p{L}\p{N}\s'-]/gu, '').replace(/\s+/g, ' ');
   if (!cleaned || cleaned.split(' ').length > 3) return null;
+  const typed = cleaned.toLowerCase();
   for (const candidate of candidates(cleaned.replace(/ /g, '_'))) {
-    const senses = (await wordpos.lookup(candidate)).sort((x, y) => (POS_ORDER[x.pos] ?? 9) - (POS_ORDER[y.pos] ?? 9));
+    // "went" or "walked" were typed, so the verb senses come first ("go: a time period for working" is not what was asked).
+    const order = candidate !== typed.replace(/ /g, '_') && (VERB_FORMS.has(typed) || /(ed|ing)$/.test(typed)) ? { ...POS_ORDER, v: -1 } : POS_ORDER;
+    const senses = (await wordpos.lookup(candidate)).sort((x, y) => (order[x.pos] ?? 9) - (order[y.pos] ?? 9));
     if (!senses.length) continue;
     const seen = new Set();
     const lines = [];
