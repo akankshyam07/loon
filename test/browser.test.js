@@ -39,6 +39,12 @@ test('short questions, requests and full stops are sentences, names and words ar
   for (const t of ['ephemeral.', 'Dr. Smith', 'can opener', 'U.S.']) assert.strictEqual(classifySelection(t), 'word', t);
 });
 
+test('code identifiers get code chips, brands and negative questions are handled', () => {
+  for (const t of ['fooBar', 'getUserById', 'some_variable_name', 'MAX_RETRY_COUNT']) assert.strictEqual(classifySelection(t), 'code', t);
+  for (const t of ['iPhone', 'YouTube', 'eBay', 'ASAP']) assert.strictEqual(classifySelection(t), 'word', t);
+  assert.strictEqual(classifySelection("Isn't it odd"), 'sentence');
+});
+
 test('redaction catches spoken passwords, PINs and Basic auth headers', () => {
   const { text, count } = redact('my password is hunter2, PIN: 4829, Authorization: Basic dXNlcjpwYXNzd29yZA==');
   assert.doesNotMatch(text, /hunter2|4829|dXNlcjpw/);

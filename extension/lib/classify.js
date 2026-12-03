@@ -65,8 +65,11 @@
   // A date such as "Jan 5, 2025" and a number with its unit such as "10 kg" or "2 hours ago"
   const DATE_OR_AMOUNT = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(st|nd|rd|th)?(,?\s+\d{4})?$|^\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(,?\s+\d{4})?$|^\d[\d.,]*\s*[^\s\d]+(\s+[^\s\d]+)?$/i;
 
+  // Code identifiers have no dictionary entry: getUserById, some_variable_name, MAX_RETRY_COUNT. A one-letter prefix (iPhone, eBay) is a brand
+  const IDENTIFIER = /^([a-z]{2,}[A-Z][a-z0-9]+\w*|[a-z][a-z0-9]*(_[a-z0-9]+)+|[A-Z][A-Z0-9]*(_[A-Z0-9]+)+)$/;
+
   // Question openers: "what is this" without the question mark is still a question, not a word
-  const QUESTION_OPENER = /^((what|why|how|who|where|when|which|whats|what's|wtf|wth)\s+\S+|(is|are|was|were|can|could|do|does|did|should|will|would|has|have)\s+(it|this|that|there|these|those|they|he|she|i|you|we)\b|(explain|summari[sz]e|simplify|translate|define)\s+(this|that|it)\b)/i;
+  const QUESTION_OPENER = /^((what|why|how|who|where|when|which|whats|what's|wtf|wth)\s+\S+|(is|are|was|were|can|could|do|does|did|should|will|would|has|have|isn't|aren't|wasn't|weren't|can't|couldn't|don't|doesn't|didn't|shouldn't|won't|wouldn't|hasn't|haven't)\s+(it|this|that|there|these|those|they|he|she|i|you|we)\b|(explain|summari[sz]e|simplify|translate|define)\s+(this|that|it)\b)/i;
 
   function classifySelection(text, { editable = false, monospace = false } = {}) {
     const t = text.trim();
@@ -74,7 +77,7 @@
     if (looksLikeJson(t)) return 'json';
     if (STACK_TRACE.some((re) => re.test(t)) && (t.includes('\n') || /(error|exception|ERR!|fault|not found|fatal|traceback)/i.test(t))) return 'stacktrace';
     if (ERROR_LINE.test(t) || ERROR_NAME.test(t) || ERROR_PHRASE.test(t)) return 'stacktrace';
-    if (looksLikeCode(t, { monospace }) || looksLikeCommand(t)) return 'code';
+    if (looksLikeCode(t, { monospace }) || looksLikeCommand(t) || IDENTIFIER.test(t)) return 'code';
     // CJK text has no spaces, so count roughly one word per two characters
     const cjk = (t.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g) || []).length;
     const words = t.split(/\s+/).filter(Boolean);

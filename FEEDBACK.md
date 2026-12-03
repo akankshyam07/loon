@@ -4605,3 +4605,13 @@ As a user, almost everything gave the right time. Two common phrasings did nothi
 Fixed: parseCommand in brain/commands.js turns "10-minute" and "1-hour" into a length, and an alarm with a bare hour reads it as "at 7". Test added in test/assistant.test.js. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
 
 Left for later: "cancel my timer" and "how much time is left on the timer" are not commands, since timers are plain Reminders.
+
+## 2026-12-03 — selection chips and classification (twenty-fourth pass)
+
+Tried 42 selections such as "fooBar", "getUserById", "some_variable_name", "MAX_RETRY_COUNT", "Isn't it odd", "tbh idk", prices, emails, CJK text and emoji.
+
+As a user, selecting a code identifier in an article or a diff offered Define, which looks up a dictionary entry that does not exist. "Isn't it odd" was also treated as a word.
+
+Fixed: extension/lib/classify.js now sends camelCase, snake_case and SCREAMING_CASE identifiers to the code chips, and reads negative question openers such as "isn't it" and "don't you" as sentences. Brands such as iPhone, eBay and YouTube stay words. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "tbh idk" and "lol" still count as words. Single-hump names with a one-letter prefix, such as `xValue`, stay words on purpose. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
