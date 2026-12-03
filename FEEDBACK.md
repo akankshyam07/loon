@@ -4675,3 +4675,13 @@ As a user, the generated types looked right. The problem was typing the ask. Onl
 Fixed: typed asks for a Java class, DTO or POJO and for TypeScript interfaces or types now run the same code tier as the chips when text is selected. Asks like "make a class that sorts a list" and "create a class diagram" still go to the model. Test added in test/voice.test.js.
 
 Left for later: Kotlin has a generator but no chip or typed route. "typescript types for this" with the language first is not matched. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-03 — history, finding an old chat (third pass)
+
+Tried 38 asks such as "what did i ask about docker yesterday", "did i ever ask about bitcoin", "have we talked about taxes", "show me history from last week", "find that chat about kubernetes", "clear history" and "how many questions have i asked".
+
+As a user, most history asks worked. The one wrong answer was "find the chat about docker" and "find that conversation about taxes". Only "my" and "our" counted as history, so these were treated as a file search and Loon looked on disk for a chat.
+
+Fixed: "the", "that" and "a" now work like "my" in the find-a-chat rule in brain/commands.js. Test extended in test/assistant.test.js. Asks like "find the file about chats" still search files.
+
+Left for later: "find the question i asked about css" still searches files. "what did you say last time about docker" and "how many questions have i asked" go to the model. There is still no real date filter. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
