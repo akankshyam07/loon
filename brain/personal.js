@@ -242,8 +242,14 @@ function onboardingResult(answers = {}) {
   const food = list(answers.allergies, /\s*(?:[,;]\s*&?|\/|\band(?: also)?\b| & )\s*/i).map((x) => x.replace(/^lactose$/i, 'lactose intolerant').replace(/^(?:celiac|coeliac)(?: disease)?$/i, 'no gluten (celiac)').replace(/\s+allerg(?:y|ies)$/i, '').replace(/^(?:severe|serious|mild|slight|bad)\s+/i, '').replace(/\s*\((?:severe|serious|mild|slight|bad)\)$/i, '')).filter((x) => !/^(?:severe|serious|mild|slight|bad)$/i.test(x));
   // "dairy-free" is a diet, not an allergy to "dairy-free".
   // "no gluten" and "I can't eat pork" are avoided foods too.
+  // "vegetarian" typed into the allergy box is a diet; "allergic to vegetarian" would mislead the model on every food question.
+  const dietWord = /^(?:i'?m |i am )?(?:a )?(vegetarian|vegan|pescatarian|halal|kosher)$/i;
+  for (const x of food.filter((f) => dietWord.test(f))) {
+    const fact = DIETS[x.match(dietWord)[1].toLowerCase()];
+    if (!facts.includes(fact)) facts.push(fact);
+  }
   const free = /[- ]free$|^(?:i (?:can'?t|cannot|don'?t|do not) (?:eat|have|drink)|no|without) /i;
-  const allergies = food.filter((x) => !intolerant.test(x) && !free.test(x));
+  const allergies = food.filter((x) => !dietWord.test(x) && !intolerant.test(x) && !free.test(x));
   const avoided = food.filter((x) => free.test(x)).map((x) => x.replace(free, ''));
   if (allergies.length) facts.push(`I'm allergic to ${joinList(allergies)}`);
   const intolerances = food.filter((x) => intolerant.test(x)).map((x) => x.replace(intolerant, ''));

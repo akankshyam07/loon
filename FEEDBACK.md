@@ -4645,3 +4645,13 @@ As a user, web search, music and volume, email and calendar asks all went to the
 Fixed: two instant rules in brain/resolve.js. One says Loon cannot search the web, control media or read mail and calendars, and names what it can do. The other points "take a screenshot" at ⌥⇧S. Coding questions such as "how do I play a sound in python" still go to the model. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "call mom", "text sarah", "order a pizza", "lock my screen", "open a new tab" and "delete this chat" still go to the model. "play X on spotify" is also not handled. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-03 — onboarding, "Get to know you" (second pass)
+
+Tried 10 full answer sets, 15 allergy answers, 10 names and 23 style feedback phrases such as "make it longer", "be casual", "speak french", "less formal" and "talk like a pirate".
+
+As a user, the worst problem was a diet typed into the allergy box. "vegetarian", "I am vegetarian", "halal" and "vegan, nuts" were saved as "I'm allergic to vegetarian" and so on. That pinned fact goes to the model with every food question and says something false.
+
+Fixed: onboardingResult in brain/personal.js now turns vegetarian, vegan, pescatarian, halal and kosher typed in the allergy box into the matching diet fact, and does not repeat it if the diet checkbox was ticked too. Test added in test/conversations.test.js and checked to fail before the change.
+
+Left for later: "not allergic but vegetarian" is still saved as an allergy to that whole phrase. "respond in hinglish", "use bullet points" and "more friendly" are not understood as style feedback. A name keeps its typed case ("josé" stays lowercase). The 5 failures in `npm test` here are the WordNet and demo ones from the sandbox install.

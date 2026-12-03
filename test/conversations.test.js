@@ -307,3 +307,9 @@ test('Privacy mode: no history, no ratings, no fact proposals or saves', async (
   await ask('What is pesto made of?');
   assert.strictEqual(memory.conversations().length, 1);
 });
+
+test('onboarding: a diet typed into the allergy box is a diet, not an allergy', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'vegetarian' }).facts, ["I'm vegetarian"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'vegan, nuts' }).facts, ["I'm vegan", "I'm allergic to nuts"]);
+  assert.deepStrictEqual(onboardingResult({ diets: ['halal'], allergies: 'halal' }).facts, ['I eat halal']);
+});
