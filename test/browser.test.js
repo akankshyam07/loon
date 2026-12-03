@@ -464,3 +464,9 @@ test('redact hides a whole passphrase, not just its first word', () => {
   assert.strictEqual(redact('passphrase: correct horse battery').text, 'passphrase: [redacted:secret]');
   assert.strictEqual(redact('password: hunter2').text, 'password: [redacted:secret]');
 });
+
+test('redact hides a value named as the password after it', () => {
+  assert.strictEqual(redact('login with hunter2 as password').text, 'login with [redacted:secret] as password');
+  assert.strictEqual(redact('I set Tr0ub4dor3 as my passcode').text, 'I set [redacted:secret] as my passcode');
+  for (const ok of ['use Chrome as password manager', 'treat it as password reset']) assert.strictEqual(redact(ok).text, ok);
+});

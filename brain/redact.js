@@ -104,6 +104,12 @@ const RULES = [
   },
   {
     kind: 'secret',
+    re: /(?<![\w-])(?!\[redacted)(?=[^\s"',;]*\d)[^\s"',;]{4,}(\s+as\s+(?:the\s+|my\s+|your\s+)?(?:password|passwd|passcode|passphrase)\b)/gi,
+    // "login with hunter2 as password"; needs a digit so "use Chrome as password manager" stays readable
+    replace: (m, tail) => `[redacted:secret]${tail}`,
+  },
+  {
+    kind: 'secret',
     re: /\b((?:secret )?(?:recovery|seed|backup) phrase|mnemonic|seed words)(\s*(?:is\s*)?[:=-]?\s*)(?!\[redacted)(?:[a-z]{3,8}\s+){11,23}[a-z]{3,8}\b/gi,
     replace: (m, name, sep) => `${name}${sep}[redacted:secret]`,
   },

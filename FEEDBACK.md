@@ -4655,3 +4655,13 @@ As a user, the worst problem was a diet typed into the allergy box. "vegetarian"
 Fixed: onboardingResult in brain/personal.js now turns vegetarian, vegan, pescatarian, halal and kosher typed in the allergy box into the matching diet fact, and does not repeat it if the diet checkbox was ticked too. Test added in test/conversations.test.js and checked to fail before the change.
 
 Left for later: "not allergic but vegetarian" is still saved as an allergy to that whole phrase. "respond in hinglish", "use bullet points" and "more friendly" are not understood as style feedback. A name keeps its typed case ("josé" stays lowercase). The 5 failures in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-03 — memory and privacy, redaction (twenty-fifth pass)
+
+Tried 26 snippets such as bearer tokens, AWS keys, private key blocks, connection strings, cvv and pin lines, otp codes, recovery phrases and password labels in German, Spanish and French.
+
+As a user, nearly everything was hidden. The one leak was a value named as the password after it, like "login with hunter2 as password", which went to the model untouched.
+
+Fixed: a token with a digit followed by "as (the/my/your) password, passcode or passphrase" is redacted. Test added in test/browser.test.js. Prose like "use Chrome as password manager" stays readable.
+
+Left for later: "pwd=abc" stays visible because the value is under 4 characters. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
