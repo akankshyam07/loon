@@ -163,6 +163,12 @@ test('reviews: aspects, stars and quotes without a model', async () => {
   assert.match(summary, /Complaints:.*shipping/);
 });
 
+test('menu: raw fish and Japanese fish dishes are not listed as vegetarian', () => {
+  for (const name of ['Sashimi Platter', 'Sushi Combo', 'Nigiri Set', 'Yellowtail Crudo', 'Beef Carpaccio', 'Dashi Udon']) {
+    assert.strictEqual(food.score({ name, description: '' }).likelyVegetarian, false, name);
+  }
+});
+
 test('menu: decimal-comma prices and burger words are read correctly', () => {
   const [pizza] = food.extractMenu('Margherita Pizza €11,50\nTomato and basil');
   assert.deepStrictEqual([pizza.name, pizza.price], ['Margherita Pizza', 11.5]);

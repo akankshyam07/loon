@@ -4615,3 +4615,13 @@ As a user, selecting a code identifier in an article or a diff offered Define, w
 Fixed: extension/lib/classify.js now sends camelCase, snake_case and SCREAMING_CASE identifiers to the code chips, and reads negative question openers such as "isn't it" and "don't you" as sentences. Brands such as iPhone, eBay and YouTube stay words. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "tbh idk" and "lol" still count as words. Single-hump names with a one-letter prefix, such as `xValue`, stay words on purpose. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-03 — food and menu, raw fish and dashi (twenty-seventh pass)
+
+Tried 10 small menus covering Thai, Japanese, Indian, brunch, Korean and pizza places, each asked for lightest, highest protein and vegetarian picks.
+
+As a user, the worst problem was a wrong vegetarian answer. "Sashimi Platter" was listed as likely vegetarian, and so were "Sushi Combo", "Nigiri Set", "Yellowtail Crudo", "Beef Carpaccio" and "Dashi Udon". Raw fish is the most obvious thing a vegetarian must avoid.
+
+Fixed: the meat list in brain/food.js now knows sashimi, sushi, nigiri, maki, crudo, carpaccio, tartare, yellowtail, hamachi and dashi. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: vegetarian sushi rolls such as "Veggie Sushi Roll" are now listed as not vegetarian, which errs on the safe side. "Wings x10" gets no protein credit. "Tempura Udon" stays vegetarian because tempura can be vegetables. The 5 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
