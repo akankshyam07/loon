@@ -4695,3 +4695,13 @@ As a user, the wrong answer was "define went". It said "go: a time period for wo
 Fixed: when the typed word is an irregular verb form or ends in -ed or -ing and resolves to a different base word, verb senses now come first in brain/define.js. Words that are entries themselves ("running", "better") and plural nouns ("mice") are unchanged. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "translate into spanish", "say this in french" and "what language is this" go to the model, and "what does ASAP stand for" looks up "ASAP stand for" and finds nothing. "better" and "worse" show the noun sense before the adjective. Build the WordNet index with `npm run postinstall` inside node_modules/wordpos to get all tests passing in this sandbox.
+
+## 2026-12-03 — typed questions and instant answers, world clock wording (twenty-seventh pass)
+
+Tried 40 typed asks such as "seven times eight", "whats 20% off 59.99", "5 miles to km", "what is 10 factorial", "days until christmas", "100 usd in eur", "tbsp in a cup" and many ways to ask the time in another city.
+
+As a user, most conversions and sums answered instantly. The wrong path was the time in another city. "whats the time in tokyo", "whats time in paris", "tokyo time" and "time now in tokyo" went to the language model, which cannot know the time, while "what's the time in tokyo" answered in code.
+
+Fixed: the pattern in brain/worldtime.js now accepts "whats", "X time" and "time now in X". Words like "bedtime" and "lunch time" still do not match. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "seven times eight", "ten percent of 50", "twenty plus thirty", "tbsp in a cup", currency conversion, "what day is 2026-12-25", "how many weeks until january 1", "is it a leap year" and percent change between two numbers still go to the model. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install and are the same without this change.

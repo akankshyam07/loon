@@ -12,10 +12,11 @@ const ZONES = {
   seoul: 'Asia/Seoul', tokyo: 'Asia/Tokyo', japan: 'Asia/Tokyo', manila: 'Asia/Manila', sydney: 'Australia/Sydney', melbourne: 'Australia/Melbourne', auckland: 'Pacific/Auckland',
   honolulu: 'Pacific/Honolulu', utc: 'UTC', gmt: 'UTC',
 };
-const ASK = /^(?:what(?:'s| is)? (?:the )?)?(?:current |local )?time (?:is it )?(?:in|at) ([a-z][a-z .]*?)(?: now| today)?$/;
+const ASK = /^(?:what(?:'s|s| is)? (?:the )?)?(?:current |local )?time (?:now |is it )?(?:in|at) ([a-z][a-z .]*?)(?: now| today)?$|^(?:what(?:'s|s| is) )?(?:the )?(?:current |local )?([a-z][a-z .]*?) time(?: now| today)?$/;
 
 function worldTime(key, now = new Date()) {
-  const place = ASK.exec(key)?.[1].trim();
+  const found = ASK.exec(key);
+  const place = (found?.[1] || found?.[2])?.trim();
   const zone = place && ZONES[place.replace(/^the /, '')];
   if (!zone) return null;
   const opts = { timeZone: zone };

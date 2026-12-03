@@ -202,6 +202,10 @@ test('ladder: time in another city is answered by code, unknown places go to the
     assert.match(r.text, /^It's \d{1,2}:\d{2}/, q);
   }
   assert.match(worldTime('what time is it in tokyo', new Date('2026-11-03T20:00:00Z')), /^It's 5:00\s?AM on Wednesday in Tokyo\.$/);
+  for (const q of ['whats the time in tokyo', 'whats time in paris', 'tokyo time', 'time now in tokyo', 'what is tokyo time']) {
+    assert.match(worldTime(q, new Date('2026-11-03T20:00:00Z')), /^It's \d{1,2}:\d{2}/, q);
+  }
+  for (const q of ['bedtime', 'big time', 'what is lunch time', 'narnia time']) assert.strictEqual(worldTime(q), null, q);
   await resolver.ask('what time is it in narnia', { onText: () => {}, firstInThread: true });
   assert.strictEqual(asked, 1);
 });
