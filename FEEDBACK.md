@@ -4715,3 +4715,13 @@ As a user, "open quicktime", "open imessage", "open apple music", "open ms teams
 Fixed: those names now map to QuickTime Player, Messages, Music, Microsoft Teams and Microsoft Outlook. Test extended in test/assistant.test.js.
 
 Left for later: "open docs" offers an app called docs, and a typo like "open sptify" still gets a confirm card. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-03 — writing tools, "in a friendlier way" (twenty-first pass)
+
+Tried 47 typed writing asks such as "rewrite this in a friendlier way", "say it in a more professional way", "write it more simply", "make it longer", "elaborate", "bullet points", "tone it down" and "fix the grammar and make it shorter".
+
+As a user, asking for a tone with "way" or "manner" at the end, or asking to "rewrite it simply", went to the model as a free question instead of running the chip with its code and cache tiers.
+
+Fixed: the key normalizer in brain/intents.js turns "in a friendlier way" into "in a friendlier tone", and the professional and simplify templates accept "say", "write" and "rewrite". Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "make it longer", "expand this", "make it more direct", "bullet points" and "simpler words" have no chip, so they stay model questions. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
