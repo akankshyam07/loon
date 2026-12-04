@@ -4765,3 +4765,13 @@ As a user, times were right almost everywhere. The one wrong result was "remind 
 Fixed: the weekend rewrite in brain/commands.js now covers "at the weekend" too. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "remind me to take meds at 8pm and 8am" keeps "and 8am" in the title and sets only the 8pm time. "Remind me 10 min before the meeting" has no time, so the card asks. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-04 — developer help, error table (twenty-sixth pass)
+
+Tried 51 pasted errors such as shell command not found, ERESOLVE, EADDRINUSE, git push rejected, Spring bean failures, CORS, Docker daemon, Rust borrow errors, Python key and index errors, hydration mismatch and Maven build failure.
+
+As a user, nearly all were recognized with the right title. The most common miss was "npm ERR! Missing script: start", which fell through to the model.
+
+Fixed: added an "npm script not found" entry that tells you to run `npm run` to list scripts and check the folder. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "linker `cc` not found" (Rust), "gyp ERR! find Python", "Unhandled Promise Rejection", Oracle ORA codes, a bare Maven BUILD FAILURE and the git "detached HEAD" notice still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

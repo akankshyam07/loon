@@ -221,6 +221,12 @@ const KNOWN = [
     fix: ['Read which package wants which version and update the older one.', 'If you trust the mismatch, `npm install --legacy-peer-deps` skips the peer check.'],
   },
   {
+    match: /(?:npm (?:ERR!|error) )?Missing script: ["“]?[\w:.-]+/i,
+    title: 'npm script not found',
+    explain: 'You ran `npm run` (or `npm start`) with a script name that `package.json` does not list under "scripts".',
+    fix: ['Run `npm run` with no name to list the scripts that exist.', 'Add the script to the "scripts" section of `package.json`, or use the right name.', 'Check you are in the project folder that holds the right `package.json`.'],
+  },
+  {
     match: /ENOSPC|No space left on device/i,
     title: 'Disk full',
     explain: 'The disk has no free space left. (Watchers can also report ENOSPC when Linux runs out of inotify watches.)',
