@@ -24,6 +24,7 @@
     'crypto.com', 'gemini.com', 'metamask.io', 'ledger.com', 'workday.com', 'myworkday.com', 'adp.com', 'doctolib.fr', 'doctolib.de', 'etoro.com', 'bnpparibas.com', 'bnpparibas.net', 'mercury.com', 'gusto.com',
     'santander.com.br', 'dbs.com', 'dbs.com.sg', 'maybank2u.com.my', 'mufg.jp', 'my.gov.au', 'mercadopago.com', 'mercadopago.com.ar', 'id.me', 'account.live.com',
     'login.microsoft.com', 'lastpass.eu', 'elster.de', 'mycigna.com',
+    'cra-arc.gc.ca', 'portal.office.com', 'accounts.spotify.com', 'id.atlassian.com', 'messages.google.com', 'messenger.com',
   ];
   // Country sites of the same banks (wellsfargo.com.au, hsbc.co.uk, chase.co.uk); a look-alike such as
   // bankofamerica.com.evil.com does not match because only a two or three letter suffix may follow.

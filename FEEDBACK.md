@@ -4825,3 +4825,13 @@ As a user, selecting a Python dunder name or a command flag in docs offered Defi
 Fixed: extension/lib/classify.js now sends `__init__`, `--flag` and single letter flags like `-r` to the code chips, and reads "can u ..." and "explain pls" style openers as sentences. Suffix fragments like "-ing" stay words. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "tbh idk", "lol", "e.g." and "vs." still count as words. Dotted names such as `foo.bar` stay words because "example.com" looks the same. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-04 — page kinds, sensitive hosts (nineteenth pass)
+
+Tried 43 hosts such as portal.office.com, www.cra-arc.gc.ca, accounts.spotify.com, id.atlassian.com, messages.google.com, bankofamerica.com.evil.com, mychart and patientportal subdomains, github.com/login and icloud.com/mail.
+
+As a user, Google Messages for web, Facebook Messenger, the Atlassian sign-in, Microsoft 365 portal, Spotify accounts and the Canadian tax agency were treated as ordinary pages, so Loon stayed awake over private texts and account details. WhatsApp Web, Telegram and Signal were already covered.
+
+Fixed: those six hosts are now in the sensitive list in extension/lib/page-kind.js. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: eBay and Amazon sign-in pages only go quiet once a password field shows up. Slack, Discord and Teams are workspace chats and stay ordinary on purpose. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
