@@ -4835,3 +4835,13 @@ As a user, Google Messages for web, Facebook Messenger, the Atlassian sign-in, M
 Fixed: those six hosts are now in the sensitive list in extension/lib/page-kind.js. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: eBay and Amazon sign-in pages only go quiet once a password field shows up. Slack, Discord and Teams are workspace chats and stay ordinary on purpose. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-04 — history, finding an old question (fourth pass)
+
+Tried 30 asks such as "find the question i asked about css", "what did you say last time about docker", "how many questions have i asked", "did i ask about rust?", "show my last 3 searches", "what did we talk about yesterday" and "what was that thing i asked about earlier regarding regex".
+
+As a user, most asks worked. Three did not. "Find the question I asked about css" and "find the thing I asked about svg" searched files on disk. "What did you say last time about docker" went to the model. "regarding regex" kept the word "regarding" in the search.
+
+Fixed: the find-what-I-asked rule in brain/commands.js now accepts "the/that/a question, thing, chat or conversation I asked", the "what did you say" rule allows "last time", "earlier", "before" and "yesterday", and the topic drops a leading "regarding" or "concerning". Test extended in test/assistant.test.js and checked to fail before the change. "Find the file about docker" still searches files.
+
+Left for later: "how many questions have i asked" goes to the model and there is still no real date filter. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
