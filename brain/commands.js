@@ -60,7 +60,7 @@ function dayOfMonth(text, now) {
   });
 }
 
-const tidy = (s) => s.replace(/^[\s,:-]+|[\s,.!?]+$/g, '');
+const tidy = (s) => s.replace(/^[\s,:\u2013\u2014-]+|[\s,.!?]+$/g, '');
 
 // Speech-to-text writes numbers as words ("at five thirty", "in twenty minutes"); chrono needs digits.
 const UNITS_WORDS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
@@ -194,7 +194,7 @@ function parseCommand(input, now = new Date()) {
   }
   if ((m = text.match(/^run (?:the |my )?(?:shortcut )?(.+?)(?: shortcut)?$/i))) return { action: 'shortcut', name: tidy(m[1]) };
   // A bare "note" needs a cue ("note: ...", "note that ..."), so "note taking tips" still goes to the model.
-  if ((m = text.match(/^(?:(?:take|save|make|add) (?:a |this )?note|jot (?:this )?down|write (?:this )?down|note(?= *:| that\b| this\b| to self\b))(?:\s+(?:of|that|this|to self))?(?:\s+down)?[:\s]+(.+)$/i)) && !/^(?:that|this|of|to self|down)$/i.test(tidy(m[1])) && tidy(m[1])) return { action: 'note', text: tidy(m[1]) };
+  if ((m = text.match(/^(?:(?:take|save|make|add) (?:a |this )?note|jot (?:this )?down|write (?:this )?down|save this(?= *:)|note(?= *:| that\b| this\b| to self\b))(?:\s+(?:of|that|this|to self))?(?:\s+down)?[:\s]+(.+)$/i)) && !/^(?:that|this|of|to self|down)$/i.test(tidy(m[1])) && tidy(m[1])) return { action: 'note', text: tidy(m[1]) };
   // "remember to buy milk" is a to-do, so it becomes a reminder. A bare "remember to" or "remember me" saves nothing.
   if ((m = text.match(/^(?:remember|(?:do not|don'?t|never) (?:let me )?forget) to\s+(.+)$/i))) return parseCommand(`remind me to ${m[1]}`, now);
   if (/^(?:remember|(?:do not|don'?t|never) forget)(?: to| me| that| this)?[:,]?$/i.test(text)) return null;
@@ -206,7 +206,7 @@ function parseCommand(input, now = new Date()) {
   if ((m = text.match(/^(?:delete|remove|erase|clear) (?:the |my |your )?(?:memory|memories|saved facts?) (?:about|of|on) (.+)$/i)) && tidy(m[1])) return { action: 'forget', text: tidy(m[1]), all: false };
   if ((m = text.match(/^(?:delete|remove|erase|clear|take) (?!(?:all|everything)\b)(.+?) (?:out )?(?:of|from) (?:my |your |the )?(?:memory|memories)$/i)) && tidy(m[1])) return { action: 'forget', text: tidy(m[1]), all: false };
   if (/^(?:(?:delete|clear|wipe|erase|reset) (?:all )?(?:of )?(?:my |your |the )?(?:memory|memories)|(?:delete|remove|erase|clear|wipe) (?:everything|all(?: of it)?) (?:out of|from) (?:my |your |the )?(?:memory|memories))$/i.test(text)) return { action: 'forget', text: 'everything', all: true };
-  if ((m = text.match(/^(?:(?:always )?remember|memori[sz]e|(?:do not|don'?t|never) forget|keep (?:that |this |it )?in mind|(?:save|add|put|store) (?:this |it )?(?:to|in|into) (?:my |your )?memory)(?: this)?[:,]?\s+(?:(?:about me )?that )?(.+)$/i)) && tidy(m[1]) && !/^(?:nothing|it|everything|all of (?:it|this)|me|us|you|(?:everything|anything|all) (?:that )?(?:i|we) (?:say|said|tell you|told you)|what (?:i|we) (?:just )?(?:said|told you)|the (?:last|previous) thing(?: i (?:said|told you))?)\??$/i.test(tidy(m[1]))) return { action: 'remember', text: tidy(m[1]) };
+  if ((m = text.match(/^(?:(?:always )?remember|memori[sz]e|(?:do not|don'?t|never) forget|keep (?:that |this |it )?in mind|(?:save|add|put|store) (?:this |it )?(?:to|in|into) (?:my |your )?memory)(?: this)?[:,]?\s+(?:(?:about me )?that )?(.+)$/i)) && tidy(m[1]) && !/^(?:nothing|it|for later|for next time|everything|all of (?:it|this)|me|us|you|(?:everything|anything|all) (?:that )?(?:i|we) (?:say|said|tell you|told you)|what (?:i|we) (?:just )?(?:said|told you)|the (?:last|previous) thing(?: i (?:said|told you))?)\??$/i.test(tidy(m[1]))) return { action: 'remember', text: tidy(m[1]) };
   // "for the record I'm 30" states a fact about the user. Other FYIs ("fyi the meeting moved") are not saved.
   if ((m = text.match(/^(?:for the record|fyi|just so you know)[:,]?\s+((?:i|i'm|i’m|my|we|our)\s.+)$/i))) return { action: 'remember', text: tidy(m[1]) };
   if ((m = text.match(/^(.+?),?\s+(?:please )?remember (?:that|this|it)$/i)) && !/^(?:do not|don'?t|never|stop)$/i.test(tidy(m[1]))) return { action: 'remember', text: tidy(m[1]) };

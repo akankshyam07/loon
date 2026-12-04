@@ -634,3 +634,10 @@ test('hyphenated timers and a bare alarm hour set a reminder', () => {
   assert.strictEqual(parseCommand('start a 1-hour timer', NOW).when.getTime() - NOW.getTime(), 3600000);
   assert.strictEqual(parseCommand('set alarm for 7', NOW).when.getHours(), 7);
 });
+
+test('commands: "save this: X" is a note, "remember — X" drops the dash, "remember that for later" saves nothing', () => {
+  assert.deepStrictEqual(parseCommand('save this: I prefer metric units'), { action: 'note', text: 'I prefer metric units' });
+  assert.deepStrictEqual(parseCommand("remember — I'm vegan"), { action: 'remember', text: "I'm vegan" });
+  assert.strictEqual(parseCommand('remember that for later'), null);
+  assert.strictEqual(parseCommand('save this page'), null);
+});

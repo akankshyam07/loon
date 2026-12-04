@@ -4725,3 +4725,13 @@ As a user, asking for a tone with "way" or "manner" at the end, or asking to "re
 Fixed: the key normalizer in brain/intents.js turns "in a friendlier way" into "in a friendlier tone", and the professional and simplify templates accept "say", "write" and "rewrite". Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "make it longer", "expand this", "make it more direct", "bullet points" and "simpler words" have no chip, so they stay model questions. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-04 — memory commands, save and dash wording (fourteenth pass)
+
+Tried 68 phrasings such as "save this: i prefer metric units", "remember — i'm vegan", "remember that for later", "stop remembering that", "don't save this", "keep that in mind", "btw i'm vegan" and "remember that my password is hunter2".
+
+As a user, "save this: X" went to the model, which could say it saved something when nothing was stored. "remember — i'm vegan" saved a memory that starts with a dash. "remember that for later" saved the memory "for later". Secrets were already refused at the action step.
+
+Fixed: "save this: X" is now a note like "write this down: X", the tidy helper strips leading en and em dashes, and "for later" and "for next time" are not saved as memories. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "stop remembering that", "don't save this", "btw i'm vegan", "for future reference i'm vegan" and "you know i'm allergic to nuts" still reach the model. The first two could get a short honest answer in code. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
