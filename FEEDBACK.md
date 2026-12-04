@@ -4755,3 +4755,13 @@ As a user, the parsers held up. The one thing that read wrong was a close result
 Fixed: the count label is now "per item", so the verdict says "wins per item" and "costs 29% more per item". The table header uses the same label. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a price range still uses the low end, "$20 $15" with no label uses the first number, and a cheap item with a 2.1 star rating is only ranked second with "it's close", which may deserve a stronger warning. `npm test` shows the same 6 WordNet and demo failures as before, from the sandbox install.
+
+## 2026-12-04 — reminders, timers and focus ("at the weekend", twenty-eighth pass)
+
+Tried 40 typed asks such as "remind me at midnight", "remind me tonight", "set a timer for 1h30m", "timer 2:30", "remind me in a couple of hours", "remind me 12/25", "set an alarm for 6:45 am tomorrow", "pomodoro" and "focus 25".
+
+As a user, times were right almost everywhere. The one wrong result was "remind me to call at the weekend", which made a reminder titled "call at the". "On the weekend" was already handled.
+
+Fixed: the weekend rewrite in brain/commands.js now covers "at the weekend" too. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "remind me to take meds at 8pm and 8am" keeps "and 8am" in the title and sets only the 8pm time. "Remind me 10 min before the meeting" has no time, so the card asks. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -606,6 +606,7 @@ test('commands: "for the record", "I want you to remember" and "from now on reme
 test('commands: "on the weekend" leaves no "the" in the title and "at 1730" is 5:30pm', () => {
   const now = new Date(2026, 10, 23, 10, 0);
   assert.strictEqual(parseCommand('remind me on the weekend to clean', now).title, 'clean');
+  assert.strictEqual(parseCommand('remind me to call mom at the weekend', now).title, 'call mom');
   const r = parseCommand('remind me at 1730 to leave', now);
   assert.strictEqual(r.title, 'leave');
   assert.strictEqual(r.when.getHours(), 17);
