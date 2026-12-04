@@ -278,3 +278,10 @@ test('typed "make a DTO" next to a selection runs the code tier, other class req
   for (const [task, said] of Object.entries(cases)) for (const x of said) assert.strictEqual(selectionTask(x), task, x);
   for (const x of ['make a class that sorts a list', 'create a class diagram', 'what are types', 'make a python dataclass']) assert.strictEqual(selectionTask(x), null, x);
 });
+
+test('"be quiet cat" and "go away" stop speech, "what\'s this mean" explains the selection', () => {
+  for (const t of ['be quiet cat', 'go away', 'shush kitty']) assert.strictEqual(route(t).type, 'stop', t);
+  assert.strictEqual(route("what's this mean").task, 'explain');
+  assert.strictEqual(route('what does this mean in simple terms').task, 'simplify');
+  assert.strictEqual(route('what is a cat').type, 'question');
+});

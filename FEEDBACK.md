@@ -4795,3 +4795,13 @@ As a user, the worst problem was a remark typed into the allergy box becoming a 
 Fixed: the shared list reader in brain/personal.js drops a leading "not allergic but" and a trailing "please", "pls" or "thanks". Test added in test/conversations.test.js and checked to fail before the change.
 
 Left for later: "rock & roll" still splits into two interests. A name keeps its typed case ("josé", "ADA"). More than twelve list items are cut silently. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-04 — voice intents, stop words and "what's this mean" (twentieth pass)
+
+Tried 40 spoken phrasings such as "be quiet cat", "go away", "what's this mean", "what does this mean in simple terms", "what's highest in protein", "is this vegetarian", "draft a reply" and "read this to me".
+
+As a user, the worst problem was that "be quiet cat" and "go away" did not stop Loon talking and went to the model as questions. Also "what's this mean" is a very common spoken ask and went to the model instead of explaining the selection in code.
+
+Fixed: stop words now accept "cat", "kitty", "kitten" or "you" after them, and "go away" stops. "What's this mean" and "what does this mean in simple terms" route to Explain and Simplify. Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "what's highest in protein", "which one is lightest", "is this vegetarian", "draft a reply", "explain this chart", "is this overpriced", "read this to me" and a typo such as "sumarize this" still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
