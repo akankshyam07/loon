@@ -4815,3 +4815,13 @@ As a user, most of the common wording already worked. A few natural ones were ig
 Fixed: parseFeedback in brain/personal.js now reads "shorten your answers", "use less words" and "brevity" as short replies, "go deeper" as detailed replies, "too sassy", "too snarky" and "too sarcastic" as fewer jokes, "add some emoji" as emoji on, and "speak X to me" as a reply language. Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later: "be warmer", "less judgy", "use bullet points", "talk simpler" and "eli5" have no matching setting. A French request in French is not understood. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-04 — selection chips and classification (twenty-fifth pass)
+
+Tried 75 selections such as "ephemeral,", "(ephemeral)", "$5.99", "2024-01-05", "¿Qué es esto?", "__init__", "--force", "-rf", "can u explain", "explain pls", "TL;DR", "Dr. Smith" and a few emoji.
+
+As a user, selecting a Python dunder name or a command flag in docs offered Define, which has no entry for them. Selecting "can u explain" or "explain pls" was treated as a word to define, although it is a request.
+
+Fixed: extension/lib/classify.js now sends `__init__`, `--flag` and single letter flags like `-r` to the code chips, and reads "can u ..." and "explain pls" style openers as sentences. Suffix fragments like "-ing" stay words. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "tbh idk", "lol", "e.g." and "vs." still count as words. Dotted names such as `foo.bar` stay words because "example.com" looks the same. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

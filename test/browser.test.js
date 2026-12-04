@@ -45,6 +45,12 @@ test('code identifiers get code chips, brands and negative questions are handled
   assert.strictEqual(classifySelection("Isn't it odd"), 'sentence');
 });
 
+test('dunder names and flags get code chips, chat requests are not words', () => {
+  for (const t of ['__init__', '--force', '--no-verify', '-r']) assert.strictEqual(classifySelection(t), 'code', t);
+  for (const t of ['can u explain', 'explain pls', 'simplify please']) assert.strictEqual(classifySelection(t), 'sentence', t);
+  for (const t of ['-ing', 'well-known']) assert.strictEqual(classifySelection(t), 'word', t);
+});
+
 test('redaction catches spoken passwords, PINs and Basic auth headers', () => {
   const { text, count } = redact('my password is hunter2, PIN: 4829, Authorization: Basic dXNlcjpwYXNzd29yZA==');
   assert.doesNotMatch(text, /hunter2|4829|dXNlcjpw/);
