@@ -605,3 +605,10 @@ test('a full stop or ellipsis after the time does not stay in the message', () =
   assert.equal(m('every day at 5pm. email boss'), 'Email boss');
   assert.equal(m('every day at 9am … stretch'), 'Stretch');
 });
+
+test('"last day of every month" is the month end, and "monthly on the last friday" is left for the card to ask', () => {
+  for (const text of ['on the last day of every month at 9 remind me to pay rent', 'every month on the last day at 9 remind me to pay rent', 'at the end of every month at 9 remind me to pay rent', 'monthly on the last day at 9 remind me to pay rent']) {
+    assert.strictEqual(R.parseSchedule(text, NOW).schedule.monthDay, 31, text);
+  }
+  assert.strictEqual(R.parseSchedule('monthly on the last friday at 9 remind me to check the budget', NOW).schedule, null);
+});

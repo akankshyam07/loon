@@ -93,12 +93,14 @@ function parseSchedule(input, now = new Date(), { allowOnce = false } = {}) {
   const state = { text: ` ${String(input).replace(/[()]/g, ' ').replace(/(?<=\d)\s+o['’]?clock\b/gi, '').replace(/\b(\d{1,2})\.(\d{2})(?=\s*[ap]\.?m\b)/gi, '$1:$2').replace(/\b(half|quarter) (past|to) (\d{1,2})\b(?!:)/gi, clockWords)} ` };
   // "on the first of every month" is the 1st; the spelled-out day would otherwise be read as today's date.
   state.text = state.text.replace(new RegExp(String.raw`\b(${ORDINAL_WORDS.join('|')})(?=\s+of\s+(?:every|each|the)\s+month\b)|(?<=\b(?:every|each)\s+month\s+on\s+the\s+)(${ORDINAL_WORDS.join('|')})\b|(?<=\b(?:every|each)\s+)(first)(?=\s+of\s+the\s+month\b)`, 'gi'), (_, a, b, c) => `${ORDINAL_WORDS.indexOf((a || b || c).toLowerCase()) + 1}th`);
+  // "the last day of every month" is the 31st, which nextRun already pulls back to the month's last day.
+  state.text = state.text.replace(/\b(?:(?:on\s+)?the\s+)?(?:last\s+day|end)\s+of\s+(?:every|each|the)\s+month\b|\b(?:every|each)\s+month\s+on\s+the\s+last\s+day\b|\bmonthly\s+on\s+the\s+last\s+day\b/gi, 'the 31st of every month');
   // "every other friday" is the 14-day cycle that "every other week on friday" already makes.
   state.text = state.text.replace(new RegExp(String.raw`\bevery\s+(?:other|second)\s+(${DAY_WORD})\b`, 'i'), 'every other week on $1');
   // "every 3rd thursday" is neither a date nor a weekday, so the confirm card would show the wrong schedule.
   if (new RegExp(String.raw`\b(?:every|each)\s+\d{1,2}(?:st|nd|rd|th)\s+(?:${DAY_WORD})\b`, 'i').test(state.text)) return { schedule: null, rest: tidyRest(state.text) };
   // "first monday of every month" has no schedule shape here; reading it as today's date would be quietly wrong.
-  if (new RegExp(String.raw`\b(?:${ORDINAL_WORDS.join('|')}|last|\d{1,2}(?:st|nd|rd|th))\s+(?:${DAY_WORD})\s+of\s+(?:every|each|the)\s+month\b`, 'i').test(state.text)) return { schedule: null, rest: tidyRest(state.text) };
+  if (new RegExp(String.raw`\b(?:${ORDINAL_WORDS.join('|')}|last|\d{1,2}(?:st|nd|rd|th))\s+(?:${DAY_WORD})\s+of\s+(?:every|each|the)\s+month\b|\b(?:every\s+month|monthly)\s+on\s+the\s+(?:${ORDINAL_WORDS.join('|')}|last)\s+(?:${DAY_WORD})\b`, 'i').test(state.text)) return { schedule: null, rest: tidyRest(state.text) };
   const at = now.getTime();
   const done = (schedule) => ({ schedule, rest: tidyRest(state.text) });
 

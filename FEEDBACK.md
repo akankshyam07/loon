@@ -4735,3 +4735,13 @@ As a user, "save this: X" went to the model, which could say it saved something 
 Fixed: "save this: X" is now a note like "write this down: X", the tidy helper strips leading en and em dashes, and "for later" and "for next time" are not saved as memories. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "stop remembering that", "don't save this", "btw i'm vegan", "for future reference i'm vegan" and "you know i'm allergic to nuts" still reach the model. The first two could get a short honest answer in code. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-04 — routines, month end wording (fifteenth pass)
+
+Tried 26 routine and routine command phrasings such as "every weekday at 8:30am…", "every sunday evening…", "every month on the last day…", "every 3rd thursday…", "every year on march 3…", "stop the gym reminder" and "pause all routines".
+
+As a user, the worst problem was a quiet wrong answer. "Remind me on the last day of every month to pay rent" made a routine for today's date (the 4th), and the card showed it as understood. "Monthly on the last friday" did the same. Rent and invoices are the usual reason to ask for a monthly reminder.
+
+Fixed: "last day of every month", "end of every month", "every month on the last day" and "monthly on the last day" now mean the 31st, which nextRun already pulls back to the real last day of short months. "Monthly on the last friday" and similar are not understood, so the card asks. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: the card says "the 31st of every month" for month end, which is accurate but could say "last day". "Every year on march 3" is not understood and the card asks. "Delete all routines" still looks for a routine named "all routines". The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
