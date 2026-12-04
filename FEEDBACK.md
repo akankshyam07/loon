@@ -4805,3 +4805,13 @@ As a user, the worst problem was that "be quiet cat" and "go away" did not stop 
 Fixed: stop words now accept "cat", "kitty", "kitten" or "you" after them, and "go away" stops. "What's this mean" and "what does this mean in simple terms" route to Explain and Simplify. Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "what's highest in protein", "which one is lightest", "is this vegetarian", "draft a reply", "explain this chart", "is this overpriced", "read this to me" and a typo such as "sumarize this" still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-04 — settings UI, reply style feedback (twentieth pass)
+
+Tried 48 style requests such as "shorten your answers", "use less words", "brevity please", "go deeper", "too sassy", "add some emoji", "speak spanish to me", "répondez en français", "be warmer", "eli5" and "use bullet points".
+
+As a user, most of the common wording already worked. A few natural ones were ignored and went to the model, so the setting never changed. "speak spanish to me" and "add some emoji" are the sort of thing people type.
+
+Fixed: parseFeedback in brain/personal.js now reads "shorten your answers", "use less words" and "brevity" as short replies, "go deeper" as detailed replies, "too sassy", "too snarky" and "too sarcastic" as fewer jokes, "add some emoji" as emoji on, and "speak X to me" as a reply language. Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later: "be warmer", "less judgy", "use bullet points", "talk simpler" and "eli5" have no matching setting. A French request in French is not understood. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

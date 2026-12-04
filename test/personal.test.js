@@ -181,6 +181,14 @@ test('"Remember this?" detection: stated preferences and facts only', () => {
   assert.strictEqual(secondPerson('Call me Akku'), 'you go by Akku');
 });
 
+test('style feedback: shorten, brevity, go deeper, too sassy, add some emoji, speak X to me', () => {
+  for (const t of ['shorten your answers', 'use less words', 'brevity please']) assert.deepStrictEqual(parseFeedback(t)?.patch, { length: 'short' }, t);
+  assert.deepStrictEqual(parseFeedback('go deeper', { length: 'normal' })?.patch, { length: 'detailed' });
+  assert.deepStrictEqual(parseFeedback('too sassy')?.patch, { tone: 'plain' });
+  assert.deepStrictEqual(parseFeedback('add some emoji')?.patch, { emoji: true });
+  assert.deepStrictEqual(parseFeedback('speak spanish to me')?.patch, { language: 'Spanish' });
+});
+
 test('style feedback: reset, "be chill" and "tbh" filler', () => {
   const cur = { length: 'short', tone: 'plain', emoji: false };
   assert.deepStrictEqual(parseFeedback('reset style', cur).patch, { length: 'normal', tone: 'playful', emoji: true });
