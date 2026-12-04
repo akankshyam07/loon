@@ -313,3 +313,9 @@ test('onboarding: a diet typed into the allergy box is a diet, not an allergy', 
   assert.deepStrictEqual(onboardingResult({ allergies: 'vegan, nuts' }).facts, ["I'm vegan", "I'm allergic to nuts"]);
   assert.deepStrictEqual(onboardingResult({ diets: ['halal'], allergies: 'halal' }).facts, ['I eat halal']);
 });
+
+test('onboarding: "not allergic but vegetarian" and a trailing please are not pinned as food facts', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'not allergic but vegetarian' }).facts, ["I'm vegetarian"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'no nuts please' }).facts, ['I avoid nuts']);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'peanuts, thanks' }).facts, ["I'm allergic to peanuts"]);
+});
