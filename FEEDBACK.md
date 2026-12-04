@@ -4745,3 +4745,13 @@ As a user, the worst problem was a quiet wrong answer. "Remind me on the last da
 Fixed: "last day of every month", "end of every month", "every month on the last day" and "monthly on the last day" now mean the 31st, which nextRun already pulls back to the real last day of short months. "Monthly on the last friday" and similar are not understood, so the card asks. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: the card says "the 31st of every month" for month end, which is accurate but could say "last day". "Every year on march 3" is not understood and the card asks. "Delete all routines" still looks for a routine named "all routines". The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-04 — shopping and unit price, verdict wording (twenty-seventh pass)
+
+Tried 26 price strings, 17 size strings and 6 small product lists through analyze and verdict, including "$20 $15", "From $9.99", "CA$12.00", "2 lb 8 oz", "half gallon", ties, equal prices with different sizes and a cheap but badly rated item.
+
+As a user, the parsers held up. The one thing that read wrong was a close result on items sold by count, which said "Tissues big wins each, but it's close". The unit label "each" only reads well after "more".
+
+Fixed: the count label is now "per item", so the verdict says "wins per item" and "costs 29% more per item". The table header uses the same label. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a price range still uses the low end, "$20 $15" with no label uses the first number, and a cheap item with a 2.1 star rating is only ranked second with "it's close", which may deserve a stronger warning. `npm test` shows the same 6 WordNet and demo failures as before, from the sandbox install.

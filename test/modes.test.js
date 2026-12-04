@@ -786,3 +786,9 @@ test('errors: const reassignment, 405 and a locked SQLite file are answered from
   assert.match(lookupKnown('sqlite3.OperationalError: database is locked'), /SQLite database is locked/);
   assert.doesNotMatch(lookupKnown('Error at app.js:405:3 something failed') || '', /405 Method/);
 });
+
+test('a close verdict on count items reads "per item" and not "wins each"', () => {
+  const a = shopping.analyze([{ name: 'Tissues', price: 3, currency: 'USD', sizeText: '100 ct' }, { name: 'Tissues big', price: 7, currency: 'USD', sizeText: '300 ct' }]);
+  assert.match(shopping.verdict(a).text, /wins per item/);
+  assert.doesNotMatch(shopping.verdict(a).text, /wins each/);
+});

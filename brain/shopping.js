@@ -238,7 +238,7 @@ function validExtractor(doc, extractor) {
 }
 
 // ---------- analysis ----------
-const UNIT_LABEL = { g: 'per 100 g', ml: 'per 100 ml', count: 'each' };
+const UNIT_LABEL = { g: 'per 100 g', ml: 'per 100 ml', count: 'per item' };
 const UNIT_FACTOR = { g: 100, ml: 100, count: 1 };
 
 function analyze(items, pageText = '') {
