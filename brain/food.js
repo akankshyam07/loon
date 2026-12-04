@@ -2,7 +2,7 @@
 // and those are labelled estimated. Allergens are never promised.
 
 // "$9", "€11,50", "14.00 €" or a bare "13.50" or "11" at the end of the line. "$11 - 14" is one price (the lower one)
-const PRICE = /([$€£])\s?(\d+(?:[.,]\d{1,2})?)(?:\s?[-–—]\s?\d+(?:[.,]\d{1,2})?(?!\s?[a-z%\d]))?|(\d+(?:[.,]\d{1,2})?)\s?([€£])|\s(\d+[.,]\d{2}|\d{1,3})\s*$/;
+const PRICE = /([$€£])\s?(\d+(?:[.,]\d{1,2})?)(?:\s?[-–—]\s?\d+(?:[.,]\d{1,2})?(?!\s?[a-z%\d]))?|(\d+(?:[.,]\d{1,2})?)\s?([€£])|\s(\d+[.,]\d{1,2}|\d{1,3})\s*$/;
 // Promos, fees and add-ons share the line shape of a dish but are not dishes. "gluten-free" is a dish.
 const NOT_A_DISH = /\b(off|(?<!-)free|delivery|tax|tip|service charge|discount|coupon|minimum|surcharge)\b|^\s*(add|extra|\+)/i;
 // A bare whole number after these words is a table, page or serving count, not a price
@@ -13,7 +13,7 @@ const HEAVY = { fried: 3, 'deep-fried': 4, crispy: 2, battered: 3, breaded: 2, c
 const LIGHT = { grilled: -2, steamed: -3, baked: -1, roasted: -1, poached: -2, salad: -2, broth: -2, 'raw': -1, sashimi: -2, vinaigrette: -1, greens: -1, vegetable: -1, veggie: -1, lean: -2 };
 const PROTEIN = /\b(chicken|turkey|salmon|tuna|shrimp|prawns?|beef|steak|pork|tofu|tempeh|egg whites?|eggs?|lentils?|chickpeas?|beans|edamame|greek yogurt|cod|fish|seitan|falafel|lamb|duck|paneer|dal|chana)\b/gi;
 // Classic recipes hide meat or fish in these dishes (anchovy in Caesar, bacon in Cobb, guanciale in carbonara, beef stock in French onion)
-const MEAT = /\b(chicken|turkey|beef|steak|pork|bacon|ham|sausage|salami|pepperoni|lamb|veal|venison|duck|prosciutto|chorizo|meatballs?|(?:ham|cheese)?burger|hot dogs?|brisket|pastrami|ribs|anchov(y|ies)|fish|salmon|tuna|shrimp|prawns?|cod|crab|lobster|clams?|mussels|oysters?|scallops?|squid|calamari|octopus|gelatin|pancetta|guanciale|mortadella|bresaola|bolognese|ragu|carbonara|caesar|cobb|fish sauce|french onion|gyros?|doner|shawarma|schnitzel|paella|bouillabaisse|poke|sashimi|sushi|nigiri|maki|crudo|carpaccio|tartare|yellowtail|hamachi|dashi|tonkotsu|cheesesteak|blt|reuben|meat|meatloaf|gumbo|jambalaya|carne|carnitas|al pastor|lox|ceviche|foie gras|escargot|unagi|eel|ramen|nicoise|surf and turf|sloppy joes?|bangers|haggis|wings?|dumplings?|gyoza|potstickers?|wontons?|siu mai|shumai|lasagn[ae]|pho|banh mi|california roll|corn dogs?|pigs in a blanket|shepherd'?s pie|cottage pie|bulgogi|mapo|bibimbap|miso soup|tom kha|tom yum|worcestershire|lard|bone broth|poutine|tonkatsu|rogan josh|keema|kebabs?|kababs?|club sandwich|benedict|chef['’]?s salad)\b/i;
+const MEAT = /\b(chicken|turkey|beef|steak|pork|bacon|ham|sausage|salami|pepperoni|lamb|veal|venison|duck|prosciutto|chorizo|meatballs?|(?:ham|cheese)?burger|hot dogs?|brisket|pastrami|ribs|anchov(y|ies)|fish|salmon|tuna|shrimp|prawns?|cod|crab|lobster|clams?|mussels|oysters?|scallops?|squid|calamari|octopus|gelatin|pancetta|guanciale|mortadella|bresaola|bolognese|ragu|carbonara|caesar|cobb|fish sauce|french onion|gyros?|doner|shawarma|schnitzel|paella|bouillabaisse|poke|sashimi|sushi|nigiri|maki|crudo|carpaccio|tartare|yellowtail|hamachi|dashi|tonkotsu|cheesesteak|blt|reuben|meat|meatloaf|gumbo|jambalaya|carne|carnitas|al pastor|lox|ceviche|foie gras|escargot|unagi|eel|ramen|nicoise|surf and turf|sloppy joes?|bangers|haggis|wings?|dumplings?|gyoza|potstickers?|wontons?|siu mai|shumai|lasagn[ae]|pho|banh mi|california roll|corn dogs?|pigs in a blanket|shepherd'?s pie|cottage pie|bulgogi|mapo|bibimbap|miso soup|tom kha|tom yum|worcestershire|lard|bone broth|poutine|tonkatsu|rogan josh|keema|kebabs?|kababs?|club sandwich|benedict|chef['’]?s salad|tonno|diavola|salsiccia|acciughe|frutti di mare)\b/i;
 // "veggie burger" and friends name a meat dish on purpose without meat
 const MEAT_FREE = /\b(veggie|veg|vegetable|vegetarian|vegan|plant-based|meatless|impossible|beyond|cauliflower|spinach|mushroom|paneer|halloumi|tofu|black bean|bean|garden|lentil|chickpea|jackfruit|soy|quinoa|tempeh|seitan|(?:meat|beef|pork|chicken|fish|lamb|turkey)-(?:free|less))\s+(?:(?:meat|beef)\s+)?(?:(?:ham|cheese)?burgers?|sausages?|hot dogs?|meatballs?|bacon|chicken|ribs|wings?|dumplings?|gyoza|potstickers?|wontons?|lasagn[ae]|poutine|pho|kebabs?|kababs?|carnitas|bolognese|ragu|banh mi|nuggets?|reuben|ramen|benedict)\b/gi;
 // "Gyoza (veg)", "Wonton Soup [V]" and "Curry (GF, VG)": the menu itself says vegetarian, so implied meat in the dish name does not count
@@ -42,7 +42,7 @@ function extractMenu(text) {
     const m = line.match(PRICE);
     if (!m || NOT_A_DISH.test(line) || NOT_A_PRICE_NUMBER.test(line)) continue;
     // "Soup $6 | Bowl $8": the dish is the text before the first price
-    const name = (line.match(new RegExp(PRICE.source, 'g')).length > 1 ? line.slice(0, m.index) : line.replace(PRICE, '')).replace(/\s\d{1,3}\s*\/\s*$/, '').replace(/[.,·…\-–—|/*†]+\s*$/, '').replace(/^[.·…\-–—|\s]+/, '').replace(/\s{2,}/g, ' ').trim();
+    const name = (line.match(new RegExp(PRICE.source, 'g')).length > 1 ? line.slice(0, m.index) : line.replace(PRICE, '')).replace(/\s\d{1,3}\s*\/\s*$/, '').replace(/[.,·…\-–—|/*†\s]+$/, '').replace(/^[.·…\-–—|\s]+/, '').replace(/\s{2,}/g, ' ').trim();
     if (!name || name.length > 80) continue;
     const next = lines[i + 1];
     const description = next && !PRICE.test(next) && next.length > 15 ? next : '';

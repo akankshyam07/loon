@@ -793,3 +793,12 @@ test('a close verdict on count items reads "per item" and not "wins each"', () =
   assert.match(shopping.verdict(a).text, /wins per item/);
   assert.doesNotMatch(shopping.verdict(a).text, /wins each/);
 });
+
+test('menu: one-decimal prices, dash dividers and Italian pizza names with meat', () => {
+  const items = food.extractMenu('Green Curry .... 14.5\nQuinoa Bowl - $13.00 - 420 cal\nSalad $9');
+  assert.deepStrictEqual(items.map((i) => [i.name, i.price]), [['Green Curry', 14.5], ['Quinoa Bowl', 13], ['Salad', 9]]);
+  for (const name of ['Al Tonno', 'Diavola', 'Salsiccia e Friarielli', 'Frutti di Mare']) {
+    assert.strictEqual(food.score({ name, description: '' }).likelyVegetarian, false, name);
+  }
+  assert.strictEqual(food.score({ name: 'Quattro Formaggi', description: '' }).likelyVegetarian, true);
+});

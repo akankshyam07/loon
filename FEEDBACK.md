@@ -4775,3 +4775,13 @@ As a user, nearly all were recognized with the right title. The most common miss
 Fixed: added an "npm script not found" entry that tells you to run `npm run` to list scripts and check the folder. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "linker `cc` not found" (Rust), "gyp ERR! find Python", "Unhandled Promise Rejection", Oracle ORA codes, a bare Maven BUILD FAILURE and the git "detached HEAD" notice still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-04 — food and menu, prices and pizza names (twenty-eighth pass)
+
+Tried 5 messy menus (starters and mains, Thai with a baht price, calorie lines with dash dividers, mezze, Italian pizzas) and 20 single dish names through extractMenu, score and recommend.
+
+As a user, the worst problem was a dishonest vegetarian list. "Al Tonno" (tuna) and "Diavola" (salami) were offered as likely vegetarian. Also a dish with a one-decimal price such as "Green Curry .... 14.5" vanished from the menu, and "Quinoa Bowl - $13.00 - 420 cal" showed the name with a trailing dash.
+
+Fixed: tonno, diavola, salsiccia, acciughe and frutti di mare count as meat or fish, one-decimal prices are read, and trailing dividers are stripped from names. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: prices with other currency symbols such as ฿ are not read, so those dishes are skipped. Other Italian names such as "Napoli" (anchovy) still count as vegetarian. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
