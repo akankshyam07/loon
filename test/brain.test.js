@@ -698,3 +698,19 @@ test('ladder: calls, orders, system and tab controls, scores and "delete this ch
     assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false })).tier, 'code', q);
   }
 });
+
+test('ladder: meowing, petting and "you there?" get an instant purr, real questions with the same words go to the model', async () => {
+  let asked = 0;
+  const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  const history = [{ question: 'explain big o', answer: 'It measures growth.', target: 'fast' }];
+  for (const q of ['meow', 'Meowww!', 'purr', 'pspsps', 'here kitty kitty', 'good boy', "you're a good cat", 'you there?', 'are you awake']) {
+    const r = await resolver.ask(q, { onText: () => {}, firstInThread: false, history });
+    assert.strictEqual(r.tier, 'code', q);
+  }
+  assert.strictEqual(asked, 0);
+  for (const q of ['why do cats purr', 'good practices for java', 'is the server there']) {
+    assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false, history })).tier, 'code', q);
+  }
+});

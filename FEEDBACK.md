@@ -4935,3 +4935,13 @@ As a user, the Kotlin generator gave good output (Jackson names, no required fla
 Fixed: typed asks for a Kotlin data class, DTO or class, and "json to kotlin", now run the code tier through a new `make_dto_kotlin` task. Test added in test/voice.test.js.
 
 Left for later: Kotlin has no chip. "typescript types for this" with the language first is not matched. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install, and they fail the same way on the branch before this change.
+
+## 2026-12-05 — follow-up conversations, cat talk (twenty-sixth pass)
+
+Tried 36 short asks inside a thread such as "repeat that", "shorter", "tl;dr", "eli5", "go on", "stop", "meow", "purr", "good boy", "you there?" and "are you real".
+
+As a user, the cute asks cost the most. "meow", "good boy" and "you there?" went to the small model, which is slow and answers with a paragraph about cats. A companion that cannot purr back instantly feels like a chatbot. "repeat that", "shorter" and "eli5" reach the model with the thread history and behave fine.
+
+Fixed: one instant rule in brain/resolve.js answers meows, purrs, calling sounds, "good boy/cat" and "you there?" with a short purr and a prompt to ask. Questions such as "why do cats purr" and "good practices for java" still go to the model. Test added in test/brain.test.js.
+
+Left for later: "stop" and "cancel" in a thread go to the model, though nothing is running. "are you sure" can make the model flip its answer. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -118,6 +118,11 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: '*tail flick* Ask away whenever.' }),
   },
   {
+    // Petting and calling the cat are not questions; the small model answers them with a paragraph about felines.
+    match: /^(?:(?:me+o+w+|mrr+p+|prr+|purr+|mew|ps+(?:ps)+|here kitty(?: kitty)?|kitty kitty|nya+n?)|(?:(?:you(?:'re| are) )?(?:a )?good (?:boy|girl|cat|kitty|kitten|loon))|(?:you there|are you (?:there|awake|alive)|hello\?? anyone there))(?: loon)?$/,
+    answer: () => ({ mood: 'happy', text: '*purrs and blinks slowly* I\'m here. Highlight something, or ask me anything.' }),
+  },
+  {
     // Only warm reactions; "❓" or "🤔" after an answer asks for more and goes to the model.
     match: /^(?:[👍👌🙏😂🤣😊😄😀😁🥰😍❤💖💯✅🔥🙌👏😸😻]\uFE0F?[\s]*)+$/u,
     answer: () => ({ mood: 'happy', text: '*purrs*' }),
