@@ -75,6 +75,17 @@ test('dateMath answers days until a weekday and dates N days away', () => {
   assert.strictEqual(dateMath('how many days until the weekend', monday), null);
 });
 
+test('dateMath answers dates in the past, the day after tomorrow and days left in the year', () => {
+  const monday = new Date(2026, 10, 16, 12);
+  assert.strictEqual(dateMath('what day was it 3 days ago', monday), '3 days ago was Friday, November 13.');
+  assert.strictEqual(dateMath("what's 2 weeks ago", monday), '2 weeks ago was Monday, November 2.');
+  assert.strictEqual(dateMath("what's 3 days from now", monday), '3 days from now is Thursday, November 19.');
+  assert.strictEqual(dateMath('what day is the day after tomorrow', monday), 'The day after tomorrow is Wednesday, November 18.');
+  assert.strictEqual(dateMath('what was the day before yesterday', monday), 'The day before yesterday was Saturday, November 14.');
+  assert.strictEqual(dateMath('days left in the year', monday), '45 days left in 2026.');
+  assert.strictEqual(dateMath('days left in the year', new Date(2026, 11, 31, 9)), 'Today is the last day of the year.');
+});
+
 test('dateMath answers days until a calendar date or a fixed holiday', () => {
   const day = new Date(2026, 10, 16, 12);
   assert.strictEqual(dateMath('days until july 4th', day), '230 days until Sunday, July 4.');

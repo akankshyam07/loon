@@ -4855,3 +4855,13 @@ As a user, the plain tone edits already worked. "Make this more clear", "rewrite
 Fixed: the templates in brain/intents.js now read "more clear", "for clarity", "improve clarity" as Rewrite, and "use simpler words", "in plain language", "simplify the wording" as Simplify. Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "make this longer" and "expand this" have no chip and go to the model. "Sumarize this" with a typo still reaches the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-05 — typed questions and instant answers, dates in the past (twenty-eighth pass)
+
+Tried 40 typed questions such as "what week is it", "what's 3 days from now", "what day was it 3 days ago", "what's the day after tomorrow", "days left in the year", "how many days until summer", "how long until midnight", "flip a coin" and "meow", with a model that throws if it is called.
+
+As a user, the year, month and weekday questions were instant, but the date questions I would ask next were not. "What's 3 days from now", "3 days ago", "the day after tomorrow" and "days left in the year" all went to the model, which does not know today's date and can guess a wrong day with confidence.
+
+Fixed: dateMath in brain/worldtime.js now answers those four shapes in code. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "what week is it", "how many weeks until christmas", "how many days until new years eve", "how long until midnight", "how many hours until 5pm", "is it a leap year", "flip a coin", "roll a dice" and "random number" still go to the model. Coin and dice would be a short code answer. The 3 failures in `npm test` are the usual WordNet ones from the sandbox install.
