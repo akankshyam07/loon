@@ -28,6 +28,17 @@ test('more ways to tell Loon to be quiet', () => {
   for (const said of ['mute', 'go quiet', 'no more talking', 'Mute yourself!']) assert.strictEqual(route(said, { speaking: true }).type, 'stop', said);
 });
 
+test('clarity and plain-words edits of a selection are templates', () => {
+  const expected = {
+    'make this more clear': 'rewrite', 'rewrite for clarity': 'rewrite', 'improve clarity': 'rewrite',
+    'use simpler words': 'simplify', 'say it in simpler words': 'simplify', 'rewrite this in plain language': 'simplify', 'simplify the wording': 'simplify',
+  };
+  for (const [said, task] of Object.entries(expected)) {
+    const r = route(said);
+    assert.equal(r.type === 'task' && r.task, task, said);
+  }
+});
+
 test('spoken edits and explanations of a selection are templates', () => {
   const expected = {
     'Explain this to me': 'explain', 'explain it': 'explain', 'Make this shorter': 'shorter', 'shorten it': 'shorter',

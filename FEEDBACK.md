@@ -4845,3 +4845,13 @@ As a user, most asks worked. Three did not. "Find the question I asked about css
 Fixed: the find-what-I-asked rule in brain/commands.js now accepts "the/that/a question, thing, chat or conversation I asked", the "what did you say" rule allows "last time", "earlier", "before" and "yesterday", and the topic drops a leading "regarding" or "concerning". Test extended in test/assistant.test.js and checked to fail before the change. "Find the file about docker" still searches files.
 
 Left for later: "how many questions have i asked" goes to the model and there is still no real date filter. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-05 — writing tools, clarity and plain words (twenty-second pass)
+
+Tried 55 spoken or typed edits such as "make this more clear", "rewrite for clarity", "use simpler words", "make this punchier", "make this longer", "turn this into bullet points", "draft a reply", "make it fancy" and "sumarize this".
+
+As a user, the plain tone edits already worked. "Make this more clear", "rewrite for clarity" and "use simpler words" are everyday asks, but they skipped the Rewrite and Simplify chips and went to the model as free questions, which is slower and less predictable.
+
+Fixed: the templates in brain/intents.js now read "more clear", "for clarity", "improve clarity" as Rewrite, and "use simpler words", "in plain language", "simplify the wording" as Simplify. Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "make this longer" and "expand this" have no chip and go to the model. "Sumarize this" with a typo still reaches the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
