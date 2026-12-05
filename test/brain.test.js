@@ -683,3 +683,18 @@ test('ladder: weather, news and prices and "undo" get an honest instant answer, 
     assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false })).tier, 'code', q);
   }
 });
+
+test('ladder: calls, orders, system and tab controls, scores and "delete this chat" get an honest instant answer', async () => {
+  let asked = 0;
+  const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  for (const q of ['call mom', 'text sarah', 'order a pizza', 'lock my screen', 'open a new tab', 'play despacito on spotify', 'who won the game last night', 'delete this chat']) {
+    const out = await resolver.ask(q, { onText: () => {}, firstInThread: false });
+    assert.strictEqual(out.tier, 'code', q);
+  }
+  assert.strictEqual(asked, 0);
+  for (const q of ['call it something else', 'text me the summary', 'order by date in sql', 'lock file in npm', 'delete this row from the table']) {
+    assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false })).tier, 'code', q);
+  }
+});

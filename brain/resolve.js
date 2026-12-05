@@ -163,6 +163,16 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: "I can't search the web, control music or volume, or read your email and calendar. I only see what you highlight or share. I can set a reminder, open an app, or explain a page you open." }),
   },
   {
+    // Calls, texts, orders, system controls, browser tabs and live scores are all out of reach; the model would say it did them.
+    match: /^(?:(?:can|could) you )?(?:(?:call|phone|facetime|text|whatsapp|dm) (?!(?:me|us|it|that|this|them|back|out|up)\b)(?:my )?[\p{L}]+|(?:order|get|book) (?:me |us )?(?:an? |some |the )?(?:pizza|food|coffee|burger|sushi|takeout|dinner|lunch|groceries|uber|taxi|cab|ride|flight)|(?:lock|sleep|shut ?down|restart|reboot|log ?out)(?: my| the)? (?:screen|mac|computer|laptop)|(?:open|close|switch to)(?: a| the| my)?(?: new| next| previous| this)? (?:tab|window)s?|play .+ (?:on|in) (?:spotify|youtube|apple music)|who won(?: the)? .+(?: last night| yesterday| today)|(?:what(?:'s| is) )?the score(?: of the .+)?)$/u,
+    answer: () => ({ mood: 'happy', text: "I can't make calls or texts, place orders, lock or restart your Mac, control your browser tabs, play music or look up scores. I only see what you highlight or share. I can set a reminder, open an app, or explain a page you open." }),
+  },
+  {
+    // The History list is where chats are deleted; the model would claim it deleted this one.
+    match: /^(?:(?:can|could) you )?(?:delete|remove|erase|forget)(?: (?:this|our|the|that))? (?:chat|conversation|thread)$/,
+    answer: () => ({ mood: 'protective', text: 'I can\'t delete chats myself. Open Settings → History to remove one, or **Clear all history** to wipe them all.' }),
+  },
+  {
     match: /^(?:(?:can|could) you )?(?:take|grab|capture) (?:a |the )?(?:screenshot|screen ?shot|screen capture)$/,
     answer: () => ({ mood: 'happy', text: 'Press **⌥⇧S** and I read your screen. I keep nothing I don\'t need.' }),
   },

@@ -4865,3 +4865,13 @@ As a user, the year, month and weekday questions were instant, but the date ques
 Fixed: dateMath in brain/worldtime.js now answers those four shapes in code. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "what week is it", "how many weeks until christmas", "how many days until new years eve", "how long until midnight", "how many hours until 5pm", "is it a leap year", "flip a coin", "roll a dice" and "random number" still go to the model. Coin and dice would be a short code answer. The 3 failures in `npm test` are the usual WordNet ones from the sandbox install.
+
+## 2026-12-05 — follow-up conversations, honest limits (twenty-fifth pass)
+
+Tried 46 asks inside a thread such as "call mom", "text sarah", "order a pizza", "lock my screen", "open a new tab", "play despacito on spotify", "who won the game last night", "delete this chat", "repeat that", "eli5", "are you sure" and "you there?".
+
+As a user, the asks Loon cannot do at all went to the small local model, which would answer as if it had done them. A call, a text, a food order, a screen lock, a new tab and a game score all reached the model. "delete this chat" did the same, though History in Settings is where that really happens.
+
+Fixed: two instant rules in brain/resolve.js. One says Loon cannot call, text, order, lock or restart the Mac, control tabs, play music on a named service or look up scores, and names what it can do. The other points "delete this chat" at Settings → History. Look-alike dev questions such as "order by date in sql", "text me the summary" and "lock file in npm" still go to the model. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "set an alarm for 7" and "wake me at 7" are still not parsed as commands. "repeat that" and "shorter" work on the model but have no code path. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
