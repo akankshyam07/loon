@@ -612,3 +612,11 @@ test('"last day of every month" is the month end, and "monthly on the last frida
   }
   assert.strictEqual(R.parseSchedule('monthly on the last friday at 9 remind me to check the budget', NOW).schedule, null);
 });
+
+test('a routine can be named by its start time, "the 9am one"', () => {
+  const at = (id, label, time) => ({ id, label, action: 'notify', schedule: { type: 'daily', time, days: R.ALL_DAYS } });
+  const list = [at(1, 'Gym', '18:30'), at(2, 'Stretch', '09:00')];
+  assert.deepStrictEqual(R.matchRoutines(list, 'the 9am one').map((r) => r.label), ['Stretch']);
+  assert.deepStrictEqual(R.matchRoutines(list, 'my 6:30 pm routine').map((r) => r.label), ['Gym']);
+  assert.deepStrictEqual(R.matchRoutines(list, 'the 7am one'), []);
+});

@@ -4895,3 +4895,13 @@ As a user, nearly everything was hidden. The leaks were backup and recovery code
 Fixed: the account rule now also covers backup, recovery and reset codes and wifi keys. Test added in test/browser.test.js. Prose without a digit, like "recovery code path", stays readable.
 
 Left for later: "pwd=abc" and "pw hunter2x" stay visible, "use code 884211 to sign in" is not matched, and "Login: bob / Passw0rd!" is not matched. Each risks hiding normal sentences. The 49 failures in `npm test` are the same ones as on main in this sandbox (missing built data and dependencies).
+
+## 2026-12-05 — routines, naming a routine by its time (sixteenth pass)
+
+Tried 24 routine phrasings ("every other day at noon", "twice a day", "every 2 weeks on friday", typos, bad times, "every day" with no task) and 26 commands such as "pause the gym routine", "delete all routines", "run gym now" and "the 9am one".
+
+As a user, creating routines mostly worked. Saying "pause my 9am routine" found nothing, because the routine is described as "9:00 AM" and no word of that equals "9am".
+
+Fixed: matchRoutines now reads a clock time like "9am" or "6:30 pm" in the name and matches routines that start then. Two routines at the same time still ask which one. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: "run gym now", "snooze gym", "rename gym to workout", "change gym to 7am" and "how many routines" are not understood. "Every first monday" is not understood and the card asks. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

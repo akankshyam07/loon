@@ -451,13 +451,17 @@ function parseRoutineCommand(input) {
 // When the query has specific words ("gym"), one of them must hit: "the gym reminder" is not "Drink water".
 const KIND_WORDS = new Set(Object.values(ACTION_WORDS).join(' ').split(' '));
 function matchRoutines(routines, query) {
-  const words = (String(query).toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).filter((w) => !COMMAND_STOP.has(w));
-  if (!words.length) return [];
-  const specific = words.some((w) => !KIND_WORDS.has(w));
+  // "the 9am one" names a start time; the description spells it "9:00 AM", which no word of it equals.
+  const times = [];
+  const rest = String(query).toLowerCase().replace(/\b\d{1,2}(?:[:.]\d{2})?\s*[ap]\.?m\b\.?/g, (t) => { times.push(parseTime(t)); return ' '; });
+  const words = (rest.match(/[\p{L}\p{N}]+/gu) || []).filter((w) => !COMMAND_STOP.has(w));
+  if (!words.length && !times.length) return [];
+  const specific = times.length > 0 || words.some((w) => !KIND_WORDS.has(w));
   const scored = routines.map((r) => {
     const hay = `${r.label} ${describeSchedule(r.schedule)} ${ACTION_WORDS[r.action] || ''}`.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
     const hit = words.filter((w) => hay.some((h) => h === w || (w.length >= 3 && h.length >= 3 && (h.startsWith(w) || w.startsWith(h)))));
-    return { r, hits: specific && hit.every((w) => KIND_WORDS.has(w)) ? 0 : hit.length };
+    const timeHits = times.filter((t) => t && r.schedule.time === t).length;
+    return { r, hits: specific && !timeHits && hit.every((w) => KIND_WORDS.has(w)) ? 0 : hit.length + timeHits };
   }).filter((x) => x.hits);
   const best = Math.max(0, ...scored.map((x) => x.hits));
   return scored.filter((x) => x.hits === best).map((x) => x.r);
