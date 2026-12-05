@@ -446,6 +446,15 @@ test('commands: "in 10 to check oven" means ten minutes', () => {
   assert.strictEqual(parseCommand('remind me in 3 days to follow up', NOW).title, 'follow up');
 });
 
+test('alarms parse without "set" and with "my" or "clock"', () => {
+  for (const ask of ['alarm 7am', 'alarm for 7', 'an alarm at 7', 'set my alarm to 7am', 'alarm clock 7am']) {
+    const cmd = parseCommand(ask, NOW);
+    assert.strictEqual(cmd?.title, 'Wake up', ask);
+    assert.strictEqual(cmd.when.getHours(), 7, ask);
+  }
+  assert.strictEqual(parseCommand('alarm for 7:15 pm', NOW).when.getHours(), 19);
+});
+
 test('alarms are mornings, timers can carry a label, and "about" does not stay in a reminder title', () => {
   assert.strictEqual(parseCommand('wake me up at 6:45 tomorrow', NOW).when.getHours(), 6);
   assert.strictEqual(parseCommand('wake me at 6', NOW).when.getHours(), 6);

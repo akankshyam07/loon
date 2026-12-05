@@ -4875,3 +4875,13 @@ As a user, the asks Loon cannot do at all went to the small local model, which w
 Fixed: two instant rules in brain/resolve.js. One says Loon cannot call, text, order, lock or restart the Mac, control tabs, play music on a named service or look up scores, and names what it can do. The other points "delete this chat" at Settings → History. Look-alike dev questions such as "order by date in sql", "text me the summary" and "lock file in npm" still go to the model. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "set an alarm for 7" and "wake me at 7" are still not parsed as commands. "repeat that" and "shorter" work on the model but have no code path. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-05 — reminders, timers and alarms (twenty-ninth pass)
+
+Tried 34 phrasings such as "alarm 7am", "alarm for 7:15 pm", "set my alarm to 7", "an alarm for 7", "alarm clock 7am", "wake me at 7 tomorrow", "timer 1h30", "focus for an hour", "reminder: dentist friday 2pm" and "snooze 10".
+
+As a user, the worst problem was that an alarm only worked if I said "set an alarm". The short forms people actually type, "alarm 7am" and "alarm for 7:15 pm", and "set my alarm to 7", went to the model, which cannot ring anything.
+
+Fixed: the alarm rule in brain/commands.js now accepts a missing "set", "my", "an", "clock" and "to". Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "snooze 10", "cancel my timer" and "how much time is left on my timer" are not understood. "remind me every day to stretch" still makes a one-time reminder with "every day" in the title. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

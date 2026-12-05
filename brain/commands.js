@@ -103,7 +103,7 @@ function parseCommand(input, now = new Date()) {
     const { date } = extractWhen(`in ${length}`, now);
     return date > now ? { action: 'reminder', title: m[2] ? `Timer is up for ${tidy(m[2])}` : 'Timer is up', when: date } : null;
   }
-  if ((m = text.match(/^(?:set (?:an? )?alarm(?: for| at)?|wake me(?: up)?) (.+)$/i))) {
+  if ((m = text.match(/^(?:(?:set |make )?(?:(?:an?|my) )?alarm(?: clock)?(?: for| at| to)?|wake me(?: up)?) (.+)$/i))) {
     const { date } = extractWhen(m[1].replace(/^(\d{1,2})$/, 'at $1'), now, { morning: true });
     return date ? { action: 'reminder', title: 'Wake up', when: date } : null;
   }
