@@ -4925,3 +4925,13 @@ As a user, the worst result was not a miss. "linker `cc` not found" matched the 
 Fixed: added entries for the missing C linker (Rust), node-gyp not finding Python, and unhandled promise rejections. The first two sit before "File not found". The rejection entry is last in the table, because Node wraps real errors such as "fetch failed" in that warning and the specific entry should win. Tests added in test/modes.test.js.
 
 Left for later: Oracle ORA codes, Maven BUILD FAILURE, detached HEAD, "Port 3000 is already in use", SSH "REMOTE HOST IDENTIFICATION HAS CHANGED", Terraform state lock, Go "cannot find main module" and the Homebrew Intel prefix error still reach the model. The same 6 WordNet and demo failures appear in `npm test` from the sandbox install, 488 pass.
+
+## 2026-12-05 — developer help, JSON to DTO, Kotlin typed asks (twenty-third pass)
+
+Tried typed asks and JSON pastes for Java, TypeScript and Kotlin, including snake case keys, nulls and dates.
+
+As a user, the Kotlin generator gave good output (Jackson names, no required flags), but there was no way to reach it. "make a kotlin data class from this json" went to the language model, which can invent fields.
+
+Fixed: typed asks for a Kotlin data class, DTO or class, and "json to kotlin", now run the code tier through a new `make_dto_kotlin` task. Test added in test/voice.test.js.
+
+Left for later: Kotlin has no chip. "typescript types for this" with the language first is not matched. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install, and they fail the same way on the branch before this change.

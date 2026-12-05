@@ -160,7 +160,7 @@ class Skills {
         } catch {
           return { text: "That isn't valid JSON, so I can't make types from it.", mood: 'confused' };
         }
-        const language = taskId === 'make_dto_ts' ? 'typescript' : 'java';
+        const language = { make_dto_ts: 'typescript', make_dto_kotlin: 'kotlin' }[taskId] || 'java';
         return { text: await jsonToDto(json, language), mood: 'happy', detail: 'quicktype' };
       }
       case 'leetcode': {

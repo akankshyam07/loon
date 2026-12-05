@@ -285,7 +285,7 @@ test('spoken page-to-do and menu asks run the chip task', () => {
 });
 
 test('typed "make a DTO" next to a selection runs the code tier, other class requests stay questions', () => {
-  const cases = { make_dto_java: ['make a java class from this json', 'Make me a DTO', 'json to java', 'turn this into a java class', 'generate a pojo'], make_dto_ts: ['make typescript interfaces from this json', 'json to ts', 'make this json into typescript types'] };
+  const cases = { make_dto_java: ['make a java class from this json', 'Make me a DTO', 'json to java', 'turn this into a java class', 'generate a pojo'], make_dto_ts: ['make typescript interfaces from this json', 'json to ts', 'make this json into typescript types'], make_dto_kotlin: ['make a kotlin data class from this json', 'json to kotlin', 'turn this into a kotlin class', 'generate kotlin dto'] };
   for (const [task, said] of Object.entries(cases)) for (const x of said) assert.strictEqual(selectionTask(x), task, x);
   for (const x of ['make a class that sorts a list', 'create a class diagram', 'what are types', 'make a python dataclass']) assert.strictEqual(selectionTask(x), null, x);
 });

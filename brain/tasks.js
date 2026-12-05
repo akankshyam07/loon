@@ -36,6 +36,7 @@ const TASKS = {
   // Developer (§3.8)
   make_dto_java: { label: 'Java DTO', tiers: ['dto'] },
   make_dto_ts: { label: 'TypeScript types', tiers: ['dto'] },
+  make_dto_kotlin: { label: 'Kotlin data classes', tiers: ['dto'] },
   // Writing (§3.9)
   fix_grammar: { label: 'Fix grammar', tiers: ['grammar'] },
   shorter: { label: 'Shorter', instruction: () => 'Make this shorter while keeping its meaning and tone. Reply with only the rewritten text.', maxTokens: 400, replaceable: true },
