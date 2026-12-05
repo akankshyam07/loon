@@ -4915,3 +4915,13 @@ As a user, the dictionary phrasings all worked. The gap was "what does this mean
 Fixed: the translate template in brain/intents.js now accepts "what does this/that/it mean in english". Plain "what does this mean" still explains. Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "another word for said" answers "aforesaid, aforementioned" because WordNet only has an adjective entry, and the verb "say" is what people mean. A code rule cannot tell that from "left" or "saw". "what language is this" could be answered by franc in code but goes to the model. "what does ASAP stand for" still looks up "ASAP stand for" and falls through to the model, and a small acronym table would answer it. "define making" and "define dying" show the noun first. `npm test` passes fully here (494 tests) after building the WordNet index with `npm run postinstall` in node_modules/wordpos.
+
+## 2026-12-05 — developer help, error table (twenty-seventh pass)
+
+Tried 33 pasted errors such as Rust linker failures, node-gyp, unhandled rejections, Oracle codes, Maven failures, detached HEAD, SSH host key changes, Terraform locks, Go modules and Homebrew on Intel prefix.
+
+As a user, the worst result was not a miss. "linker `cc` not found" matched the generic "File not found" entry because of its "No such file or directory" note, so the cat sent a Rust user to check file paths.
+
+Fixed: added entries for the missing C linker (Rust), node-gyp not finding Python, and unhandled promise rejections. The first two sit before "File not found". The rejection entry is last in the table, because Node wraps real errors such as "fetch failed" in that warning and the specific entry should win. Tests added in test/modes.test.js.
+
+Left for later: Oracle ORA codes, Maven BUILD FAILURE, detached HEAD, "Port 3000 is already in use", SSH "REMOTE HOST IDENTIFICATION HAS CHANGED", Terraform state lock, Go "cannot find main module" and the Homebrew Intel prefix error still reach the model. The same 6 WordNet and demo failures appear in `npm test` from the sandbox install, 488 pass.

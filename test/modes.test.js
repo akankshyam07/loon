@@ -224,6 +224,9 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('docker: Error response from daemon: Conflict. The container name "/web" is already in use by container abc.'), /docker rm/);
   assert.match(lookupKnown('fatal: The current branch feature has no upstream branch.\nTo push the current branch and set the remote as upstream, use'), /set-upstream/);
   assert.match(lookupKnown('Error: error:0308010C:digital envelope routines::unsupported\n  opensslErrorStack'), /openssl-legacy-provider/);
+  assert.match(lookupKnown('error: linker `cc` not found\n  |\n  = note: No such file or directory (os error 2)'), /C linker missing/);
+  assert.match(lookupKnown('gyp ERR! find Python Python is not set from command line or npm configuration'), /node-gyp can’t find Python/);
+  assert.match(lookupKnown("[UnhandledPromiseRejection: This error originated either by throwing inside of an async function"), /Unhandled promise rejection/);
   assert.match(lookupKnown(' ! [rejected]        main -> main (non-fast-forward)'), /git pull --rebase/);
   assert.match(lookupKnown('Get "https://x": tls: failed. x509: certificate signed by unknown authority'), /Certificate not trusted/);
   assert.match(lookupKnown("thread 'main' panicked at 'called `Option::unwrap()` on a `None` value', src/main.rs:4:5"), /unwrap on None or Err/);

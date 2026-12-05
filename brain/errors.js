@@ -179,6 +179,18 @@ const KNOWN = [
     fix: ['Check the hostname or IP and the port (`ssh -p`).', 'Check the server is up and its firewall or security group allows port 22 from your address.', 'Try another network or turn off the VPN, then run `ssh -v` for detail.'],
   },
   {
+    match: /linker `?cc`? not found/,
+    title: 'C linker missing (Rust)',
+    explain: 'Rust needs a C compiler to link the final program, and there is none on this machine. The "No such file" note is about that missing tool, not your code.',
+    fix: ['On macOS run `xcode-select --install`.', 'On Debian or Ubuntu run `sudo apt install build-essential`.', 'Open a new terminal afterwards and run the build again.'],
+  },
+  {
+    match: /gyp ERR! find Python|Could not find any Python installation/,
+    title: 'node-gyp can’t find Python',
+    explain: 'A package has native code that must be compiled, and the build tool (node-gyp) needs Python 3 to do it.',
+    fix: ['Install Python 3 (`brew install python`) and open a new terminal.', 'Point npm at it with `npm config set python /path/to/python3`.', 'Check the package for a newer version that ships prebuilt binaries, so nothing has to compile.'],
+  },
+  {
     match: /FileNotFoundError|No such file or directory/,
     title: 'File not found',
     explain: 'The path doesn’t exist from where the program is running.',
@@ -687,6 +699,12 @@ const KNOWN = [
     title: 'Git can’t log in over https',
     explain: 'Git needed a username or token for the https remote but had none, or the saved one was rejected. GitHub no longer accepts account passwords here.',
     fix: ['Create a personal access token and use it as the password, or sign in with `gh auth login`.', 'Check the saved login: on macOS remove the old entry in Keychain Access (search "github.com").', 'Or switch the remote to SSH with `git remote set-url origin git@github.com:OWNER/REPO.git`.'],
+  },
+  {
+    match: /UnhandledPromiseRejection|Unhandled promise rejection/i,
+    title: 'Unhandled promise rejection (JavaScript)',
+    explain: 'An async call failed and nothing caught the error. Since Node 15 that stops the whole process.',
+    fix: ['Wrap the `await` in `try/catch`, or add `.catch(...)` to the promise.', 'Look for a promise that is started but never awaited or returned.', 'The line above the message shows the real error. Fix that, not the warning.'],
   },
 ];
 
