@@ -4945,3 +4945,13 @@ As a user, the cute asks cost the most. "meow", "good boy" and "you there?" went
 Fixed: one instant rule in brain/resolve.js answers meows, purrs, calling sounds, "good boy/cat" and "you there?" with a short purr and a prompt to ask. Questions such as "why do cats purr" and "good practices for java" still go to the model. Test added in test/brain.test.js.
 
 Left for later: "stop" and "cancel" in a thread go to the model, though nothing is running. "are you sure" can make the model flip its answer. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-05 — history, finding a chat or a past lookup (fifth pass)
+
+Tried 36 asks such as "what did i ask yesterday", "did we talk about cats", "search history for rust", "what was my last question", "continue my last chat" and "find my chat with docker".
+
+As a user, most asks worked. Three did not. "Find my chat with docker" searched files on disk. "What was that recipe I looked up" went to the model, which cannot see the history and may invent an answer. "What's my history about css" also reached the model.
+
+Fixed: the find-a-chat rule in brain/commands.js accepts "with" and "regarding", "what was that X I looked up/searched/asked about/read about" searches the history for X, and "my history about X" works like "history about X". Generic nouns such as "thing" or "question" are not taken as the topic. Test extended in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "how many questions have i asked", "continue my last chat", "resume last conversation" and "go back to the docker chat" go to the model, though History → Continue exists in the UI. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
