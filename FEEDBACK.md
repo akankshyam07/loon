@@ -4955,3 +4955,13 @@ As a user, most asks worked. Three did not. "Find my chat with docker" searched 
 Fixed: the find-a-chat rule in brain/commands.js accepts "with" and "regarding", "what was that X I looked up/searched/asked about/read about" searches the history for X, and "my history about X" works like "history about X". Generic nouns such as "thing" or "question" are not taken as the topic. Test extended in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "how many questions have i asked", "continue my last chat", "resume last conversation" and "go back to the docker chat" go to the model, though History → Continue exists in the UI. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-05 — memory commands, destination last (fifteenth pass)
+
+Tried 35 phrasings such as "remember I'm allergic to peanuts", "i'm vegan, remember that", "save that I like dark mode to memory", "forget what I said about pizza", "wipe your memory of me", "never remember anything about my health" and "remember this".
+
+As a user, three phrasings fell through to the model, which might say it saved or wiped something when nothing happened. "save that … to memory" saved nothing, "forget what I said about pizza" searched memories for the whole sentence and found nothing, and "wipe your memory of me" was not a wipe.
+
+Fixed: parseCommand now reads "save/add/put X to memory", drops "what I said about" from a forget topic and accepts "memory of me" in the wipe phrase. Test added in test/assistant.test.js.
+
+Left for later: "never remember anything about my health" is a topic block, not a global privacy switch, so it still goes to the model. "memorize my wifi is home123" saves a secret-looking line, which needs a decision about redaction on save. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

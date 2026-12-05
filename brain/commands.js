@@ -205,8 +205,10 @@ function parseCommand(input, now = new Date()) {
   if (/^(?:delete|remove|erase|forget|clear|wipe) (?:absolutely )?(?:everything|all|what) (?:that )?you (?:know|remember|have saved|saved)(?: (?:about|on) me)?$/i.test(text)) return { action: 'forget', text: 'everything', all: true };
   if ((m = text.match(/^(?:delete|remove|erase|clear) (?:the |my |your )?(?:memory|memories|saved facts?) (?:about|of|on) (.+)$/i)) && tidy(m[1])) return { action: 'forget', text: tidy(m[1]), all: false };
   if ((m = text.match(/^(?:delete|remove|erase|clear|take) (?!(?:all|everything)\b)(.+?) (?:out )?(?:of|from) (?:my |your |the )?(?:memory|memories)$/i)) && tidy(m[1])) return { action: 'forget', text: tidy(m[1]), all: false };
-  if (/^(?:(?:delete|clear|wipe|erase|reset) (?:all )?(?:of )?(?:my |your |the )?(?:memory|memories)|(?:delete|remove|erase|clear|wipe) (?:everything|all(?: of it)?) (?:out of|from) (?:my |your |the )?(?:memory|memories))$/i.test(text)) return { action: 'forget', text: 'everything', all: true };
+  if (/^(?:(?:delete|clear|wipe|erase|reset) (?:all )?(?:of )?(?:my |your |the )?(?:memory|memories)(?: (?:of|about|on) (?:me|myself))?|(?:delete|remove|erase|clear|wipe) (?:everything|all(?: of it)?) (?:out of|from) (?:my |your |the )?(?:memory|memories))$/i.test(text)) return { action: 'forget', text: 'everything', all: true };
   if ((m = text.match(/^(?:(?:always )?remember|memori[sz]e|(?:do not|don'?t|never) forget|keep (?:that |this |it )?in mind|(?:save|add|put|store) (?:this |it )?(?:to|in|into) (?:my |your )?memory)(?: this)?[:,]?\s+(?:(?:about me )?that )?(.+)$/i)) && tidy(m[1]) && !/^(?:nothing|it|for later|for next time|everything|all of (?:it|this)|me|us|you|(?:everything|anything|all) (?:that )?(?:i|we) (?:say|said|tell you|told you)|what (?:i|we) (?:just )?(?:said|told you)|the (?:last|previous) thing(?: i (?:said|told you))?)\??$/i.test(tidy(m[1]))) return { action: 'remember', text: tidy(m[1]) };
+  // "save that I like dark mode to memory" puts the destination last.
+  if ((m = text.match(/^(?:save|add|put|store) (?:that )?(.+?) (?:to|in|into) (?:my |your )?memory$/i)) && tidy(m[1])) return { action: 'remember', text: tidy(m[1]) };
   // "for the record I'm 30" states a fact about the user. Other FYIs ("fyi the meeting moved") are not saved.
   if ((m = text.match(/^(?:for the record|fyi|just so you know)[:,]?\s+((?:i|i'm|i’m|my|we|our)\s.+)$/i))) return { action: 'remember', text: tidy(m[1]) };
   if ((m = text.match(/^(.+?),?\s+(?:please )?remember (?:that|this|it)$/i)) && !/^(?:do not|don'?t|never|stop)$/i.test(tidy(m[1]))) return { action: 'remember', text: tidy(m[1]) };
@@ -216,7 +218,7 @@ function parseCommand(input, now = new Date()) {
   if ((m = text.match(/^(?:(?:you can|you may|feel free to) )?forget[:,]?\s+(?:that )?(.+)$/i)) && !/^(?:about )?(?:it|that|this|me not)$/i.test(tidy(m[1]))) {
     const all = /^(?:about )?(?:everything|all|all of it|it all)$/i.test(tidy(m[1])) || /^(?:everything|all) about (?:me|myself)$/i.test(tidy(m[1]));
     // "forget everything about pork" is one topic, not a wipe.
-    const topic = tidy(m[1]).replace(/^(?:(?:everything|all) )?about (?=\S)/i, '');
+    const topic = tidy(m[1]).replace(/^(?:(?:everything|all) )?about (?=\S)/i, '').replace(/^what (?:i|we) (?:said|told you|mentioned) (?:about|on) (?=\S)/i, '');
     // "forget me" or "forget the last thing" names nothing to match, so the action asks instead of reporting an empty search.
     const vague = !all && /^(?:me|myself|(?:the )?(?:last|previous) (?:thing|one)(?: (?:i|we) (?:said|told you))?|what (?:i|we) (?:just )?(?:said|told you)|i (?:just )?(?:said|told you)(?: that)?)$/i.test(topic);
     return vague ? { action: 'forget', text: topic, all: false, vague: true } : { action: 'forget', text: all ? tidy(m[1]) : topic, all };

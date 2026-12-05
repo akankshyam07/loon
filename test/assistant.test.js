@@ -655,3 +655,9 @@ test('commands: "save this: X" is a note, "remember — X" drops the dash, "reme
   assert.strictEqual(parseCommand('remember that for later'), null);
   assert.strictEqual(parseCommand('save this page'), null);
 });
+
+test('memory commands: destination last, "what I said about", and "memory of me"', () => {
+  assert.deepStrictEqual(parseCommand('save that I like dark mode to memory'), { action: 'remember', text: 'I like dark mode' });
+  assert.deepStrictEqual(parseCommand('forget what I said about pizza'), { action: 'forget', text: 'pizza', all: false });
+  assert.deepStrictEqual(parseCommand('wipe your memory of me'), { action: 'forget', text: 'everything', all: true });
+});
