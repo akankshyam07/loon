@@ -4905,3 +4905,13 @@ As a user, creating routines mostly worked. Saying "pause my 9am routine" found 
 Fixed: matchRoutines now reads a clock time like "9am" or "6:30 pm" in the name and matches routines that start then. Two routines at the same time still ask which one. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: "run gym now", "snooze gym", "rename gym to workout", "change gym to 7am" and "how many routines" are not understood. "Every first monday" is not understood and the card asks. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-05 — translation and definitions, "what does this mean in english" (twenty-seventh pass)
+
+Tried 32 typed dictionary and synonym asks such as "define ephemeral", "meaning of serendipity", "what does LGTM mean", "another word for big", "opposite of hot" and "define 猫", 20 translate phrasings, and 28 words through the WordNet lookup once the index was built.
+
+As a user, the dictionary phrasings all worked. The gap was "what does this mean in english" on a foreign selection. It went to the model as a free question, while "what does this say in english" already used the translate chip and the offline translator.
+
+Fixed: the translate template in brain/intents.js now accepts "what does this/that/it mean in english". Plain "what does this mean" still explains. Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "another word for said" answers "aforesaid, aforementioned" because WordNet only has an adjective entry, and the verb "say" is what people mean. A code rule cannot tell that from "left" or "saw". "what language is this" could be answered by franc in code but goes to the model. "what does ASAP stand for" still looks up "ASAP stand for" and falls through to the model, and a small acronym table would answer it. "define making" and "define dying" show the noun first. `npm test` passes fully here (494 tests) after building the WordNet index with `npm run postinstall` in node_modules/wordpos.
