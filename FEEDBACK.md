@@ -4885,3 +4885,13 @@ As a user, the worst problem was that an alarm only worked if I said "set an ala
 Fixed: the alarm rule in brain/commands.js now accepts a missing "set", "my", "an", "clock" and "to". Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "snooze 10", "cancel my timer" and "how much time is left on my timer" are not understood. "remind me every day to stretch" still makes a one-time reminder with "every day" in the title. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-05 — memory and privacy, redaction (twenty-sixth pass)
+
+Tried 60 snippets such as pins, wifi keys, card numbers, ssn spacing, one-time codes, connection strings, private key blocks and password lines in several shapes.
+
+As a user, nearly everything was hidden. The leaks were backup and recovery codes ("backup code: 8493-2210", "recovery code is ABCD-EFGH-1234") and "wifi key: ...", which went to the model untouched.
+
+Fixed: the account rule now also covers backup, recovery and reset codes and wifi keys. Test added in test/browser.test.js. Prose without a digit, like "recovery code path", stays readable.
+
+Left for later: "pwd=abc" and "pw hunter2x" stay visible, "use code 884211 to sign in" is not matched, and "Login: bob / Passw0rd!" is not matched. Each risks hiding normal sentences. The 49 failures in `npm test` are the same ones as on main in this sandbox (missing built data and dependencies).

@@ -145,7 +145,7 @@ const RULES = [
   },
   {
     kind: 'account',
-    re: /\b((?:bank )?account(?: number| no\.?| #)?|acct(?: no\.?| #)?|routing(?: number| no\.?)?|aba(?: number)?|sort code|passport(?: number| no\.?)?|(?:verification|security|confirmation|one-time|login|2fa|auth(?:entication)?) code|otp)(\s*(?:is\s*|[:#=]\s*)?|\s+)(?=[A-Z0-9-]*\d)([A-Z0-9-]{4,}(?: \d{3})?)\b/gi,
+    re: /\b((?:bank )?account(?: number| no\.?| #)?|acct(?: no\.?| #)?|routing(?: number| no\.?)?|aba(?: number)?|sort code|passport(?: number| no\.?)?|(?:verification|security|confirmation|one-time|login|2fa|auth(?:entication)?|backup|recovery|reset) code|wi-?fi key|otp)(\s*(?:is\s*|[:#=]\s*)?|\s+)(?=[A-Z0-9-]*\d)([A-Z0-9-]{4,}(?: \d{3})?)\b/gi,
     replace: (m, name, sep) => `${name}${sep}[redacted:account]`,
   },
   {

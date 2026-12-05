@@ -481,3 +481,10 @@ test('redact hides a value named as the password after it', () => {
   assert.strictEqual(redact('I set Tr0ub4dor3 as my passcode').text, 'I set [redacted:secret] as my passcode');
   for (const ok of ['use Chrome as password manager', 'treat it as password reset']) assert.strictEqual(redact(ok).text, ok);
 });
+
+test('redact hides backup and recovery codes and wifi keys', () => {
+  assert.strictEqual(redact('backup code: 8493-2210').text, 'backup code: [redacted:account]');
+  assert.strictEqual(redact('recovery code is ABCD-EFGH-1234').text, 'recovery code is [redacted:account]');
+  assert.strictEqual(redact('wifi key: 8f3k2j9d0s').text, 'wifi key: [redacted:account]');
+  for (const ok of ['backup code for the old API', 'recovery code path']) assert.strictEqual(redact(ok).text, ok);
+});
