@@ -188,7 +188,7 @@ const CODE_ANSWERS = [
   },
   {
     // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
-    match: /^(?:(?:cancel|delete|remove|clear|turn off|dismiss)(?: all)?(?: (?:my|the|that|this))? (?:timer|alarm|reminder)s?|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?)$/,
+    match: /^(?:(?:can|could|would) you )?(?:(?:(?:cancel|delete|remove|clear|turn off|dismiss|stop|end)(?: all)?(?: (?:my|the|that|this))?(?: \d+[ -]?(?:min(?:ute)?s?|sec(?:ond)?s?|hours?|hrs?))? (?:timer|alarm|reminder)s?(?: (?:to|for|about) .+)?)|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?(?: (?:today|tomorrow|right now))?|do i have any (?:timer|alarm|reminder)s?(?: (?:set|today|tomorrow|pending))?|how (?:much time|long) (?:is )?left (?:on|for) (?:my|the) (?:timer|alarm)|(?:is|are) (?:my|the) (?:timer|alarm|reminder)s? (?:still )?(?:running|set|on)|what time is (?:my|the) (?:timer|alarm|reminder)(?: set(?: for)?)?)$/,
     answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),
   },
   {

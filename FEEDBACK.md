@@ -5005,3 +5005,13 @@ As a user, the worst problem was that a menu priced in baht or yen came back emp
 Fixed: the menu price reader knows ฿ ¥ ₹ ₩ and the codes CHF, USD, EUR, GBP, THB and JPY, before or after the number, and shows the right currency in the answer. Gai, goong and capricciosa count as meat or fish. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "Napoli" still counts as vegetarian, and yen or won prices print with two decimals. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — reminders, timers and focus (twenty-seventh pass)
+
+Tried 60 typed phrasings such as "remind me in 90 sec to flip", "timer 1 hr 15 min", "remind me tmrw at 3 to call", "remind me to drink water every hour", "stop the timer", "can you cancel my timer", "how long is left on my timer" and "do i have any reminders".
+
+As a user, setting reminders and timers worked in every shape I tried, and "every day" or "every hour" reminders already become routines with a confirm card. The problem was on the other side. Loon cannot list, cancel or snooze reminders, and the instant answer that says so only matched a few phrasings. "stop the timer", "can you cancel my timer", "cancel my reminder to call mom", "is my timer still running" and "do i have any reminders" went to the language model, which can claim it cancelled something.
+
+Fixed: the Reminders answer in brain/resolve.js now also covers stop and end, a polite "can you", a named length or task ("cancel the 5 minute timer"), "do i have any reminders", and questions about time left or whether a timer is running. Test extended in test/brain.test.js and checked to fail before the change.
+
+Left for later: a bare "how much time is left" still goes to the model, since it could also mean a focus session. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -589,7 +589,7 @@ test('ladder: cancel, snooze and list requests for reminders say they live in Re
   const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
   const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
-  for (const q of ['cancel my timer', 'delete the reminder', 'snooze', 'snooze 10 minutes', 'show my reminders', 'what reminders do i have', 'list my alarms']) {
+  for (const q of ['cancel my timer', 'delete the reminder', 'snooze', 'snooze 10 minutes', 'show my reminders', 'what reminders do i have', 'list my alarms', 'stop the timer', 'cancel the 5 minute timer', 'can you cancel my timer', 'cancel my reminder to call mom', 'how long is left on my timer', 'is my timer still running', 'do i have any reminders', 'what reminders do i have today']) {
     const r = await resolver.ask(q, { onText: () => {}, firstInThread: true });
     assert.strictEqual(r.tier, 'code', q);
     assert.match(r.text, /Reminders/, q);
