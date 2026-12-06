@@ -65,6 +65,10 @@ const realExecutors = {
       await openExternal(target);
       return `Opened ${target}.`;
     }
+    if (kind === 'folder') {
+      await run('open', [target.replace(/^~/, require('os').homedir())]);
+      return `Opened ${target}.`;
+    }
     await run('open', ['-a', target]);
     return `Opened ${target}.`;
   },
@@ -186,10 +190,17 @@ class Actions {
           message = `Saved to ${this.notes.save({ title: 'Quick note', text: command.text })}.`;
           break;
         case 'remember':
+          // Every memory goes into later prompts, so a password or key must not be saved.
+          if (redact(command.text).count) { message = "That looks like a password or secret, so I won't keep it. Tell me something else to remember."; break; }
           this.memory.add(command.text);
           message = "Got it. I'll remember that. (You can edit or delete it in Settings.)";
           break;
         case 'forget': {
+          // A voice command is too easy to say by accident to wipe everything; word matching would also delete odd facts.
+          if (command.history) { message = "To clear your history, use Settings → History → Clear all history. I can't wipe it from here."; break; }
+          if (command.privacy) { message = command.off ? "I can't switch that from here. Turn off Settings → Privacy mode and I'll remember and cache again." : "I can't switch that from here. Turn on Settings → Privacy mode and I won't remember or cache anything."; break; }
+          if (command.vague) { message = 'Tell me what to forget, like "forget my allergy". You can also see everything I remember in Settings → Memory.'; break; }
+          if (command.all) { message = 'To wipe everything I remember, use Settings → Memory. I can forget one thing at a time here.'; break; }
           const removed = this.memory.forget(command.text);
           message = removed.length ? `Forgot ${removed.length} thing${removed.length > 1 ? 's' : ''}.` : "I didn't have anything like that saved.";
           break;
@@ -219,7 +230,7 @@ class Actions {
         }
         case 'recall':
           if (command.about) return { ok: true, message: require('../brain/graph').formatAbout(this.memory.about(command.about), command.about), markdown: true };
-          return { ok: true, message: command.facts ? formatFacts(this.memory.all()) : formatHistory(this.memory.searchEpisodes(command.query), command.query), markdown: true };
+          return { ok: true, message: command.facts ? formatFacts(this.memory.all()) : formatHistory(this.memory.searchEpisodes(command.query), command.query) + (command.resume ? '\n\nTo reopen one, use Settings → History → Continue.' : ''), markdown: true };
         case 'focus':
           message = this.onFocus(command.minutes);
           break;
