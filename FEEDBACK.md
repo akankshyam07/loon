@@ -4965,3 +4965,13 @@ As a user, three phrasings fell through to the model, which might say it saved o
 Fixed: parseCommand now reads "save/add/put X to memory", drops "what I said about" from a forget topic and accepts "memory of me" in the wipe phrase. Test added in test/assistant.test.js.
 
 Left for later: "never remember anything about my health" is a topic block, not a global privacy switch, so it still goes to the model. "memorize my wifi is home123" saves a secret-looking line, which needs a decision about redaction on save. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — shopping and unit price, spelled-out quantities (twenty-eighth pass)
+
+Tried 38 size strings such as "Pack of 3, 500g each", "1,5 l", "Case of 24 x 12 fl oz", "6 pk 12oz", "32 oz (2 lb)" and "5×1 kg" through parseQuantity.
+
+As a user, most were right. Two gave a price per unit that was too high or too low. "two 16 oz bottles" counted one bottle, so the unit price doubled. "half a pound" counted a whole pound, so it halved the price per unit.
+
+Fixed: a spelled-out count directly before a measure now multiplies it, and "half a/an" is read as a half. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "3 ct / 5 oz" reads as one 5 oz size, which may be a pack total. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
