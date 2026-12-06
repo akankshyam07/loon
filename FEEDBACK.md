@@ -5055,3 +5055,13 @@ As a user, selecting an @mention, a #hashtag or an abbreviation like "e.g." or "
 Fixed: extension/lib/classify.js now treats @mentions, #hashtags and e.g., i.e., vs., etc., cf. and viz. as not a word, so they get the Explain chips. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: chat fragments such as "tbh idk", "lol" and "pls help" still count as words. "SELECT 1" counts as a word. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — typed questions and instant answers, percent off a price (twenty-ninth pass)
+
+Tried 37 questions such as "15% of 80", "tip on $45 at 18%", "split 120 between 5", "10 km in miles", "1.5k + 2k", "59.99 minus 20%", "half of 90", "100 usd to eur", "256 in binary" and "what's 8% sales tax on 24.50".
+
+As a user, the worst problem was "59.99 minus 20%" answering "47.992." The price kept three decimals while "20% off 59.99" correctly said 47.99.
+
+Fixed: percent plus and minus answers now stop at cents when the starting number has two decimals. Test added in test/brain.test.js.
+
+Left for later: "what's 8% sales tax on 24.50", "256 in binary", "1e3 + 1" and "3 dozen eggs times 2" are not handled and go to the model. Currency conversion has no rates, so it correctly falls through. "2 weeks is about 14 days" says "about" for an exact answer. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

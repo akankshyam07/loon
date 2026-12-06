@@ -626,6 +626,7 @@ test('calc adds sales tax and takes a percent "less" in code', () => {
   assert.strictEqual(calc('19.99 plus 8.5% tax'), '21.69.');
   assert.strictEqual(calc('50 + 7% vat'), '53.5.');
   assert.strictEqual(calc('80 less 25%'), '60.');
+  assert.strictEqual(calc('59.99 minus 20%'), '47.99.');
 });
 
 test('calc takes sums, averages without commas and "% more than" in code', () => {
