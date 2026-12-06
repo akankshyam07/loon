@@ -230,7 +230,7 @@ class Actions {
         }
         case 'recall':
           if (command.about) return { ok: true, message: require('../brain/graph').formatAbout(this.memory.about(command.about), command.about), markdown: true };
-          return { ok: true, message: command.facts ? formatFacts(this.memory.all()) : formatHistory(this.memory.searchEpisodes(command.query), command.query), markdown: true };
+          return { ok: true, message: command.facts ? formatFacts(this.memory.all()) : formatHistory(this.memory.searchEpisodes(command.query), command.query) + (command.resume ? '\n\nTo reopen one, use Settings → History → Continue.' : ''), markdown: true };
         case 'focus':
           message = this.onFocus(command.minutes);
           break;

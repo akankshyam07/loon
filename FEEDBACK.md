@@ -5015,3 +5015,13 @@ As a user, setting reminders and timers worked in every shape I tried, and "ever
 Fixed: the Reminders answer in brain/resolve.js now also covers stop and end, a polite "can you", a named length or task ("cancel the 5 minute timer"), "do i have any reminders", and questions about time left or whether a timer is running. Test extended in test/brain.test.js and checked to fail before the change.
 
 Left for later: a bare "how much time is left" still goes to the model, since it could also mean a focus session. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — history, continuing a chat (sixth pass)
+
+Tried 19 asks such as "continue my last chat", "resume last conversation", "reopen my last chat", "go back to the docker chat", "find the thing about kubernetes in my history", "clear history pls" and "search my history for 🦀".
+
+As a user, "continue my last chat" went to the model, which cannot reopen anything and may say it did. "Find the thing about kubernetes in my history" searched for the words "the thing about kubernetes", so it found nothing.
+
+Fixed: "continue, resume or reopen my last chat or conversation" now shows the recent history with a line pointing to Settings → History → Continue. The history search drops a leading "the thing/stuff about". Test extended in test/assistant.test.js.
+
+Left for later: "go back to the docker chat", "how many questions have i asked" and "hist" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

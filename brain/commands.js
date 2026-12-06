@@ -114,6 +114,8 @@ function parseCommand(input, now = new Date()) {
   // "remember when I asked about kafka" is a question about the past. Without this it saved a memory.
   if ((m = text.match(/^remember when (?:i|we) (?:asked|searched(?: for)?|looked up|talked|chatted|discussed|said)(?: you)?(?: about| on| for)? (.+?)\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
   if ((m = text.match(/^(?:did we|have we) (?:ever )?(?:talk(?:ed)?|chat(?:ted)?|discuss(?:ed)?) (?:about |on )?(.+?)(?: before)?\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
+  // The model cannot reopen a chat, so say where Continue lives instead of letting it promise to.
+  if (/^(?:continue|resume|reopen|re-open|go back to|pick up) (?:my |our |the )?(?:last|latest|previous|recent|old|earlier) (?:chat|conversation)\??$/i.test(text)) return { action: 'recall', query: '', resume: true };
   if ((m = text.match(/^(?:anything|something|stuff) (?:about|on) (.+?) in (?:my |the )?history\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
   if (/^(?:what (?:were|are) we (?:talking|chatting|discussing)(?: about)?|(?:what was )?(?:the )?(?:last|latest) thing (?:we|i) (?:talked|chatted|discussed|spoke)(?: about)?)(?: (?:today|yesterday|earlier|lately|recently|last (?:week|month)))?\??$/i.test(text)) return { action: 'recall', query: '' };
   // "remind me what I asked" wants the history, not a reminder titled "what I asked".
@@ -241,6 +243,7 @@ function parseCommand(input, now = new Date()) {
 // time words and the "you (about)" of "what did I ask you about X".
 function recallQuery(raw) {
   return tidy(raw.replace(/\p{Extended_Pictographic}/gu, ' ').replace(/\b(?:today|yesterday|recently|lately|earlier|before(?: this)?|just now|(?:in|during|back in) (?:january|february|march|april|may|june|july|august|september|october|november|december)|the (?:other|previous) day|the day before yesterday|(?:last|this) (?:week|month|night|morning|time)|last|(?:(?:on|last) )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d+ (?:minutes?|hours?|days?|weeks?|months?) ago)\b/gi, ' ').replace(/\s+/g, ' ')
+    .replace(/^\s*(?:the )?(?:thing|stuff|something|anything)s?\b(?= (?:about|on|for)\b)/i, ' ').replace(/\s+/g, ' ')
     .replace(/^\s*(?:(?:you|u|loon)(?: (?:about|on|for))?|about|on|for|regarding|concerning)\b/i, ' ').replace(/\s+/g, ' '));
 }
 
