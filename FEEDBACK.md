@@ -5035,3 +5035,13 @@ As a user, UK shops with "Add to trolley", eBay style "Buy it now", Dutch "In wi
 Fixed: the buy button list in extension/lib/page-kind.js knows those four. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: pages with prices and only an icon cart button still read as other. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — onboarding, "Get to know you" (fourth pass)
+
+Tried 44 answers for the name, allergy and interest boxes, such as "none lol", "not really, just picky", "shellfish (severe)", "wheat/gluten", "AI/ML", "D&D", "Ada 😺" and "Hi! I am Sam, how are you".
+
+As a user, the worst problem was a joke or a shrug becoming a pinned allergy. "none lol" was saved as "I'm allergic to none lol" and "not really, just picky" as "I'm allergic to just picky". That fact goes to the model with every food question.
+
+Fixed: the shared list reader in brain/personal.js treats "lol", "lmao" and "haha" after a decline as part of the decline, and "not really, …" is a decline lead. Test added in test/conversations.test.js and checked to fail before the change.
+
+Left for later: "I like to read and write" becomes "interested in read and write". Names keep their typed case ("ada lovelace", "ADA"). The 6 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.

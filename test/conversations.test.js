@@ -319,3 +319,8 @@ test('onboarding: "not allergic but vegetarian" and a trailing please are not pi
   assert.deepStrictEqual(onboardingResult({ allergies: 'no nuts please' }).facts, ['I avoid nuts']);
   assert.deepStrictEqual(onboardingResult({ allergies: 'peanuts, thanks' }).facts, ["I'm allergic to peanuts"]);
 });
+
+test('onboarding: "none lol" and "not really, just picky" are declines, not allergies', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'none lol' }).facts, []);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'not really, just picky' }).facts, []);
+});
