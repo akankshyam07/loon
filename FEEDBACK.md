@@ -5045,3 +5045,13 @@ As a user, the worst problem was a joke or a shrug becoming a pinned allergy. "n
 Fixed: the shared list reader in brain/personal.js treats "lol", "lmao" and "haha" after a decline as part of the decline, and "not really, …" is a decline lead. Test added in test/conversations.test.js and checked to fail before the change.
 
 Left for later: "I like to read and write" becomes "interested in read and write". Names keep their typed case ("ada lovelace", "ADA"). The 6 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — selection chips and classification (twenty-sixth pass)
+
+Tried 58 selections such as "tbh idk", "lol", "e.g.", "vs.", "Wi-Fi", "C++", "@user", "#hashtag", "50%", "café", "привет", "你好", "pls help" and "rm -rf /".
+
+As a user, selecting an @mention, a #hashtag or an abbreviation like "e.g." or "etc." offered Define, which has no entry for them.
+
+Fixed: extension/lib/classify.js now treats @mentions, #hashtags and e.g., i.e., vs., etc., cf. and viz. as not a word, so they get the Explain chips. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: chat fragments such as "tbh idk", "lol" and "pls help" still count as words. "SELECT 1" counts as a word. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
