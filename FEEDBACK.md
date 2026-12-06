@@ -4995,3 +4995,13 @@ As a user, most wording worked. The misses were ordinary phrases. "stop the sass
 Fixed: parseFeedback in brain/personal.js now reads "stop the sass/snark/jokes" as fewer jokes, "terse/brief/short mode" as short replies, "use english" and "english again" as back to English, and it strips variation selectors with the emoji. Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later: "be warmer", "be nicer", "use bullet points", "talk simpler" and "eli5" have no matching setting. "give me more" is ambiguous with a follow-up, so it stays unmatched. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — food and menu, other currencies (twenty-ninth pass)
+
+Tried 8 messy menus (baht, yen, Swiss francs, prices with no symbol, Thai dishes, pizzas, calorie bowls, fusion dishes) through extractMenu, score and recommend.
+
+As a user, the worst problem was that a menu priced in baht or yen came back empty, so Loon had nothing to recommend. A menu in francs kept "CHF" inside every dish name and showed the prices with a dollar sign, which is wrong. "Larb Gai" (chicken salad), "Tom Yum Goong" (shrimp soup) and "Capricciosa" (ham pizza) were offered as likely vegetarian.
+
+Fixed: the menu price reader knows ฿ ¥ ₹ ₩ and the codes CHF, USD, EUR, GBP, THB and JPY, before or after the number, and shows the right currency in the answer. Gai, goong and capricciosa count as meat or fish. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "Napoli" still counts as vegetarian, and yen or won prices print with two decimals. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

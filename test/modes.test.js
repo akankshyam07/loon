@@ -811,3 +811,10 @@ test('menu: one-decimal prices, dash dividers and Italian pizza names with meat'
   }
   assert.strictEqual(food.score({ name: 'Quattro Formaggi', description: '' }).likelyVegetarian, true);
 });
+
+test('menus priced in baht, yen or Swiss francs keep their own currency and Thai meat words count', () => {
+  const items = food.extractMenu('Pad Thai ฿180\nTom Yum Goong ฿220\nRösti CHF 24\nRamen 1400 ¥');
+  assert.deepStrictEqual(items.map((i) => [i.name, i.price, i.currency]), [['Pad Thai', 180, '฿'], ['Tom Yum Goong', 220, '฿'], ['Rösti', 24, 'CHF'], ['Ramen', 1400, '¥']]);
+  assert.match(food.recommend(items.slice(2, 3)).text, /CHF 24\.00/);
+  for (const name of ['Larb Gai', 'Tom Yum Goong', 'Capricciosa']) assert.strictEqual(food.score({ name, description: '' }).likelyVegetarian, false, name);
+});
