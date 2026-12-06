@@ -233,6 +233,9 @@ test('page kinds: sensitive wins, shops and articles are recognized', async () =
   const prices = '<p>$3.99</p><p>$4.99</p><p>$5.99</p>';
   assert.strictEqual(page(`${prices}<button>In den Warenkorb</button>`).kind, 'shopping');
   assert.strictEqual(page(`${prices}<button>Ajouter au panier</button>`).kind, 'shopping');
+  for (const button of ['Add to trolley', 'Buy it now', 'In winkelwagen', 'Adicionar ao carrinho']) {
+    assert.strictEqual(page(`${prices}<button>${button}</button>`).kind, 'shopping', button);
+  }
   assert.strictEqual(page('<p>hi</p>', 'https://www.chase.com/login').sensitive, true);
   for (const url of ['https://www.hsbc.com/', 'https://secure.login.gov/', 'https://mychart.stanfordhealthcare.org/']) {
     assert.strictEqual(page('<p>hi</p>', url).sensitive, true, url);

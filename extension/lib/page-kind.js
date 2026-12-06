@@ -98,7 +98,7 @@
     const types = jsonLdTypes(doc);
     const prices = body.match(PRICE) || [];
     // No leading \b: sites often render "$9.99Add to cart" with no space between price and button.
-    const buyText = /(add to (cart|bag|basket)|buy now|checkout|in den warenkorb|ajouter au panier|a[ñn]adir al carrito|aggiungi al carrello)\b/i.test(body);
+    const buyText = /(add to (cart|bag|basket|trolley)|buy (it )?now|checkout|in den warenkorb|ajouter au panier|a[ñn]adir al carrito|aggiungi al carrello|in (het )?winkelwagen|adicionar ao carrinho)\b/i.test(body);
     const foodWords = new Set((body.match(FOOD_WORDS) || []).map((w) => w.toLowerCase()));
     const { grade, avgSentence, words } = readability(text);
     const dense = words > 300 && (grade > 12 || avgSentence > 25);

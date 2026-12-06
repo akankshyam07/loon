@@ -5025,3 +5025,13 @@ As a user, "continue my last chat" went to the model, which cannot reopen anythi
 Fixed: "continue, resume or reopen my last chat or conversation" now shows the recent history with a line pointing to Settings → History → Continue. The history search drops a leading "the thing/stuff about". Test extended in test/assistant.test.js.
 
 Left for later: "go back to the docker chat", "how many questions have i asked" and "hist" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — page kinds, shop buttons in other wording (twentieth pass)
+
+Tried 12 small shop pages with prices in euro, krona, rupee, yen, real and pound, and buttons in several languages.
+
+As a user, UK shops with "Add to trolley", eBay style "Buy it now", Dutch "In winkelwagen" and Portuguese "Adicionar ao carrinho" were not seen as shopping pages, so Loon did not offer to compare prices there.
+
+Fixed: the buy button list in extension/lib/page-kind.js knows those four. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: pages with prices and only an icon cart button still read as other. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
