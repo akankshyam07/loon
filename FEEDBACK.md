@@ -5065,3 +5065,13 @@ As a user, the worst problem was "59.99 minus 20%" answering "47.992." The price
 Fixed: percent plus and minus answers now stop at cents when the starting number has two decimals. Test added in test/brain.test.js.
 
 Left for later: "what's 8% sales tax on 24.50", "256 in binary", "1e3 + 1" and "3 dozen eggs times 2" are not handled and go to the model. Currency conversion has no rates, so it correctly falls through. "2 weeks is about 14 days" says "about" for an exact answer. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — memory and privacy, redaction (twenty-sixth pass)
+
+Tried 25 snippets such as .env lines, connection strings, card numbers with dashes, SSNs with spaces, X-Api-Key headers, quoted secrets with spaces, Stripe keys and a Japanese password sentence.
+
+As a user, nearly everything was hidden. The one clear leak was `Authorization: ApiKey <key>`, which went to the model untouched because only token, bearer and basic were recognized as schemes.
+
+Fixed: the Authorization rule now also knows ApiKey, Digest, Negotiate, NTLM and HMAC. Test added in test/browser.test.js.
+
+Left for later: `api_key: abc` (value under 4 characters), email addresses and phone numbers, and passwords in Japanese or other scripts are not redacted. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -71,7 +71,7 @@ const RULES = [
   },
   {
     kind: 'token',
-    re: /(\bauthorization\s*:\s*(?:(?:token|bearer|basic)\s+)?)(?!\[redacted)[^\s"']{12,}/gi,
+    re: /(\bauthorization\s*:\s*(?:(?:token|bearer|basic|apikey|api-key|digest|negotiate|ntlm|hmac)\s+)?)(?!\[redacted)[^\s"']{12,}/gi,
     replace: (m, head) => `${head}[redacted:token]`,
   },
   { kind: 'token', re: /\bBasic\s+[A-Za-z0-9+\/]{12,}={0,2}/g },

@@ -386,6 +386,11 @@ test('redaction hides docker login and sshpass passwords and bare Authorization 
   assert.equal(redact('Authorization: Bearer abcdefghijklmnop1234').count, 1);
 });
 
+test('redaction hides Authorization headers with ApiKey, Digest and other schemes', () => {
+  assert.equal(redact('Authorization: ApiKey abcdefghijklmnop1234').text, 'Authorization: ApiKey [redacted:token]');
+  assert.equal(redact('Authorization: Digest username0123456789').text, 'Authorization: Digest [redacted:token]');
+});
+
 test('redaction leaves error messages like "password is incorrect" alone but still hides spoken passwords', () => {
   assert.equal(redact('Error: password is required').count, 0);
   assert.equal(redact('the password is incorrect').text, 'the password is incorrect');
