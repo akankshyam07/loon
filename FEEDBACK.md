@@ -5075,3 +5075,13 @@ As a user, nearly everything was hidden. The one clear leak was `Authorization: 
 Fixed: the Authorization rule now also knows ApiKey, Digest, Negotiate, NTLM and HMAC. Test added in test/browser.test.js.
 
 Left for later: `api_key: abc` (value under 4 characters), email addresses and phone numbers, and passwords in Japanese or other scripts are not redacted. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — history, chats without an article (seventh pass)
+
+Tried 37 asks such as "go back to the docker chat", "find chats about rust", "search chats for rust", "what was my first question", "how many questions have i asked", "look at my history for docker" and "did we ever talk about cats".
+
+As a user, most asks worked. "Find chats about rust" looked for a file named like that on disk, and "search chats for rust" reached the model, which cannot see the history.
+
+Fixed: the find-a-chat rule in brain/commands.js now accepts the plural nouns chats, conversations, questions and searches with no article, and the verb "search". Test extended in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "what was my first question" and "how many questions have i asked" go to the model, since the history search has no oldest-first or count mode. "look at my history for docker", "go back to the docker chat" and "my chats" also reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
