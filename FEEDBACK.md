@@ -4975,3 +4975,13 @@ As a user, most were right. Two gave a price per unit that was too high or too l
 Fixed: a spelled-out count directly before a measure now multiplies it, and "half a/an" is read as a half. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "3 ct / 5 oz" reads as one 5 oz size, which may be a pack total. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — notes, open and privacy commands (first pass)
+
+Tried 35 typed commands such as "note: buy oat milk", "add to my notes: dentist", "open github.com", "go to youtube", "copy that", "text mom", "quit loon", "developer mode", "turn off privacy mode" and "privacy mode on".
+
+As a user, the most confusing result was "turn off privacy mode". It was treated as a request to turn privacy on, and the reply told me to "Turn on Settings → Privacy mode". "turn on memory" got the same wrong reply.
+
+Fixed: parseCommand marks the reverse phrasings ("turn off privacy mode", "private mode off", "turn on memory") with `off`, and the reply now says to turn privacy mode off in Settings. Test added in test/assistant.test.js.
+
+Left for later: "add to my notes: dentist", "show my notes", "go to youtube", "search my files for tax", "email bob about lunch", "text mom" and "call dad" are not matched and go to the model. "quit loon", "be quiet" and "mute" are also not matched. The 6 failing tests in `npm test` are the WordNet and demo ones from the sandbox install.

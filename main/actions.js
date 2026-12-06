@@ -198,7 +198,7 @@ class Actions {
         case 'forget': {
           // A voice command is too easy to say by accident to wipe everything; word matching would also delete odd facts.
           if (command.history) { message = "To clear your history, use Settings → History → Clear all history. I can't wipe it from here."; break; }
-          if (command.privacy) { message = "I can't switch that from here. Turn on Settings → Privacy mode and I won't remember or cache anything."; break; }
+          if (command.privacy) { message = command.off ? "I can't switch that from here. Turn off Settings → Privacy mode and I'll remember and cache again." : "I can't switch that from here. Turn on Settings → Privacy mode and I won't remember or cache anything."; break; }
           if (command.vague) { message = 'Tell me what to forget, like "forget my allergy". You can also see everything I remember in Settings → Memory.'; break; }
           if (command.all) { message = 'To wipe everything I remember, use Settings → Memory. I can forget one thing at a time here.'; break; }
           const removed = this.memory.forget(command.text);

@@ -224,6 +224,8 @@ test('commands: "stop remembering" and "go private" point at Privacy mode and ne
     const c = parseCommand(t);
     assert.ok(c && c.action === 'forget' && c.privacy && c.all, t);
   }
+  for (const t of ['turn off privacy mode', 'private mode off', 'turn on memory']) assert.strictEqual(parseCommand(t).off, true, t);
+  for (const t of ['turn on privacy mode', 'turn off memory', 'go private']) assert.strictEqual(parseCommand(t).off, undefined, t);
   assert.strictEqual(parseCommand('remember that I like private jets').action, 'remember');
   assert.strictEqual(parseCommand('go private equity analysis'), null);
 });
