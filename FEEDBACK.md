@@ -4985,3 +4985,13 @@ As a user, the most confusing result was "turn off privacy mode". It was treated
 Fixed: parseCommand marks the reverse phrasings ("turn off privacy mode", "private mode off", "turn on memory") with `off`, and the reply now says to turn privacy mode off in Settings. Test added in test/assistant.test.js.
 
 Left for later: "add to my notes: dentist", "show my notes", "go to youtube", "search my files for tax", "email bob about lunch", "text mom" and "call dad" are not matched and go to the model. "quit loon", "be quiet" and "mute" are also not matched. The 6 failing tests in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-06 — settings UI, reply style feedback (twenty-first pass)
+
+Tried 40 style requests such as "stop the sass", "terse mode", "use english again", "❤️ more emoji", "be warmer", "eli5", "stop with the jokes", "use spanish" and "give me more".
+
+As a user, most wording worked. The misses were ordinary phrases. "stop the sass" and "stop with the jokes" did nothing, "use english again" could not undo a language switch, and "terse mode" was ignored. An emoji written with a variation selector (❤️) left a stray character that made "❤️ more emoji" fail.
+
+Fixed: parseFeedback in brain/personal.js now reads "stop the sass/snark/jokes" as fewer jokes, "terse/brief/short mode" as short replies, "use english" and "english again" as back to English, and it strips variation selectors with the emoji. Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later: "be warmer", "be nicer", "use bullet points", "talk simpler" and "eli5" have no matching setting. "give me more" is ambiguous with a follow-up, so it stays unmatched. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
