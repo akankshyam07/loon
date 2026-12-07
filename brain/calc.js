@@ -97,7 +97,7 @@ function calc(question) {
   const money = q.match(/[$€£]/) || (words && [words[1] === 'euros' ? '€' : '$']);
   const cash = (n) => (money ? money[0] + n.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ',') : fmt(n));
   const body = q.slice(lead.length).replace(/\bfl\.?\s*oz\b|\bfluid ounces?\b/g, 'floz').replace(/[$€£]\s*(?=\d)/g, '').replace(/\s*(?:dollars|euros|bucks)$/, '')
-    .replace(/^how many (\w+) (?:are |is )?(?:in|per) (?:(?:a|an|one) |(\d+(?:\.\d+)?) )?(\w+)$/, (_, to, n, from) => `${n || 1} ${from} to ${to}`).replace(/^to\s+/, '').replace(/°|\s+degrees?(?=\s+[cfk]\b|\s+(?:celsius|fahrenheit|kelvin))/g, '').replace(/\bpercent\b/g, '%').replace(/\bkm\/h\b/g, 'kph').replace(/\bm\/s\b/g, 'mps')
+    .replace(/^how many (\w+) (?:are |is )?(?:in|per) (?:(?:a|an|one) |(\d+(?:\.\d+)?) )?(\w+)$/, (_, to, n, from) => `${n || 1} ${from} to ${to}`).replace(/^to\s+/, '').replace(/°|\s+degrees?(?=\s+[cfk]\b|\s+(?:celsius|fahrenheit|kelvin))/g, '').replace(/\bpercent\b/g, '%').replace(/\b(?:miles|mile|mi) per hour\b/g, 'mph').replace(/\b(?:kilometers|kilometres|km) per hour\b/g, 'kph').replace(/\b(?:meters|metres|m) per second\b/g, 'mps').replace(/\bkm\/h\b/g, 'kph').replace(/\bm\/s\b/g, 'mps')
     .replace(/^(?:(\d+)\s*(?:factorial|!)|factorial of\s+(\d+))$/, (_, a, b) => `${a || b} factorial`)
     .replace(/(\d)\s*(?:times|multiplied by)\s*(?=[\d(])/g, '$1*').replace(/(\d)\s*plus\s*(?=[\d(])/g, '$1+')
     .replace(/(\d)\s*minus\s*(?=[\d(])/g, '$1 - ').replace(/(\d)\s*(?:divided by|over)\s*(?=[\d(])/g, '$1/')
@@ -219,7 +219,9 @@ function calc(question) {
     const [value, from, to] = [parseFloat(m[1]), ALIASES[m[2]], ALIASES[m[3]]];
     const out = convert(value, from, to);
     const text = out === null ? null : fmt(out);
-    if (text) return `${fmt(value)} ${label(m[2])} is about ${text} ${label(m[3])}.`;
+    // speeds were rewritten to kph and mps to match them; say them the way they were typed
+    const said = (u) => (u === 'kph' && /\bkm\/h\b/.test(q) ? 'km/h' : u === 'mps' && /\bm\/s\b/.test(q) ? 'm/s' : label(u));
+    if (text) return `${fmt(value)} ${said(m[2])} is about ${text} ${said(m[3])}.`;
   }
 
   // "1.5k * 3": a k after a number means thousand, but only here, since "5 k to f" is kelvin above

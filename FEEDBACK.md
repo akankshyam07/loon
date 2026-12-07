@@ -5105,3 +5105,13 @@ As a user, most asks were handled by the chip tier. Three plain grammar asks wer
 Fixed: the fix grammar template now accepts "correct my english", "its" and "their" before grammar words, and a trailing "only". Test cases added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "make it longer", "expand this", "turn this into bullets" and "make it a tweet" have no chip task and go to the model, which is fine for now. Mixed asks like "make it professional and short" also go to the model on purpose. `npm test` shows the same 6 failures as main in this sandbox (WordNet data and demo test).
+
+## 2026-12-07 — typed questions, speed conversions (third pass)
+
+Tried 16 speed and unit asks such as "25 mph in m/s", "100 km/h to mph", "40 miles per hour in km/h", "10 km per hour in mph", "30 knots in mph" and "3 hrs in min".
+
+As a user, the answer to "25 mph in m/s" came back as "11.176 mps" and "100 km/h to mph" as "100 kph". Those are not the words I typed. "40 miles per hour in km/h" was not matched at all and went to the model.
+
+Fixed: the answer now repeats km/h and m/s as typed, and "miles per hour", "kilometers per hour" and "meters per second" are read as speeds. Cases added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "how long is 5 min in sec", "a mile in km", "2(3+4)", "2 to the 10" and "5 sq ft to m2" are still not matched. `npm test` shows the same 6 failures as main in this sandbox (WordNet data and demo test).
