@@ -232,6 +232,11 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('Error: error:0308010C:digital envelope routines::unsupported\n  opensslErrorStack'), /openssl-legacy-provider/);
   assert.match(lookupKnown('error: linker `cc` not found\n  |\n  = note: No such file or directory (os error 2)'), /C linker missing/);
   assert.match(lookupKnown('gyp ERR! find Python Python is not set from command line or npm configuration'), /node-gyp can’t find Python/);
+  assert.match(lookupKnown('Port 3000 is already in use'), /Port already in use/);
+  assert.match(lookupKnown('@@@ WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! @@@\nHost key verification failed.'), /ssh-keygen -R/);
+  assert.match(lookupKnown("You are in 'detached HEAD' state. You can look around"), /git switch -c/);
+  assert.match(lookupKnown('Error: Error acquiring the state lock\n  Lock Info:'), /force-unlock/);
+  assert.match(lookupKnown('go: cannot find main module, but found .git/config in /src'), /go mod init/);
   assert.match(lookupKnown("[UnhandledPromiseRejection: This error originated either by throwing inside of an async function"), /Unhandled promise rejection/);
   assert.match(lookupKnown(' ! [rejected]        main -> main (non-fast-forward)'), /git pull --rebase/);
   assert.match(lookupKnown('Get "https://x": tls: failed. x509: certificate signed by unknown authority'), /Certificate not trusted/);

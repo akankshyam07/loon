@@ -5115,3 +5115,13 @@ As a user, the answer to "25 mph in m/s" came back as "11.176 mps" and "100 km/h
 Fixed: the answer now repeats km/h and m/s as typed, and "miles per hour", "kilometers per hour" and "meters per second" are read as speeds. Cases added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "how long is 5 min in sec", "a mile in km", "2(3+4)", "2 to the 10" and "5 sq ft to m2" are still not matched. `npm test` shows the same 6 failures as main in this sandbox (WordNet data and demo test).
+
+## 2026-12-07 — developer help, error table (twenty-eighth pass)
+
+Tried 33 pasted errors such as Python ValueError and KeyError, Rust borrow errors, segfaults, npm ELIFECYCLE, React key warnings, 429 and 503, shell "command not found", Docker, Maven, Oracle, detached HEAD, SSH host key changes, Terraform locks and Go modules.
+
+As a user, most common errors were already answered instantly. The gaps were the ones left from the earlier pass. "Port 3000 is already in use" (the Vite wording) missed the port entry because it only allowed "was". SSH host key changes, detached HEAD, Terraform state locks and Go's missing go.mod all went to the model.
+
+Fixed: the port rule accepts "is already in use", and four new entries cover those errors. The SSH entry says a changed key can also mean interception, so the cat does not just tell people to delete the key. Tests added in test/modes.test.js and checked to fail before the change.
+
+Left for later: Oracle ORA codes and Maven "BUILD FAILURE" still reach the model. A Maven entry would need to key on the specific plugin error, since BUILD FAILURE alone has many causes. The 6 WordNet and demo failures in `npm test` come from the sandbox install, 496 pass.

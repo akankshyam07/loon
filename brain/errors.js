@@ -119,7 +119,7 @@ const KNOWN = [
     fix: ['Run `npm install` (check it’s in package.json).', 'For relative imports, check the path and file extension (ESM needs `.js`).'],
   },
   {
-    match: /EADDRINUSE|Address already in use|Port \d+ (was )?already in use/i,
+    match: /EADDRINUSE|Address already in use|Port \d+ (was |is )?already in use/i,
     title: 'Port already in use',
     explain: 'Another process is already listening on that port.',
     fix: ['Find it: `lsof -i :PORT`.', 'Stop that process, or run yours on a different port.'],
@@ -699,6 +699,30 @@ const KNOWN = [
     title: 'Git can’t log in over https',
     explain: 'Git needed a username or token for the https remote but had none, or the saved one was rejected. GitHub no longer accepts account passwords here.',
     fix: ['Create a personal access token and use it as the password, or sign in with `gh auth login`.', 'Check the saved login: on macOS remove the old entry in Keychain Access (search "github.com").', 'Or switch the remote to SSH with `git remote set-url origin git@github.com:OWNER/REPO.git`.'],
+  },
+  {
+    match: /REMOTE HOST IDENTIFICATION HAS CHANGED|Host key verification failed/,
+    title: 'SSH host key changed',
+    explain: 'The server answered with a different host key than the one saved in `known_hosts`. It is often a rebuilt server or a new IP, but it can also mean someone is intercepting the connection.',
+    fix: ['If you expected the server to change, remove the old key with `ssh-keygen -R HOSTNAME` and connect again.', 'If you did not expect it, stop and check with whoever runs the server before connecting.'],
+  },
+  {
+    match: /detached HEAD/i,
+    title: 'Detached HEAD (Git)',
+    explain: 'You checked out a commit or tag instead of a branch, so new commits belong to no branch and are easy to lose.',
+    fix: ['To keep work you already made here, run `git switch -c my-branch`.', 'To go back to normal, run `git switch main` (or your branch name).', 'If you were only looking around, nothing is wrong.'],
+  },
+  {
+    match: /Error acquiring the state lock/i,
+    title: 'Terraform state is locked',
+    explain: 'Another `terraform` run holds the lock on the state, or an earlier run crashed and left it behind.',
+    fix: ['Check that no other apply or plan is running, including in CI.', 'If it is stale, run `terraform force-unlock LOCK_ID` with the ID from the message.'],
+  },
+  {
+    match: /go: cannot find main module|go\.mod file not found/,
+    title: 'Go can’t find go.mod',
+    explain: 'Go commands need to run inside a module, and there is no `go.mod` in this folder or any parent.',
+    fix: ['Change into the project folder that holds `go.mod`.', 'For a new project run `go mod init example.com/yourapp`.'],
   },
   {
     match: /UnhandledPromiseRejection|Unhandled promise rejection/i,
