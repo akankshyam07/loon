@@ -563,6 +563,17 @@ test('calc ignores polite wrapping around a sum', () => {
   assert.match(calc('convert 5 miles to kilometers please'), /8\.0467 kilometers/);
 });
 
+test('calc reads spelled-out metric units, fl oz, yr, wk and ms', () => {
+  const { calc } = require('../brain/calc');
+  assert.match(calc('8 fl oz to ml'), /^8 fl oz is about 236\.5882 ml/);
+  assert.match(calc('250 milliliters to cups'), /1\.0567 cups/);
+  assert.match(calc('100 centimetres in inches'), /39\.3701 inches/);
+  assert.match(calc('500 milligrams to grams'), /0\.5 grams/);
+  assert.match(calc('3 yrs in days'), /1,095 days/);
+  assert.match(calc('30 secs in ms'), /30,000 ms/);
+  assert.match(calc('1 tonne to kg'), /1,000 kg/);
+});
+
 test('calc writes big whole numbers in full and reads a typographic minus', () => {
   const { calc } = require('../brain/calc');
   assert.match(calc('1000000 * 1000000'), /= 1,000,000,000,000$/);

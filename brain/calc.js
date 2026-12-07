@@ -4,10 +4,10 @@ const LEAD = /^(?:(?:what(?:'?s| is)|how much is|calculate|calc|compute|convert)
 
 const UNITS = {
   length: { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.344, yd: 0.9144, ft: 0.3048, in: 0.0254 },
-  mass: { kg: 1, stone: 6.35029318, g: 0.001, mg: 1e-6, lb: 0.45359237, oz: 0.028349523125 },
+  mass: { t: 1000, kg: 1, stone: 6.35029318, g: 0.001, mg: 1e-6, lb: 0.45359237, oz: 0.028349523125 },
   volume: { l: 1, ml: 0.001, gal: 3.785411784, qt: 0.946352946, pt: 0.473176473, cup: 0.2365882365, floz: 0.0295735295625, tbsp: 0.01478676478125, tsp: 0.00492892159375 },
   speed: { mps: 1, kph: 1 / 3.6, mph: 0.44704, kn: 0.514444 },
-  time: { sec: 1, min: 60, hr: 3600, day: 86400, wk: 604800, yr: 31536000 },
+  time: { ms: 0.001, sec: 1, min: 60, hr: 3600, day: 86400, wk: 604800, yr: 31536000 },
 };
 const ALIASES = {
   m: 'm', meter: 'm', meters: 'm', metre: 'm', metres: 'm', km: 'km', kilometer: 'km', kilometers: 'km', kilometre: 'km', kilometres: 'km',
@@ -21,8 +21,14 @@ const ALIASES = {
   second: 'sec', seconds: 'sec', sec: 'sec', secs: 'sec', minute: 'min', minutes: 'min', min: 'min', mins: 'min',
   hour: 'hr', hours: 'hr', hr: 'hr', hrs: 'hr', day: 'day', days: 'day', week: 'wk', weeks: 'wk', year: 'yr', years: 'yr',
   mph: 'mph', kph: 'kph', kmh: 'kph', kmph: 'kph', mps: 'mps', knot: 'kn', knots: 'kn',
+  millimeter: 'mm', millimeters: 'mm', millimetre: 'mm', millimetres: 'mm', centimetre: 'cm', centimetres: 'cm',
+  milligram: 'mg', milligrams: 'mg', milliliter: 'ml', milliliters: 'ml', millilitre: 'ml', millilitres: 'ml', ltr: 'l', ltrs: 'l',
+  tonne: 't', tonnes: 't', tbs: 'tbsp', floz: 'floz', ms: 'ms', millisecond: 'ms', milliseconds: 'ms',
+  yr: 'yr', yrs: 'yr', wk: 'wk', wks: 'wk',
   c: 'C', celsius: 'C', f: 'F', fahrenheit: 'F', k: 'K', kelvin: 'K',
 };
+
+const label = (unit) => (unit === 'floz' ? 'fl oz' : unit);
 
 function fmt(n) {
   if (!Number.isFinite(n)) return null;
@@ -90,7 +96,7 @@ function calc(question) {
   const words = q.match(/\b(dollars|bucks|euros)$/);
   const money = q.match(/[$€£]/) || (words && [words[1] === 'euros' ? '€' : '$']);
   const cash = (n) => (money ? money[0] + n.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ',') : fmt(n));
-  const body = q.slice(lead.length).replace(/[$€£]\s*(?=\d)/g, '').replace(/\s*(?:dollars|euros|bucks)$/, '')
+  const body = q.slice(lead.length).replace(/\bfl\.?\s*oz\b|\bfluid ounces?\b/g, 'floz').replace(/[$€£]\s*(?=\d)/g, '').replace(/\s*(?:dollars|euros|bucks)$/, '')
     .replace(/^how many (\w+) (?:are |is )?(?:in|per) (?:(?:a|an|one) |(\d+(?:\.\d+)?) )?(\w+)$/, (_, to, n, from) => `${n || 1} ${from} to ${to}`).replace(/^to\s+/, '').replace(/°|\s+degrees?(?=\s+[cfk]\b|\s+(?:celsius|fahrenheit|kelvin))/g, '').replace(/\bpercent\b/g, '%').replace(/\bkm\/h\b/g, 'kph').replace(/\bm\/s\b/g, 'mps')
     .replace(/^(?:(\d+)\s*(?:factorial|!)|factorial of\s+(\d+))$/, (_, a, b) => `${a || b} factorial`)
     .replace(/(\d)\s*(?:times|multiplied by)\s*(?=[\d(])/g, '$1*').replace(/(\d)\s*plus\s*(?=[\d(])/g, '$1+')
@@ -213,7 +219,7 @@ function calc(question) {
     const [value, from, to] = [parseFloat(m[1]), ALIASES[m[2]], ALIASES[m[3]]];
     const out = convert(value, from, to);
     const text = out === null ? null : fmt(out);
-    if (text) return `${fmt(value)} ${m[2]} is about ${text} ${m[3]}.`;
+    if (text) return `${fmt(value)} ${label(m[2])} is about ${text} ${label(m[3])}.`;
   }
 
   // "1.5k * 3": a k after a number means thousand, but only here, since "5 k to f" is kelvin above

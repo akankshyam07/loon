@@ -5085,3 +5085,13 @@ As a user, most asks worked. "Find chats about rust" looked for a file named lik
 Fixed: the find-a-chat rule in brain/commands.js now accepts the plural nouns chats, conversations, questions and searches with no article, and the verb "search". Test extended in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "what was my first question" and "how many questions have i asked" go to the model, since the history search has no oldest-first or count mode. "look at my history for docker", "go back to the docker chat" and "my chats" also reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-07 — typed questions, math and conversions (second pass)
+
+Tried 120 inputs such as "what's 20% of 150", "how many cm in an inch", "98.6 f to c", "8 fl oz to ml", "250 milliliters to cups", "3 yrs in days", "30 secs in ms", "1 tonne to kg", "2024-12-01", "3-4 people" and "0/0".
+
+As a user, arithmetic, percentages, tips and the common conversions were solid, and dates and ranges were left alone. The worst problem was that cooking and metric phrasing missed the instant answer and went to the model. "8 fl oz to ml", "250 milliliters to cups", "100 centimetres in inches", "500 milligrams to grams", "1 yr in days" and "30 secs in ms" all fell through.
+
+Fixed: calc.js now knows spelled-out milli and centi units, "fl oz" and "fluid ounces", ltr, tbs, yr, wk, ms and tonne, and prints "fl oz" with its space. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "1 cup in oz" and "8 ounces in cups" are ambiguous between weight and fluid, so they still go to the model. "40 miles per hour in km/h", "how long is 5 min in sec", "2(3+4)", "2 to the 10" and "5 sq ft to m2" are not matched. "25 mph in m/s" prints "mps".
