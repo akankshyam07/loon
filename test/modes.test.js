@@ -829,3 +829,14 @@ test('error table: jQuery-style globals and TypeScript possibly-undefined', () =
   assert.match(lookupKnown("error TS2532: Object is possibly 'undefined'."), /Possibly null or undefined/);
   assert.match(lookupKnown("'user' is possibly 'null'."), /Possibly null or undefined/);
 });
+
+test('a best-value winner with a weak rating says so in the verdict', () => {
+  const a = shopping.analyze([
+    { name: 'Rice 1kg', price: 3, currency: 'USD', rating: 4.8, reviewCount: 5000 },
+    { name: 'Rice 2kg', price: 5, currency: 'USD', rating: 2.1, reviewCount: 900 },
+  ]);
+  assert.match(a.bestValue.name, /2kg/);
+  assert.match(shopping.verdict(a).text, /Heads up: 2\.1★/);
+  const fine = shopping.analyze([{ name: 'Rice 1kg', price: 3, currency: 'USD', rating: 4.8, reviewCount: 5000 }, { name: 'Rice 2kg', price: 5, currency: 'USD', rating: 4.5, reviewCount: 900 }]);
+  assert.doesNotMatch(shopping.verdict(fine).text, /Heads up/);
+});

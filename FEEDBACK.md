@@ -5175,3 +5175,13 @@ As a user, the worst problem was that logged-in account pages on many real banks
 Fixed: added those hosts to the sensitive list in extension/lib/page-kind.js. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: NewsArticle and BlogPosting JSON-LD pages without an article tag and under 600 words read as other. A grocery page with five prices and food words reads as a menu even when it has an add to cart button. leetcode.cn is not treated as a LeetCode page. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-07 — shopping and unit price, verdict honesty (twenty-ninth pass)
+
+Tried 60 size and price strings and a few small product lists, such as "12 ct 8 oz", "1 lb (16 oz) 2 pack", "$15.00 $20.00 (25% off)", "R$ 25,90", "Was: $20 Sale: $15", and rice and olive oil lists with mixed ratings and currencies.
+
+As a user, the parsing held up. The annoying part was the verdict. A 2kg rice bag rated 2.1★ won "best value" and the bubble said it wins "but it's close" with no word about the rating. The table showed the warning, but the sentence I would read first hid it.
+
+Fixed: verdict in brain/shopping.js now adds "Heads up" with the winner's warnings (low rating, few reviews, sponsored) and drops the happy mood when there is one. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: items in different currencies are ranked as if they were the same currency (JSON-LD only, since the plain extractor always says USD). "1.299 €" reads as 1.29. "12 ct 8 oz" and "8 oz, 3 count" read as one 8 oz item, which is ambiguous. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

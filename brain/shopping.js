@@ -284,12 +284,14 @@ function verdict({ items, unit, cheapest, bestValue, premium, mixedUnits }, { ju
   // With fewer than two sizes to compare there is no value ranking, only a price ranking.
   if (items.filter((i) => i.unitPrice != null && i.quantity?.unit === unit).length < 2) return { text: `I can't read the sizes here, so I can't rank value. ${short(cheapest.name)} is the cheapest at ${money(cheapest)}, but that only compares sticker prices.`, mood: 'curious' };
   const expensive = [...items].filter((i) => i.unitPrice != null).sort((a, b) => b.unitPrice - a.unitPrice)[0];
-  if (bestValue === cheapest) return { text: `${short(cheapest.name)} is the cheapest *and* the best value. Easy choice.`, mood: 'happy' };
+  // A winner with a weak rating or few reviews says so, so the ranking is not taken at face value.
+  const heads = bestValue.warnings?.length ? ` Heads up: ${bestValue.warnings.join(', ')}.` : '';
+  if (bestValue === cheapest) return { text: `${short(cheapest.name)} is the cheapest *and* the best value. Easy choice.${heads}`, mood: heads ? 'focused' : 'happy' };
   if (premium > 0.4 && expensive) {
     const sass = judgmental ? " You'd be paying for the logo." : '';
-    return { text: `${short(bestValue.name)} is the best value. ${short(expensive.name)} costs ${Math.round(premium * 100)}% more ${UNIT_LABEL[unit]}.${sass}`, mood: judgmental ? 'judgy' : 'focused' };
+    return { text: `${short(bestValue.name)} is the best value. ${short(expensive.name)} costs ${Math.round(premium * 100)}% more ${UNIT_LABEL[unit]}.${sass}${heads}`, mood: judgmental ? 'judgy' : 'focused' };
   }
-  return { text: `${short(bestValue.name)} wins ${UNIT_LABEL[unit] || 'on price'}, but it's close.`, mood: 'focused' };
+  return { text: `${short(bestValue.name)} wins ${UNIT_LABEL[unit] || 'on price'}, but it's close.${heads}`, mood: 'focused' };
 }
 
 const short = (name) => (name.length > 42 ? `${name.slice(0, 40)}…` : name);
