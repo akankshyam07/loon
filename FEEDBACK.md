@@ -5125,3 +5125,13 @@ As a user, most common errors were already answered instantly. The gaps were the
 Fixed: the port rule accepts "is already in use", and four new entries cover those errors. The SSH entry says a changed key can also mean interception, so the cat does not just tell people to delete the key. Tests added in test/modes.test.js and checked to fail before the change.
 
 Left for later: Oracle ORA codes and Maven "BUILD FAILURE" still reach the model. A Maven entry would need to key on the specific plugin error, since BUILD FAILURE alone has many causes. The 6 WordNet and demo failures in `npm test` come from the sandbox install, 496 pass.
+
+## 2026-12-07 — translation and definitions (twenty-eighth pass)
+
+Tried 70 asks such as "translate this to spanish", "how do you say hello in spanish", "what does bonjour mean", "what does ASAP stand for", "how do you define ephemeral", "what is a good word for sad", "opposite of happy" and "define ephemeral and ubiquitous".
+
+As a user, definitions, synonyms and antonyms were mostly answered instantly. Two plain phrasings fell through to the model, "how do you define X" and "a good word for X".
+
+Fixed: the dictionary and synonym patterns in brain/define.js accept both. Test added in test/brain.test.js.
+
+Left for later: "translate this to spanish", "how do you say hello in spanish" and "say thank you in japanese" go to the model, since the offline translator only translates into English or Spanish for a selection. "what does ASAP stand for" is read as a dictionary term "ASAP stand for", which finds nothing and falls to the model. "what language is this" has no instant answer even though franc could give one. `npm test` shows the same 6 WordNet and demo failures as main in this sandbox.

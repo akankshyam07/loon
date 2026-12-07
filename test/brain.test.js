@@ -726,3 +726,11 @@ test('ladder: meowing, petting and "you there?" get an instant purr, real questi
     assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false, history })).tier, 'code', q);
   }
 });
+
+test('dictionary and synonym asks accept "how do you define" and "a good word for"', () => {
+  const { dictionaryTerm, synonymTerm } = require('../brain/define');
+  assert.strictEqual(dictionaryTerm('how do you define ephemeral'), 'ephemeral');
+  assert.strictEqual(dictionaryTerm('how would you define ennui?'), 'ennui');
+  assert.strictEqual(synonymTerm('what is a good word for sad'), 'sad');
+  assert.strictEqual(synonymTerm("what's a great word for big?"), 'big');
+});
