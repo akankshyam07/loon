@@ -5145,3 +5145,13 @@ As a user, "never mind" and "nvm" got "Night! I'll keep watch. *curls up*", whic
 Fixed: "never mind", "nvm", "nm", "forget it", "forget that" and "drop it" (with an optional "ok" first) now get a short instant reply in brain/resolve.js, and they no longer share the goodbye rule. Test added in test/brain.test.js.
 
 Left for later: bare "stop" and "cancel" still reach the model on purpose, since they can mean a timer (an existing test covers this). "ok", "yes" and "no" also go to the model, which is right when the cat just asked a question. "are you sure" and "really?" can make the model flip its answer. The 6 WordNet and demo failures in `npm test` come from the sandbox install, 498 pass.
+
+## 2026-12-07 — routines, bare clock times and "every 3rd day" (seventeenth pass)
+
+Tried 30 routine phrasings such as "every weekday 8:30 summarize my day", "daily at noon drink water", "every other tuesday at 10 pay rent", "every 3rd day at 8am water plants", "twice a day at 9am and 5pm", "every wednesday at 3:30pm 🐱 feed the cat" and a few typos and impossible times.
+
+As a user, "every weekday 8:30 stretch" set the routine for 9:00 and turned the message into "8:30 stretch", so the time I typed was lost. "every 3rd day at 8am water plants" became the 3rd of every month with the message "Day water plants", which is a different schedule than I asked for.
+
+Fixed: in brain/routines.js a clock time with a colon and no "at" is now read as the time, and "every 3rd day" is read like "every 3 days". Test added in test/routines.test.js.
+
+Left for later: "every day at 9am and 5:30 check mail" keeps "5:30" in the message because the multiple-time guard only knows am/pm times. A typo like "evry day" gets no routine card. "remind me every day at 9am" asks for the message, which is fine. The 6 WordNet and demo failures in `npm test` come from the sandbox install, 499 pass.

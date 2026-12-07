@@ -117,10 +117,10 @@ function parseSchedule(input, now = new Date(), { allowOnce = false } = {}) {
   const monthDay = take(state, /\b(?:on\s+)?the\s+(\d{1,2})(?:st|nd|rd|th)?\s+of\s+(?:every|each|the)\s+month\b/i)
     || take(state, /\b(?:every|each)\s+month\s+on\s+the\s+(\d{1,2})(?:st|nd|rd|th)?\b/i)
     || take(state, /\bmonthly\s+on\s+the\s+(\d{1,2})(?:st|nd|rd|th)?\b/i)
-    || take(state, /\b(?:every|each)\s+(\d{1,2})(?:st|nd|rd|th)\b(?:\s+of\s+the\s+month)?/i)
+    || take(state, /\b(?:every|each)\s+(\d{1,2})(?:st|nd|rd|th)\b(?!\s+days?\b)(?:\s+of\s+the\s+month)?/i)
     // No day named: today's date, the same way a bare "weekly" means today's weekday. The confirm card shows it.
     || take(state, /\b(?:monthly|(?:every|each)\s+month)\b/i);
-  const everyN = take(state, /\bevery\s+(other|second|\d+)\s+days?\b/i);
+  const everyN = take(state, /\bevery\s+(other|second|\d+)(?:st|nd|rd|th)?\s+days?\b/i);
   const everyWeeks = take(state, /\bevery\s+(other|second|\d+)\s+weeks?\b/i) || take(state, /\b(?:bi-?weekly|fortnight(?:ly)?|every\s+fortnight)\b/i);
   const except = take(state, new RegExp(String.raw`\b(?:except(?:\s+on)?|but\s+not|excluding|other\s+than)\s+(${DAY_WORD}(?:(?:\s*(?:,|and|&|or)\s*|\s+)${DAY_WORD})*)\b`, 'i'));
   let days = null;
@@ -143,7 +143,9 @@ function parseSchedule(input, now = new Date(), { allowOnce = false } = {}) {
   if (daily) part = { nightly: 'night', daily: null, everyday: null, day: null }[daily[1].toLowerCase()] ?? daily[1].toLowerCase();
   const partWord = take(state, /\b(?:in\s+the\s+|at\s+)?(morning|afternoon|evening|night)s?\b/i);
   if (partWord && !part) part = partWord[1].toLowerCase();
-  const timeMatch = take(state, new RegExp(String.raw`(?:\bat\s+|@\s*)(${TIME})(?![\w:])`, 'i')) || take(state, /\b(\d{1,2}(?::\d{2})?\s*(?:am|pm)|noon|midnight)\b/i);
+  const timeMatch = take(state, new RegExp(String.raw`(?:\bat\s+|@\s*)(${TIME})(?![\w:])`, 'i')) || take(state, /\b(\d{1,2}(?::\d{2})?\s*(?:am|pm)|noon|midnight)\b/i)
+    // "every weekday 8:30 stretch": a clock time with no "at" is still the time, not the start of the message.
+    || take(state, /(?<![\w:.])(\d{1,2}:\d{2})(?![\w:])/);
   const time = timeMatch ? parseTime(timeMatch[1], part) : PART_TIMES[part] || '09:00';
   // A routine has one time of day: "at 9am and 5pm" must not quietly keep only the first.
   if (timeMatch && /(?:,|\band|&)\s*(?:at\s+)?(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|noon|midnight)\b/i.test(state.text)) return { schedule: null, rest: tidyRest(state.text) };

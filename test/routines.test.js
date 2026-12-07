@@ -620,3 +620,16 @@ test('a routine can be named by its start time, "the 9am one"', () => {
   assert.deepStrictEqual(R.matchRoutines(list, 'my 6:30 pm routine').map((r) => r.label), ['Gym']);
   assert.deepStrictEqual(R.matchRoutines(list, 'the 7am one'), []);
 });
+
+test('a clock time without "at" is the time, and "every 3rd day" is a day interval', () => {
+  const now = new Date(2026, 11, 7, 10, 0);
+  const a = R.parseRoutine('every weekday 8:30 stretch', { now });
+  assert.strictEqual(a.schedule.time, '08:30');
+  assert.strictEqual(a.payload.message, 'Stretch');
+  assert.strictEqual(R.parseRoutine('every day 18:30 stretch', { now }).schedule.time, '18:30');
+  const b = R.parseRoutine('every 3rd day at 8am water plants', { now });
+  assert.strictEqual(b.schedule.every, 3);
+  assert.strictEqual(b.schedule.monthDay, undefined);
+  assert.strictEqual(b.payload.message, 'Water plants');
+  assert.strictEqual(R.parseRoutine('every 3rd at 8am water plants', { now }).schedule.monthDay, 3);
+});
