@@ -5185,3 +5185,13 @@ As a user, the parsing held up. The annoying part was the verdict. A 2kg rice ba
 Fixed: verdict in brain/shopping.js now adds "Heads up" with the winner's warnings (low rating, few reviews, sponsored) and drops the happy mood when there is one. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: items in different currencies are ranked as if they were the same currency (JSON-LD only, since the plain extractor always says USD). "1.299 €" reads as 1.29. "12 ct 8 oz" and "8 oz, 3 count" read as one 8 oz item, which is ambiguous. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-07 — memory commands, questions saved as facts (sixteenth pass)
+
+Tried 63 phrasings such as "remember i'm allergic to peanuts", "keep in mind i'm left handed", "forget my allergies", "never remember my passwords", "remember my card number is …", "can you remember things?", "will you remember this?" and "remember where I put my keys?".
+
+As a user, saving and forgetting worked and secrets were refused. The annoying part was that questions about memory were stored as facts. "can you remember things?" saved "things", "will you remember this?" saved "this", and "remember how I fixed that bug?" saved "how I fixed that bug". Each later went into prompts as something I had told the cat.
+
+Fixed: bare "this", "that", "things" and "stuff" save nothing, and a question that starts with what, where, who, why, how, whether or which and ends in a question mark is passed on instead of saved. "remember where I parked, level 3" still saves. Test added in test/assistant.test.js.
+
+Left for later: "remember me as Sam" saves "me as Sam" and should become "Call me Sam". "remember i like coffee, forget i like tea" saves both halves as one fact. "never remember my passwords" and "don't remember this" go to the model, which could claim it has stopped remembering. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

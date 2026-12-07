@@ -665,3 +665,8 @@ test('memory commands: destination last, "what I said about", and "memory of me"
   assert.deepStrictEqual(parseCommand('forget what I said about pizza'), { action: 'forget', text: 'pizza', all: false });
   assert.deepStrictEqual(parseCommand('wipe your memory of me'), { action: 'forget', text: 'everything', all: true });
 });
+
+test('commands: questions about memory are not saved as facts', () => {
+  for (const t of ['can you remember things?', 'will you remember this?', 'remember that?', 'remember where I put my keys?', 'remember how I fixed that bug?']) assert.strictEqual(parseCommand(t), null, t);
+  assert.deepStrictEqual(parseCommand('remember where I parked, level 3'), { action: 'remember', text: 'where I parked, level 3' });
+});
