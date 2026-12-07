@@ -48,7 +48,7 @@ test('spoken edits and explanations of a selection are templates', () => {
     'make it sound professional': 'professional', 'rewrite this more professionally': 'professional',
     'explain this to me simply': 'simplify', 'ELI5': 'simplify', "explain like I'm five": 'simplify', 'dumb it down': 'simplify',
     'Fix the grammar': 'fix_grammar', 'proofread this': 'fix_grammar', 'fix typos': 'fix_grammar',
-    'fix my grammar': 'fix_grammar', 'check my spelling': 'fix_grammar', 'proofread': 'fix_grammar',
+    'fix my grammar': 'fix_grammar', 'correct my english': 'fix_grammar', 'fix its grammar': 'fix_grammar', 'fix typos only': 'fix_grammar', 'check my spelling': 'fix_grammar', 'proofread': 'fix_grammar',
     'summarize this for me': 'summarize', 'sum this up': 'summarize', 'rewrite this warmer': 'warmer', 'make it short': 'shorter',
     'give me examples': 'examples', 'give me the gist': 'summarize', "what's the gist": 'summarize',
     'summarize': 'summarize', 'tldr': 'summarize', 'tl;dr this': 'summarize',

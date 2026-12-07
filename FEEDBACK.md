@@ -5095,3 +5095,13 @@ As a user, arithmetic, percentages, tips and the common conversions were solid, 
 Fixed: calc.js now knows spelled-out milli and centi units, "fl oz" and "fluid ounces", ltr, tbs, yr, wk, ms and tonne, and prints "fl oz" with its space. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "1 cup in oz" and "8 ounces in cups" are ambiguous between weight and fluid, so they still go to the model. "40 miles per hour in km/h", "how long is 5 min in sec", "2(3+4)", "2 to the 10" and "5 sq ft to m2" are not matched. "25 mph in m/s" prints "mps".
+
+## 2026-12-07 — writing tools, typed fixed edits (twenty-third pass)
+
+Tried 60 typed edit asks such as "make it more concise", "tighten this up", "soften the tone", "make it punchier", "proofread this please", "fix the typos", "correct my english", "fix its grammar" and "fix typos only".
+
+As a user, most asks were handled by the chip tier. Three plain grammar asks were not. "correct my english" and "fix its grammar" went to the model as free questions, even though "fix my english" and "fix my grammar" use the cached edit. "fix typos only" did the same.
+
+Fixed: the fix grammar template now accepts "correct my english", "its" and "their" before grammar words, and a trailing "only". Test cases added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "make it longer", "expand this", "turn this into bullets" and "make it a tweet" have no chip task and go to the model, which is fine for now. Mixed asks like "make it professional and short" also go to the model on purpose. `npm test` shows the same 6 failures as main in this sandbox (WordNet data and demo test).
