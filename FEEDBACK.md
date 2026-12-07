@@ -5135,3 +5135,13 @@ As a user, definitions, synonyms and antonyms were mostly answered instantly. Tw
 Fixed: the dictionary and synonym patterns in brain/define.js accept both. Test added in test/brain.test.js.
 
 Left for later: "translate this to spanish", "how do you say hello in spanish" and "say thank you in japanese" go to the model, since the offline translator only translates into English or Spanish for a selection. "what does ASAP stand for" is read as a dictionary term "ASAP stand for", which finds nothing and falls to the model. "what language is this" has no instant answer even though franc could give one. `npm test` shows the same 6 WordNet and demo failures as main in this sandbox.
+
+## 2026-12-07 — follow-up conversations, dismissals (twenty-seventh pass)
+
+Tried 43 short asks inside a thread such as "stop", "cancel", "never mind", "nvm", "forget it", "ok", "k", "are you sure", "really?", "why", "oops", "try again", "more" and emoji.
+
+As a user, "never mind" and "nvm" got "Night! I'll keep watch. *curls up*", which is the goodbye reply and reads as odd when I just dropped a question. "forget it" went to the model.
+
+Fixed: "never mind", "nvm", "nm", "forget it", "forget that" and "drop it" (with an optional "ok" first) now get a short instant reply in brain/resolve.js, and they no longer share the goodbye rule. Test added in test/brain.test.js.
+
+Left for later: bare "stop" and "cancel" still reach the model on purpose, since they can mean a timer (an existing test covers this). "ok", "yes" and "no" also go to the model, which is right when the cat just asked a question. "are you sure" and "really?" can make the model flip its answer. The 6 WordNet and demo failures in `npm test` come from the sandbox install, 498 pass.

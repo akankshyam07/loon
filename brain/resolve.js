@@ -132,8 +132,13 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: 'No worries. *tail flick* Ask away.' }),
   },
   {
-    match: /^(?:(?:ok|okay|alright|right|(?:many )?thanks|thank you|thx|ty)[ ,]+){0,2}(?:good ?night|night night|nighty night|night|gn|bye|bye bye|goodbye|see (?:you|ya)(?: later| soon| tomorrow)?|cya|ttyl|later|talk to you later|take care|gtg|gotta go|got to go|brb|that(?:'s| is) all(?: for now)?|never ?mind|nvm)(?: loon)?$/,
+    match: /^(?:(?:ok|okay|alright|right|(?:many )?thanks|thank you|thx|ty)[ ,]+){0,2}(?:good ?night|night night|nighty night|night|gn|bye|bye bye|goodbye|see (?:you|ya)(?: later| soon| tomorrow)?|cya|ttyl|later|talk to you later|take care|gtg|gotta go|got to go|brb|that(?:'s| is) all(?: for now)?)(?: loon)?$/,
     answer: () => ({ mood: 'sleepy', text: "Night! I'll keep watch. *curls up*" }),
+  },
+  {
+    // A dismissal needs no model, and the goodbye reply to it was wrong. Bare "stop" and "cancel" stay with the model since they can mean a timer.
+    match: /^(?:(?:ok|okay|alright)[ ,]+)?(?:never ?mind|nvm|nm|forget (?:it|that)|drop it)(?: loon)?$/,
+    answer: () => ({ mood: 'happy', text: "Okay, dropped. Ask me when you're ready." }),
   },
   {
     // The model cannot copy, save or speak; it would claim it did. Point at the real buttons instead.

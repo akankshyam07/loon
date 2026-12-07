@@ -251,6 +251,24 @@ test('ladder: goodbyes and "that is all" in a thread get an instant reply, with 
   }
 });
 
+test('ladder: never mind and forget it in a thread get an honest instant reply, not a goodnight or a model call', async () => {
+  let asked = 0;
+  const brain = { modelId: () => 'fake', chat: async (_p, { onText }) => { asked++; onText('Sure.'); } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  const history = [{ question: 'explain tcp', answer: 'It is reliable.', target: 'fast' }];
+  for (const q of ['never mind', 'nvm', 'forget it', 'ok never mind', 'drop it']) {
+    let text = '';
+    const out = await resolver.ask(q, { onText: (t) => { text += t; }, firstInThread: false, history });
+    assert.strictEqual(out.tier, 'code', q);
+    assert.doesNotMatch(text, /Night/, q);
+  }
+  assert.strictEqual(asked, 0);
+  for (const q of ['stop the docker container', 'cancel my subscription how', 'never mind, explain udp']) {
+    assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false, history })).tier, 'code', q);
+  }
+});
+
 test('ladder: apologies and thanks in other languages get an instant reply, an apology with a request goes to the model', async () => {
   let asked = 0;
   const brain = { modelId: () => 'fake', chat: async (_p, { onText }) => { asked++; onText('Sure.'); } };
