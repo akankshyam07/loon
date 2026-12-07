@@ -5165,3 +5165,13 @@ As a user, two very common errors got no instant answer. `ReferenceError: $ is n
 Fixed: the ReferenceError rule accepts `$` in names and mentions library globals in its fix list. A new entry covers TS2531, TS2532, TS2533 and TS18047 to TS18049 plus the plain "is possibly null or undefined" wording. Test added in test/modes.test.js.
 
 Left for later: `curl: (7) Failed to connect`, "pull access denied" from Docker, JAVA_HOME not set, Spring UnsatisfiedDependencyException and `RangeError: Invalid array length` still go to the model. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-07 — page kinds, sensitive hosts (thirtieth pass)
+
+Tried 30 small pages and 60 bank, crypto and health hostnames, such as lloydsbank.co.uk, truist.com, credit-agricole.fr, okx.com and unitedhealthcare.com.
+
+As a user, the worst problem was that logged-in account pages on many real banks, exchanges and insurers were read as normal pages. A dashboard has no password field, so only the host list protects it, and about 40 common hosts were missing.
+
+Fixed: added those hosts to the sensitive list in extension/lib/page-kind.js. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: NewsArticle and BlogPosting JSON-LD pages without an article tag and under 600 words read as other. A grocery page with five prices and food words reads as a menu even when it has an add to cart button. leetcode.cn is not treated as a LeetCode page. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

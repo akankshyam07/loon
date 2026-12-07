@@ -24,6 +24,12 @@
     'crypto.com', 'gemini.com', 'metamask.io', 'ledger.com', 'workday.com', 'myworkday.com', 'adp.com', 'doctolib.fr', 'doctolib.de', 'etoro.com', 'bnpparibas.com', 'bnpparibas.net', 'mercury.com', 'gusto.com',
     'santander.com.br', 'dbs.com', 'dbs.com.sg', 'maybank2u.com.my', 'mufg.jp', 'my.gov.au', 'mercadopago.com', 'mercadopago.com.ar', 'id.me', 'account.live.com',
     'login.microsoft.com', 'lastpass.eu', 'elster.de', 'mycigna.com',
+    'lloydsbank.co.uk', 'bankofscotland.co.uk', 'tescobank.com', 'firstdirect.com', 'kotak.com', 'paytm.com', 'phonepe.com',
+    'absa.co.za', 'fnb.co.za', 'standardbank.co.za', 'kiwibank.co.nz', 'anz.co.nz', 'asb.co.nz', 'bunq.com', 'boursorama.com',
+    'creditmutuel.fr', 'credit-agricole.fr', 'societegenerale.fr', 'intesasanpaolo.com', 'unicredit.it', 'caixabank.es',
+    'swedbank.se', 'nordea.com', 'danskebank.com', 'ubs.com', 'postfinance.ch', 'truist.com', 'regions.com', 'keybank.com',
+    'huntington.com', 'fifththird.com', 'lendingclub.com', 'zelle.com', 'okx.com', 'bybit.com', 'kucoin.com', 'blockchain.com',
+    'bitstamp.net', 'humana.com', 'unitedhealthcare.com', 'optum.com', 'onlinesbi.com',
     'cra-arc.gc.ca', 'portal.office.com', 'accounts.spotify.com', 'id.atlassian.com', 'messages.google.com', 'messenger.com',
   ];
   // Country sites of the same banks (wellsfargo.com.au, hsbc.co.uk, chase.co.uk); a look-alike such as
