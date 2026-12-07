@@ -95,10 +95,16 @@ const KNOWN = [
     fix: ['Declare it with `let` if it really needs a new value.', 'Or change the contents instead (`arr.push(x)`, `obj.key = v`) and keep the `const`.', 'Check you did not mean to compare with `===` instead of assigning with `=`.'],
   },
   {
-    match: /ReferenceError: \w+ is not defined/,
+    match: /ReferenceError: [\w$]+ is not defined/,
     title: 'ReferenceError: not defined',
     explain: 'A variable name is used that doesn’t exist in this scope.',
-    fix: ['Check spelling and imports.', 'In ES modules, globals like `require` or `__dirname` don’t exist.'],
+    fix: ['Check spelling and imports.', 'In ES modules, globals like `require` or `__dirname` don’t exist.', 'For `$` or another library global, check the script tag or import loads before this code runs.'],
+  },
+  {
+    match: /\bTS(?:2531|2532|2533|18047|18048|18049)\b|(?:Object|\w+|'[^']+') is possibly '?(?:null|undefined)/,
+    title: 'Possibly null or undefined (TypeScript)',
+    explain: 'TypeScript cannot prove this value is set, so it will not let you read a property of it or call it.',
+    fix: ['Check first: `if (x) { … }` or `x?.prop` for optional access.', 'Give it a default with `x ?? fallback`.', 'Only if you are sure it is set, assert it with `x!` (it hides the check, it does not add one).'],
   },
   {
     match: /TS2307|Cannot find module '[^']+' or its corresponding type declarations/,

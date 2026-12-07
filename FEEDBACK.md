@@ -5155,3 +5155,13 @@ As a user, "every weekday 8:30 stretch" set the routine for 9:00 and turned the 
 Fixed: in brain/routines.js a clock time with a colon and no "at" is now read as the time, and "every 3rd day" is read like "every 3 days". Test added in test/routines.test.js.
 
 Left for later: "every day at 9am and 5:30 check mail" keeps "5:30" in the message because the multiple-time guard only knows am/pm times. A typo like "evry day" gets no routine card. "remind me every day at 9am" asks for the message, which is fine. The 6 WordNet and demo failures in `npm test` come from the sandbox install, 499 pass.
+
+## 2026-12-07 — developer help, error table (twenty-ninth pass)
+
+Tried 73 pasted errors, from shell, Python, Node, Rust, React, TypeScript, git, Docker, Java and SQL, including messy ones like "Uncaught ReferenceError: $ is not defined" and a bare "Object is possibly 'undefined'.".
+
+As a user, two very common errors got no instant answer. `ReferenceError: $ is not defined` (jQuery not loaded) missed because the name pattern did not allow a dollar sign. TypeScript's "Object is possibly 'undefined'" has no table entry, so it went to the model.
+
+Fixed: the ReferenceError rule accepts `$` in names and mentions library globals in its fix list. A new entry covers TS2531, TS2532, TS2533 and TS18047 to TS18049 plus the plain "is possibly null or undefined" wording. Test added in test/modes.test.js.
+
+Left for later: `curl: (7) Failed to connect`, "pull access denied" from Docker, JAVA_HOME not set, Spring UnsatisfiedDependencyException and `RangeError: Invalid array length` still go to the model. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.

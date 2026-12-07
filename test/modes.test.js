@@ -823,3 +823,9 @@ test('menus priced in baht, yen or Swiss francs keep their own currency and Thai
   assert.match(food.recommend(items.slice(2, 3)).text, /CHF 24\.00/);
   for (const name of ['Larb Gai', 'Tom Yum Goong', 'Capricciosa']) assert.strictEqual(food.score({ name, description: '' }).likelyVegetarian, false, name);
 });
+
+test('error table: jQuery-style globals and TypeScript possibly-undefined', () => {
+  assert.match(lookupKnown('Uncaught ReferenceError: $ is not defined'), /ReferenceError/);
+  assert.match(lookupKnown("error TS2532: Object is possibly 'undefined'."), /Possibly null or undefined/);
+  assert.match(lookupKnown("'user' is possibly 'null'."), /Possibly null or undefined/);
+});
