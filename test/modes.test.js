@@ -361,6 +361,13 @@ test('JSON → DTO reads JS object literals: single quotes, bare keys, comments'
   assert.throws(() => parseJson('{bad'));
 });
 
+test('JSON → DTO skips "..." placeholders that docs leave in examples', () => {
+  assert.deepStrictEqual(parseJson('{\n  "id": 1,\n  "items": [\n    {"a": 1},\n    ...\n  ]\n}'), { id: 1, items: [{ a: 1 }] });
+  assert.deepStrictEqual(parseJson('{"id": 1, "name": "x", ...}'), { id: 1, name: 'x' });
+  assert.deepStrictEqual(parseJson('[1, ..., 5]'), [1, 5]);
+  assert.deepStrictEqual(parseJson('{"s": "wait..."}'), { s: 'wait...' });
+});
+
 test('JSON → DTO reads pastes with a line-number gutter, HTML-escaped quotes or non-breaking spaces', () => {
   assert.deepStrictEqual(parseJson('1 {\n2   "a": 1,\n3   "b": "x"\n4 }'), { a: 1, b: 'x' });
   assert.deepStrictEqual(parseJson('1| {\n2|   "a": 1\n3| }'), { a: 1 });

@@ -5195,3 +5195,13 @@ As a user, saving and forgetting worked and secrets were refused. The annoying p
 Fixed: bare "this", "that", "things" and "stuff" save nothing, and a question that starts with what, where, who, why, how, whether or which and ends in a question mark is passed on instead of saved. "remember where I parked, level 3" still saves. Test added in test/assistant.test.js.
 
 Left for later: "remember me as Sam" saves "me as Sam" and should become "Call me Sam". "remember i like coffee, forget i like tea" saves both halves as one fact. "never remember my passwords" and "don't remember this" go to the model, which could claim it has stopped remembering. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-07 — developer help, JSON to DTO, placeholders in examples (twenty-fourth pass)
+
+Tried 30 pastes through the Java, TypeScript and Kotlin generators, including big integers, empty arrays, mixed arrays, dates, UUIDs, keys with spaces or keywords, JS and Python literals, curl output, BOMs, curly quotes, line numbers and an escaped string.
+
+As a user, the types were right almost everywhere. The one common miss was JSON copied from API docs, where a "..." stands in for more items or fields. Those pastes were rejected as "not valid JSON".
+
+Fixed: the loose JSON reader now drops a bare "..." (or the ellipsis character) outside strings, together with the comma after it. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: placeholders like `<int>` are still rejected. A 20 digit integer is still typed as double. A mixed array like `[1, "two", null]` gives a Java class with public fields and no getters. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

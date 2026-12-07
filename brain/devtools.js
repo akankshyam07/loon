@@ -39,6 +39,11 @@ function looseToJson(text) {
       const line = text.startsWith('//', i);
       const end = text.indexOf(line ? '\n' : '*/', i);
       i = end < 0 ? text.length : end + (line ? 0 : 2);
+    } else if (text.startsWith('...', i) || c === '…') {
+      // Docs write "..." where more items would go. It carries no field, so drop it and the comma after it.
+      i += c === '…' ? 1 : 3;
+      const comma = /^\s*,/.exec(text.slice(i));
+      if (comma) i += comma[0].length;
     } else if (c === '}' || c === ']') {
       out = out.replace(/,\s*$/, '') + c;
       i++;
