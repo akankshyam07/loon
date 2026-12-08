@@ -198,6 +198,11 @@ test('style feedback: "stop the sass", mode words, "use english" and emoji with 
   assert.strictEqual(parseFeedback('use this'), null);
 });
 
+test('style feedback: "don\'t be so sassy" and "stop being so long"', () => {
+  assert.deepStrictEqual(parseFeedback("don't be so sassy")?.patch, { tone: 'plain' });
+  for (const x of ['stop being so long', "don't be so long"]) assert.deepStrictEqual(parseFeedback(x)?.patch, { length: 'short' }, x);
+});
+
 test('style feedback: reset, "be chill" and "tbh" filler', () => {
   const cur = { length: 'short', tone: 'plain', emoji: false };
   assert.deepStrictEqual(parseFeedback('reset style', cur).patch, { length: 'normal', tone: 'playful', emoji: true });

@@ -5313,3 +5313,13 @@ As a user, the empty cases already land on a confirm card marked as not fully un
 Fixed: parseSchedule now declines a list of two month days, the same way it declines "every 3rd thursday". Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: two dates a month, "twice a day at 9 and 5" style times and non-English phrasing are not supported. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-08 — settings UI, reply style feedback (twenty-second pass)
+
+Tried 45 style requests such as "keep it brief", "too wordy", "tldr", "stop using emojis", "reply in german", "talk to me in hindi", "don't be so sassy", "stop being so long", "call me Sam", "bullet points please" and "explain like I'm five".
+
+As a user, the worst problem was that "don't be so sassy" and "stop being so long" were ignored and went to the model, while "stop being so sassy" already worked. The same complaint in a different shape got a different result.
+
+Fixed: parseFeedback now accepts "don't be" and "do not be" wherever "stop being" was accepted for sass and wordiness, and "long" counts as wordy. Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later: "be nicer", "be blunt", "use simple words", "bullet points please" and "call me Sam" are not style settings, so they go to the model and are forgotten next turn. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
