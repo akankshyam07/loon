@@ -5245,3 +5245,13 @@ As a user, nearly everything held up. The one miss was shorthand like "7:15a" or
 Fixed: extractWhen in brain/commands.js rewrites "7:15a" and "5p" to am and pm before chrono reads them. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "remind me at 25:00", "remind me in 0 minutes" and "remind me after lunch" keep the odd time text in the title with no time. A leading emoji ("📌 remind me …") makes the whole ask fall through to the model. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-08 — food and menu, thousands separators (thirtieth pass)
+
+Tried 8 menus in yen, won, euro, baht, rupee and dollars with dishes like ramen, bibimbap, pad thai, tikka, omelettes and risotto, asking for lightest and highest protein picks.
+
+As a user, the worst problem was wrong numbers on any yen or won menu. "Tonkotsu Ramen ¥1,200" became a dish called "Tonkotsu Ramen 0" costing ¥1.20, and "Bibimbap ₩12,000" became "Bibimbap 0" at ₩12. The answer also printed whole-currency prices with two decimals.
+
+Fixed: the menu price reader in brain/food.js accepts a thousands separator (1,200 is twelve hundred, 11,50 is still a decimal comma), and yen and won prices print as whole numbers with a separator. Test added in test/modes.test.js. The names and prices checked by hand before the change were the broken ones above.
+
+Left for later: "Chicken Tikka 14.99" next to a rupee dish gets a dollar sign, and "Napoli" still counts as vegetarian. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

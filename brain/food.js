@@ -2,7 +2,11 @@
 // and those are labelled estimated. Allergens are never promised.
 
 // "$9", "€11,50", "14.00 €" or a bare "13.50" or "11" at the end of the line. "$11 - 14" is one price (the lower one)
-const PRICE = /([$€£฿¥₹₩]|\b(?:CHF|USD|EUR|GBP|THB|JPY)\b)\s?(\d+(?:[.,]\d{1,2})?)(?:\s?[-–—]\s?\d+(?:[.,]\d{1,2})?(?!\s?[a-z%\d]))?|(\d+(?:[.,]\d{1,2})?)\s?([€£฿¥₹₩]|\b(?:CHF|USD|EUR|GBP|THB|JPY)\b)|\s(\d+[.,]\d{1,2}|\d{1,3})\s*$/;
+const NUM = String.raw`\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:[.,]\d{1,2})?`;
+const PRICE = new RegExp(String.raw`([$€£฿¥₹₩]|\b(?:CHF|USD|EUR|GBP|THB|JPY)\b)\s?(${NUM})(?:\s?[-–—]\s?(?:${NUM})(?!\s?[a-z%\d]))?|(${NUM})\s?([€£฿¥₹₩]|\b(?:CHF|USD|EUR|GBP|THB|JPY)\b)|\s(\d+[.,]\d{1,2}|\d{1,3})\s*$`);
+// "1,200" is twelve hundred, "1,5" and "11,50" are decimal commas
+const toNumber = (s) => Number(/^\d{1,3}(,\d{3})+/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.'));
+const WHOLE_CURRENCY = /^(¥|₩|JPY)$/;
 // Promos, fees and add-ons share the line shape of a dish but are not dishes. "gluten-free" is a dish.
 const NOT_A_DISH = /\b(off|(?<!-)free|delivery|tax|tip|service charge|discount|coupon|minimum|surcharge)\b|^\s*(add|extra|\+)/i;
 // A bare whole number after these words is a table, page or serving count, not a price
@@ -46,7 +50,7 @@ function extractMenu(text) {
     if (!name || name.length > 80) continue;
     const next = lines[i + 1];
     const description = next && !PRICE.test(next) && next.length > 15 ? next : '';
-    items.push({ name, price: Number((m[2] || m[3] || m[5]).replace(',', '.')), currency: m[1] || m[4] || '$', description, ...(cal && { calories: Number(cal[1].replace(/[,.]/, '')) }) });
+    items.push({ name, price: toNumber(m[2] || m[3] || m[5]), currency: m[1] || m[4] || '$', description, ...(cal && { calories: Number(cal[1].replace(/[,.]/, '')) }) });
   }
   return items;
 }
@@ -88,7 +92,7 @@ function recommend(items, goal = 'lightest', { count = 3, vegetarianOnly = false
     const protein = goal === 'protein' ? ` · protein from ${p.proteins.join(', ')}` : '';
     const tip = p.tips[0] ? `\n  _Tip: ${p.tips[0]}_` : '';
     const listed = p.calories ? ` · ${p.calories} cal listed` : '';
-    return `- **${p.name}**${p.price ? ` ${p.currency || '$'}${(p.currency || '$').length > 1 ? ' ' : ''}${p.price.toFixed(2)}` : ''}${listed}${why}${protein}${tip}`;
+    return `- **${p.name}**${p.price ? ` ${p.currency || '$'}${(p.currency || '$').length > 1 ? ' ' : ''}${WHOLE_CURRENCY.test(p.currency) ? p.price.toLocaleString('en-US') : p.price.toFixed(2)}` : ''}${listed}${why}${protein}${tip}`;
   });
   const note = goal === 'vegetarian' ? '\n\nBased on ingredients listed; ask the restaurant about allergens and hidden meat stocks.' : goal === 'listed' ? '\n\nCalories are the ones printed on the menu. Dishes without a number come last.' : '\n\nFrom menu wording only: no numbers here. Tap "Estimate calories" for rough estimates.';
   const heavy = items.map(score).sort((a, b) => b.heaviness - a.heaviness)[0];

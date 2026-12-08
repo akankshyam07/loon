@@ -847,3 +847,12 @@ test('a best-value winner with a weak rating says so in the verdict', () => {
   const fine = shopping.analyze([{ name: 'Rice 1kg', price: 3, currency: 'USD', rating: 4.8, reviewCount: 5000 }, { name: 'Rice 2kg', price: 5, currency: 'USD', rating: 4.5, reviewCount: 900 }]);
   assert.doesNotMatch(shopping.verdict(fine).text, /Heads up/);
 });
+
+test('menu prices with a thousands separator are read whole and shown without decimals in yen and won', () => {
+  const yen = food.extractMenu('Tonkotsu Ramen ¥1,200\nGyoza ¥450');
+  assert.deepEqual(yen.map((i) => [i.name, i.price]), [['Tonkotsu Ramen', 1200], ['Gyoza', 450]]);
+  const won = food.extractMenu('Bibimbap 12,000 ₩\nSalad ₩7,000');
+  assert.deepEqual(won.map((i) => [i.name, i.price]), [['Bibimbap', 12000], ['Salad', 7000]]);
+  assert.match(food.recommend(yen).text, /Tonkotsu Ramen\*\* ¥1,200\n/);
+  assert.equal(food.extractMenu('Pizza €11,50')[0].price, 11.5);
+});
