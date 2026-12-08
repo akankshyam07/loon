@@ -5205,3 +5205,13 @@ As a user, the types were right almost everywhere. The one common miss was JSON 
 Fixed: the loose JSON reader now drops a bare "..." (or the ellipsis character) outside strings, together with the comma after it. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: placeholders like `<int>` are still rejected. A 20 digit integer is still typed as double. A mixed array like `[1, "two", null]` gives a Java class with public fields and no getters. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-08 — reminders, timers and focus (twenty-eighth pass)
+
+Tried 36 typed phrasings such as "remind me in half an hour to stretch", "set a reminder for 3pm to call bob", "reminder: dentist friday 2pm", "timer 1:30", "wake me at 7", "focus for 25 minutes", "pomodoro", "schedule a meeting tomorrow at 3pm with sam" and "remind me to take meds at 8am and 8pm".
+
+As a user, nearly everything worked. The one real problem is a reminder with two times. "remind me to take meds at 8am and 8pm" becomes a single reminder titled "take meds and 8pm" that fires at 8am, so the 8pm one is quietly lost. "timer 1:30" is read as 90 seconds, which is a fair guess but could also mean an hour and a half.
+
+Fixed: nothing this run. Declining a reminder with two times needs a new answer in brain/resolve.js and a decision on whether to create two reminders, which I did not want to guess at.
+
+Left for later: reminders with two times should either make two reminders or say that Loon sets one at a time. Cancel, list and snooze already get the honest Reminders answer.
