@@ -27,6 +27,8 @@ test('bare javac, zsh, HTTP and Chrome error names get the error chips, and an e
   for (const t of ['Cannot find symbol', 'zsh: command not found: foo', 'command not found: foo', 'Error 404', 'ERR_CONNECTION_REFUSED']) assert.strictEqual(classifySelection(t), 'stacktrace', t);
   assert.strictEqual(classifySelection('Wait... what?'), 'sentence');
   for (const t of ['@user', '#hashtag', 'e.g.', 'vs.', 'i.e.', 'etc.']) assert.strictEqual(classifySelection(t), 'sentence', t);
+  for (const t of ['$1,200 USD', '€9.99 EUR']) assert.strictEqual(classifySelection(t), 'sentence', t);
+  for (const t of ['at Foo.bar (file.js:10:5)', '  at Object.<anonymous> (/app/index.js:3:9)']) assert.strictEqual(classifySelection(t), 'stacktrace', t);
 });
 
 test('dates, amounts and unpunctuated questions are not words to define', () => {

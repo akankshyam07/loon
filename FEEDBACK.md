@@ -5263,3 +5263,13 @@ Tried about 80 phrasings through dictionaryTerm, synonymTerm, antonymTerm and th
 Nothing worth fixing turned up. Every dictionary, synonym and antonym phrasing reached the right term or fell through to the model on purpose (two-word lists, "in simple terms", "in spanish"). Typed translation into a language other than English goes to the model with the selection, which is the intended design.
 
 I could not check the WordNet lookups themselves, because the sandbox install skips the WordNet index files. No code change in this run.
+
+## 2026-12-08 — selection chips and classification (twenty-seventh pass)
+
+Tried 58 selections such as "at Foo.bar (file.js:10:5)", "$1,200 USD", "192.168.1.1", "COVID-19", "state-of-the-art", "Привет", "你好世界", "git commit -m", "SELECT * FROM users" and "O(n log n)".
+
+As a user, two were wrong. A single JavaScript stack frame like "at Foo.bar (file.js:10:5)" offered Define, and a price with a currency code like "$1,200 USD" also offered Define.
+
+Fixed: extension/lib/classify.js treats a lone JavaScript stack frame as an error, and a currency symbol with an amount and optional code as not a word. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "ISBN 978-3-16-148410-0" and "Dr. Smith" still count as words. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
