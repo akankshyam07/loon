@@ -5273,3 +5273,13 @@ As a user, two were wrong. A single JavaScript stack frame like "at Foo.bar (fil
 Fixed: extension/lib/classify.js treats a lone JavaScript stack frame as an error, and a currency symbol with an amount and optional code as not a word. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "ISBN 978-3-16-148410-0" and "Dr. Smith" still count as words. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-08 — history, naming a chat by topic (eighth pass)
+
+Tried 33 asks such as "find chat about react", "continue the docker chat", "go back to the docker chat", "my chats", "what was my first question", "show my last 5 questions" and "what did I ask yesterday".
+
+As a user, most asks worked. "Find chat about react" with no article searched the disk for a file, and "continue the docker chat" or "go back to the docker chat" reached the model, which cannot reopen anything.
+
+Fixed: the find-a-chat rule in brain/commands.js accepts a singular chat or conversation with no article, and a new rule reads "continue", "resume", "reopen" or "go back to" plus a topic and a chat, then searches the history and points to Settings → History → Continue. Tests extended in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "my chats", "what was my first question", "how many questions have I asked" and a misspelled "whaat did i ask" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

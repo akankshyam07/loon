@@ -211,7 +211,7 @@ test('commands: "clear my history" points at Settings and never searches memorie
   for (const q of ["what's in my history", 'whats in my history', 'show me old questions']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '' }, q);
   assert.deepStrictEqual(parseCommand('what did i google about cats'), { action: 'recall', query: 'cats' });
   for (const q of ['wat did i ask', 'recall', 'what did you tell me earlier', 'what did I say earlier', 'repeat my last question', 'last conversation', 'show me my chats', 'pull up my last chat']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '' }, q);
-  for (const q of ['find my chat about docker', 'history docker', 'search for our conversations about docker', 'find the chat about docker', 'find that conversation about docker', 'find a chat about docker', 'find chats about docker', 'search chats for docker', 'search my conversations about docker']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker' }, q);
+  for (const q of ['find my chat about docker', 'history docker', 'search for our conversations about docker', 'find the chat about docker', 'find that conversation about docker', 'find a chat about docker', 'find chats about docker', 'search chats for docker', 'search my conversations about docker', 'find chat about docker']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker' }, q);
   for (const [q, topic] of [['find my chat with docker', 'docker'], ['what was that recipe i looked up', 'recipe'], ['whats my history about css', 'css']]) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: topic }, q);
   for (const q of ['continue my last chat', 'resume last conversation', 'reopen my last chat']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '', resume: true }, q);
   assert.deepStrictEqual(parseCommand('find the thing about kubernetes in my history'), { action: 'recall', query: 'kubernetes' });
@@ -219,6 +219,7 @@ test('commands: "clear my history" points at Settings and never searches memorie
   for (const q of ['find the question i asked about docker', 'find the thing I asked about docker', 'what did you say last time about docker', 'what was that thing i asked about earlier regarding docker']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker' }, q);
   assert.strictEqual(parseCommand('find the file about docker').action, 'find');
   assert.strictEqual(parseCommand('find my chat app').action, 'find');
+  for (const q of ['continue the docker chat', 'go back to the docker conversation', 'resume our docker chat']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker', resume: true }, q);
 });
 
 test('commands: "stop remembering" and "go private" point at Privacy mode and never reach the model', () => {
