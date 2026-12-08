@@ -5255,3 +5255,11 @@ As a user, the worst problem was wrong numbers on any yen or won menu. "Tonkotsu
 Fixed: the menu price reader in brain/food.js accepts a thousands separator (1,200 is twelve hundred, 11,50 is still a decimal comma), and yen and won prices print as whole numbers with a separator. Test added in test/modes.test.js. The names and prices checked by hand before the change were the broken ones above.
 
 Left for later: "Chicken Tikka 14.99" next to a rupee dish gets a dollar sign, and "Napoli" still counts as vegetarian. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-08 — translation and definitions (twenty-seventh pass)
+
+Tried about 80 phrasings through dictionaryTerm, synonymTerm, antonymTerm and the intent router. They included shouting, quotes, "wut does", "what does X mean again lol", "hey loon", accented words, "x-ray", numbers, "define X in simple terms", and typed translation asks into Spanish, French, German, Italian and Japanese.
+
+Nothing worth fixing turned up. Every dictionary, synonym and antonym phrasing reached the right term or fell through to the model on purpose (two-word lists, "in simple terms", "in spanish"). Typed translation into a language other than English goes to the model with the selection, which is the intended design.
+
+I could not check the WordNet lookups themselves, because the sandbox install skips the WordNet index files. No code change in this run.
