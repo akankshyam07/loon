@@ -7,6 +7,8 @@ function extractWhen(text, now = new Date(), { morning = false } = {}) {
   text = dayOfMonth(text, now)
     .replace(/\b(?:end of (?:the )?(?:work ?)?day|eod|close of business|cob)\b/gi, 'at 5pm')
     .replace(/\b(\d+)\s*secs?\b/gi, '$1 seconds')
+    // "7:15a" and "5p" are common shorthand; chrono only reads "am" and "pm".
+    .replace(/\b(\d{1,2}(?::\d{2})?)([ap])\b(?!\.)/gi, '$1$2m')
     // chrono reads "weekend" but leaves "on the" or "at the" behind in the title. "at 1730" is a 24-hour time, not a year.
     .replace(/\b(?:on|at) the weekend\b/gi, 'this weekend')
     .replace(/\b(at|by|until) ([01]\d|2[0-3])([0-5]\d)\b/gi, '$1 $2:$3')

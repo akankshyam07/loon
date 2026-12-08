@@ -5235,3 +5235,13 @@ As a user, the worst problem was "I avoid pork" typed into the allergy box becom
 Fixed: "I avoid" and "I never eat" count as avoided foods, a leading "just" and trailing dashes are dropped from names, and a trailing question mark is dropped from list items. Test added in test/conversations.test.js and checked to fail before the change.
 
 Left for later: "peanuts. also soy" stays one item, "i dunno maybe nuts" is kept whole, and "I like to read and write" becomes "interested in read and write". The failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-08 — reminders and timers, typed time shorthand (twenty-ninth pass)
+
+Tried 64 typed asks such as "remind me in half an hour", "remind me at 12am", "remind me december 31 at 11pm", "remind me saturday morning to run", "reminder: dentist friday 2pm", "timer for 1 hr 30 min", "set alarm for 6:30" and "remind me at 7:15a". Cancel, list and snooze asks already get the honest Reminders app answer, and "every hour" reminders already become routines.
+
+As a user, nearly everything held up. The one miss was shorthand like "7:15a" or "5p". The time was not read, so the reminder had no time and a title of "at 7:15a".
+
+Fixed: extractWhen in brain/commands.js rewrites "7:15a" and "5p" to am and pm before chrono reads them. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "remind me at 25:00", "remind me in 0 minutes" and "remind me after lunch" keep the odd time text in the title with no time. A leading emoji ("📌 remind me …") makes the whole ask fall through to the model. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.

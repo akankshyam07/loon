@@ -670,3 +670,11 @@ test('commands: questions about memory are not saved as facts', () => {
   for (const t of ['can you remember things?', 'will you remember this?', 'remember that?', 'remember where I put my keys?', 'remember how I fixed that bug?']) assert.strictEqual(parseCommand(t), null, t);
   assert.deepStrictEqual(parseCommand('remember where I parked, level 3'), { action: 'remember', text: 'where I parked, level 3' });
 });
+
+test('commands: "7:15a" and "5p" are read as am and pm', () => {
+  const now = new Date(2026, 11, 8, 6, 0, 0);
+  const a = parseCommand('remind me at 7:15a to run', now);
+  assert.strictEqual(a.title, 'run');
+  assert.strictEqual(a.when.getHours() * 60 + a.when.getMinutes(), 7 * 60 + 15);
+  assert.strictEqual(parseCommand('remind me at 5p to leave', now).when.getHours(), 17);
+});
