@@ -324,3 +324,10 @@ test('onboarding: "none lol" and "not really, just picky" are declines, not alle
   assert.deepStrictEqual(onboardingResult({ allergies: 'none lol' }).facts, []);
   assert.deepStrictEqual(onboardingResult({ allergies: 'not really, just picky' }).facts, []);
 });
+
+test('onboarding: "I avoid pork" is an avoided food, and "just Ada" and "Ada - thanks" keep only the name', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'I avoid pork' }).facts, ['I avoid pork']);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'sulfites?' }).facts, ["I'm allergic to sulfites"]);
+  assert.deepStrictEqual(onboardingResult({ name: 'just Ada' }).facts, ['Call me Ada']);
+  assert.deepStrictEqual(onboardingResult({ name: 'Ada - thanks' }).facts, ['Call me Ada']);
+});

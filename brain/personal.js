@@ -221,18 +221,18 @@ const NO_ANSWER = /^(?:i (?:have|got|don'?t have)(?: any)? )?(?:(?:none|no|nope?
 // "No, but I hate cilantro" declines; the rest is a remark, not a list item, and must not be pinned as an allergy.
 const DECLINE_LEAD = /^(?:none|nope?|nah|nothing|not really|no(?: (?:known )?allerg(?:y|ies))?)(?:\s*[,.;!:])?\s+(?:but|except|just|i)\b/i;
 const list = (text, split = /\s*(?:[,;]\s*&?|\band(?: also)?\b| & )\s*/i) => ((DECLINE_LEAD.test(tidy(text, 200)) || NO_ANSWER.test(tidy(text, 200).replace(/[\u2018\u2019]/g, "'").replace(/[.!]+$/, ''))) ? '' : tidy(text, 200)).replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').replace(/\s*[:;=]-?[()DPp]+(?=\s|$)/g, '').trim().replace(/^not allergic(?: to anything)?[,;]?\s+but\s+/i, '').replace(/[,\s]+(?:please|pls|thanks?)$/i, '').replace(/^(?:(?:i(?:'m| am)\s+)?(?:allergic to|interested in|into)|i (?:like|love|enjoy)(?: to)?|i (?:have|got)(?: an?)?|(?:my )?(?:allergies|interests|hobbies) (?:(?:is|are|include)\b:?|:)|(?:my )?(?:allergies|interests|hobbies):|i(?:'m| am))\s*/i, '').split(split)
-  .map((x) => x.replace(/[.!]+$/, '').trim()).filter((x) => x && !NO_ANSWER.test(x))
+  .map((x) => x.replace(/[.!?]+$/, '').trim()).filter((x) => x && !NO_ANSWER.test(x))
   .filter((x, i, all) => all.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i).slice(0, 12);
 const joinList = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0] || '');
 
 // "Hi, I'm Ada", "my name's Ada" and "you can call me Ada" are typed into the name box; only the name is kept.
-const NAME_LEAD = /^(?:(?:(?:hi|hello|hey|yo)\b[\s,!.]*|(?:you can |please |just |everyone |everybody |they |(?:my )?(?:friends|family|mom|mum|dad) )*calls? me\b[\s,:]*|(?:you can )?(?:just )?i go by\b[\s,:]*|my name(?:'s| is)\b[\s,:]*|name(?:'s| is|\b:)[\s,:]*|(?:it'?s|this is|that'?s) me\b[\s,:]*|this is\b\s*|it'?s\b\s*|i'?m\b\s*|i am\b\s*))+/i;
+const NAME_LEAD = /^(?:(?:(?:hi|hello|hey|yo)\b[\s,!.]*|(?:you can |please |just |everyone |everybody |they |(?:my )?(?:friends|family|mom|mum|dad) )*calls? me\b[\s,:]*|(?:you can )?(?:just )?i go by\b[\s,:]*|my name(?:'s| is)\b[\s,:]*|name(?:'s| is|\b:)[\s,:]*|just\b[\s,]*|(?:it'?s|this is|that'?s) me\b[\s,:]*|this is\b\s*|it'?s\b\s*|i'?m\b\s*|i am\b\s*))+/i;
 
 // answers: { name, role, length, tone, diets: [], allergies, interests } (every one optional) → what the review screen
 // shows: { facts: [text] (saved pinned), personal: patch for cleanPersonal, role }. Plain code, no model.
 function onboardingResult(answers = {}) {
   const facts = [];
-  const name = tidy(answers.name, 40).replace(/<[^>]*>/g, '').replace(/\s*\([^)]*\)/g, '').replace(/[\u2018\u2019]/g, "'").replace(NAME_LEAD, '').replace(/\s*,.*$|\s+(?:and|but|nice|pleased|glad)\b.*$/i, '').replace(/[^\p{L}\p{N} .'-]/gu, '').replace(/ (?:please|pls|thanks?|here)$/i, '').replace(/\s{2,}/g, ' ').replace(/[. ]+$/, '').trim();
+  const name = tidy(answers.name, 40).replace(/<[^>]*>/g, '').replace(/\s*\([^)]*\)/g, '').replace(/[\u2018\u2019]/g, "'").replace(NAME_LEAD, '').replace(/\s*,.*$|\s+(?:and|but|nice|pleased|glad)\b.*$/i, '').replace(/[^\p{L}\p{N} .'-]/gu, '').replace(/ (?:please|pls|thanks?|here)$/i, '').replace(/\s{2,}/g, ' ').replace(/[. -]+$/, '').trim();
   if (name && !NO_ANSWER.test(name)) facts.push(`Call me ${name}`);
   const role = Object.hasOwn(ROLES, answers.role) ? answers.role : '';
   if (role && ROLES[role].fact) facts.push(ROLES[role].fact);
@@ -248,7 +248,7 @@ function onboardingResult(answers = {}) {
     const fact = DIETS[x.match(dietWord)[1].toLowerCase()];
     if (!facts.includes(fact)) facts.push(fact);
   }
-  const free = /[- ]free$|^(?:i (?:can'?t|cannot|don'?t|do not) (?:eat|have|drink)|no|without) /i;
+  const free = /[- ]free$|^(?:i (?:can'?t|cannot|don'?t|do not|never) (?:eat|have|drink)|i avoid|no|without) /i;
   const allergies = food.filter((x) => !dietWord.test(x) && !intolerant.test(x) && !free.test(x));
   const avoided = food.filter((x) => free.test(x)).map((x) => x.replace(free, ''));
   if (allergies.length) facts.push(`I'm allergic to ${joinList(allergies)}`);

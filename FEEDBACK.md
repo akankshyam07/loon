@@ -5225,3 +5225,13 @@ As a user, the edit phrases are well covered. The one wrong answer was a bare "f
 Fixed: selectionTask now takes the selection kind. A bare "fix this", "fix it" or "correct that" means the likely fix on a stack trace and the bug check on code, and stays a grammar fix on prose. "Fix my grammar" is unchanged on any kind. Test added in test/voice.test.js.
 
 Left for later: "make it longer", "expand this", "more detailed", "turn this into bullet points", "make it punchier" and "make it sound smarter" have no edit task and go to the model as free questions, so the result cannot be swapped into a text field. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-08 — onboarding, "Get to know you" (fifth pass)
+
+Tried 51 answers for the name, allergy and interest boxes, such as "just Ada", "Ada - thanks", "I avoid pork", "sulfites?", "Peanuts / Sesame", "nuts (mild)", "🥜 peanuts" and "李雷".
+
+As a user, the worst problem was "I avoid pork" typed into the allergy box becoming "I'm allergic to I avoid pork", which goes to the model with every food question. "just Ada" became "Call me just Ada", "Ada - thanks" became "Call me Ada -" and "sulfites?" kept its question mark.
+
+Fixed: "I avoid" and "I never eat" count as avoided foods, a leading "just" and trailing dashes are dropped from names, and a trailing question mark is dropped from list items. Test added in test/conversations.test.js and checked to fail before the change.
+
+Left for later: "peanuts. also soy" stays one item, "i dunno maybe nuts" is kept whole, and "I like to read and write" becomes "interested in read and write". The failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
