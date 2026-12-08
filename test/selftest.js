@@ -223,7 +223,8 @@ async function core(ctx, check, h) {
   mouse('mouseDown', head.x, head.y);
   await wait(40);
   mouse('mouseMove', head.x + dragDx, head.y + 5, { modifiers: ['leftButtonDown'] });
-  await wait(150);
+  // Main follows the cursor on a 16 ms timer; on a loaded runner a fixed 150 ms wait can end before the first tick.
+  await waitFor(() => catWin.getBounds().x !== homeBounds.x, 3000, 25);
   mouse('mouseUp', head.x + dragDx, head.y + 5);
   await wait(400);
   const moved = Math.sign(catWin.getBounds().x - homeBounds.x) === Math.sign(dragDx);
