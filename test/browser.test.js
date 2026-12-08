@@ -500,3 +500,9 @@ test('redact hides backup and recovery codes and wifi keys', () => {
   assert.strictEqual(redact('wifi key: 8f3k2j9d0s').text, 'wifi key: [redacted:account]');
   for (const ok of ['backup code for the old API', 'recovery code path']) assert.strictEqual(redact(ok).text, ok);
 });
+
+test('an AWS secret pasted after the word secret is redacted, ordinary uses of the word are not', () => {
+  const key = 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY';
+  for (const t of [`secret ${key}`, `secret access key: ${key}`, `Secret = ${key}`]) assert.doesNotMatch(redact(t).text, /wJalr/, t);
+  assert.strictEqual(redact('my secret recipe uses 3 spices').count, 0);
+});

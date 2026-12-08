@@ -140,6 +140,12 @@ const RULES = [
   },
   {
     kind: 'secret',
+    re: /\b(secret(?: access)?(?: key)?)(\s+is\s*[:=]?\s*|\s*[:=]\s*|\s+)(?!\[redacted)(?=[A-Za-z0-9\/+]*\d)(?=[A-Za-z0-9\/+]*[a-z])(?=[A-Za-z0-9\/+]*[A-Z])([A-Za-z0-9\/+]{40})\b/g,
+    // an AWS secret is 40 mixed characters; the length keeps "secret recipe" and short words readable
+    replace: (m, name, sep) => `${name}${sep}[redacted:secret]`,
+  },
+  {
+    kind: 'secret',
     re: /(\buser(?:name)?\s+[^\s"',;]+\s+(?:and\s+|with\s+)?(?:pass(?:word)?|pw)\s+(?:is\s+)?)(?!\[redacted)([^\s"',;]{3,})/gi,
     replace: (m, head) => `${head}[redacted:secret]`,
   },

@@ -5293,3 +5293,13 @@ As a user, "open the browser" and "open my browser" showed a confirm card for an
 Fixed: browser and web browser now map to Safari, itunes to Music and docker desktop to Docker, and the "X browser" shortcut no longer eats "web". The confirm card names Safari, so it is clear which app opens. Tests extended in test/assistant.test.js and checked to fail before the change.
 
 Left for later: Loon cannot read the default browser, so "open the browser" always means Safari. "open cal" and "opne spotify" (typo) are not handled. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-08 — memory and privacy, redaction (twenty-seventh pass)
+
+Tried 23 snippets such as SSNs with spaces, cards with expiry dates, IBANs, "cvv 123", .env lines, "pw:hunter2", "mdp:", a curl header with an API key, a passport number and an AWS key pair pasted from the console.
+
+As a user, almost everything was hidden. The miss was the AWS secret key when it follows the bare word "secret" (as the console shows it). The access key id was hidden but the 40 character secret next to it went to the model.
+
+Fixed: a new rule hides a 40 character mixed-case secret after "secret", "secret key" or "secret access key". The length and the mixed characters keep "secret recipe" readable. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: emails, phone numbers and dates of birth are never redacted. That looks deliberate, but it should be decided and written down. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
