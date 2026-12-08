@@ -225,7 +225,9 @@ async function run(ctx, check) {
     // ---- nudges + code selections ----
     companion.resetNudges();
     await page.goto(`${base}/code.html`);
-    check('code page: the cat offers help with a "?" nudge', await waitFor(() => cat('window.__loon.nudge'), 15000));
+    const nudged = await waitFor(() => cat('window.__loon.nudge'), 15000);
+    const reported = companion.activePage; // the last page report main accepted: shows which tab it saw when the nudge is missing
+    check('code page: the cat offers help with a "?" nudge', nudged, `${nudged ? 'shown' : 'not shown'} · page ${reported?.url?.split('/').pop()} · kind ${reported?.kind} · dense ${reported?.dense} · sensitive ${reported?.sensitive}`);
     await selectAndWait('#trace');
     check('a stack trace gets error chips', (await chips()).includes('explain_error'));
     await closeBubble();
