@@ -5283,3 +5283,13 @@ As a user, most asks worked. "Find chat about react" with no article searched th
 Fixed: the find-a-chat rule in brain/commands.js accepts a singular chat or conversation with no article, and a new rule reads "continue", "resume", "reopen" or "go back to" plus a topic and a chat, then searches the history and points to Settings → History → Continue. Tests extended in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "my chats", "what was my first question", "how many questions have I asked" and a misspelled "whaat did i ask" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-08 — open and launch commands (sixteenth pass)
+
+Tried 66 asks such as "open safari", "open vs code", "open the browser", "open itunes", "open docker desktop", "open activity monitor", "open ~/Desktop", "open safari and go to google.com" and "opne spotify".
+
+As a user, "open the browser" and "open my browser" showed a confirm card for an app called "browser", which macOS cannot find, so it failed only after I pressed confirm. "open itunes" and "open docker desktop" did the same, because iTunes is now Music and the app is just called Docker. "open web browser" was read as an app called "web".
+
+Fixed: browser and web browser now map to Safari, itunes to Music and docker desktop to Docker, and the "X browser" shortcut no longer eats "web". The confirm card names Safari, so it is clear which app opens. Tests extended in test/assistant.test.js and checked to fail before the change.
+
+Left for later: Loon cannot read the default browser, so "open the browser" always means Safari. "open cal" and "opne spotify" (typo) are not handled. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
