@@ -617,7 +617,7 @@ function createCompanion({ bridge, resolver, brain, ui, hooks, actions, notes, s
       }
       // Typing "fix my grammar" next to a selection is the same as pressing that chip.
       if (!task && question && !session.turns.length && packet?.source === 'selection') {
-        const typedTask = selectionTask(question);
+        const typedTask = selectionTask(question, packet.selectionKind);
         if (typedTask) { task = typedTask; question = undefined; }
       }
       const effectiveTask = task || (packet?.text ? 'ask' : 'ask');

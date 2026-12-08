@@ -5215,3 +5215,13 @@ As a user, nearly everything worked. The one real problem is a reminder with two
 Fixed: nothing this run. Declining a reminder with two times needs a new answer in brain/resolve.js and a decision on whether to create two reminders, which I did not want to guess at.
 
 Left for later: reminders with two times should either make two reminders or say that Loon sets one at a time. Cancel, list and snooze already get the honest Reminders answer.
+
+## 2026-12-08 — writing tools, typed edits on a selection
+
+Tried 40 typed asks next to a selection, such as "make it shorter", "pls shorten it", "can u fix the grammar", "rewrite it in a friendly tone", "SHORTEN IT", "fix this", "correct this", "make it longer" and "turn this into bullet points".
+
+As a user, the edit phrases are well covered. The one wrong answer was a bare "fix this" or "fix it" on a selected stack trace or code. It ran the grammar checker, which has nothing useful to say about an error.
+
+Fixed: selectionTask now takes the selection kind. A bare "fix this", "fix it" or "correct that" means the likely fix on a stack trace and the bug check on code, and stays a grammar fix on prose. "Fix my grammar" is unchanged on any kind. Test added in test/voice.test.js.
+
+Left for later: "make it longer", "expand this", "more detailed", "turn this into bullet points", "make it punchier" and "make it sound smarter" have no edit task and go to the model as free questions, so the result cannot be swapped into a text field. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

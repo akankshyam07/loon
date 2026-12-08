@@ -106,6 +106,12 @@ test('typed edits of a selection map to the chip task, other questions do not', 
   assert.strictEqual(selectionTask('make it shorter pls'), 'shorter');
   assert.strictEqual(selectionTask('rewrite this professionally'), 'professional');
   assert.strictEqual(selectionTask('is this grammar correct?'), null);
+  // A bare "fix this" follows the selection kind: grammar on prose, the error or bug on a trace or code.
+  assert.strictEqual(selectionTask('fix this'), 'fix_grammar');
+  assert.strictEqual(selectionTask('fix this', 'paragraph'), 'fix_grammar');
+  assert.strictEqual(selectionTask('fix this', 'stacktrace'), 'likely_fix');
+  assert.strictEqual(selectionTask('Fix it please', 'code'), 'find_bug');
+  assert.strictEqual(selectionTask('fix my grammar', 'code'), 'fix_grammar');
   assert.strictEqual(selectionTask('summarize this page'), null); // a page task, not an edit of the selection
   assert.strictEqual(selectionTask('define: ephemeral'), null);
 });

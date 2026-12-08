@@ -89,9 +89,13 @@ function route(transcript, { awaitingConfirmation = false, speaking = false } = 
 
 // The task a typed ask means when it is a fixed edit of the selection ("fix my grammar", "make it shorter"), else null.
 // The edit then runs as the chip would, with its code and cache tiers, instead of as a free question to the model.
-function selectionTask(text) {
+// A bare "fix this" is a grammar fix on prose, but on a stack trace or code it means fixing the error or the bug.
+const FIX_FOR_KIND = { stacktrace: 'likely_fix', code: 'find_bug' };
+function selectionTask(text, kind) {
   const r = route(text);
-  return r.type === 'task' && r.needs === 'selection' ? r.task : null;
+  if (r.type !== 'task' || r.needs !== 'selection') return null;
+  const bare = /^(fix|correct) (this|that|it)\b/.test(normalize(text));
+  return r.task === 'fix_grammar' && bare && FIX_FOR_KIND[kind] ? FIX_FOR_KIND[kind] : r.task;
 }
 
 // Wake phrase check for the opt-in "Hey Loon" mode (the isair/jarvis approach: keyword in a short transcript).
