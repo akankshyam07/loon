@@ -5303,3 +5303,13 @@ As a user, almost everything was hidden. The miss was the AWS secret key when it
 Fixed: a new rule hides a 40 character mixed-case secret after "secret", "secret key" or "secret access key". The length and the mixed characters keep "secret recipe" readable. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: emails, phone numbers and dates of birth are never redacted. That looks deliberate, but it should be decided and written down. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-08 — routines (nineteenth pass)
+
+Tried 32 phrasings such as "every day", "every morning at 8 stretch", "every sunday", "every 15 min", "every 2 hours drink water", "watch the price of this daily", "every mon wed fri at 6am gym", "every 1st and 15th pay rent", "every day at 9 and 5 stretch" and "tous les jours à 9h".
+
+As a user, the empty cases already land on a confirm card marked as not fully understood, so those are safe. The worst problem was "every 1st and 15th pay rent". It became a monthly routine on the 1st with the message "15th pay rent", so the card showed a schedule and a message I never asked for.
+
+Fixed: parseSchedule now declines a list of two month days, the same way it declines "every 3rd thursday". Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: two dates a month, "twice a day at 9 and 5" style times and non-English phrasing are not supported. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

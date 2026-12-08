@@ -572,6 +572,12 @@ test('"every 3rd thursday" is declined instead of becoming the 3rd of every mont
   assert.equal(R.parseRoutine('every 3rd at 4 pay rent', { now: NOW }).schedule.monthDay, 3);
 });
 
+test('"every 1st and 15th" is declined instead of keeping only the 1st', () => {
+  assert.equal(R.parseRoutine('every 1st and 15th at 9 pay rent', { now: NOW }), null);
+  assert.equal(R.parseRoutine('every 1st, 15th at 9 pay rent', { now: NOW }), null);
+  assert.strictEqual(R.parseRoutine('every 1st at 9 pay rent', { now: NOW }).schedule.monthDay, 1);
+});
+
 test('a day of the month spelled out as a word is that day, not today', () => {
   for (const [text, day] of [['on the first of every month remind me to pay rent', 1], ['every first of the month remind me to pay rent', 1], ['every month on the fifteenth remind me to pay bills', 15], ['on the twenty-first of each month remind me to x', 21]]) {
     const draft = R.parseRoutine(text, { now: NOW });
