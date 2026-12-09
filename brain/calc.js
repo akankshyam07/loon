@@ -28,6 +28,8 @@ const ALIASES = {
   c: 'C', celsius: 'C', f: 'F', fahrenheit: 'F', k: 'K', kelvin: 'K',
 };
 
+const MONEY = String.raw`(?:usd|eur|gbp|jpy|inr|cad|aud|chf|cny|mxn|dollars?|euros?|yen|rupees)`;
+const CURRENCY_ASK = new RegExp(String.raw`^(?:[$€£¥₹]\s?\d[\d.]*|\d[\d.]*\s?${MONEY}|\d[\d.]*)\s+(?:to|in|into|as)\s+(?:${MONEY}|[$€£¥₹])$`);
 const label = (unit) => (unit === 'floz' ? 'fl oz' : unit);
 
 function fmt(n) {
@@ -92,6 +94,8 @@ function calc(question) {
   const q = stripPoliteness(question).toLowerCase().replace(/[’‘]/g, "'").replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/[\s?!.=]+$/, (tail, at, all) => (tail[0] === '!' && /^\D*\d+$/.test(all.slice(0, at)) ? '!' : '')).trim(); // "5!" keeps its "!"
 
   const lead = q.match(LEAD)[0];
+  // Rates change daily and Loon has none, so the model would invent one. Say so instead.
+  if (CURRENCY_ASK.test(q.slice(lead.length))) return "I don't have live exchange rates, so I won't guess one. Search the pair (like USD to EUR) for today's rate.";
   // "15% of $80" is money: drop the symbol to calculate, put it back on the answer
   const words = q.match(/\b(dollars|bucks|euros)$/);
   const money = q.match(/[$€£]/) || (words && [words[1] === 'euros' ? '€' : '$']);

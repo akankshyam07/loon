@@ -5353,3 +5353,13 @@ As a user, the worst problem was that closing a thread politely cost a model cal
 Fixed: "no thanks", "no thank you" and "nah thanks" now get the same instant reply as "never mind". "np", "no problem", "no worries", "you're welcome", "welcome" and "yw" get the short acknowledgement. Test added in test/brain.test.js. Longer requests such as "no thanks, explain udp" still go to the model.
 
 Left for later: "k", "nope", "yes please" and "you're cute" are ambiguous replies to a model question, so they still go to the model. "try again", "are you sure" and "shorter please" need the earlier answer and belong with the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-09 — typed questions, math and currency (fifth pass)
+
+Tried 35 inputs such as "15% of 80", "what's 15% tip on $47.50", "100 usd to eur", "$50 in euros", "72 f to c", "$20 split 3 ways", "10% off 59.99", "√81", "how many oz in a cup" and "1e3 + 1".
+
+As a user, the worst problem was currency. "100 usd to eur" and "$50 in euros" fell through to the language model, which has no exchange rates and would make one up. Everything else numeric gave correct answers.
+
+Fixed: calc now answers currency conversions in code and says it has no live rates, so the model never invents one. Cases added to the calc test in test/brain.test.js. The 6 failures in `npm test` are the same WordNet and demo ones as on main in this sandbox.
+
+Left for later: "√81", "1e3 + 1" and "3 dozen eggs minus 5" are not parsed and go to the model. "how many oz in a cup" is ambiguous between weight and fluid ounces and also goes to the model.
