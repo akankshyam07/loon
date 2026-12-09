@@ -690,3 +690,9 @@ test('commands: "7:15a" and "5p" are read as am and pm', () => {
   assert.strictEqual(a.when.getHours() * 60 + a.when.getMinutes(), 7 * 60 + 15);
   assert.strictEqual(parseCommand('remind me at 5p to leave', now).when.getHours(), 17);
 });
+
+test('commands: "remember me as Sam" saves a name and "don\'t remember anything from now on" flips privacy', () => {
+  assert.deepStrictEqual(parseCommand('remember me as Sam'), { action: 'remember', text: 'Call me Sam' });
+  assert.strictEqual(parseCommand("don't remember anything from now on").privacy, true);
+  assert.strictEqual(parseCommand('never remember anything anymore').privacy, true);
+});

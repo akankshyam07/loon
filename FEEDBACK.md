@@ -5413,3 +5413,13 @@ As a user, the shorter, tone and grammar edits all work. The gap noted last time
 Fixed: a new `longer` edit task with templates for "make it longer", "expand this", "elaborate on it", "more detailed" and "add more detail". It is replaceable, counts as writing, and never escalates on confidence like the other rewrites. Test added in test/voice.test.js.
 
 Left for later: "turn this into bullet points", "make it punchier", "make it sound smarter", "make it funnier" and "add emojis" still go to the model as free questions. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-09 — memory commands, names and stop-remembering (seventeenth pass)
+
+Tried 30 phrasings such as "remember me as Sam", "never remember my passwords", "don't remember anything from now on", "remember i like coffee, forget i like tea", "pls remember my sister is called Priya", "keep in mind i'm a beginner", "forget that i said that" and "remember everything i say".
+
+As a user, "remember me as Sam" saved the fact "me as Sam", which later reads oddly in prompts. "don't remember anything from now on" went to the model, which could claim it had stopped remembering when no switch had changed.
+
+Fixed: "remember me as Sam" saves "Call me Sam" like "call me Sam" does. "don't remember anything" and "never remember anything" now also match with "from now on", "anymore" or "going forward" and point to the privacy switch. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "never remember my passwords" goes to the model. "remember my wifi password is hunter2" parses as a save, so it relies on the later secret check. A two-part ask like "remember i like coffee, forget i like tea" is still saved as one fact. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
