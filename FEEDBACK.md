@@ -5393,3 +5393,13 @@ As a user, "what did I ask at 3pm" searched the history for the words "at 3pm" a
 Fixed: the history search drops clock times and "this afternoon", "this evening" and "last night". "What questions, things or searches did I ask today" shows recent history, and "did I google X" searches for X. Tests extended in test/assistant.test.js.
 
 Left for later: "any chats about python", "what was my first question" and "how many questions have i asked" still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-09 — food and menu, desserts (thirty-first pass)
+
+Tried 45 menu lines across three menus, including Indian, Thai, Mexican, café and dessert items, "(V)" marks, "&" in names and a "market price" line with no number.
+
+As a user, the worst problem was that desserts looked light. A brownie sundae, cheesecake, apple pie and tiramisu all scored zero, so "lightest" listed them next to the salad. A cheeseburger and a pulled pork sandwich scored zero too, because only the separate word "cheese" counted.
+
+Fixed: the heavy word list now includes brownie, sundae, cheesecake, tiramisu, milkshake, ice cream, pie, cinnamon roll, cheeseburger and pulled pork. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "tikka masala" is creamy but only gets the generic masala weight. Pad Thai counts as vegetarian when it says tofu, though it often has fish sauce and egg. The 6 failing tests in `npm test` here are the WordNet ones from the sandbox install.

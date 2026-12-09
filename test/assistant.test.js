@@ -325,6 +325,14 @@ test('saved diet memory filters menu picks without a model', () => {
   assert.match(picks, /because you asked me to remember/);
 });
 
+test('desserts and cheeseburgers do not rank as the lightest picks', () => {
+  const items = extractMenu('Chocolate Brownie Sundae $9\nCheesecake $8\nCheeseburger $14\nGarden Salad $9\nGrilled Chicken $13');
+  const lines = recommend(items, 'lightest').text.split('\n').filter((l) => l.startsWith('- '));
+  assert.match(lines[0], /Garden Salad/);
+  assert.match(lines[1], /Grilled Chicken/);
+  assert.match(lines[2], /Cheeseburger/);
+});
+
 test('memory store: profile, BM25 recall with site boost, budget, history search, legacy import', () => {
   const { ftsQuery, scopeOf } = require('../brain/memory');
   const dir = tmp();
