@@ -114,7 +114,7 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: 'Aw, thanks. *purrs*' }),
   },
   {
-    match: /^(?:(?:ha){2,}h?|(?:he){2,}h?|lol+|lmao|lmfao|rofl|(?:that(?:'s| is) )?(?:funny|hilarious)|(?:ok |okay )?(?:got it|gotcha|(?:that )?makes sense|i see|understood|understand|noted))(?: (?:lol|loon))?$/,
+    match: /^(?:(?:ha){2,}h?|(?:he){2,}h?|lol+|lmao|lmfao|rofl|(?:that(?:'s| is) )?(?:funny|hilarious)|(?:ok |okay )?(?:got it|gotcha|(?:that )?makes sense|i see|understood|understand|noted|np|no problem|no worries|(?:you(?:'re| are) |ur )?welcome|yw))(?: (?:lol|loon))?$/,
     answer: () => ({ mood: 'happy', text: '*tail flick* Ask away whenever.' }),
   },
   {
@@ -137,7 +137,7 @@ const CODE_ANSWERS = [
   },
   {
     // A dismissal needs no model, and the goodbye reply to it was wrong. Bare "stop" and "cancel" stay with the model since they can mean a timer.
-    match: /^(?:(?:ok|okay|alright)[ ,]+)?(?:never ?mind|nvm|nm|forget (?:it|that)|drop it)(?: loon)?$/,
+    match: /^(?:(?:ok|okay|alright)[ ,]+)?(?:never ?mind|nvm|nm|forget (?:it|that)|drop it|no thanks|no thank you|nah thanks)(?: loon)?$/,
     answer: () => ({ mood: 'happy', text: "Okay, dropped. Ask me when you're ready." }),
   },
   {

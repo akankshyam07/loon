@@ -257,14 +257,14 @@ test('ladder: never mind and forget it in a thread get an honest instant reply, 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
   const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
   const history = [{ question: 'explain tcp', answer: 'It is reliable.', target: 'fast' }];
-  for (const q of ['never mind', 'nvm', 'forget it', 'ok never mind', 'drop it']) {
+  for (const q of ['never mind', 'nvm', 'forget it', 'ok never mind', 'drop it', 'no thanks', 'No thank you.', 'np', 'no problem', "you're welcome", 'welcome']) {
     let text = '';
     const out = await resolver.ask(q, { onText: (t) => { text += t; }, firstInThread: false, history });
     assert.strictEqual(out.tier, 'code', q);
     assert.doesNotMatch(text, /Night/, q);
   }
   assert.strictEqual(asked, 0);
-  for (const q of ['stop the docker container', 'cancel my subscription how', 'never mind, explain udp']) {
+  for (const q of ['stop the docker container', 'cancel my subscription how', 'never mind, explain udp', 'no thanks, explain udp', 'welcome screen in figma']) {
     assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false, history })).tier, 'code', q);
   }
 });

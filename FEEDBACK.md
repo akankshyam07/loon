@@ -5343,3 +5343,13 @@ As a user, the worst problem was that a short news or blog page with no article 
 Fixed: the page kind detector in extension/lib/page-kind.js now reads Article, NewsArticle, BlogPosting and ScholarlyArticle JSON-LD as an article. Shopping, code and menu still win first. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: a grocery page with five prices and food words reads as a menu even with an add to cart button. leetcode.cn is not treated as a LeetCode page, and the problem fetch only knows leetcode.com. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-09 — follow-up conversations, closers (twenty-eighth pass)
+
+Tried 50 short replies inside a thread such as "ok thx", "no thanks", "np", "you're welcome", "k", "nope", "stop", "try again", "are you sure" and "you're cute".
+
+As a user, the worst problem was that closing a thread politely cost a model call. "no thanks", "np" and "you're welcome" went to the language model, which answers with a paragraph or asks what I need. Thanks and goodbyes were already instant.
+
+Fixed: "no thanks", "no thank you" and "nah thanks" now get the same instant reply as "never mind". "np", "no problem", "no worries", "you're welcome", "welcome" and "yw" get the short acknowledgement. Test added in test/brain.test.js. Longer requests such as "no thanks, explain udp" still go to the model.
+
+Left for later: "k", "nope", "yes please" and "you're cute" are ambiguous replies to a model question, so they still go to the model. "try again", "are you sure" and "shorter please" need the earlier answer and belong with the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
