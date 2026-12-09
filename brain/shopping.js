@@ -243,7 +243,12 @@ const UNIT_FACTOR = { g: 100, ml: 100, count: 1 };
 
 function analyze(items, pageText = '') {
   // A "$0.00" placeholder is not a price and would win every ranking.
-  const enriched = items.filter((i) => i.price > 0).map((item) => {
+  const priced = items.filter((i) => i.price > 0);
+  // Prices in different currencies cannot be ranked against each other (code has no exchange rates), so only the most common currency is compared.
+  const currencies = {};
+  for (const i of priced) currencies[i.currency || 'USD'] = (currencies[i.currency || 'USD'] || 0) + 1;
+  const mainCurrency = Object.entries(currencies).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const enriched = priced.filter((i) => (i.currency || 'USD') === mainCurrency).map((item) => {
     const quantity = parseQuantity(item.sizeText || item.name);
     return { ...item, quantity, unitPrice: quantity ? item.price / quantity.amount : null };
   });
@@ -267,6 +272,8 @@ function analyze(items, pageText = '') {
     if (i.wasPrice && i.wasPrice > i.price * 1.5) i.warnings.push('suspicious "was" price');
   }
   const pageWarnings = [];
+  const skipped = priced.length - enriched.length;
+  if (skipped) pageWarnings.push(`${skipped} item${skipped > 1 ? 's' : ''} priced in another currency left out, since I can't convert.`);
   if (/subscribe\s*(&|and)\s*save|auto[- ]?renew|recurring delivery/i.test(pageText)) pageWarnings.push('Subscription offers on the page: check it is a one-time purchase.');
   if (/\bminimum order\b|\+\s?[$€£]\s?\d+(\.\d{2})?\s*(shipping|delivery)/i.test(pageText)) pageWarnings.push('Shipping or a minimum order changes the real price.');
 

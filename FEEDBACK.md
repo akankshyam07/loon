@@ -5363,3 +5363,13 @@ As a user, the worst problem was currency. "100 usd to eur" and "$50 in euros" f
 Fixed: calc now answers currency conversions in code and says it has no live rates, so the model never invents one. Cases added to the calc test in test/brain.test.js. The 6 failures in `npm test` are the same WordNet and demo ones as on main in this sandbox.
 
 Left for later: "√81", "1e3 + 1" and "3 dozen eggs minus 5" are not parsed and go to the model. "how many oz in a cup" is ambiguous between weight and fluid ounces and also goes to the model.
+
+## 2026-12-09 — shopping and unit price (thirtieth pass)
+
+Tried 36 size strings, 13 price strings and a rice list that mixed dollars and yen, such as "1 pint", "1 dozen", "6 pack 12 oz", "half gallon", "€1.299,99", "$5.00 - $7.00" and "99¢".
+
+As a user, parsing held up. The bad part was a list with two currencies. A 900 yen rice was ranked against dollar rice, and the verdict said one item "costs 14900% more", which is nonsense with no exchange rate behind it.
+
+Fixed: analyze in brain/shopping.js now ranks only the most common currency and adds a page warning saying how many items were left out. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a price range ("$5.00 - $7.00") still uses the low end, "1.000 g" reads as 1 g, and "8 oz, 3 count" reads as one 8 oz item. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

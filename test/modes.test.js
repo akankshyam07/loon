@@ -839,6 +839,17 @@ test('error table: jQuery-style globals and TypeScript possibly-undefined', () =
   assert.match(lookupKnown("'user' is possibly 'null'."), /Possibly null or undefined/);
 });
 
+test('items in another currency are left out of the ranking and the table says so', () => {
+  const a = shopping.analyze([
+    { name: 'Rice A 1kg', price: 10, currency: 'USD' },
+    { name: 'Rice B 1kg', price: 900, currency: 'JPY' },
+    { name: 'Rice C 2kg', price: 12, currency: 'USD' },
+  ]);
+  assert.equal(a.items.length, 2);
+  assert.doesNotMatch(shopping.verdict(a).text, /\d{4,}%/);
+  assert.match(a.pageWarnings.join(' '), /another currency/);
+});
+
 test('a best-value winner with a weak rating says so in the verdict', () => {
   const a = shopping.analyze([
     { name: 'Rice 1kg', price: 3, currency: 'USD', rating: 4.8, reviewCount: 5000 },
