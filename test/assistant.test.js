@@ -696,3 +696,15 @@ test('commands: "remember me as Sam" saves a name and "don\'t remember anything 
   assert.strictEqual(parseCommand("don't remember anything from now on").privacy, true);
   assert.strictEqual(parseCommand('never remember anything anymore').privacy, true);
 });
+
+test('commands: a bare "at 8" asked at 10am means tonight, not tomorrow morning', () => {
+  const now = new Date(2026, 10, 23, 10, 0);
+  const day = (q) => parseCommand(q, now).when;
+  assert.deepStrictEqual([day('remind me at 8 to call mom').getDate(), day('remind me at 8 to call mom').getHours()], [23, 20]);
+  assert.strictEqual(day('remind me at 11 to eat').getHours(), 11);
+  assert.strictEqual(day('remind me at 8am to call mom').getDate(), 24);
+  assert.strictEqual(day('remind me tomorrow at 8 to call mom').getDate(), 24);
+  assert.strictEqual(day('wake me up at 8').getDate(), 24);
+  const early = parseCommand('remind me at 8 to call mom', new Date(2026, 10, 23, 6, 0)).when;
+  assert.deepStrictEqual([early.getDate(), early.getHours()], [23, 8]);
+});

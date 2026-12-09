@@ -36,6 +36,12 @@ function extractWhen(text, now = new Date(), { morning = false } = {}) {
     date.setHours(date.getHours() + 12);
     if (!found.start.isCertain('day') && !found.start.isCertain('weekday') && date.getTime() - DAY > now.getTime()) date.setTime(date.getTime() - DAY);
   }
+  // At 10am, "remind me at 8" can't mean 8am today and chrono pushes it to tomorrow; tonight's 8pm is what was meant.
+  if (!morning && !found.start.isCertain('meridiem') && found.start.isCertain('hour') && !found.start.isCertain('day') && !found.start.isCertain('weekday')
+    && date.getHours() >= 7 && date.getHours() < 12 && date.getTime() - DAY < now.getTime()) {
+    const evening = new Date(date.getTime() - DAY + 12 * 60 * 60 * 1000);
+    if (evening > now) date.setTime(evening.getTime());
+  }
   // "morning" is 6am in chrono; 9am is a kinder reminder time.
   if (/morning/i.test(found.text) && !found.start.isCertain('hour')) date.setHours(9, 0, 0, 0);
   if (date < now && !found.start.isCertain('day')) date.setTime(date.getTime() + DAY);

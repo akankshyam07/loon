@@ -5423,3 +5423,13 @@ As a user, "remember me as Sam" saved the fact "me as Sam", which later reads od
 Fixed: "remember me as Sam" saves "Call me Sam" like "call me Sam" does. "don't remember anything" and "never remember anything" now also match with "from now on", "anymore" or "going forward" and point to the privacy switch. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "never remember my passwords" goes to the model. "remember my wifi password is hunter2" parses as a save, so it relies on the later secret check. A two-part ask like "remember i like coffee, forget i like tea" is still saved as one fact. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-09 — reminders, timers and focus (thirtieth pass)
+
+Tried 73 asks such as "remind me at 8 to call mom", "remind me in 1.5 hours", "timer for 1 minute 30 seconds", "remind me on 12/25", "wake me up at 6:30", "focus for an hour", "remind me every monday to do laundry" and "cancel my timer".
+
+As a user, durations, dates, timers, alarms and focus all read well. The one that bit me was "remind me at 8 to call mom" asked at 10am. It set 8am tomorrow, so I would have missed the call tonight. Only hours below 7 were treated as evening.
+
+Fixed: a bare hour from 7 to 11 with no am/pm, asked after that hour has passed today, now means tonight when the evening time is still ahead. Explicit "8am", "tomorrow at 8" and alarms keep the morning. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "remind me yesterday to call" and "remind me to call at 25:00" make a reminder with no time. "remind me that i need milk" keeps "that" in the title. "don't disturb me for 30 minutes" is not read as focus. "remind me every monday" is fine in the app because routines read it first. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
