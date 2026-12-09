@@ -115,7 +115,7 @@
     else if (types.has('Menu') || types.has('Restaurant') || (prices.length >= 5 && foodWords.size >= 3)) kind = 'menu';
     else if (types.has('Product') || types.has('ProductGroup') || types.has('Offer') || types.has('ItemList') || (prices.length >= 3 && buyText)) kind = 'shopping';
     else if (hostMatches(host, CODE_DOMAINS) || doc.querySelectorAll('pre code, pre').length >= 2) kind = 'code';
-    else if (doc.querySelector('article') || words > 600) kind = 'article';
+    else if (doc.querySelector('article') || words > 600 || ['Article', 'NewsArticle', 'BlogPosting', 'ScholarlyArticle'].some((t) => types.has(t))) kind = 'article';
     else if (doc.querySelectorAll('form input:not([type="hidden"])').length >= 4) kind = 'form';
 
     return { kind, sensitive: false, dense, grade: Math.round(grade * 10) / 10 };

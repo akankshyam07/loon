@@ -5333,3 +5333,13 @@ As a user, the table held up well. 53 of 56 got the right entry. The misses were
 Fixed: two new entries, Shell syntax error and Assertion failed. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: nothing else stood out in this area. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-09 — page kinds, JSON-LD articles (thirty-first pass)
+
+Tried 20 small pages such as short news posts, blog posts, product pages, menus and forms, with and without an article tag and with JSON-LD types.
+
+As a user, the worst problem was that a short news or blog page with no article tag, which names itself NewsArticle or BlogPosting in its JSON-LD, read as other. Loon then offered no article actions such as summarize.
+
+Fixed: the page kind detector in extension/lib/page-kind.js now reads Article, NewsArticle, BlogPosting and ScholarlyArticle JSON-LD as an article. Shopping, code and menu still win first. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: a grocery page with five prices and food words reads as a menu even with an add to cart button. leetcode.cn is not treated as a LeetCode page, and the problem fetch only knows leetcode.com. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
