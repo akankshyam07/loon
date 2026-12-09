@@ -5323,3 +5323,13 @@ As a user, the worst problem was that "don't be so sassy" and "stop being so lon
 Fixed: parseFeedback now accepts "don't be" and "do not be" wherever "stop being" was accepted for sass and wordiness, and "long" counts as wordy. Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later: "be nicer", "be blunt", "use simple words", "bullet points please" and "call me Sam" are not style settings, so they go to the model and are forgotten next turn. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-09 — developer help, error table (pasted errors)
+
+Tried 56 pasted errors such as JavaScript type errors, git push and auth failures, Python tracebacks, Rust borrow errors, npm and pip failures, Docker, TLS, React warnings, TypeScript codes and bare HTTP statuses.
+
+As a user, the table held up well. 53 of 56 got the right entry. The misses were a bash "syntax error near unexpected token `fi'" and a bare AssertionError from a test, which both went to the model. "The above error occurred in the component" is a React wrapper line and has no useful fixed answer, so I left it.
+
+Fixed: two new entries, Shell syntax error and Assertion failed. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: nothing else stood out in this area. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

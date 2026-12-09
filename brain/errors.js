@@ -161,6 +161,18 @@ const KNOWN = [
     fix: ['Check the divisor on the reported line, it is often an empty list length or a count that never got set.', 'Guard with `if divisor:` before dividing.'],
   },
   {
+    match: /syntax error near unexpected token/,
+    title: 'Shell syntax error',
+    explain: 'The shell hit a word where the script structure said something else should come. The token in the message is where it gave up, the real mistake is usually just before it.',
+    fix: ['Look at the line before the one reported for a missing `then`, `do`, `fi`, `done` or closing quote.', 'If the file came from Windows, strip carriage returns with `sed -i \'s/\\r$//\' script.sh`.', 'Run `bash -n script.sh` to check syntax without running it.'],
+  },
+  {
+    match: /\bAssertionError\b/,
+    title: 'Assertion failed',
+    explain: 'A check in your code or a test said something must be true, and it was not. The error is the test doing its job, the bug is in what it checked.',
+    fix: ['Read the line after `AssertionError` or the `expected` and `actual` values, they show what differed.', 'Decide whether the code or the expectation is wrong.', 'Print or log the value just before the assert to see what it really held.'],
+  },
+  {
     match: /RecursionError|StackOverflowError|Maximum call stack size exceeded/,
     title: 'Infinite recursion',
     explain: 'A function kept calling itself until the call stack ran out.',
