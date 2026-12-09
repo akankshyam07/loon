@@ -5383,3 +5383,13 @@ As a user, the types were right except for one visible oddity. A mixed array lik
 Fixed: the Java output drops that import when nothing else uses IOException. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a 20 digit integer is still typed as double, which loses precision. The mixed array class still uses public fields without getters. The 6 failures in `npm test` are the usual WordNet ones from the sandbox install.
+
+## 2026-12-09 — history (ninth pass)
+
+Tried 28 asks such as "what did I ask at 3pm", "what questions did I ask today", "did i google pandas", "any chats about python", "what was my first question", "how many questions have i asked" and "hisotry".
+
+As a user, "what did I ask at 3pm" searched the history for the words "at 3pm" and found nothing. "What questions did I ask today" and "did i google pandas" were not understood, so they reached the model, which cannot see the history and may make an answer up.
+
+Fixed: the history search drops clock times and "this afternoon", "this evening" and "last night". "What questions, things or searches did I ask today" shows recent history, and "did I google X" searches for X. Tests extended in test/assistant.test.js.
+
+Left for later: "any chats about python", "what was my first question" and "how many questions have i asked" still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

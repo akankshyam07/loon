@@ -191,11 +191,11 @@ function parseCommand(input, now = new Date()) {
   if (/^(?:show |list )?my projects\??$/i.test(text)) return { action: 'briefing', project: null };
   if (/^what do (?:you|u) (?:know|remember) about me\??$/i.test(text) || /^what do (?:you|u) remember\??$/i.test(text) || /^(?:what(?:'?s| is) (?:in|saved in|stored in) (?:your|my) memor(?:y|ies)|(?:show|list|open) (?:me )?(?:my |your )?(?:memory|memories|saved facts)|what (?:have|did) you (?:saved?|stored?|remembered?)(?: about me)?)\??$/i.test(text)) return { action: 'recall', facts: true };
   if ((m = text.match(/^(?:what do you (?:know|remember) about (?:my |the )?|do you (?:remember|know) (?:my |the ))(.+?)\??$/i))) return { action: 'recall', about: tidy(m[1]) };
-  if (/^what (?:did|have) i (?:ask(?:ed)?|look(?:ed)? up|search(?:ed)?(?: for)?|do(?:ne)?) (?:today|recently|lately)\??$/i.test(text)) return { action: 'recall', query: '' };
+  if (/^what (?:did|have) i (?:ask(?:ed)?|look(?:ed)? up|search(?:ed)?(?: for)?|do(?:ne)?) (?:today|recently|lately)\??$/i.test(text) || /^what (?:questions|things|searches) (?:did|have) i (?:ask(?:ed)?|search(?:ed)?(?: for)?|look(?:ed)? up) (?:today|yesterday|recently|lately|earlier|this (?:morning|afternoon|evening|week))\??$/i.test(text)) return { action: 'recall', query: '' };
   if ((m = text.match(/^(?:(?:what|wat|wut) (?:did|have) i (?:ask(?:ed)?|look(?:ed)? up|search(?:ed)?(?: for)?|google[d]?|read|learn(?:ed)?|find out)|when did i (?:ask|look up|read)|find my (?:question|search)) (?:about |on |for )?(.+?)\??$/i))) {
     return { action: 'recall', query: recallQuery(m[1]) };
   }
-  if ((m = text.match(/^(?:did i|have i) (?:ever )?(?:look(?:ed)? up|search(?:ed)?(?: for)?|ask(?:ed)?(?: about)?|read about) (.+?)(?: before)?\??$/i))) {
+  if ((m = text.match(/^(?:did i|have i) (?:ever )?(?:look(?:ed)? up|search(?:ed)?(?: for)?|google[d]?|ask(?:ed)?(?: about)?|read about) (.+?)(?: before)?\??$/i))) {
     return { action: 'recall', query: recallQuery(m[1]) };
   }
   if ((m = text.match(/^run (?:the |my )?(?:shortcut )?(.+?)(?: shortcut)?$/i))) return { action: 'shortcut', name: tidy(m[1]) };
@@ -246,7 +246,7 @@ function parseCommand(input, now = new Date()) {
 // History search has no date filter, so "yesterday" or "last week" as a search word only finds nothing. Drop the
 // time words and the "you (about)" of "what did I ask you about X".
 function recallQuery(raw) {
-  return tidy(raw.replace(/\p{Extended_Pictographic}/gu, ' ').replace(/\b(?:today|yesterday|recently|lately|earlier|before(?: this)?|just now|(?:in|during|back in) (?:january|february|march|april|may|june|july|august|september|october|november|december)|the (?:other|previous) day|the day before yesterday|(?:last|this) (?:week|month|night|morning|time)|last|(?:(?:on|last) )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d+ (?:minutes?|hours?|days?|weeks?|months?) ago)\b/gi, ' ').replace(/\s+/g, ' ')
+  return tidy(raw.replace(/\p{Extended_Pictographic}/gu, ' ').replace(/\b(?:today|yesterday|recently|lately|earlier|before(?: this)?|just now|(?:in|during|back in) (?:january|february|march|april|may|june|july|august|september|october|november|december)|the (?:other|previous) day|the day before yesterday|(?:last|this) (?:week|month|night|morning|time)|last|(?:(?:on|last) )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d+ (?:minutes?|hours?|days?|weeks?|months?) ago)\b/gi, ' ').replace(/\b(?:at|around|about) \d{1,2}(?::\d{2})? ?(?:am|pm)\b|\b(?:this|yesterday) (?:afternoon|evening)\b|\blast night\b/gi, ' ').replace(/\s+/g, ' ')
     .replace(/^\s*(?:the )?(?:thing|stuff|something|anything)s?\b(?= (?:about|on|for)\b)/i, ' ').replace(/\s+/g, ' ')
     .replace(/^\s*(?:(?:you|u|loon)(?: (?:about|on|for))?|about|on|for|regarding|concerning)\b/i, ' ').replace(/\s+/g, ' '));
 }
