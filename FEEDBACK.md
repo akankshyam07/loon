@@ -5433,3 +5433,11 @@ As a user, durations, dates, timers, alarms and focus all read well. The one tha
 Fixed: a bare hour from 7 to 11 with no am/pm, asked after that hour has passed today, now means tonight when the evening time is still ahead. Explicit "8am", "tomorrow at 8" and alarms keep the morning. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "remind me yesterday to call" and "remind me to call at 25:00" make a reminder with no time. "remind me that i need milk" keeps "that" in the title. "don't disturb me for 30 minutes" is not read as focus. "remind me every monday" is fine in the app because routines read it first. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-09 — translation and definitions (twenty-ninth pass)
+
+Tried about 70 typed asks through dictionaryTerm and synonymTerm. They included "what does ASAP stand for", "what does CPU stand for", "whats mean ephemeral", "wat does ephemeral mean", "meaning of ephemeral in hindi", "what does gracias mean", "what does bonjour mean in english", "define ephemeral, ubiquitous", "what does it mean to be ephemeral" and "what does 'it depends' mean".
+
+Nothing worth fixing turned up. The odd terms ("ASAP stand for", "ephemeral in hindi", "of") are looked up, find nothing in WordNet and fall through to the model, so the user still gets an answer. I could not check the WordNet lookups themselves, because the sandbox install skips the index files.
+
+Left for later: abbreviation questions have no instant answer, and "what does mean" or a bare "meaning of" do a pointless lookup. No code change in this run.
