@@ -101,6 +101,11 @@ test('short tone and trim asks map to their chip task', () => {
   for (const [task, said] of Object.entries(cases)) for (const x of said) assert.strictEqual(selectionTask(x), task, x);
 });
 
+test('asks to make a selection longer map to the longer task', () => {
+  for (const said of ['make it longer', 'expand this', 'more detailed', 'add more detail', 'elaborate on it', 'make this a bit longer', 'Please expand it']) assert.strictEqual(selectionTask(said), 'longer', said);
+  for (const said of ['expand the abbreviation', 'how long is this', 'is this too long?']) assert.strictEqual(selectionTask(said), null, said);
+});
+
 test('typed edits of a selection map to the chip task, other questions do not', () => {
   assert.strictEqual(selectionTask('Fix my grammar'), 'fix_grammar');
   assert.strictEqual(selectionTask('make it shorter pls'), 'shorter');

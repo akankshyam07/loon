@@ -5403,3 +5403,13 @@ As a user, the worst problem was that desserts looked light. A brownie sundae, c
 Fixed: the heavy word list now includes brownie, sundae, cheesecake, tiramisu, milkshake, ice cream, pie, cinnamon roll, cheeseburger and pulled pork. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "tikka masala" is creamy but only gets the generic masala weight. Pad Thai counts as vegetarian when it says tofu, though it often has fish sauce and egg. The 6 failing tests in `npm test` here are the WordNet ones from the sandbox install.
+
+## 2026-12-09 — writing tools, make it longer (second typed edits pass)
+
+Tried 34 typed edit asks next to a selection, such as "make it longer", "expand this", "more detailed", "turn this into bullet points", "make it punchier", "paraphrase", "polish this", "fix the typos" and "make it clearer".
+
+As a user, the shorter, tone and grammar edits all work. The gap noted last time was real. "Make it longer" and "expand this" went to the model as free questions, so the answer could not replace my selection in a text field.
+
+Fixed: a new `longer` edit task with templates for "make it longer", "expand this", "elaborate on it", "more detailed" and "add more detail". It is replaceable, counts as writing, and never escalates on confidence like the other rewrites. Test added in test/voice.test.js.
+
+Left for later: "turn this into bullet points", "make it punchier", "make it sound smarter", "make it funnier" and "add emojis" still go to the model as free questions. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
