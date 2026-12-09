@@ -869,3 +869,9 @@ test('menu prices with a thousands separator are read whole and shown without de
   assert.match(food.recommend(yen).text, /Tonkotsu Ramen\*\* ¥1,200\n/);
   assert.equal(food.extractMenu('Pizza €11,50')[0].price, 11.5);
 });
+
+test('JSON → Java DTO for a mixed array leaves no unused IOException import', async () => {
+  const java = await jsonToDto('{"tags": [1, "two", null]}', 'java');
+  assert.match(java, /class Tag/);
+  assert.doesNotMatch(java, /IOException/);
+});

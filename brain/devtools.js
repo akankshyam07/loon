@@ -186,7 +186,10 @@ async function jsonToDto(json, language = 'java', name = 'Root') {
     inputData.addInput(input);
     const result = await quicktype({ inputData, lang, inferMaps, rendererOptions: needsNames ? { framework: 'jackson', 'array-type': 'list' } : kotlinNames ? { framework: 'jackson' } : options });
     if (kotlinNames) return trimKotlinJackson(result.lines.join('\n'));
-    return result.lines.join('\n').replace(/^\/\/ Converter\.java[\s\S]*?(?=^\/\/ \w+\.java$)/m, '').replace(/^\/\/ .*\n\n?/m, '').replace(/^package (?:io\.)?quicktype;?\n\n?/gm, '').trim();
+    const java = result.lines.join('\n').replace(/^\/\/ Converter\.java[\s\S]*?(?=^\/\/ \w+\.java$)/m, '').replace(/^\/\/ .*\n\n?/m, '').replace(/^package (?:io\.)?quicktype;?\n\n?/gm, '');
+    // A union class (mixed array) keeps quicktype's IOException import after its converter code is trimmed away.
+    const unused = java.replace(/^import java\.io\.IOException;\n\n?/gm, '');
+    return (/\bIOException\b/.test(unused) ? java : unused).trim();
   };
   // Keys like "2024-01" or "my key" make quicktype read the whole object as a Map, which leaves no class to show (an empty
   // block in TypeScript, converter boilerplate in Java). Pasting an object means wanting its fields, so retry without maps.

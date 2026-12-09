@@ -5373,3 +5373,13 @@ As a user, parsing held up. The bad part was a list with two currencies. A 900 y
 Fixed: analyze in brain/shopping.js now ranks only the most common currency and adds a page warning saying how many items were left out. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a price range ("$5.00 - $7.00") still uses the low end, "1.000 g" reads as 1 g, and "8 oz, 3 count" reads as one 8 oz item. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-09 — developer help, JSON to DTO (twenty-fifth pass)
+
+Tried 6 pastes through the Java, TypeScript and Kotlin generators, including a 20 digit integer, a mixed array, nested objects, decimals, a UUID and a timestamp.
+
+As a user, the types were right except for one visible oddity. A mixed array like `[1, "two", null]` gives a helper class that starts with an unused `import java.io.IOException;`, left over from quicktype's trimmed converter code. It looks like a bug in the generated code.
+
+Fixed: the Java output drops that import when nothing else uses IOException. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a 20 digit integer is still typed as double, which loses precision. The mixed array class still uses public fields without getters. The 6 failures in `npm test` are the usual WordNet ones from the sandbox install.
