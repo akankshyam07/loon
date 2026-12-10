@@ -5541,3 +5541,13 @@ As a user, the worst problem was that natural goodbyes cost a model call. "cya l
 Fixed: the goodbye rule in brain/resolve.js now covers those wordings. Test added in test/brain.test.js (the existing instant answers test).
 
 Left for later: "haha nice", "stop", "cancel", "oops", "right" and "that's it" still go to the model. "stop" and "cancel" can mean a timer, and the others are ambiguous. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-10 — page kinds, grocery shelves (thirty-second pass)
+
+Tried 8 small pages such as a grocery list with food names and a cart button, a restaurant ordering page with a cart button, a plain menu, a recipe article and the same pages on tesco.com and doordash.com.
+
+As a user, the worst problem was a grocery page with six food items, prices and an add to cart button reading as a menu. Loon then offered menu picks such as lowest fat instead of unit price comparison. This was the gap noted in the thirty-first pass.
+
+Fixed: the page kind detector in extension/lib/page-kind.js no longer picks menu from prices and food words when three or more pack sizes ("16 oz", "500 g", "12 ct") sit next to a cart button. Restaurant ordering pages have no pack sizes and stay menus. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: a restaurant page that lists sizes in ounces for drinks and has a cart button could read as shopping. leetcode.cn is still not treated as LeetCode. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

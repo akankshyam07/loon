@@ -43,6 +43,9 @@
   const PRICE = /(?:[$€£¥₹]\s?\d[\d,]*(?:\.\d{2})?|\d[\d,.]*(?:[.,]\d{2})?\s?(?:USD|EUR|GBP|CHF|SEK|NOK|DKK|PLN|CZK|BRL|JPY|kr|zł|Kč|円|[€£$])(?!\w)|(?:CHF|BRL|PLN|CZK|SEK|NOK|DKK|Rs\.?)\s?\d[\d,]*(?:\.\d{2})?)/g;
   const FOOD_WORDS = /\b(entr[ée]es?|appetizers?|starters?|sides|desserts?|grilled|fried|roasted|sauce|salad|burger|sandwich|pasta|pizza|tacos?|soup|vegan|vegetarian|gluten|aioli|chicken|beef|tofu|dressing)\b/gi;
 
+  // Pack sizes ("16 oz", "500g", "12 ct") mean a store shelf, even when the product names are food words.
+  const PACK_SIZE = /\b\d+(?:\.\d+)?\s?(?:oz|lbs?|kg|g|ml|l|fl oz|ct|count|pack)\b/gi;
+
   const hostMatches = (host, list) => list.some((d) => host === d || host.endsWith(`.${d}`));
 
   function jsonLdTypes(doc) {
@@ -107,12 +110,13 @@
     const buyText = /(add to (cart|bag|basket|trolley)|buy (it )?now|checkout|in den warenkorb|ajouter au panier|a[ñn]adir al carrito|aggiungi al carrello|in (het )?winkelwagen|adicionar ao carrinho)\b/i.test(body);
     const foodWords = new Set((body.match(FOOD_WORDS) || []).map((w) => w.toLowerCase()));
     const { grade, avgSentence, words } = readability(text);
+    const packSizes = buyText ? (body.match(PACK_SIZE) || []).length : 0;
     const dense = words > 300 && (grade > 12 || avgSentence > 25);
 
     let kind = 'other';
     if (host === 'leetcode.com' && /^\/problems\//.test(location.pathname)) kind = 'leetcode';
     else if (hostMatches(host, EMAIL_HOSTS) || (host === 'icloud.com' && location.pathname.startsWith('/mail'))) kind = 'email';
-    else if (types.has('Menu') || types.has('Restaurant') || (prices.length >= 5 && foodWords.size >= 3)) kind = 'menu';
+    else if (types.has('Menu') || types.has('Restaurant') || (prices.length >= 5 && foodWords.size >= 3 && packSizes < 3)) kind = 'menu';
     else if (types.has('Product') || types.has('ProductGroup') || types.has('Offer') || types.has('ItemList') || (prices.length >= 3 && buyText)) kind = 'shopping';
     else if (hostMatches(host, CODE_DOMAINS) || doc.querySelectorAll('pre code, pre').length >= 2) kind = 'code';
     else if (doc.querySelector('article') || words > 600 || ['Article', 'NewsArticle', 'BlogPosting', 'ScholarlyArticle'].some((t) => types.has(t))) kind = 'article';

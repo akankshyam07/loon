@@ -263,6 +263,10 @@ test('page kinds: sensitive wins, shops and articles are recognized', async () =
   assert.strictEqual(page('<script type="application/ld+json">{"@type":"ProductGroup"}</script>').kind, 'shopping');
   // A short news or blog page without an <article> tag still declares itself in JSON-LD
   for (const t of ['NewsArticle', 'BlogPosting']) assert.strictEqual(page(`<script type="application/ld+json">{"@type":"${t}"}</script><p>Short post.</p>`).kind, 'article', t);
+  // A grocery shelf has food words and many prices but also pack sizes and a cart button, so it is shopping, not a menu
+  const shelf = (suffix, button) => `<ul>${['Chicken breast', 'Beef mince', 'Tofu block', 'Pasta penne', 'Pizza dough', 'Caesar salad'].map((n, i) => `<li>${n}${suffix} $${i + 2}.00</li>`).join('')}</ul>${button}`;
+  assert.strictEqual(page(shelf(' 16 oz', '<button>Add to cart</button>')).kind, 'shopping');
+  assert.strictEqual(page(shelf('', '<button>Add to cart</button>')).kind, 'menu');
   assert.strictEqual(page('<input type="text" autocomplete="current-password">').sensitive, true);
   assert.strictEqual(page('<input type="text" autocomplete="one-time-code">').sensitive, true);
   // A sign-up page is not private, only its password field is (the screen-control selftest clicks buttons on one)
