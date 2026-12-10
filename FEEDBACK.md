@@ -5481,3 +5481,13 @@ As a user, nothing sensitive that I would call a clear secret got through. Three
 Fixed: nothing. Hiding the rest of a multi-word value after "password:" would also hide ordinary sentences like "password: required for login", so it needs a deliberate decision. I made no code change.
 
 Left for later: the multi-word password case, short api key values, and the date of birth, email and phone question from the last pass.
+
+## 2026-12-10 — settings by typing, reply style (twenty-third pass)
+
+Tried 90 style requests such as "answer briefly", "reply shortly", "too lengthy", "i prefer short answers", "i prefer detailed answers", "stop emojis", "no essays", "be nicer", "be blunt", "use bullets" and "explain simpler".
+
+As a user, the length and emoji settings were mostly well covered, but plain ways of saying the same thing were ignored and went to the model, which cannot change a setting and is forgotten next turn. "answer briefly" and "stop emojis" were the clearest misses.
+
+Fixed: parseFeedback now accepts "answer/reply/respond briefly, shortly or concisely", "too lengthy", "i prefer/like/want short answers", "no essays", "i prefer/like detailed answers" and "stop emojis". Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later: "be nicer", "be blunt", "use bullets", "no bullets", "explain simpler", "keep it simple" and "go in depth" are not settings yet. "explain more" and "elaborate more" look like follow-ups, so I left them alone. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
