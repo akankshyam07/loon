@@ -11,6 +11,15 @@ const ZONES = {
   bangkok: 'Asia/Bangkok', singapore: 'Asia/Singapore', 'hong kong': 'Asia/Hong_Kong', shanghai: 'Asia/Shanghai', beijing: 'Asia/Shanghai', taipei: 'Asia/Taipei',
   seoul: 'Asia/Seoul', tokyo: 'Asia/Tokyo', japan: 'Asia/Tokyo', manila: 'Asia/Manila', sydney: 'Australia/Sydney', melbourne: 'Australia/Melbourne', auckland: 'Pacific/Auckland',
   honolulu: 'Pacific/Honolulu', utc: 'UTC', gmt: 'UTC',
+  houston: 'America/Chicago', dallas: 'America/Chicago', austin: 'America/Chicago', atlanta: 'America/New_York', washington: 'America/New_York', philadelphia: 'America/New_York',
+  montreal: 'America/Toronto', phoenix: 'America/Phoenix', 'las vegas': 'America/Los_Angeles', bogota: 'America/Bogota', lima: 'America/Lima', santiago: 'America/Santiago', rio: 'America/Sao_Paulo',
+  vienna: 'Europe/Vienna', prague: 'Europe/Prague', warsaw: 'Europe/Warsaw', budapest: 'Europe/Budapest', brussels: 'Europe/Brussels', oslo: 'Europe/Oslo', copenhagen: 'Europe/Copenhagen',
+  helsinki: 'Europe/Helsinki', kyiv: 'Europe/Kyiv', kiev: 'Europe/Kyiv', 'tel aviv': 'Asia/Jerusalem', riyadh: 'Asia/Riyadh', karachi: 'Asia/Karachi', dhaka: 'Asia/Dhaka',
+  jakarta: 'Asia/Jakarta', 'kuala lumpur': 'Asia/Kuala_Lumpur', hanoi: 'Asia/Ho_Chi_Minh', perth: 'Australia/Perth', brisbane: 'Australia/Brisbane',
+  // People type the zone they mean, so PST in July still shows Pacific time as the wall clock reads.
+  pst: 'America/Los_Angeles', pdt: 'America/Los_Angeles', pt: 'America/Los_Angeles', est: 'America/New_York', edt: 'America/New_York', et: 'America/New_York',
+  cst: 'America/Chicago', cdt: 'America/Chicago', ct: 'America/Chicago', mst: 'America/Denver', mdt: 'America/Denver', mt: 'America/Denver',
+  cet: 'Europe/Paris', bst: 'Europe/London', ist: 'Asia/Kolkata', jst: 'Asia/Tokyo', aest: 'Australia/Sydney',
 };
 const ASK = /^(?:what(?:'s|s| is)? (?:the )?)?(?:current |local )?time (?:now |is it )?(?:in|at) ([a-z][a-z .]*?)(?: now| today)?$|^(?:what(?:'s|s| is) )?(?:the )?(?:current |local )?([a-z][a-z .]*?) time(?: now| today)?$/;
 
@@ -23,7 +32,7 @@ function worldTime(key, now = new Date()) {
   const time = now.toLocaleTimeString([], { ...opts, hour: 'numeric', minute: '2-digit' });
   const day = now.toLocaleDateString([], { ...opts, weekday: 'long' });
   const sameDay = day === now.toLocaleDateString([], { weekday: 'long' });
-  const name = place.replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/^(Nyc|La|Utc|Gmt)$/, (m) => m.toUpperCase());
+  const name = place.replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/^(?:nyc|la|utc|gmt|[pecm][sd]?t|cet|bst|ist|jst|aest)$/i, (m) => m.toUpperCase());
   return `It's ${time}${sameDay ? '' : ` on ${day}`} in ${name}.`;
 }
 

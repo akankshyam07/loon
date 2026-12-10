@@ -5521,3 +5521,13 @@ As a user, the bad case was a thousands dot. "1.000 g" was read as 1 g, which ma
 Fixed: parseQuantity in brain/shopping.js now drops a dot that groups thousands before g, ml, mg or a count unit. "0.500 kg" and "1.500 l" stay decimals. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a price range still uses the low end, and "8 oz, 3 count" reads as one 8 oz item, which could mean 3 x 8 oz. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-10 — typed questions, time in other places (sixth pass)
+
+Tried 40 inputs such as "what time is it in pst", "time in est", "what time is it in houston", "what time is it in canada", "what day is christmas", "how many weeks until christmas", "what day is it tomorrow" and "what week is it".
+
+As a user, the worst problem was zone abbreviations and common cities. "What time is it in PST" and "time in EST" fell through to the language model, which has no clock and would guess. Houston, Washington, Vienna, Kyiv and similar cities missed too.
+
+Fixed: worldTime now knows the US and common zone abbreviations (PST, EST, CST, MST, CET, IST, JST and friends) and about 30 more cities, and shows abbreviations in capitals. Cases added to the ladder test in test/brain.test.js.
+
+Left for later: "what time is it in canada" and other countries with several zones are ambiguous and still go to the model. "what day is christmas", "how many weeks until christmas" and "what is the date next friday" are not parsed. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
