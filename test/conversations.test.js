@@ -331,3 +331,11 @@ test('onboarding: "I avoid pork" is an avoided food, and "just Ada" and "Ada - t
   assert.deepStrictEqual(onboardingResult({ name: 'just Ada' }).facts, ['Call me Ada']);
   assert.deepStrictEqual(onboardingResult({ name: 'Ada - thanks' }).facts, ['Call me Ada']);
 });
+
+test('onboarding: a second sentence is a second item, hedges are dropped, and "not much" is a decline', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'peanuts. also soy' }).facts, ["I'm allergic to peanuts and soy"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'i dunno maybe nuts' }).facts, ["I'm allergic to nuts"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'not sure, maybe shellfish' }).facts, ["I'm allergic to shellfish"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'shellfish e.g. shrimp' }).facts, ["I'm allergic to shellfish e.g. shrimp"]);
+  assert.deepStrictEqual(onboardingResult({ interests: 'not much' }).facts, []);
+});

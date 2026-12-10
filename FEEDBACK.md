@@ -5461,3 +5461,13 @@ As a user, creating routines held up well. Unsupported shapes land on a card mar
 Fixed: matchRoutines now ignores schedule filler words ("every", "at", "of", "and", "between", "other") in a routine's description. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: "run my morning routine now", "snooze the gym routine", "rename the water routine" and "don't remind me about the gym anymore" are not routine commands and go to the model, which may claim it did them. "delete routine" with no name says it has no routine like "routine" instead of asking which one. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-10 — onboarding, "Get to know you" (sixth pass)
+
+Tried 31 answers for the allergy and interest boxes, such as "peanuts. also soy", "i dunno maybe nuts", "not sure, maybe shellfish", "shellfish (shrimp, crab)", "strawberries - hives", "not much" and "I like to read and write".
+
+As a user, the worst problems were hedges and sentence breaks. "i dunno maybe nuts" was saved as "I'm allergic to i dunno maybe nuts", and "peanuts. also soy" stayed one item. "not much" in the interests box became "I'm interested in not much", which would then sit in memory.
+
+Fixed: a leading hedge ("maybe", "i think", "not sure,", "i dunno") is dropped, a new sentence starts a new item ("e.g." and "etc." do not), and "not much" counts as a decline. Test added in test/conversations.test.js and checked to fail before the change.
+
+Left for later: "I like to read and write" still becomes "interested in read and write" because the verb needs a gerund. "strawberries - hives" keeps the symptom text. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
