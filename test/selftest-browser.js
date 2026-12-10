@@ -223,11 +223,14 @@ async function run(ctx, check) {
     await closeBubble();
 
     // ---- nudges + code selections ----
+    // The cat drops a nudge unless it is idle with the bubble closed, and main shows each page's nudge only once. After
+    // the quiz the cat can still be settling on a loaded runner, so let it finish before the page loads.
+    await waitFor(async () => (await cat('window.__loon.state')) === 'idle', 10000);
     companion.resetNudges();
     await page.goto(`${base}/code.html`);
     const nudged = await waitFor(() => cat('window.__loon.nudge'), 15000);
     const reported = companion.activePage; // the last page report main accepted: shows which tab it saw when the nudge is missing
-    check('code page: the cat offers help with a "?" nudge', nudged, `${nudged ? 'shown' : 'not shown'} · page ${reported?.url?.split('/').pop()} · kind ${reported?.kind} · dense ${reported?.dense} · sensitive ${reported?.sensitive}`);
+    check('code page: the cat offers help with a "?" nudge', nudged, `${nudged ? 'shown' : 'not shown'} · cat ${await cat('window.__loon.state')} · page ${reported?.url?.split('/').pop()} · kind ${reported?.kind} · dense ${reported?.dense} · sensitive ${reported?.sensitive}`);
     await selectAndWait('#trace');
     check('a stack trace gets error chips', (await chips()).includes('explain_error'));
     await closeBubble();
