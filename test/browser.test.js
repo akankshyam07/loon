@@ -31,6 +31,13 @@ test('bare javac, zsh, HTTP and Chrome error names get the error chips, and an e
   for (const t of ['at Foo.bar (file.js:10:5)', '  at Object.<anonymous> (/app/index.js:3:9)']) assert.strictEqual(classifySelection(t), 'stacktrace', t);
 });
 
+test('ISBNs, file:line references and generic types are not words to define', () => {
+  for (const t of ['ISBN 978-3-16-148410-0', 'src/index.js:42', 'src/app/main.ts:10:5']) assert.strictEqual(classifySelection(t), 'sentence', t);
+  assert.strictEqual(classifySelection('List<String>'), 'code');
+  assert.strictEqual(classifySelection('Map<String, List<Integer>>'), 'code');
+  assert.strictEqual(classifySelection('doctor'), 'word');
+});
+
 test('dates, amounts and unpunctuated questions are not words to define', () => {
   for (const t of ['Jan 5, 2025', '5 January 2025', '10 kg', '2 hours ago', 'what is this']) assert.strictEqual(classifySelection(t), 'sentence', t);
   assert.strictEqual(classifySelection('ephemeral'), 'word');

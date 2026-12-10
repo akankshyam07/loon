@@ -51,7 +51,7 @@
   const IMPORT = /^\s*(import\s+[\w{*][^\n]*\sfrom\s+['"]|import\s+[\w.]+(\.\*)?;|from\s+[\w.]+\s+import\s+\w|#include\s*[<"]|using\s+[\w.]+;|package\s+[\w.]+;)/;
 
   // Short snippets have too few symbols for the density check, so "console.log('hi')" and "x += 1" would get Define
-  const SNIPPET = /^[\w$.]+\(.*\);?$|^[a-z_$][\w$.[\]]*\s*([-+*\/%|&^]|\*\*|\?\?|\|\|)?={1,3}\s*\S|=>|^\s*(pub\s+)?fn\s+\w+\s*\(|^<\/?[a-z][\w-]*(\s[^<>]*)?\/?>$/;
+  const SNIPPET = /^[\w$.]+\(.*\);?$|^[a-z_$][\w$.[\]]*\s*([-+*\/%|&^]|\*\*|\?\?|\|\|)?={1,3}\s*\S|=>|^[A-Z]\w*<[\w<>,.?\s\[\]]+>$|^\s*(pub\s+)?fn\s+\w+\s*\(|^<\/?[a-z][\w-]*(\s[^<>]*)?\/?>$/;
 
   function looksLikeCommand(text) {
     const lines = text.split('\n').filter((l) => l.trim());
@@ -60,7 +60,7 @@
   }
 
   // Whole selections that are not a word to look up: a URL, an email address, a file path or name, a bare web address, a version, a colour, a clock time, an @mention, a #hashtag or a Latin abbreviation such as e.g.
-  const NOT_A_WORD = /^(https?:\/\/|www\.)\S+$|^[^\s@]+@[^\s@]+\.\w+$|^(~|[A-Za-z]:\\|\.{0,2}\/)\S*[\/\\]\S*$|^[\w.-]+(\/[\w.-]+)*\/[\w-]+\.\w{1,5}$|^(localhost|[\w-]+(\.[\w-]+)*\.(com|org|net|io|dev|app|ai|co|edu|gov|uk|de|fr|in|ca|au|me|tv|info|xyz))(:\d+)?(\/\S*)?$|^v\d+(\.\d+)+$|^#[0-9a-f]{3,8}$|^[@#]\w+$|^(e\.g|i\.e|vs|etc|cf|viz)\.?$|^\d{1,2}:\d{2}(:\d{2})?\s*([ap]\.?m\.?)?$|^[\w-]+\.(md|txt|pdf|json|ya?ml|csv|png|jpe?g|gif|zip|docx?|xlsx?|pptx?)$/i;
+  const NOT_A_WORD = /^(https?:\/\/|www\.)\S+$|^[^\s@]+@[^\s@]+\.\w+$|^(~|[A-Za-z]:\\|\.{0,2}\/)\S*[\/\\]\S*$|^[\w.-]+(\/[\w.-]+)*\/[\w-]+\.\w{1,5}(:\d+){0,2}$|^(isbn(-1[03])?:?\s*)?\d[\d-]{8,}[\dx]$|^(localhost|[\w-]+(\.[\w-]+)*\.(com|org|net|io|dev|app|ai|co|edu|gov|uk|de|fr|in|ca|au|me|tv|info|xyz))(:\d+)?(\/\S*)?$|^v\d+(\.\d+)+$|^#[0-9a-f]{3,8}$|^[@#]\w+$|^(e\.g|i\.e|vs|etc|cf|viz)\.?$|^\d{1,2}:\d{2}(:\d{2})?\s*([ap]\.?m\.?)?$|^[\w-]+\.(md|txt|pdf|json|ya?ml|csv|png|jpe?g|gif|zip|docx?|xlsx?|pptx?)$/i;
 
   // A date such as "Jan 5, 2025" and a number with its unit such as "10 kg" or "2 hours ago"
   const DATE_OR_AMOUNT = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(st|nd|rd|th)?(,?\s+\d{4})?$|^\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(,?\s+\d{4})?$|^\d[\d.,]*\s*[^\s\d]+(\s+[^\s\d]+)?$|^[$€£¥₹]\s?\d[\d.,]*(\s*[a-z]{3})?$/i;

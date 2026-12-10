@@ -5441,3 +5441,13 @@ Tried about 70 typed asks through dictionaryTerm and synonymTerm. They included 
 Nothing worth fixing turned up. The odd terms ("ASAP stand for", "ephemeral in hindi", "of") are looked up, find nothing in WordNet and fall through to the model, so the user still gets an answer. I could not check the WordNet lookups themselves, because the sandbox install skips the index files.
 
 Left for later: abbreviation questions have no instant answer, and "what does mean" or a bare "meaning of" do a pointless lookup. No code change in this run.
+
+## 2026-12-10 — selection chips and classification (twenty-eighth pass)
+
+Tried 60 selections such as "ISBN 978-3-16-148410-0", "src/index.js:42", "List<String>", "SpringBootApplication", "+1 (555) 123-4567", "Section 4.2", "GPT-4", "C++", "@Autowired" and "Dr. Smith".
+
+As a user, three were wrong. An ISBN and a file reference with a line number ("src/index.js:42") offered Define, and a Java generic type like "List<String>" offered Define instead of the code chips.
+
+Fixed: extension/lib/classify.js treats an ISBN and a file path with a line and column as not a word, and a capitalised generic type as code. Test added in test/browser.test.js.
+
+Left for later: "Dr. Smith" still counts as a word because an existing test asks for that. "SpringBootApplication" (PascalCase class names), "Section 4.2", "Figure 3" and "Aug 5-7" still offer Define. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
