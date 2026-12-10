@@ -5451,3 +5451,13 @@ As a user, three were wrong. An ISBN and a file reference with a line number ("s
 Fixed: extension/lib/classify.js treats an ISBN and a file path with a line and column as not a word, and a capitalised generic type as code. Test added in test/browser.test.js.
 
 Left for later: "Dr. Smith" still counts as a word because an existing test asks for that. "SpringBootApplication" (PascalCase class names), "Section 4.2", "Figure 3" and "Aug 5-7" still offer Define. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-10 — routines (twentieth pass)
+
+Tried about 60 inputs, 32 routine phrasings ("every weekday at 9am open gmail.com", "twice a day take pills", "every tuesday at 9am and 3pm standup", "every day at 25:00 do x", "mornings at 8 coffee") and 27 management commands ("pause my morning routine", "cancel all routines", "run water routine", "snooze the gym routine", "delete routine").
+
+As a user, creating routines held up well. Unsupported shapes land on a card marked as not fully understood or fall through. The one real problem was in naming a routine to change. Words that merely start like the schedule filler matched every routine, so "cancel everything" or "delete everyone's drafts" was taken over by Loon with a "Which one?" list of my routines.
+
+Fixed: matchRoutines now ignores schedule filler words ("every", "at", "of", "and", "between", "other") in a routine's description. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: "run my morning routine now", "snooze the gym routine", "rename the water routine" and "don't remind me about the gym anymore" are not routine commands and go to the model, which may claim it did them. "delete routine" with no name says it has no routine like "routine" instead of asking which one. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -453,6 +453,8 @@ function parseRoutineCommand(input) {
 
 // Best routines for "the Friday summary": words that start a word of the name, schedule or kind. Ties all return.
 // When the query has specific words ("gym"), one of them must hit: "the gym reminder" is not "Drink water".
+// Schedule filler in a description ("every day at 9:00 AM"): "everything" or "attention" must not match it by prefix.
+const SCHEDULE_FILLER = new Set(['every', 'at', 'of', 'and', 'between', 'other']);
 const KIND_WORDS = new Set(Object.values(ACTION_WORDS).join(' ').split(' '));
 function matchRoutines(routines, query) {
   // "the 9am one" names a start time; the description spells it "9:00 AM", which no word of it equals.
@@ -462,7 +464,7 @@ function matchRoutines(routines, query) {
   if (!words.length && !times.length) return [];
   const specific = times.length > 0 || words.some((w) => !KIND_WORDS.has(w));
   const scored = routines.map((r) => {
-    const hay = `${r.label} ${describeSchedule(r.schedule)} ${ACTION_WORDS[r.action] || ''}`.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+    const hay = (`${r.label} ${describeSchedule(r.schedule)} ${ACTION_WORDS[r.action] || ''}`.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).filter((h) => !SCHEDULE_FILLER.has(h));
     const hit = words.filter((w) => hay.some((h) => h === w || (w.length >= 3 && h.length >= 3 && (h.startsWith(w) || w.startsWith(h)))));
     const timeHits = times.filter((t) => t && r.schedule.time === t).length;
     return { r, hits: specific && !timeHits && hit.every((w) => KIND_WORDS.has(w)) ? 0 : hit.length + timeHits };

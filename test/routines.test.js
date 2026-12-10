@@ -639,3 +639,11 @@ test('a clock time without "at" is the time, and "every 3rd day" is a day interv
   assert.strictEqual(b.payload.message, 'Water plants');
   assert.strictEqual(R.parseRoutine('every 3rd at 8am water plants', { now }).schedule.monthDay, 3);
 });
+
+test('words that only start like schedule filler do not match a routine', () => {
+  const now = new Date(2026, 11, 7, 10, 0);
+  const list = ['every 2 hours drink water', 'every friday at 5pm remind me to submit timesheet'].map((t) => R.parseRoutine(t, { now }));
+  assert.deepStrictEqual(R.matchRoutines(list, 'everything'), []);
+  assert.deepStrictEqual(R.matchRoutines(list, 'everyone'), []);
+  assert.deepStrictEqual(R.matchRoutines(list, 'the friday one').map((r) => r.label), ['Submit timesheet']);
+});
