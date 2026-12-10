@@ -5501,3 +5501,13 @@ As a user, recall and search were well covered. The miss was forgetting. "forget
 Fixed: the forget command now sends those phrases to the history reply that points at Settings → History. "forget what I said about pork" still forgets a memory. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "show my searches from last week", "what was my first question", "how many questions have I asked" and the typo "hisotry" go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-10 — developer help, error table (pasted errors, third pass)
+
+Tried 50 pasted errors from Java, Spring, JavaScript, Python, Rust, Go, git, npm and SQL, in the short form people copy from a terminal.
+
+As a user, most were answered at once. Four very common ones fell through to the model, which is slow and can be wrong. They were "Cannot destructure property 'a' of 'undefined'", Python's UnboundLocalError, "list indices must be integers or slices, not str" and "too many values to unpack".
+
+Fixed: added four entries to the error table in brain/errors.js, each with a plain explanation and fixes. Tests added in test/modes.test.js.
+
+Left for later: Java NoSuchElementException ("No value present"), a bare UnsupportedOperationException, and Python's "Object of type datetime is not JSON serializable" still go to the model. The 6 WordNet and demo test failures in this sandbox are the known ones from skipping install scripts.

@@ -353,6 +353,30 @@ const KNOWN = [
     fix: ['Check the spelling and capital letters of the name in the message.', 'Add the missing `import`, or define the variable above the line that uses it.', 'A name set only inside a function or `if` block is not visible outside it.'],
   },
   {
+    match: /Cannot destructure property/,
+    title: 'Destructuring undefined (JavaScript)',
+    explain: 'Code unpacked `{ a }` from a value that is `undefined` or `null`, usually a prop or API response that has not arrived yet.',
+    fix: ['Log the value on the line above: it is the object being unpacked.', 'Give it a default, like `const { a } = data ?? {}` or `({ a } = {}) =>` in a parameter.', 'If it comes from a request or a context, check it has loaded before this code runs.'],
+  },
+  {
+    match: /UnboundLocalError/,
+    title: 'Variable used before it is set (Python)',
+    explain: 'A function reads a local variable before giving it a value. Assigning to a name anywhere in a function makes it local for the whole function.',
+    fix: ['Set the variable before the line that reads it.', 'To change a module-level variable from inside a function, declare `global name` first, or pass it in and return it.'],
+  },
+  {
+    match: /list indices must be integers or slices, not|string indices must be integers/,
+    title: 'Wrong kind of index (Python)',
+    explain: 'A list or string was indexed with something that is not a whole number, most often a key like `"name"`. The value is probably a list where you expected a dict.',
+    fix: ['Print `type(x)` and `x`: a JSON response is often a list of dicts, so loop or use `x[0]["name"]`.', 'If you meant a dict, check the code that built it.'],
+  },
+  {
+    match: /too many values to unpack|not enough values to unpack/,
+    title: 'Unpacking the wrong number of values (Python)',
+    explain: 'The left side of an assignment or loop names a different number of variables than the right side holds.',
+    fix: ['Count the names on the left and the items on the right, the message gives both numbers.', 'Looping over a dict gives only keys, so use `for k, v in d.items()`.', 'Use `a, *rest = items` when the length can vary.'],
+  },
+  {
     match: /ImportError: cannot import name/,
     title: 'ImportError (Python)',
     explain: 'The module was found, but it has nothing with that name. Either the name is misspelled, your version is older, or two files import each other.',
