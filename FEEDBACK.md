@@ -5531,3 +5531,13 @@ As a user, the worst problem was zone abbreviations and common cities. "What tim
 Fixed: worldTime now knows the US and common zone abbreviations (PST, EST, CST, MST, CET, IST, JST and friends) and about 30 more cities, and shows abbreviations in capitals. Cases added to the ladder test in test/brain.test.js.
 
 Left for later: "what time is it in canada" and other countries with several zones are ambiguous and still go to the model. "what day is christmas", "how many weeks until christmas" and "what is the date next friday" are not parsed. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-10 — follow-up conversations, goodbyes (twenty-ninth pass)
+
+Tried 90 short replies inside a thread such as "yes please", "k", "stop", "cya later", "see ya around", "catch you later", "laters", "adios", "have a good one", "haha nice", "undo" and "right".
+
+As a user, the worst problem was that natural goodbyes cost a model call. "cya later", "see ya around", "catch you later", "laters", "adios", "bye for now", "talk soon", "have a nice day" and "sleep tight" went to the language model, while "cya" and "see ya later" were already instant.
+
+Fixed: the goodbye rule in brain/resolve.js now covers those wordings. Test added in test/brain.test.js (the existing instant answers test).
+
+Left for later: "haha nice", "stop", "cancel", "oops", "right" and "that's it" still go to the model. "stop" and "cancel" can mean a timer, and the others are ambiguous. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

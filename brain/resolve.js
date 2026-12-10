@@ -132,7 +132,7 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: 'No worries. *tail flick* Ask away.' }),
   },
   {
-    match: /^(?:(?:ok|okay|alright|right|(?:many )?thanks|thank you|thx|ty)[ ,]+){0,2}(?:good ?night|night night|nighty night|night|gn|bye|bye bye|goodbye|see (?:you|ya)(?: later| soon| tomorrow)?|cya|ttyl|later|talk to you later|take care|gtg|gotta go|got to go|brb|that(?:'s| is) all(?: for now)?)(?: loon)?$/,
+    match: /^(?:(?:ok|okay|alright|right|(?:many )?thanks|thank you|thx|ty)[ ,]+){0,2}(?:good ?night|night night|nighty night|night|gn|bye|bye bye|goodbye|see (?:you|ya)(?: later| soon| tomorrow| around)?|cya(?: later| soon)?|catch you later|ttyl|laters?|adios|bye for now|talk to you later|talk soon|take care|have a (?:good|great|nice) (?:one|day|night|evening|weekend)|sleep tight|gtg|gotta go|got to go|brb|that(?:'s| is) all(?: for now)?)(?: loon)?$/,
     answer: () => ({ mood: 'sleepy', text: "Night! I'll keep watch. *curls up*" }),
   },
   {
