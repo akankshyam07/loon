@@ -5491,3 +5491,13 @@ As a user, the length and emoji settings were mostly well covered, but plain way
 Fixed: parseFeedback now accepts "answer/reply/respond briefly, shortly or concisely", "too lengthy", "i prefer/like/want short answers", "no essays", "i prefer/like detailed answers" and "stop emojis". Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later: "be nicer", "be blunt", "use bullets", "no bullets", "explain simpler", "keep it simple" and "go in depth" are not settings yet. "explain more" and "elaborate more" look like follow-ups, so I left them alone. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-10 — history, forgetting by phrase (tenth pass)
+
+Tried 30 history phrasings such as "what did I ask yesterday", "did I ask about kubernetes", "go back to the docker chat", "what did I look up this morning", "hisotry" and "forget what I asked today".
+
+As a user, recall and search were well covered. The miss was forgetting. "forget what I asked today", "forget what we talked about", "forget my last question" and "forget the chat about docker" were treated as a saved fact to delete, so Loon answered "I didn't have anything like that saved". That reads as if my history was cleared or never kept.
+
+Fixed: the forget command now sends those phrases to the history reply that points at Settings → History. "forget what I said about pork" still forgets a memory. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "show my searches from last week", "what was my first question", "how many questions have I asked" and the typo "hisotry" go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -207,6 +207,11 @@ test('commands: "clear my history" points at Settings and never searches memorie
     const c = parseCommand(t);
     assert.ok(c && c.action === 'forget' && c.history && c.all, t);
   }
+  for (const t of ['forget what i asked today', 'forget what we talked about', 'forget my last question', 'forget the chat about docker']) {
+    const c = parseCommand(t);
+    assert.ok(c && c.history, t);
+  }
+  assert.strictEqual(parseCommand('forget what i said about pork').history, undefined);
   assert.strictEqual(parseCommand('show history').action, 'recall');
   for (const q of ["what's in my history", 'whats in my history', 'show me old questions']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '' }, q);
   assert.deepStrictEqual(parseCommand('what did i google about cats'), { action: 'recall', query: 'cats' });

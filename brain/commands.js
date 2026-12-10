@@ -237,6 +237,8 @@ function parseCommand(input, now = new Date()) {
     const all = /^(?:about )?(?:everything|all|all of it|it all)$/i.test(tidy(m[1])) || /^(?:everything|all) about (?:me|myself)$/i.test(tidy(m[1]));
     // "forget everything about pork" is one topic, not a wipe.
     const topic = tidy(m[1]).replace(/^(?:(?:everything|all) )?about (?=\S)/i, '').replace(/^what (?:i|we) (?:said|told you|mentioned) (?:about|on) (?=\S)/i, '');
+    // "forget what I asked today" means the chat history, not a saved fact.
+    if (!all && /^(?:what (?:i|we) (?:asked|searched|looked up|talked|chatted|discussed)\b|(?:my|the) (?:(?:last|latest|recent|previous) )?(?:questions?|searches|chats?|conversations?)\b)/i.test(topic)) return { action: 'forget', text: 'history', all: true, history: true };
     // "forget me" or "forget the last thing" names nothing to match, so the action asks instead of reporting an empty search.
     const vague = !all && /^(?:me|myself|(?:the )?(?:last|previous) (?:thing|one)(?: (?:i|we) (?:said|told you))?|what (?:i|we) (?:just )?(?:said|told you)|i (?:just )?(?:said|told you)(?: that)?)$/i.test(topic);
     return vague ? { action: 'forget', text: topic, all: false, vague: true } : { action: 'forget', text: all ? tidy(m[1]) : topic, all };
