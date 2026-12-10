@@ -5511,3 +5511,13 @@ As a user, most were answered at once. Four very common ones fell through to the
 Fixed: added four entries to the error table in brain/errors.js, each with a plain explanation and fixes. Tests added in test/modes.test.js.
 
 Left for later: Java NoSuchElementException ("No value present"), a bare UnsupportedOperationException, and Python's "Object of type datetime is not JSON serializable" still go to the model. The 6 WordNet and demo test failures in this sandbox are the known ones from skipping install scripts.
+
+## 2026-12-10 — shopping and unit price (thirty-first pass)
+
+Tried 20 size strings such as "1.000 g", "2.500 ml", "0.500 kg", "1,5 kg", "1.000 sheets", "8 oz, 3 count", "Pack of 6, 4 oz each" and "10 oz (Pack of 4)".
+
+As a user, the bad case was a thousands dot. "1.000 g" was read as 1 g, which made a kilo of flour look a thousand times too expensive per gram. "1.000 sheets" was read as 0 count, because the count rule matched only the digits after the dot.
+
+Fixed: parseQuantity in brain/shopping.js now drops a dot that groups thousands before g, ml, mg or a count unit. "0.500 kg" and "1.500 l" stay decimals. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a price range still uses the low end, and "8 oz, 3 count" reads as one 8 oz item, which could mean 3 x 8 oz. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

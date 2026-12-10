@@ -782,6 +782,13 @@ test('a $0.00 placeholder never wins the ranking, and "20 count 1.5 oz bars" cou
   assert.equal(Math.round(shopping.parseQuantity('20 count 1.5 oz bars').amount), 850);
 });
 
+test('a dot before three digits groups thousands in "1.000 g" and "1.000 sheets", while "0.500 kg" stays a decimal', () => {
+  assert.deepStrictEqual(shopping.parseQuantity('1.000 g'), { amount: 1000, unit: 'g' });
+  assert.deepStrictEqual(shopping.parseQuantity('2.500 ml'), { amount: 2500, unit: 'ml' });
+  assert.deepStrictEqual(shopping.parseQuantity('1.000 sheets'), { amount: 1000, unit: 'count' });
+  assert.deepStrictEqual(shopping.parseQuantity('0.500 kg'), { amount: 500, unit: 'g' });
+});
+
 test('food: calories printed on the menu are read as numbers and rank the lightest picks', () => {
   const items = food.extractMenu('Caesar Salad $12 (520 cal)\nFried Chicken $14 900 cal\nGrilled Fish $15 410 kcal\nSoup $6');
   assert.deepEqual(items.map((i) => [i.name, i.price, i.calories]), [['Caesar Salad', 12, 520], ['Fried Chicken', 14, 900], ['Grilled Fish', 15, 410], ['Soup', 6, undefined]]);
