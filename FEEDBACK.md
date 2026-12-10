@@ -5471,3 +5471,13 @@ As a user, the worst problems were hedges and sentence breaks. "i dunno maybe nu
 Fixed: a leading hedge ("maybe", "i think", "not sure,", "i dunno") is dropped, a new sentence starts a new item ("e.g." and "etc." do not), and "not much" counts as a decline. Test added in test/conversations.test.js and checked to fail before the change.
 
 Left for later: "I like to read and write" still becomes "interested in read and write" because the verb needs a gerund. "strawberries - hives" keeps the symptom text. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-10 — memory and privacy, redaction (twenty-eighth pass)
+
+Tried 31 snippets such as "my password is swordfish99", cards with expiry dates, connection strings, JSON style secrets, a reset link with a token, a Wi-Fi password, a German "passwort:", a cookie header, an OpenSSH private key, an IBAN and a pasted sort code.
+
+As a user, nothing sensitive that I would call a clear secret got through. Three things stood out. A spoken style passphrase such as "password: correct horse battery staple" hides only the first word. "api key: 12345" is left alone because the value is short. A cookie header also hides harmless values such as "theme=dark", which errs on the safe side.
+
+Fixed: nothing. Hiding the rest of a multi-word value after "password:" would also hide ordinary sentences like "password: required for login", so it needs a deliberate decision. I made no code change.
+
+Left for later: the multi-word password case, short api key values, and the date of birth, email and phone question from the last pass.
