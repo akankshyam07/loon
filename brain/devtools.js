@@ -184,7 +184,8 @@ async function jsonToDto(json, language = 'java', name = 'Root') {
     await input.addSource({ name, samples: objects.map((v) => JSON.stringify(v)) });
     const inputData = new InputData();
     inputData.addInput(input);
-    const result = await quicktype({ inputData, lang, inferMaps, rendererOptions: needsNames ? { framework: 'jackson', 'array-type': 'list' } : kotlinNames ? { framework: 'jackson' } : options });
+    // JSON.parse leaves dates as strings, so a TypeScript `Date` field would fail at runtime. Java and Kotlin map them with Jackson.
+    const result = await quicktype({ inputData, lang, inferMaps, inferDateTimes: lang !== 'typescript', rendererOptions: needsNames ? { framework: 'jackson', 'array-type': 'list' } : kotlinNames ? { framework: 'jackson' } : options });
     if (kotlinNames) return trimKotlinJackson(result.lines.join('\n'));
     const java = result.lines.join('\n').replace(/^\/\/ Converter\.java[\s\S]*?(?=^\/\/ \w+\.java$)/m, '').replace(/^\/\/ .*\n\n?/m, '').replace(/^package (?:io\.)?quicktype;?\n\n?/gm, '');
     // A union class (mixed array) keeps quicktype's IOException import after its converter code is trimmed away.

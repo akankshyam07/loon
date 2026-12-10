@@ -886,3 +886,9 @@ test('JSON → Java DTO for a mixed array leaves no unused IOException import', 
   assert.match(java, /class Tag/);
   assert.doesNotMatch(java, /IOException/);
 });
+
+test('TypeScript DTOs type date-looking strings as string, since JSON.parse never makes a Date', async () => {
+  const ts = await jsonToDto('{"when":"2024-01-01T10:00:00Z","d":"2024-01-01"}', 'typescript');
+  assert.ok(!/\bDate\b/.test(ts), ts);
+  assert.match(ts, /when:\s+string;/);
+});

@@ -5551,3 +5551,13 @@ As a user, the worst problem was a grocery page with six food items, prices and 
 Fixed: the page kind detector in extension/lib/page-kind.js no longer picks menu from prices and food words when three or more pack sizes ("16 oz", "500 g", "12 ct") sit next to a cart button. Restaurant ordering pages have no pack sizes and stay menus. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: a restaurant page that lists sizes in ounces for drinks and has a cart button could read as shopping. leetcode.cn is still not treated as LeetCode. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-10 — developer help, JSON to DTO (twenty-sixth pass)
+
+Tried 11 pastes through the Java, TypeScript and Kotlin generators, including snake_case keys, nested objects, arrays of objects with optional fields, null and empty values, keys like "1st", uppercase keys, UUIDs and date strings.
+
+As a user, the Java and Kotlin output looked right. The TypeScript output typed any date-looking string as `Date`. JSON.parse only gives strings, so `row.createdAt.getTime()` compiles and then fails at runtime.
+
+Fixed: TypeScript output no longer infers dates, so those fields are `string`. Java and Kotlin keep OffsetDateTime and LocalDate because Jackson maps them. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a null value is typed as `Object` in Java and `Any?` in Kotlin, which is honest but vague. Big integers are still `long`.
