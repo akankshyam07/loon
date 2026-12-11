@@ -730,6 +730,9 @@ test('note phrasings: add to my notes, put in notes, note down, new note', () =>
   assert.deepStrictEqual(parseCommand('new note: buy milk', NOW), note('buy milk'));
   assert.deepStrictEqual(parseCommand('write a note to self: stretch', NOW), note('stretch'));
   assert.deepStrictEqual(parseCommand('take a note about the meeting', NOW), note('the meeting'));
+  assert.deepStrictEqual(parseCommand('notes: eggs', NOW), note('eggs'));
+  assert.deepStrictEqual(parseCommand('noted: milk', NOW), note('milk'));
+  assert.strictEqual(parseCommand('notes on chapter 3', NOW), null);
   // A bare "this" means the selection, so it must not become a note called "this".
   assert.strictEqual(parseCommand('save this to notes', NOW), null);
 });

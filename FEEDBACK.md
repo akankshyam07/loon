@@ -5641,3 +5641,13 @@ As a user, saving and the usual forgets worked. The annoying part was that "stop
 Fixed: these phrasings now become a normal forget of the named fact, through the same path as "forget X". "stop remembering my stuff" still points to the privacy switch. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "remember the milk" saves "the milk" as a fact. A two-part ask like "remember i hate cilantro, and forget i like tea" is still saved as one fact. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-11 — notes (third pass)
+
+Tried 34 typed note asks such as "show my notes", "list my notes", "search my notes for taxes", "notes: eggs", "noted: milk", "jot down milk", "make a note buy milk", "clear my notes" and "find my note about taxes".
+
+As a user, saving a note worked for most phrasings. "notes: eggs" and "noted: milk" went to the model, which may say it saved something when nothing was saved.
+
+Fixed: the note matcher now reads "notes:" and "noted:" like "note:". Plain "notes on chapter 3" still goes to the model. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "show my notes", "list my notes", "search my notes for taxes" and "clear my notes" have no command and go to the model. "find my note about taxes" runs a file name search for "note about taxes", which finds nothing. "open my notes" opens Apple Notes, not Loon's notes folder. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
