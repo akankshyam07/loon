@@ -5591,3 +5591,13 @@ As a user, the worst problem was short Latin text. The language detector guessed
 Fixed: Translator.detect now returns nothing for Latin text under 30 characters, so those selections go to the model, which can tell the language. Cyrillic, CJK and other scripts still detect from a word or two. Test added in test/translate.test.js and checked to fail before the change.
 
 Left for later: "what language is this" has no instant answer, and "what's ephemeral" is not read as a dictionary ask because "what's X" is also how people ask about things. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-11 — reminders, timers and focus (thirty-first pass)
+
+Tried 25 asks such as "remind me that i need milk", "remind me to call at 25:00", "don't disturb me for 30 minutes", "quiet for 20 minutes", "timer 5", "pomodoro", "remind me at midnight to sleep" and "remind me to call mom tmrw at 5".
+
+As a user, timers, alarms and clock times held up. Two things bit me. "Don't disturb me for 30 minutes" was not understood, so it went to the model, which cannot silence anything. "Remind me that i need milk" made a reminder titled "that i need milk".
+
+Fixed: parseCommand reads "don't disturb (me) for X" and "quiet for X" as focus mode, and drops a leading "that" from reminder titles. Tests added in test/assistant.test.js.
+
+Left for later: "remind me to call at 25:00", "remind me after lunch" and "remind me to call mom tomorow" keep the odd time text in the title with no time. A leading emoji ("📌 remind me …") still falls through to the model. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.

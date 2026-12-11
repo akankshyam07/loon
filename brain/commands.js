@@ -99,6 +99,8 @@ function parseCommand(input, now = new Date()) {
   if (/^what (?:did|have) (?:you|we|i) (?:say|said|tell|told|talk|talked|discuss|discussed)(?: me)? (?:about|on) (?:it|that|this|them|those|these)\??$/i.test(text)) return null;
   // Before the timer rules below, which would read "stop the focus timer" as a timer and give up.
   if (/^(?:(?:stop|end|cancel|exit|quit|disable|leave)|(?:turn|switch) off) (?:the )?focus(?: mode| timer| session)?$|^focus(?: mode| timer| session)? off$/i.test(text)) return { action: 'focus', minutes: 0 };
+  // "don't disturb me for 30 minutes" is how people ask for focus mode.
+  if ((m = text.match(/^(?:(?:do not|don'?t) disturb(?: me)?|(?:be )?quiet)(?: for)? (.+)$/i))) return parseCommand(`focus for ${m[1]}`, now);
   // Loon has no alarm clock of its own. Timers, alarms and "wake me" become Reminders, which the confirm card names.
   // "egg timer 5 minutes" names the timer before its length.
   if ((m = text.match(/^(?:set |start )?(?:an? )?(?!(?:an?|the|my|set|start) )([a-z]+) timer (?:for |of )?(\d.*)$/i))) {
@@ -137,7 +139,7 @@ function parseCommand(input, now = new Date()) {
     // "remind me tomorrow to buy milk" and "next friday about the dentist" leave the "to"/"about" in front of the task.
     // "remind me on friday" has no task; a reminder titled "on friday" would be noise.
     // "remind me about this tomorrow" has no task text either; "this" alone says nothing when the reminder fires.
-    const task = tidy(rest.replace(/^(?:to|about|of)\s+/i, ''));
+    const task = tidy(rest.replace(/^(?:to|about|of|that)\s+/i, ''));
     const title = task && !/^(?:this|that|it)$/i.test(task) ? task : (date ? 'Reminder' : tidy(m[1]));
     // A time already gone ("yesterday", "last friday") would fire at once or never; leave it blank so the card shows "no time".
     return /^(?:to|about|of)$/i.test(title) ? null : { action: 'reminder', title, when: date && date > now ? date : null };

@@ -713,3 +713,10 @@ test('commands: a bare "at 8" asked at 10am means tonight, not tomorrow morning'
   const early = parseCommand('remind me at 8 to call mom', new Date(2026, 10, 23, 6, 0)).when;
   assert.deepStrictEqual([early.getDate(), early.getHours()], [23, 8]);
 });
+
+test('"do not disturb for 30 minutes" starts focus and "remind me that" drops the filler', () => {
+  assert.deepStrictEqual(parseCommand("don't disturb me for 30 minutes", NOW), { action: 'focus', minutes: 30 });
+  assert.deepStrictEqual(parseCommand('do not disturb for an hour', NOW), { action: 'focus', minutes: 60 });
+  assert.deepStrictEqual(parseCommand('quiet for 20 minutes', NOW), { action: 'focus', minutes: 20 });
+  assert.strictEqual(parseCommand('remind me that i need milk', NOW).title, 'i need milk');
+});
