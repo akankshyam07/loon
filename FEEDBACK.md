@@ -5661,3 +5661,13 @@ As a user, the worst problem was that "be less sassy" was ignored and went to th
 Fixed: the plain tone rule now accepts a leading "be" before "less sassy", "less snarky", "less sarcastic", "less silly" and "less cute", and "be more sassy" or "more snarky" now turns the playful tone back on. Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later: "be sassy again", "be less jokey", "be nicer", "be blunt", "use simple words", "eli5" and "bullet points please" are still not style settings. French-language requests such as "répondez en français" are not read.
+
+## 2026-12-11 — typed questions, math and unit questions (seventh pass)
+
+Tried 90 inputs such as "how many hours is 90 minutes", "how long is 90 minutes in hours", "8.5% tax on 120", "sales tax 8% on $50", "what is 2 to the 8", "1,250 * 12%", "5k in miles" and "2(3+4)".
+
+As a user, the worst gaps were two common everyday questions. "How many hours is 90 minutes" and "how long is 90 minutes in hours" fell through to the language model, and "8.5% tax on 120" did too, even though the same question about a tip worked.
+
+Fixed: the "how many X is N Y" and "how long is N X in Y" wordings now reach the unit converter, and the tip rule also answers "tax", "sales tax" with the tax and the total. Cases added to the calc list in test/brain.test.js and checked to fail before the change.
+
+Left for later: "plus 8% tax on 50", "1,250 * 12%", "what is 2 to the 8", "2(3+4)", "3 and a half times 4", "5k in miles" and "what day is christmas" are not parsed. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

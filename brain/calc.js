@@ -101,7 +101,8 @@ function calc(question) {
   const money = q.match(/[$€£]/) || (words && [words[1] === 'euros' ? '€' : '$']);
   const cash = (n) => (money ? money[0] + n.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ',') : fmt(n));
   const body = q.slice(lead.length).replace(/\bfl\.?\s*oz\b|\bfluid ounces?\b/g, 'floz').replace(/[$€£]\s*(?=\d)/g, '').replace(/\s*(?:dollars|euros|bucks)$/, '')
-    .replace(/^how many (\w+) (?:are |is )?(?:in|per) (?:(?:a|an|one) |(\d+(?:\.\d+)?) )?(\w+)$/, (_, to, n, from) => `${n || 1} ${from} to ${to}`).replace(/^to\s+/, '').replace(/°|\s+degrees?(?=\s+[cfk]\b|\s+(?:celsius|fahrenheit|kelvin))/g, '').replace(/\bpercent\b/g, '%').replace(/\b(?:miles|mile|mi) per hour\b/g, 'mph').replace(/\b(?:kilometers|kilometres|km) per hour\b/g, 'kph').replace(/\b(?:meters|metres|m) per second\b/g, 'mps').replace(/\bkm\/h\b/g, 'kph').replace(/\bm\/s\b/g, 'mps')
+    .replace(/^how many (\w+) (?:are |is )?(?:in|per) (?:(?:a|an|one) |(\d+(?:\.\d+)?) )?(\w+)$/, (_, to, n, from) => `${n || 1} ${from} to ${to}`)
+    .replace(/^how many (\w+) (?:is|are) (\d+(?:\.\d+)?) (\w+)$/, '$2 $3 to $1').replace(/^how long is (\d+(?:\.\d+)?) (\w+) in (\w+)$/, '$1 $2 to $3').replace(/^to\s+/, '').replace(/°|\s+degrees?(?=\s+[cfk]\b|\s+(?:celsius|fahrenheit|kelvin))/g, '').replace(/\bpercent\b/g, '%').replace(/\b(?:miles|mile|mi) per hour\b/g, 'mph').replace(/\b(?:kilometers|kilometres|km) per hour\b/g, 'kph').replace(/\b(?:meters|metres|m) per second\b/g, 'mps').replace(/\bkm\/h\b/g, 'kph').replace(/\bm\/s\b/g, 'mps')
     .replace(/^(?:(\d+)\s*(?:factorial|!)|factorial of\s+(\d+))$/, (_, a, b) => `${a || b} factorial`)
     .replace(/(\d)\s*(?:times|multiplied by)\s*(?=[\d(])/g, '$1*').replace(/(\d)\s*plus\s*(?=[\d(])/g, '$1+')
     .replace(/(\d)\s*minus\s*(?=[\d(])/g, '$1 - ').replace(/(\d)\s*(?:divided by|over)\s*(?=[\d(])/g, '$1/')
@@ -123,13 +124,13 @@ function calc(question) {
     return `${(m[4] || /\.\d\d$/.test(m[1])) && !money ? fmt(Math.round(out * 100) / 100) : cash(out)}.`;
   }
 
-  // "tip on 45 at 18%", "18% tip on 45", "tip 18% on 45", "tip of 18% on 45" and "45 with 18% tip"
-  m = body.match(/^(?:(?:a|the)\s+)?(?:(\d+(?:\.\d+)?)\s*%\s*)?tip\s+(?:(?:of\s+)?(\d+(?:\.\d+)?)\s*%\s+)?(?:on|for)\s+(?:a\s+)?(\d+(?:\.\d+)?)(?:\s+(?:bill|check|meal))?(?:\s+at\s+(\d+(?:\.\d+)?)\s*%)?$/);
-  if (m && (m[1] || m[2] || m[4])) {
-    const [bill, tip] = [parseFloat(m[3]), m[3] * (m[1] || m[2] || m[4]) / 100];
+  // "tip on 45 at 18%", "18% tip on 45", "tip 18% on 45", "tip of 18% on 45" and "45 with 18% tip"; "8.5% tax on 120" works the same way
+  m = body.match(/^(?:(?:a|the)\s+)?(?:(\d+(?:\.\d+)?)\s*%\s*)?(tip|(?:sales\s+)?tax)\s+(?:(?:of\s+)?(\d+(?:\.\d+)?)\s*%\s+)?(?:on|for)\s+(?:a\s+)?(\d+(?:\.\d+)?)(?:\s+(?:bill|check|meal))?(?:\s+at\s+(\d+(?:\.\d+)?)\s*%)?$/);
+  if (m && (m[1] || m[3] || m[5])) {
+    const [bill, tip] = [parseFloat(m[4]), m[4] * (m[1] || m[3] || m[5]) / 100];
     const sym = money ? money[0] : '';
     const two = (n) => sym + n.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ',');
-    return `Tip ${two(tip)}, total ${two(bill + tip)}.`;
+    return `${m[2] === 'tip' ? 'Tip' : 'Tax'} ${two(tip)}, total ${two(bill + tip)}.`;
   }
 
   // "percent change from 50 to 75"
