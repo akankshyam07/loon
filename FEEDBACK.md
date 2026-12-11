@@ -5621,3 +5621,13 @@ As a user, the most annoying result was that saying where the note goes ("add bu
 Fixed: parseCommand now reads "add/put/save X to/in my notes", "add to my notes: X", "note down X", "new note" and "write a note (to self)", and drops "about" after "take a note". A bare "this" or "it" is left alone because it means the selection. Test added in test/assistant.test.js.
 
 Left for later: "show my notes", "search my notes for taxes", "notes: eggs" and "noted: milk" are not matched. "open my notes" opens Apple Notes, not Loon's notes folder. The 6 failing tests in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-11 — open and launch commands (seventeenth pass)
+
+Tried 100 asks such as "open the 'Notes' app", "open cal", "fire up chrome", "start spotify", "switch to safari", "open x", "launch spotify pls", "can you open spotify for me" and "open safari 🙂".
+
+As a user, the confirm card for `open the 'Notes' app` named an app called 'Notes' with the quotes included, so macOS would not find it after I pressed confirm. "fire up chrome" went to the language model, which cannot open anything.
+
+Fixed: quotes are now stripped after "the" and "app" are removed, and "fire up", "boot up" and "start up" open apps like "open" does. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "start spotify", "switch to safari", "go to safari", "open cal" and typos such as "opne spotify" still go to the model. "start" clashes with timers and focus, so it needs a known-app list. "open x" tries an app called x. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

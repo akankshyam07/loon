@@ -733,3 +733,11 @@ test('note phrasings: add to my notes, put in notes, note down, new note', () =>
   // A bare "this" means the selection, so it must not become a note called "this".
   assert.strictEqual(parseCommand('save this to notes', NOW), null);
 });
+
+test('a quoted app name with "the" and "app" around it opens the bare name, and "fire up" opens apps', () => {
+  assert.deepStrictEqual(parseCommand("open the 'Notes' app", NOW), { action: 'open', target: 'Notes', kind: 'app' });
+  assert.deepStrictEqual(parseCommand('launch the "Slack" app', NOW), { action: 'open', target: 'Slack', kind: 'app' });
+  assert.deepStrictEqual(parseCommand('fire up chrome', NOW), { action: 'open', target: 'Google Chrome', kind: 'app' });
+  assert.deepStrictEqual(parseCommand('start up spotify', NOW), { action: 'open', target: 'spotify', kind: 'app' });
+  assert.strictEqual(parseCommand('open downloads app', NOW).kind, 'app');
+});
