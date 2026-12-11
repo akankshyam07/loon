@@ -720,3 +720,16 @@ test('"do not disturb for 30 minutes" starts focus and "remind me that" drops th
   assert.deepStrictEqual(parseCommand('quiet for 20 minutes', NOW), { action: 'focus', minutes: 20 });
   assert.strictEqual(parseCommand('remind me that i need milk', NOW).title, 'i need milk');
 });
+
+test('note phrasings: add to my notes, put in notes, note down, new note', () => {
+  const note = (text) => ({ action: 'note', text });
+  assert.deepStrictEqual(parseCommand('add to my notes: dentist wants x-rays', NOW), note('dentist wants x-rays'));
+  assert.deepStrictEqual(parseCommand('add buy milk to my notes', NOW), note('buy milk'));
+  assert.deepStrictEqual(parseCommand('put this in my notes: call bob', NOW), note('call bob'));
+  assert.deepStrictEqual(parseCommand('note down call plumber', NOW), note('call plumber'));
+  assert.deepStrictEqual(parseCommand('new note: buy milk', NOW), note('buy milk'));
+  assert.deepStrictEqual(parseCommand('write a note to self: stretch', NOW), note('stretch'));
+  assert.deepStrictEqual(parseCommand('take a note about the meeting', NOW), note('the meeting'));
+  // A bare "this" means the selection, so it must not become a note called "this".
+  assert.strictEqual(parseCommand('save this to notes', NOW), null);
+});

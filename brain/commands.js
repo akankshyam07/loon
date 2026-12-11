@@ -207,8 +207,13 @@ function parseCommand(input, now = new Date()) {
     return { action: 'recall', query: recallQuery(m[1]) };
   }
   if ((m = text.match(/^run (?:the |my )?(?:shortcut )?(.+?)(?: shortcut)?$/i))) return { action: 'shortcut', name: tidy(m[1]) };
+  // "add to my notes: dentist", "put eggs in my notes". A bare "this" or "it" means the selection, so it is left to the note chip.
+  if ((m = text.match(/^(?:add|put|save|write)\s+(?:(?:(?:this |it )?(?:to|in|into|on)) (?:my |the )?notes?[:\s]+(.+)|(.+?) (?:to|in|into|on) (?:my |the )?notes?)$/i))) {
+    const body = tidy(m[1] || m[2]);
+    if (body && !/^(?:this|that|it|these|those)$/i.test(body)) return { action: 'note', text: body };
+  }
   // A bare "note" needs a cue ("note: ...", "note that ..."), so "note taking tips" still goes to the model.
-  if ((m = text.match(/^(?:(?:take|save|make|add) (?:a |this )?note|jot (?:this )?down|write (?:this )?down|save this(?= *:)|note(?= *:| that\b| this\b| to self\b))(?:\s+(?:of|that|this|to self))?(?:\s+down)?[:\s]+(.+)$/i)) && !/^(?:that|this|of|to self|down)$/i.test(tidy(m[1])) && tidy(m[1])) return { action: 'note', text: tidy(m[1]) };
+  if ((m = text.match(/^(?:(?:take|save|make|add|write|new) (?:a |this )?note(?: to self)?|jot (?:this )?down|write (?:this )?down|save this(?= *:)|note(?= *:| that\b| this\b| to self\b| down\b))(?:\s+(?:of|about|that|this|to self))?(?:\s+down)?[:\s]+(.+)$/i)) && !/^(?:that|this|of|to self|down)$/i.test(tidy(m[1])) && tidy(m[1])) return { action: 'note', text: tidy(m[1]) };
   // "remember to buy milk" is a to-do, so it becomes a reminder. A bare "remember to" or "remember me" saves nothing.
   if ((m = text.match(/^(?:remember|(?:do not|don'?t|never) (?:let me )?forget) to\s+(.+)$/i))) return parseCommand(`remind me to ${m[1]}`, now);
   if (/^(?:remember|(?:do not|don'?t|never) forget)(?: to| me| that| this)?[:,]?$/i.test(text)) return null;

@@ -5611,3 +5611,13 @@ As a user, naming a routine worked. The annoying case was a command that names n
 Fixed: parseRoutineCommand now returns an empty query when the name holds only filler words, and the routines handler asks "Which routine?" with a pointer to "show my routines". Timed pauses keep their query. Tests added in test/routines.test.js and checked to fail before the change.
 
 Left for later: "run my morning routine now", "snooze the gym routine", "skip gym today" and "stop the gym one" are not routine commands and go to the model, which may claim it did them. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-11 — notes (second pass)
+
+Tried 30 typed note phrasings such as "add to my notes: dentist", "add buy milk to my notes", "put this in my notes: call bob", "note down call plumber", "new note: buy milk", "write a note to self: stretch", "save it to notes: pick up kids" and "take a note about the meeting".
+
+As a user, the most annoying result was that saying where the note goes ("add buy milk to my notes") did nothing and went to the model, which might claim it saved something. "take a note about the meeting" saved the text "about the meeting".
+
+Fixed: parseCommand now reads "add/put/save X to/in my notes", "add to my notes: X", "note down X", "new note" and "write a note (to self)", and drops "about" after "take a note". A bare "this" or "it" is left alone because it means the selection. Test added in test/assistant.test.js.
+
+Left for later: "show my notes", "search my notes for taxes", "notes: eggs" and "noted: milk" are not matched. "open my notes" opens Apple Notes, not Loon's notes folder. The 6 failing tests in `npm test` are the WordNet and demo ones from the sandbox install.
