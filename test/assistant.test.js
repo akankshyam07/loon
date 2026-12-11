@@ -741,3 +741,10 @@ test('a quoted app name with "the" and "app" around it opens the bare name, and 
   assert.deepStrictEqual(parseCommand('start up spotify', NOW), { action: 'open', target: 'spotify', kind: 'app' });
   assert.strictEqual(parseCommand('open downloads app', NOW).kind, 'app');
 });
+
+test('commands: "stop remembering that X" and "erase what you know about X" forget one fact', () => {
+  assert.deepStrictEqual(parseCommand('stop remembering that I like tea'), { action: 'forget', text: 'I like tea', all: false });
+  assert.deepStrictEqual(parseCommand('un-remember my address'), { action: 'forget', text: 'my address', all: false });
+  assert.deepStrictEqual(parseCommand('erase what you know about my job'), { action: 'forget', text: 'my job', all: false });
+  assert.strictEqual(parseCommand('stop remembering my stuff').privacy, true);
+});

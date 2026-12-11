@@ -5631,3 +5631,13 @@ As a user, the confirm card for `open the 'Notes' app` named an app called 'Note
 Fixed: quotes are now stripped after "the" and "app" are removed, and "fire up", "boot up" and "start up" open apps like "open" does. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "start spotify", "switch to safari", "go to safari", "open cal" and typos such as "opne spotify" still go to the model. "start" clashes with timers and focus, so it needs a known-app list. "open x" tries an app called x. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-11 — memory commands, stop-remembering and erase (eighteenth pass)
+
+Tried 35 phrasings such as "remember I'm vegetarian", "remember that i work at Acme 🙂", "forget about the dog", "forget the vegetarian thing", "remove my allergy from memory", "stop remembering that I like tea", "un-remember my address" and "erase what you know about my job".
+
+As a user, saving and the usual forgets worked. The annoying part was that "stop remembering that I like tea", "un-remember my address" and "erase what you know about my job" went to the model, which can claim it forgot something when nothing was deleted.
+
+Fixed: these phrasings now become a normal forget of the named fact, through the same path as "forget X". "stop remembering my stuff" still points to the privacy switch. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "remember the milk" saves "the milk" as a fact. A two-part ask like "remember i hate cilantro, and forget i like tea" is still saved as one fact. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -240,6 +240,8 @@ function parseCommand(input, now = new Date()) {
   // "call me back" and "call me when you can" are not names. Only one or two plain words count.
   if ((m = text.match(/^(?:(?:from now on|going forward|in future),?\s+)?(?:you can |you should |just )?call me (\p{L}[\p{L}'-]*(?: \p{L}[\p{L}'-]*)?)$/iu)) && !/^(?:back|later|maybe|tomorrow|tonight|today|now|soon|anytime|sometime|whenever|if|when|at|on|crazy|names)\b/i.test(m[1])) return { action: 'remember', text: `Call me ${tidy(m[1])}` };
   // "forget it" and "forget about it" are idioms, not a request to delete a memory.
+  // "stop remembering that I like tea" and "erase what you know about my job" are forgets. Without this the model might claim it had forgotten.
+  if ((m = text.match(/^(?:stop remembering|un-?remember|(?:delete|erase|remove|clear) what you (?:know|remember) about) (?:that )?(?!(?:anything|everything|me|my (?:stuff|things|facts))$)(.+)$/i)) && tidy(m[1])) return parseCommand(`forget ${tidy(m[1])}`, now);
   if ((m = text.match(/^(?:(?:you can|you may|feel free to) )?forget[:,]?\s+(?:that )?(.+)$/i)) && !/^(?:about )?(?:it|that|this|me not)$/i.test(tidy(m[1]))) {
     const all = /^(?:about )?(?:everything|all|all of it|it all)$/i.test(tidy(m[1])) || /^(?:everything|all) about (?:me|myself)$/i.test(tidy(m[1]));
     // "forget everything about pork" is one topic, not a wipe.
