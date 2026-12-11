@@ -41,6 +41,8 @@ const TASKS = {
   fix_grammar: { label: 'Fix grammar', tiers: ['grammar'] },
   shorter: { label: 'Shorter', instruction: () => 'Make this shorter while keeping its meaning and tone. Reply with only the rewritten text.', maxTokens: 400, replaceable: true },
   longer: { label: 'Longer', instruction: () => 'Expand this with a little more detail while keeping its meaning and tone. Do not invent facts. Reply with only the rewritten text.', maxTokens: 600, replaceable: true },
+  bullets: { label: 'Bullet points', instruction: () => 'Turn this into short bullet points, one idea per bullet. Do not add facts. Reply with only the bullet list.', maxTokens: 500, replaceable: true },
+  punchier: { label: 'Punchier', instruction: () => 'Rewrite this to be punchier and more direct, with confident, active wording, keeping its meaning. Reply with only the rewritten text.', maxTokens: 500, replaceable: true },
   professional: { label: 'Professional', instruction: () => 'Rewrite this in a clear, professional tone. Reply with only the rewritten text.', maxTokens: 500, replaceable: true },
   casual: { label: 'Casual', instruction: () => 'Rewrite this in a relaxed, casual tone. Reply with only the rewritten text.', maxTokens: 500, replaceable: true },
   warmer: { label: 'Warmer', instruction: () => 'Rewrite this to sound warmer and friendlier. Reply with only the rewritten text.', maxTokens: 500, replaceable: true },
@@ -130,7 +132,7 @@ function contextBlock(packet, text) {
 function memoryGroup(taskId) {
   if (/^food_/.test(taskId)) return 'food';
   if (/^shop_/.test(taskId)) return 'shopping';
-  if (['rewrite', 'shorter', 'longer', 'professional', 'warmer', 'casual', 'fix_grammar'].includes(taskId)) return 'writing';
+  if (['rewrite', 'shorter', 'longer', 'bullets', 'punchier', 'professional', 'warmer', 'casual', 'fix_grammar'].includes(taskId)) return 'writing';
   if (taskId === 'translate') return 'translate';
   return 'default';
 }

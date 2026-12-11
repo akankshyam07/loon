@@ -5561,3 +5561,13 @@ As a user, the Java and Kotlin output looked right. The TypeScript output typed 
 Fixed: TypeScript output no longer infers dates, so those fields are `string`. Java and Kotlin keep OffsetDateTime and LocalDate because Jackson maps them. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a null value is typed as `Object` in Java and `Any?` in Kotlin, which is honest but vague. Big integers are still `long`.
+
+## 2026-12-11 — writing tools, bullets and punchier (third typed edits pass)
+
+Tried 35 typed edit asks next to a selection, such as "turn this into bullet points", "make it a list", "make it punchier", "make it sound more confident", "make it more direct", "make it funnier", "add emojis", "tighten this" and "rewrite as an email".
+
+As a user, the usual shorter, tone and grammar asks work. "Turn this into bullet points" and "make it punchier" went to the model as free questions, so the answer could not replace my selection in a text field.
+
+Fixed: two new replaceable edit tasks, `bullets` and `punchier`, with templates for the common wordings. They count as writing and never escalate on confidence. Test added in test/voice.test.js.
+
+Left for later: "make it funnier", "make it sound smarter", "add emojis", "rewrite as an email", "soften this" and "make it more concise and professional" still go to the model. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
