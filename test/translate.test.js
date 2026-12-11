@@ -38,3 +38,12 @@ test('translator: pivots through English when there is no direct model', async (
   assert.strictEqual(await translator.supports('fr', 'es'), true);
   assert.strictEqual(await translator.supports('es', 'fr'), false);
 });
+
+test('translator: a few Latin words are not guessed at, other scripts still are', async () => {
+  const translator = new Translator({ cacheDir: 'unused' });
+  assert.strictEqual(await translator.detect('Guten Morgen'), null, 'franc says Swedish for this');
+  assert.strictEqual(await translator.detect('Hello world'), null, 'franc says Dutch for this');
+  assert.strictEqual(await translator.detect('привет мир'), 'ru');
+  assert.strictEqual(await translator.detect('こんにちは'), 'ja');
+  assert.strictEqual(await translator.detect('Bonjour tout le monde, comment allez-vous aujourd\'hui ?'), 'fr');
+});

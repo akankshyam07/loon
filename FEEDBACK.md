@@ -5581,3 +5581,13 @@ As a user, "Lightest picks" on a menu with listed calories put Coke first, becau
 Fixed: lines with "2 for 1" or "BOGO" are no longer dishes, and recommend leaves out items whose whole name is a plain drink (Coke, water, latte, house wine). "Beer-battered Cod" and "Coffee Cake" stay dishes, and a drinks-only menu still answers. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "Soup of the day" counts as likely vegetarian with no ingredients to go on. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-11 — translation and definitions (thirtieth pass)
+
+Tried about 65 inputs. About 45 typed asks went through the intent router and the dictionary matchers ("translate this to spanish", "what language is this", "what's ephemeral", "pronounce ephemeral", "affect vs effect", "defin serendipity"). About 20 selections went through the translator with a stub worker, including single words, emoji, numbers, Cyrillic, Japanese and short German, French and English phrases.
+
+As a user, the worst problem was short Latin text. The language detector guessed wildly, so "Guten Morgen" was read as Swedish and "Hello world" as Dutch. Loon then sent the wrong source language to the translator and showed a wrong or unchanged result as an instant answer, with no hint it was a guess.
+
+Fixed: Translator.detect now returns nothing for Latin text under 30 characters, so those selections go to the model, which can tell the language. Cyrillic, CJK and other scripts still detect from a word or two. Test added in test/translate.test.js and checked to fail before the change.
+
+Left for later: "what language is this" has no instant answer, and "what's ephemeral" is not read as a dictionary ask because "what's X" is also how people ask about things. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -9,6 +9,7 @@ const ISO3_TO_1 = {
   slv: 'sl', hrv: 'hr', srp: 'sr', dan: 'da', swe: 'sv', fin: 'fi', lit: 'lt', lav: 'lv', tur: 'tr', cat: 'ca', mlt: 'mt',
   jpn: 'ja', kor: 'ko', cmn: 'zh', zho: 'zh', arb: 'ar', ara: 'ar', heb: 'he', hin: 'hi', vie: 'vi', ind: 'id',
 };
+const MIN_LATIN_CHARS = 30;
 const LANGUAGE_NAMES = new Intl.DisplayNames(['en'], { type: 'language' });
 const languageName = (code) => LANGUAGE_NAMES.of(code) || code;
 
@@ -21,6 +22,9 @@ class Translator {
   }
 
   async detect(text) {
+    // franc guesses wildly on a few Latin words ("Guten Morgen" is Swedish, "Hello world" is Dutch), and a wrong source
+    // language gives a wrong translation. Other scripts name their language even in a word or two.
+    if (text.trim().length < MIN_LATIN_CHARS && /^[\p{Script=Latin}\P{L}]*$/u.test(text)) return null;
     const { franc } = await import('franc-min');
     const code3 = franc(text, { minLength: 3 });
     return ISO3_TO_1[code3] || null;
