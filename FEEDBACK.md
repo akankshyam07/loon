@@ -5671,3 +5671,13 @@ As a user, the worst gaps were two common everyday questions. "How many hours is
 Fixed: the "how many X is N Y" and "how long is N X in Y" wordings now reach the unit converter, and the tip rule also answers "tax", "sales tax" with the tax and the total. Cases added to the calc list in test/brain.test.js and checked to fail before the change.
 
 Left for later: "plus 8% tax on 50", "1,250 * 12%", "what is 2 to the 8", "2(3+4)", "3 and a half times 4", "5k in miles" and "what day is christmas" are not parsed. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-11 — selection chips and classification (twenty-ninth pass)
+
+Tried 40 selections such as "SpringBootApplication", "UserRepository", "Section 4.2", "Figure 3", "Aug 5-7", "Ctrl+C", "$19.99", "café", "192.168.1.1", "v2.3.1", "日本語" and "tbh lol".
+
+As a user, four kinds of selection offered Define when it makes no sense. A long class name like "SpringBootApplication", a reference like "Section 4.2" or "Figure 3", a date range like "Aug 5-7" and a key combo like "Ctrl+C".
+
+Fixed: extension/lib/classify.js treats a name with three or more capitalised parts as code, and treats references, date ranges and key combos as not a word. Two-part names such as "PayPal" and "YouTube" stay brands. Test added in test/browser.test.js.
+
+Left for later: "UserRepository" (two parts) still offers Define because it looks like a brand. "Mr. Jones" still counts as a word. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -31,6 +31,12 @@ test('bare javac, zsh, HTTP and Chrome error names get the error chips, and an e
   for (const t of ['at Foo.bar (file.js:10:5)', '  at Object.<anonymous> (/app/index.js:3:9)']) assert.strictEqual(classifySelection(t), 'stacktrace', t);
 });
 
+test('long class names are code, and references, date ranges and key combos are not words to define', () => {
+  for (const t of ['SpringBootApplication', 'HttpServletRequest']) assert.strictEqual(classifySelection(t), 'code', t);
+  for (const t of ['PayPal', 'YouTube', 'ephemeral']) assert.strictEqual(classifySelection(t), 'word', t);
+  for (const t of ['Section 4.2', 'Figure 3', 'Table 2', 'p. 12', 'Aug 5-7', 'Ctrl+C', 'Cmd + Shift + P']) assert.strictEqual(classifySelection(t), 'sentence', t);
+});
+
 test('ISBNs, file:line references and generic types are not words to define', () => {
   for (const t of ['ISBN 978-3-16-148410-0', 'src/index.js:42', 'src/app/main.ts:10:5']) assert.strictEqual(classifySelection(t), 'sentence', t);
   assert.strictEqual(classifySelection('List<String>'), 'code');

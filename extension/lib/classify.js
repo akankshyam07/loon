@@ -63,10 +63,10 @@
   const NOT_A_WORD = /^(https?:\/\/|www\.)\S+$|^[^\s@]+@[^\s@]+\.\w+$|^(~|[A-Za-z]:\\|\.{0,2}\/)\S*[\/\\]\S*$|^[\w.-]+(\/[\w.-]+)*\/[\w-]+\.\w{1,5}(:\d+){0,2}$|^(isbn(-1[03])?:?\s*)?\d[\d-]{8,}[\dx]$|^(localhost|[\w-]+(\.[\w-]+)*\.(com|org|net|io|dev|app|ai|co|edu|gov|uk|de|fr|in|ca|au|me|tv|info|xyz))(:\d+)?(\/\S*)?$|^v\d+(\.\d+)+$|^#[0-9a-f]{3,8}$|^[@#]\w+$|^(e\.g|i\.e|vs|etc|cf|viz)\.?$|^\d{1,2}:\d{2}(:\d{2})?\s*([ap]\.?m\.?)?$|^[\w-]+\.(md|txt|pdf|json|ya?ml|csv|png|jpe?g|gif|zip|docx?|xlsx?|pptx?)$/i;
 
   // A date such as "Jan 5, 2025" and a number with its unit such as "10 kg" or "2 hours ago"
-  const DATE_OR_AMOUNT = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(st|nd|rd|th)?(,?\s+\d{4})?$|^\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(,?\s+\d{4})?$|^\d[\d.,]*\s*[^\s\d]+(\s+[^\s\d]+)?$|^[$€£¥₹]\s?\d[\d.,]*(\s*[a-z]{3})?$/i;
+  const DATE_OR_AMOUNT = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(st|nd|rd|th)?(,?\s+\d{4})?$|^\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(,?\s+\d{4})?$|^\d[\d.,]*\s*[^\s\d]+(\s+[^\s\d]+)?$|^[$€£¥₹]\s?\d[\d.,]*(\s*[a-z]{3})?$|^(sections?|figs?\.?|figures?|tables?|chapters?|pages?|pp?\.|steps?|lines?|appendix|§)\s*[\dA-Z][\w.-]*$|^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\s*[-–]\s*\d{1,2}$|^(ctrl|cmd|alt|shift|opt|option|control)\s*\+\s*\S+(\s*\+\s*\S+)*$/i;
 
-  // Code identifiers have no dictionary entry: getUserById, some_variable_name, MAX_RETRY_COUNT, __init__, --force. A one-letter prefix (iPhone, eBay) is a brand
-  const IDENTIFIER = /^(__\w+__|--[a-z][\w-]*|-[a-zA-Z]|[a-z]{2,}[A-Z][a-z0-9]+\w*|[a-z][a-z0-9]*(_[a-z0-9]+)+|[A-Z][A-Z0-9]*(_[A-Z0-9]+)+)$/;
+  // Code identifiers have no dictionary entry: getUserById, SpringBootApplication (three humps, so PayPal and YouTube stay brands), some_variable_name, MAX_RETRY_COUNT, __init__, --force. A one-letter prefix (iPhone, eBay) is a brand
+  const IDENTIFIER = /^(__\w+__|--[a-z][\w-]*|-[a-zA-Z]|[a-z]{2,}[A-Z][a-z0-9]+\w*|[a-z][a-z0-9]*(_[a-z0-9]+)+|[A-Z][A-Z0-9]*(_[A-Z0-9]+)+|[A-Z][a-z0-9]+([A-Z][a-z0-9]+){2,})$/;
 
   // Question openers: "what is this" without the question mark is still a question, not a word
   const QUESTION_OPENER = /^((what|why|how|who|where|when|which|whats|what's|wtf|wth)\s+\S+|(is|are|was|were|can|could|do|does|did|should|will|would|has|have|isn't|aren't|wasn't|weren't|can't|couldn't|don't|doesn't|didn't|shouldn't|won't|wouldn't|hasn't|haven't)\s+(it|this|that|there|these|those|they|he|she|i|you|u|we)\b|(explain|summari[sz]e|simplify|translate|define)\s+(this|that|it|pls|plz|please)\b)/i;
