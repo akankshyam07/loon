@@ -5651,3 +5651,13 @@ As a user, saving a note worked for most phrasings. "notes: eggs" and "noted: mi
 Fixed: the note matcher now reads "notes:" and "noted:" like "note:". Plain "notes on chapter 3" still goes to the model. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "show my notes", "list my notes", "search my notes for taxes" and "clear my notes" have no command and go to the model. "find my note about taxes" runs a file name search for "note about taxes", which finds nothing. "open my notes" opens Apple Notes, not Loon's notes folder. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-11 — settings UI, reply style feedback (twenty-third pass)
+
+Tried 75 style requests such as "be less sassy", "be less snarky", "be a bit less sarcastic", "be more sassy", "répondez en français", "eli5", "call me Sam", "reset your style" and "verbose".
+
+As a user, the worst problem was that "be less sassy" was ignored and went to the model, while "less sassy" and "stop being sassy" worked. It is the most natural way to say it, and the cat kept being sassy.
+
+Fixed: the plain tone rule now accepts a leading "be" before "less sassy", "less snarky", "less sarcastic", "less silly" and "less cute", and "be more sassy" or "more snarky" now turns the playful tone back on. Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later: "be sassy again", "be less jokey", "be nicer", "be blunt", "use simple words", "eli5" and "bullet points please" are still not style settings. French-language requests such as "répondez en français" are not read.
