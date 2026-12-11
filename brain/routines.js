@@ -434,6 +434,13 @@ const ACTION_WORDS = {
 const TIMED_PAUSE = /\s+(?:for (?:today|tonight|the (?:day|night|week|weekend)|(?:a|an|\d+|one|two|three) (?:minute|hour|day|week|month)s?)|until\b.*)$/i;
 
 function parseRoutineCommand(input) {
+  const command = parseCommandWords(input);
+  // "delete routine" names nothing: an empty query lets the caller ask which one instead of searching for "routine".
+  if (command?.query && !command.timed && !(command.query.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).some((w) => !COMMAND_STOP.has(w))) command.query = '';
+  return command;
+}
+
+function parseCommandWords(input) {
   const text = String(input).trim().replace(/[.!?]+$/, '');
   if (/^(?:(?:show|list|see|view)(?: me)?(?: all)?(?: of)? my routines|(?:what are )?my routines|(?:show|list) (?:all )?routines|what routines do i have)$/i.test(text)) return { action: 'routines' };
   let m;

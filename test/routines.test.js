@@ -421,6 +421,8 @@ test('routines: "show my routines", "pause the water reminder", "delete the Frid
 
   await routines.handleText(5, 'delete the gym reminder', bubble, { execute });
   assert.match(seen.opened.at(-1).message, /don't have a routine like/);
+  await routines.handleText(9, 'delete routine', bubble, { execute });
+  assert.match(seen.opened.at(-1).message, /Which routine\?/);
   await routines.handleText(7, 'delete all routines', bubble, { execute });
   assert.match(seen.opened.at(-1).message, /one routine at a time/);
   assert.strictEqual(await routines.handleText(8, 'turn off all notifications', bubble, { execute }), false);
@@ -438,6 +440,9 @@ test('routines: "show my routines", "pause the water reminder", "delete the Frid
   assert.strictEqual(R.parseRoutineCommand('turn the music off'), null);
   assert.deepStrictEqual(R.parseRoutineCommand('cancel the stretch reminder'), { action: 'routineDelete', query: 'the stretch reminder' });
   assert.strictEqual(R.parseRoutineCommand('stop the music'), null);
+  assert.strictEqual(R.parseRoutineCommand('delete routine').query, '');
+  assert.strictEqual(R.parseRoutineCommand('stop the routines').query, '');
+  assert.strictEqual(R.parseRoutineCommand('delete the gym routine').query, 'the gym routine');
 });
 
 test('routines: tables are added to an existing memory.db without touching what is there', () => {

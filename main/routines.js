@@ -269,6 +269,11 @@ function createRoutines({ memory, settings, tasks, ui, audit = () => {}, now = (
         bubble('action-done', { id, ok: false, message: 'I change one routine at a time, so nothing goes by accident. Say "show my routines", then name the one you want.' });
         return true;
       }
+      if (!command.query) {
+        if (!mentionsRoutine(text)) return false;
+        bubble('action-done', { id, ok: false, message: 'Which routine? Say "show my routines", then name the one you want.' });
+        return true;
+      }
       const matches = matchRoutines(store.list(), command.query);
       if (!matches.length) {
         if (!mentionsRoutine(text)) return false; // "turn off privacy mode" and friends aren't about routines

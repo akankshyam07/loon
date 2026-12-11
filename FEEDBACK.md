@@ -5601,3 +5601,13 @@ As a user, timers, alarms and clock times held up. Two things bit me. "Don't dis
 Fixed: parseCommand reads "don't disturb (me) for X" and "quiet for X" as focus mode, and drops a leading "that" from reminder titles. Tests added in test/assistant.test.js.
 
 Left for later: "remind me to call at 25:00", "remind me after lunch" and "remind me to call mom tomorow" keep the odd time text in the title with no time. A leading emoji ("📌 remind me …") still falls through to the model. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-11 — routines (twenty-first pass)
+
+Tried 23 management phrasings such as "delete routine", "delete my routines", "stop routine", "pause routines", "run water routine", "snooze the gym routine", "skip gym today", "stop the gym one" and "Delete Gym Routine!!".
+
+As a user, naming a routine worked. The annoying case was a command that names no routine. "Delete routine" or "stop the routines" answered "I don't have a routine like "routine"", which sounds like Loon searched and failed.
+
+Fixed: parseRoutineCommand now returns an empty query when the name holds only filler words, and the routines handler asks "Which routine?" with a pointer to "show my routines". Timed pauses keep their query. Tests added in test/routines.test.js and checked to fail before the change.
+
+Left for later: "run my morning routine now", "snooze the gym routine", "skip gym today" and "stop the gym one" are not routine commands and go to the model, which may claim it did them. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
