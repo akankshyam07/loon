@@ -5571,3 +5571,13 @@ As a user, the usual shorter, tone and grammar asks work. "Turn this into bullet
 Fixed: two new replaceable edit tasks, `bullets` and `punchier`, with templates for the common wordings. They count as writing and never escalate on confidence. Test added in test/voice.test.js.
 
 Left for later: "make it funnier", "make it sound smarter", "add emojis", "rewrite as an email", "soften this" and "make it more concise and professional" still go to the model. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-11 — food and menu, promos and drinks (thirty-second pass)
+
+Tried 4 messy menus (diner, euro pizzeria with decimal commas, a menu with printed calories, a mixed brunch and Indian menu) through extractMenu and all three goals.
+
+As a user, "Lightest picks" on a menu with listed calories put Coke first, because a soda has the fewest calories. "Tuesday special - 2 for 1" was read as a dish and showed up as a likely vegetarian pick. Water and wine would do the same.
+
+Fixed: lines with "2 for 1" or "BOGO" are no longer dishes, and recommend leaves out items whose whole name is a plain drink (Coke, water, latte, house wine). "Beer-battered Cod" and "Coffee Cake" stay dishes, and a drinks-only menu still answers. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "Soup of the day" counts as likely vegetarian with no ingredients to go on. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

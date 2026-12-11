@@ -892,3 +892,13 @@ test('TypeScript DTOs type date-looking strings as string, since JSON.parse neve
   assert.ok(!/\bDate\b/.test(ts), ts);
   assert.match(ts, /when:\s+string;/);
 });
+
+test('menu: promos like "2 for 1" are not dishes and plain drinks are not picks', () => {
+  const items = food.extractMenu('Tuesday special - 2 for 1 15\nSalad $9 (310 cal)\nFries $4.50 (420 cal)\nCoke 2.99 (140 cal)\nBeer-battered Cod $16');
+  assert.deepStrictEqual(items.map((i) => i.name), ['Salad', 'Fries', 'Coke', 'Beer-battered Cod']);
+  const text = food.recommend(items, 'lightest').text;
+  assert.doesNotMatch(text, /Coke/);
+  assert.match(text, /Salad/);
+  assert.doesNotMatch(food.recommend(items, 'vegetarian').text, /Coke/);
+  assert.match(food.recommend(food.extractMenu('Coke $3\nWater $2'), 'lightest').text, /Coke/);
+});

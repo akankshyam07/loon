@@ -8,7 +8,9 @@ const PRICE = new RegExp(String.raw`([$€£฿¥₹₩]|\b(?:CHF|USD|EUR|GBP|TH
 const toNumber = (s) => Number(/^\d{1,3}(,\d{3})+/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.'));
 const WHOLE_CURRENCY = /^(¥|₩|JPY)$/;
 // Promos, fees and add-ons share the line shape of a dish but are not dishes. "gluten-free" is a dish.
-const NOT_A_DISH = /\b(off|(?<!-)free|delivery|tax|tip|service charge|discount|coupon|minimum|surcharge)\b|^\s*(add|extra|\+)/i;
+const NOT_A_DISH = /\b(off|(?<!-)free|delivery|tax|tip|service charge|discount|coupon|minimum|surcharge|bogo)\b|\b\d\s?for\s?\d\b|^\s*(add|extra|\+)/i;
+// A plain drink is not a pick for "lightest" or "vegetarian". "Beer-battered cod" and "Coffee Cake" are dishes, so the whole name must be drink words.
+const DRINK = /^(?:(?:small|medium|large|regular|iced|hot|diet|zero|sparkling|still|fresh|bottled|canned|house|soft)\s+)*(?:coke|coca[- ]cola|pepsi|sprite|fanta|cola|soda|soft drink|water|acqua|agua|juice|orange juice|lemonade|tea|coffee|espresso|latte|cappuccino|beer|wine|red wine|white wine)(?:\s*\(.*\))?$/i;
 // A bare whole number after these words is a table, page or serving count, not a price
 const NOT_A_PRICE_NUMBER = /\b(table|section|page|step|serves?|size|no|number|pcs|pieces|day|days|menu|part|course|item|call|tel|phone|open|level|floor)\s+\d+\s*$/i;
 // "(520 cal)", "520 kcal" or "520 calories": a number the menu states, so code can use it as it is
@@ -85,6 +87,8 @@ const GOALS = {
 function recommend(items, goal = 'lightest', { count = 3, vegetarianOnly = false, judgmental = true } = {}) {
   if (goal === 'lightest' && items.filter((i) => i.calories).length >= 2) goal = 'listed';
   const { title, sort, filter } = GOALS[goal];
+  const dishes = items.filter((i) => !DRINK.test(i.name));
+  if (dishes.length) items = dishes;
   const picks = items.map(score).filter(filter || (() => true)).filter((i) => !vegetarianOnly || i.likelyVegetarian).sort(sort).slice(0, count);
   if (!picks.length) return { text: `Nothing on this menu looks ${goal === 'vegetarian' ? 'vegetarian' : 'like a match'}.`, mood: 'confused' };
   const lines = picks.map((p) => {
