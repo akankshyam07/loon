@@ -5771,3 +5771,13 @@ As a user, four common ones still went to the model. They were the lowercase "er
 Fixed: the existing entries in brain/errors.js now match these four, so they get the instant answer. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "IllegalArgumentException: bound must be positive", the Spring "Whitelabel Error Page" 404 text and Go's "cannot use x (type int) as type string" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-12 — writing tools, softening asks (fourth typed edits pass)
+
+Tried 36 typed edits on a selection, such as "make it shorter pls", "tone it down", "soften this", "make it less harsh", "make this sound less rude", "fix grammar and make it shorter", "cut it in half", "make it 50 words" and "draft a reply".
+
+As a user, the most common miss was asking to soften a message. "Soften this", "tone it down" and "make it less harsh" went to the free model instead of the cached edit, so they were slower and the result could not be replaced in place.
+
+Fixed: these wordings now map to the existing warmer task. Test added in test/voice.test.js.
+
+Left for later: combined asks ("fix grammar and make it shorter"), length targets ("make it 50 words", "cut it in half"), "make it a tweet", "draft a reply" and "make it sound smarter" still go to the model, which is fine for now. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
