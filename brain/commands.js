@@ -100,7 +100,7 @@ function parseCommand(input, now = new Date()) {
   // Before the timer rules below, which would read "stop the focus timer" as a timer and give up.
   if (/^(?:(?:stop|end|cancel|exit|quit|disable|leave)|(?:turn|switch) off) (?:the )?focus(?: mode| timer| session)?$|^focus(?: mode| timer| session)? off$/i.test(text)) return { action: 'focus', minutes: 0 };
   // "don't disturb me for 30 minutes" is how people ask for focus mode.
-  if ((m = text.match(/^(?:(?:do not|don'?t) disturb(?: me)?|(?:be )?quiet)(?: for)? (.+)$/i))) return parseCommand(`focus for ${m[1]}`, now);
+  if ((m = text.match(/^(?:(?:do not|don'?t) disturb(?: me)?|dnd|(?:be )?quiet(?: mode)?)(?: for)? (.+)$/i))) return parseCommand(`focus for ${m[1]}`, now);
   // Loon has no alarm clock of its own. Timers, alarms and "wake me" become Reminders, which the confirm card names.
   // "egg timer 5 minutes" names the timer before its length.
   if ((m = text.match(/^(?:set |start )?(?:an? )?(?!(?:an?|the|my|set|start) )([a-z]+) timer (?:for |of )?(\d.*)$/i))) {
@@ -147,7 +147,7 @@ function parseCommand(input, now = new Date()) {
   if ((m = text.match(/^(?:add|create|schedule|put|book) (?:an? )?(.+)$/i))) {
     const { date, rest, end } = extractWhen(m[1], now);
     if (date) {
-      const title = tidy(rest.replace(/^(?:an? )?event\s+/i, '').replace(/^(?:to|on) (?:my )?calendar\s*/i, '').replace(/\s*(?:to|on) (?:my )?calendar$/i, ''));
+      const title = tidy(rest.replace(/^(?:an? )?(?:calendar )?event:?\s+/i, '').replace(/^(?:to|on) (?:my )?calendar\s*/i, '').replace(/\s*(?:to|on) (?:my )?calendar$/i, ''));
       return { action: 'event', title: title || 'Event', start: date, end: end || new Date(date.getTime() + 60 * 60 * 1000) };
     }
   }

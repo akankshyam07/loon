@@ -5691,3 +5691,13 @@ As a user, any answer that starts with "like to", "love to" or "enjoy to" was sa
 Fixed: when the answer lists verbs after "I like/love/enjoy to", the fact is saved as "I like to read and write". Other answers keep the "interested in" wording. Test added in test/personal.test.js and checked to fail before the change. One older assertion expected "interested in hike" and now expects "I like to hike".
 
 Left for later: filler answers such as "anything really" and "stuff" are still saved as interests. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-12 — reminders, timers, calendar and focus commands (thirty-first pass)
+
+Tried 58 phrasings such as "timer 90 seconds", "set a 3 minute timer for the eggs", "remind me in half an hour to stretch", "wake me up at 6:30", "add dentist to my calendar tomorrow at 3pm", "dnd for an hour", "quiet mode for 30 minutes" and "create a calendar event team sync tomorrow 10am to 11am".
+
+As a user, timers, reminders and plain calendar asks worked well. Two things annoyed me. "dnd for 30 minutes" and "quiet mode for 30 minutes" were not read as focus, so they went to the model. "Create a calendar event team sync" made an event titled "calendar event team sync".
+
+Fixed: the do-not-disturb rule now also accepts "dnd" and "quiet mode", and the event title drops a leading "calendar event" or "event:". Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "cancel my timer", "pause timer" and "how much time is left" have no command and go to the model, which may promise something Loon cannot do. "new calendar event: dentist friday 3pm" and "focus mode for an hour and a half" are not read. "book a table for friday at 7pm" gives an event titled "table". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
