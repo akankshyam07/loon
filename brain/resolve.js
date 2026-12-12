@@ -6,7 +6,9 @@ const fs = require('fs');
 const path = require('path');
 const { ResponseCache } = require('./cache');
 const { TASKS, MAX_CONTEXT_CHARS, buildPrompt, historyBlock, followUpContext, memoryGroup } = require('./tasks');
-const { define } = require('./define');
+const { define, dictionaryTerm, synonymTerm, synonyms, antonymTerm, antonyms } = require('./define');
+const { calc } = require('./calc');
+const { worldTime, dateMath } = require('./worldtime');
 const { scopeOf } = require('./memory');
 const { domainForTask } = require('./graph');
 const { cleanPersonal, instructionsBlock, maxTokensFor, sensesFor } = require('./personal');
@@ -26,15 +28,61 @@ const MOODS = ['happy', 'curious', 'judgy', 'sleepy', 'suspicious', 'focused', '
 // T1: answers that need no model. Time/date change, so these never go in the cache.
 const CODE_ANSWERS = [
   {
-    match: /^(what('?s| is) the )?(current )?time( is it)?( now)?\??$|^what time is it\??$/,
+    match: /^(what('?s| is) the |tell me the |the )?(current )?time( is it)?( now)?$|^what time (?:is it|it is)$/,
+    // A bare "time" inside a conversation is a follow-up ("time complexity?"), not a clock question.
+    openingOnly: /^(?:the |current )*time$/,
     answer: () => ({ mood: 'happy', text: `It's ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.` }),
   },
   {
-    match: /^(what('?s| is) (the |today'?s )?date|what day is (it|today))( today)?\??$/,
+    match: /^(what('?s| is) (the |today'?s )?(current )?date|(today'?s |current |the )?date|what day is (it|today)|what'?s (the )?day|what is today|what'?s today)( today)?$/,
+    openingOnly: /^(?:the |current |today'?s )*date$/,
     answer: () => ({ mood: 'happy', text: `It's ${new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}.` }),
   },
   {
-    match: /^(what can you do|help|what do you do|how do (i|you) use (you|this))\??$/,
+    match: /^(?:what(?:'s| is) )?(?:the )?(?:current )?date and time$/,
+    answer: () => {
+      const now = new Date();
+      return { mood: 'happy', text: `It's ${now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} on ${now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}.` };
+    },
+  },
+  {
+    match: /^what (year|month) is it( now)?$|^what('?s| is) the (year|month)$/,
+    answer: (key) => {
+      const year = /year/.test(key);
+      return { mood: 'happy', text: `It's ${new Date().toLocaleDateString([], year ? { year: 'numeric' } : { month: 'long' })}.` };
+    },
+  },
+  {
+    match: /^what day (?:is|was)(?: it)? (tomorrow|yesterday)$|^what(?:'s| is| was) (?:the date (tomorrow|yesterday)|(tomorrow|yesterday)'?s date|(tomorrow|yesterday))$/,
+    answer: (key) => {
+      const when = key.match(/tomorrow|yesterday/)[0];
+      const d = new Date();
+      d.setDate(d.getDate() + (when === 'tomorrow' ? 1 : -1));
+      return { mood: 'happy', text: `${when.replace(/^./, (c) => c.toUpperCase())} ${when === 'tomorrow' ? 'is' : 'was'} ${d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}.` };
+    },
+  },
+  {
+    match: /^what(?:'s| is) the (?:weekday|day of the week)$|^what day of the week is (?:it|today)$/,
+    answer: () => ({ mood: 'happy', text: `It's ${new Date().toLocaleDateString([], { weekday: 'long' })}.` }),
+  },
+  {
+    match: /^(?:how (?:many days|long)|days) (?:is it |are there )?(?:until|till|to|before) (christmas|new year'?s?(?: day)?|halloween|valentine'?s(?: day)?)$/,
+    answer: (key) => {
+      const [month, day] = /christmas/.test(key) ? [11, 25] : /halloween/.test(key) ? [9, 31] : /valentine/.test(key) ? [1, 14] : [0, 1];
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let target = new Date(now.getFullYear(), month, day);
+      if (target < today) target = new Date(now.getFullYear() + 1, month, day);
+      const days = Math.round((target - today) / 864e5);
+      const name = key.match(/(christmas|new year|halloween|valentine)/)[1].replace(/^./, (c) => c.toUpperCase());
+      const label = name === 'New year' ? "New Year's Day" : name === 'Valentine' ? "Valentine's Day" : name;
+      return { mood: 'happy', text: days === 0 ? `${label} is today.` : `${days} day${days === 1 ? '' : 's'} until ${label}.` };
+    },
+  },
+  {
+    match: /^(what can (you|u) do( for me)?|help( me)?|what do you do|how do (i|you) use (you|this))$/,
+    // A bare "help" inside a conversation asks for help with that conversation, not for this list.
+    openingOnly: /^help( me)?$/,
     answer: () => ({
       mood: 'happy',
       text: [
@@ -50,13 +98,137 @@ const CODE_ANSWERS = [
     }),
   },
   {
-    match: /^(who|what) are you\??$/,
+    match: /^(?:(?:hi+|hey+|hello+|hiya|heya|howdy|yo+)(?: there)?|hola|bonjour|ciao|hallo|sup|what'?s up|whats up|wassup|(?:good )?morning|gm|good (?:morning|afternoon|evening))(?: again)?(?: loon)?$/,
+    answer: () => ({ mood: 'happy', text: 'Hi! Highlight something, or ask me anything.' }),
+  },
+  {
+    match: /^how(?: are|'?s| r) (?:you|u|ya)(?: doing| today)?(?: loon)?$/,
+    answer: () => ({ mood: 'happy', text: 'Purring, thanks. *tail flick* What are we looking at?' }),
+  },
+  {
+    match: /^(?:(?:ok|okay|alright|great|perfect|cool|awesome|nice|got it|gotcha|makes sense|that helped|lol|haha|oh+|ah+)[ ,]+){0,2}(?:(?:many )?thanks+|thank you|thank u|thankyou|thanku|tnx|thanks a million|much obliged|(?:muchas )?gracias|merci(?: beaucoup)?|danke(?: sch[oö]n)?|grazie|obrigad[oa]|arigato|thx|thnx|thanx|tysm|tyvm|ty+|cheers|(?:much )?appreciated?(?: it)?)(?:[ ,]+(?:a lot|a ton|a bunch|so much|very much|again|kindly|mate|man|buddy|bro|friend|pal|that helps|that helped|that was (?:really |very )?helpful|loon|cat|for (?:that|this|the (?:help|answer|explanation)|your help|helping|explaining)))*$/,
+    answer: () => ({ mood: 'happy', text: 'Anytime. *purrs*' }),
+  },
+  {
+    match: /^(?:(?:wow|aw+|ok|okay)[ ,]+)?(?:(?:that(?:'s| was| is)|this is|you(?:'re| are)|u r|ur|it(?:'s| was)) )?(?:(?:so|very|really|super|pretty) )?(?:great|awesome|amazing|perfect|brilliant|helpful|wonderful|clever|smart|excellent|fantastic|the best|nice|good|cool|neat|sweet|wow)(?: (?:one|job|work|answer|help|cat|kitty|bot))?(?: (?:loon|kitty))?$|^(?:well done|you (?:rock|rule)|(?:i )?love (?:it|that|this|you))(?: loon)?$/,
+    answer: () => ({ mood: 'happy', text: 'Aw, thanks. *purrs*' }),
+  },
+  {
+    match: /^(?:(?:ha){2,}h?|(?:he){2,}h?|lol+|lmao|lmfao|rofl|(?:that(?:'s| is) )?(?:funny|hilarious)|(?:ok |okay )?(?:got it|gotcha|(?:that )?makes sense|i see|understood|understand|noted|np|no problem|no worries|(?:you(?:'re| are) |ur )?welcome|yw))(?: (?:lol|loon))?$/,
+    answer: () => ({ mood: 'happy', text: '*tail flick* Ask away whenever.' }),
+  },
+  {
+    // Petting and calling the cat are not questions; the small model answers them with a paragraph about felines.
+    match: /^(?:(?:me+o+w+|mrr+p+|prr+|purr+|mew|ps+(?:ps)+|here kitty(?: kitty)?|kitty kitty|nya+n?)|(?:(?:you(?:'re| are) )?(?:a )?good (?:boy|girl|cat|kitty|kitten|loon))|(?:you there|are you (?:there|awake|alive)|hello\?? anyone there))(?: loon)?$/,
+    answer: () => ({ mood: 'happy', text: '*purrs and blinks slowly* I\'m here. Highlight something, or ask me anything.' }),
+  },
+  {
+    // Only warm reactions; "❓" or "🤔" after an answer asks for more and goes to the model.
+    match: /^(?:[👍👌🙏😂🤣😊😄😀😁🥰😍❤💖💯✅🔥🙌👏😸😻]\uFE0F?[\s]*)+$/u,
+    answer: () => ({ mood: 'happy', text: '*purrs*' }),
+  },
+  {
+    match: /^(?:(?:oops|whoops|ah|oh|ok|okay)[ ,]+)?(?:sorry|sry|my bad|my apologies|apologies|i(?:'m| am) sorry|sorry about that)(?: loon)?$/,
+    answer: () => ({ mood: 'happy', text: 'No worries. *tail flick* Ask away.' }),
+  },
+  {
+    match: /^(?:(?:ok|okay|alright|right|(?:many )?thanks|thank you|thx|ty)[ ,]+){0,2}(?:good ?night|night night|nighty night|night|gn|bye|bye bye|goodbye|see (?:you|ya)(?: later| soon| tomorrow| around)?|cya(?: later| soon)?|catch you later|ttyl|laters?|adios|bye for now|talk to you later|talk soon|take care|have a (?:good|great|nice) (?:one|day|night|evening|weekend)|sleep tight|gtg|gotta go|got to go|brb|that(?:'s| is) all(?: for now)?)(?: loon)?$/,
+    answer: () => ({ mood: 'sleepy', text: "Night! I'll keep watch. *curls up*" }),
+  },
+  {
+    // A dismissal needs no model, and the goodbye reply to it was wrong. Bare "stop" and "cancel" stay with the model since they can mean a timer.
+    match: /^(?:(?:ok|okay|alright)[ ,]+)?(?:never ?mind|nvm|nm|forget (?:it|that)|drop it|no thanks|no thank you|nah thanks)(?: loon)?$/,
+    answer: () => ({ mood: 'happy', text: "Okay, dropped. Ask me when you're ready." }),
+  },
+  {
+    // The model cannot copy, save or speak; it would claim it did. Point at the real buttons instead.
+    match: /^(?:(?:can|could) you )?(?:copy|save|read|speak)(?: (?:that|this|it|the answer))?(?: (?:to (?:my )?(?:clipboard|notes)|out loud|aloud))?$/,
+    answer: (key) => ({
+      mood: 'happy',
+      text: /^(?:(?:can|could) you )?copy/.test(key)
+        ? 'Use the **Copy** button under my answer.'
+        : /^(?:(?:can|could) you )?save/.test(key)
+          ? 'Use **Save to notes** under my answer, or the ⋯ menu for **Save this chat**.'
+          : 'I read answers aloud when you ask by voice with ⌥⇧V, and Settings → Speak replies turns that on.',
+    }),
+  },
+  {
+    // Loon has no way to send, print or share an answer; the model would say it did. Copy is the real route out.
+    match: /^(?:(?:can|could) you )?(?:e-?mail|mail|text|message|send|share|print|airdrop|forward|post)(?: (?:that|this|it|the answer))(?: (?:to|with) .+)?$/,
+    answer: () => ({ mood: 'happy', text: "I can't send, print or share things myself. Use the **Copy** button under my answer and paste it where you want it, or **Save to notes**." }),
+  },
+  {
+    // There is no reset command, so the model would pretend to clear the thread. Closing the bubble is the real reset.
+    match: /^(?:(?:can|could) you )?(?:start (?:over|again|fresh)|(?:start|begin) a? ?(?:new|fresh) (?:chat|conversation|thread)|(?:new|fresh) (?:chat|conversation|thread)|(?:clear|reset|wipe)(?: (?:the|this|our))? (?:chat|conversation|thread)|reset)$/,
+    answer: () => ({ mood: 'happy', text: 'Close my bubble (**Esc** or the ✕) and ask again for a fresh start. To wipe what I remember about you, open Settings → Memory.' }),
+  },
+  {
+    // Loon has no live data. A small model asked for the weather or a price would invent a number.
+    match: /^(?:(?:what(?:'s| is)|how(?:'s| is)|check|show me|tell me|get) (?:the |today'?s |tomorrow'?s )?)?(?:(?:weather|forecast|temperature)(?: (?:today|tonight|tomorrow|this week|outside|like))?(?: (?:in|for|at) [\p{L} .,'-]+)?|(?:latest |today'?s |top )?(?:news|headlines)|(?:bitcoin|btc|ethereum|eth|stock|share) price)$|^(?:is it|will it|is it going to) (?:rain|snow|be (?:sunny|cold|hot|raining))(?: (?:today|tonight|tomorrow|outside))?$/u,
+    answer: () => ({ mood: 'happy', text: "I can't look up live things like weather, news or prices. I only know what's on your screen and what you tell me. Open a weather or news page and highlight it, and I'll explain it." }),
+  },
+  {
+    // Loon cannot browse, control media or read mail and calendars; the model would say it did.
+    match: /^(?:(?:can|could) you )?(?:(?:search|browse|look (?:it |that )?up|google(?: it| that| this)?)(?: (?:on )?the (?:web|internet)| online)(?: for .+)?|google (?:it|that|this)|(?:play|pause|resume|skip|mute|unmute)(?: (?:the |some |my |a )?(?:music|song|songs|playlist|podcast))|(?:next|previous) (?:song|track)|(?:turn |set )?(?:the )?volume (?:up|down)|(?:turn|set) (?:the )?(?:volume|sound) (?:up|down)|(?:check|read|open) my (?:e-?mail|emails|inbox|calendar|messages)|what(?:'s| is) on my (?:calendar|schedule)(?: (?:today|tomorrow|this week))?)$/,
+    answer: () => ({ mood: 'happy', text: "I can't search the web, control music or volume, or read your email and calendar. I only see what you highlight or share. I can set a reminder, open an app, or explain a page you open." }),
+  },
+  {
+    // Calls, texts, orders, system controls, browser tabs and live scores are all out of reach; the model would say it did them.
+    match: /^(?:(?:can|could) you )?(?:(?:call|phone|facetime|text|whatsapp|dm) (?!(?:me|us|it|that|this|them|back|out|up)\b)(?:my )?[\p{L}]+|(?:order|get|book) (?:me |us )?(?:an? |some |the )?(?:pizza|food|coffee|burger|sushi|takeout|dinner|lunch|groceries|uber|taxi|cab|ride|flight)|(?:lock|sleep|shut ?down|restart|reboot|log ?out)(?: my| the)? (?:screen|mac|computer|laptop)|(?:open|close|switch to)(?: a| the| my)?(?: new| next| previous| this)? (?:tab|window)s?|play .+ (?:on|in) (?:spotify|youtube|apple music)|who won(?: the)? .+(?: last night| yesterday| today)|(?:what(?:'s| is) )?the score(?: of the .+)?)$/u,
+    answer: () => ({ mood: 'happy', text: "I can't make calls or texts, place orders, lock or restart your Mac, control your browser tabs, play music or look up scores. I only see what you highlight or share. I can set a reminder, open an app, or explain a page you open." }),
+  },
+  {
+    // The History list is where chats are deleted; the model would claim it deleted this one.
+    match: /^(?:(?:can|could) you )?(?:delete|remove|erase|forget)(?: (?:this|our|the|that))? (?:chat|conversation|thread)$/,
+    answer: () => ({ mood: 'protective', text: 'I can\'t delete chats myself. Open Settings → History to remove one, or **Clear all history** to wipe them all.' }),
+  },
+  {
+    match: /^(?:(?:can|could) you )?(?:take|grab|capture) (?:a |the )?(?:screenshot|screen ?shot|screen capture)$/,
+    answer: () => ({ mood: 'happy', text: 'Press **⌥⇧S** and I read your screen. I keep nothing I don\'t need.' }),
+  },
+  {
+    // Nothing Loon says changes the screen, so the model would pretend to take a reply back.
+    match: /^(?:undo|undo (?:that|it|this)|go back|revert(?: that| it)?|take (?:that|it) back|reverse (?:that|it))$/,
+    answer: () => ({ mood: 'happy', text: "I can't undo things. My answers don't change your screen. If I saved a memory, tap **Undo** on its toast or delete it in Settings → Memory. Reminders live in your **Reminders** app." }),
+  },
+  {
+    // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
+    match: /^(?:(?:can|could|would) you )?(?:(?:(?:cancel|delete|remove|clear|turn off|dismiss|stop|end)(?: all)?(?: (?:my|the|that|this))?(?: \d+[ -]?(?:min(?:ute)?s?|sec(?:ond)?s?|hours?|hrs?))? (?:timer|alarm|reminder)s?(?: (?:to|for|about) .+)?)|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?(?: (?:today|tomorrow|right now))?|do i have any (?:timer|alarm|reminder)s?(?: (?:set|today|tomorrow|pending))?|how (?:much time|long) (?:is )?left (?:on|for) (?:my|the) (?:timer|alarm)|(?:is|are) (?:my|the) (?:timer|alarm|reminder)s? (?:still )?(?:running|set|on)|what time is (?:my|the) (?:timer|alarm|reminder)(?: set(?: for)?)?)$/,
+    answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),
+  },
+  {
+    // The model cannot change settings, so it must not be left to promise "okay, I'll stop remembering".
+    match: /^(?:stop (?:remembering|saving|learning)(?: (?:things|stuff|anything|everything|about me))?|(?:do not|don'?t) (?:remember|save|learn)(?: (?:things|stuff|anything|everything|about me|that|this|it))?|(?:turn|switch) off (?:your )?(?:memory|learning)|(?:disable|pause) (?:your )?memory)$/,
+    answer: () => ({
+      mood: 'protective',
+      text: 'I only keep what you tell me with "Remember that…". For none at all, turn on **Privacy mode** and I won\'t recall or learn anything. You can also delete memories in Settings → Memory.',
+    }),
+  },
+  {
+    // Without this the model may claim to be ChatGPT or invent a maker.
+    match: /^(?:are (?:you|u) (?:an? )?(?:ai|a\.i\.|bot|robot|human|real|real cat|really a cat|chatgpt|gpt|claude|gemini|siri|alexa|person|cat)|who (?:made|built|created|programmed) (?:you|u)|what (?:model|llm|ai) are (?:you|u)|what (?:model|llm) (?:do you|are you) (?:use|running|on))$/,
+    answer: () => ({ mood: 'happy', text: "I'm an AI, not a real cat, though I try. I'm Loon, a screen companion. My answers come from a language model on your Mac, unless you switched on Smarter answers in Settings." }),
+  },
+  {
+    match: /^(?:(?:who|what) are you|what(?:'s| is|s) (?:your|ur) name(?: again)?|who are you again)$/,
     answer: () => ({ mood: 'happy', text: "I'm Loon, a small black cat who lives on your screen. I run on your Mac, and nothing you ask leaves it unless you switch on Smarter answers in Settings." }),
   },
 ];
 
 function normalize(text) {
   return text.trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+// Typed questions arrive with smart quotes, "?!", "hey loon," and "right now"; strip those so the instant answers match.
+function instantKey(text) {
+  return normalize(text)
+    .replace(/[’‘]/g, "'")
+    .replace(/^(?:(?:hey |hi |ok |okay )?loon|please|pls)[,:]?\s+/, '')
+    .replace(/^(?:(?:can|could|would) you (?:please )?(?:tell|show) me|do you know|i (?:need|want) to know|tell me)\s+(?=what|the )/, '')
+    .replace(/\bxmas\b/, 'christmas')
+    .replace(/\s+(?:right now|rn|please|pls)(?=[\s?!.]*$)/, '')
+    // A reply that is only an emoji keeps it, so "👍" can be told from an empty message.
+    .replace(/(?<=[^\s?!.\p{Extended_Pictographic}\uFE0F])[\s?!.\p{Extended_Pictographic}\uFE0F]+$/u, '');
 }
 
 function isoWeek(date = new Date()) {
@@ -223,12 +395,52 @@ class Resolver {
     let prefix = '';
 
     if (taskId === 'ask' && !packet.text) {
-      const template = CODE_ANSWERS.find((c) => c.match.test(normalize(packet.question)));
+      const key = instantKey(packet.question);
+      const template = CODE_ANSWERS.find((c) => c.match.test(key) && !(!firstInThread && c.openingOnly?.test(key)));
       if (template) {
-        const { text, mood } = template.answer();
+        const { text, mood } = template.answer(key);
         onText(text);
         this.count('code');
         return { text, mood, tier: 'code' };
+      }
+      const abroad = worldTime(key);
+      if (abroad) {
+        onText(abroad);
+        this.count('code');
+        return { text: abroad, mood: 'happy', tier: 'code' };
+      }
+      const dated = dateMath(key);
+      if (dated) {
+        onText(dated);
+        this.count('code');
+        return { text: dated, mood: 'happy', tier: 'code' };
+      }
+      const sum = calc(packet.question);
+      if (sum) {
+        onText(sum);
+        this.count('code');
+        return { text: sum, mood: 'focused', tier: 'code' };
+      }
+      const synonymFor = firstInThread && synonymTerm(packet.question);
+      const synonymList = synonymFor && await synonyms(synonymFor);
+      if (synonymList) {
+        onText(synonymList);
+        this.count('code');
+        return { text: synonymList, mood: 'curious', tier: 'code', detail: 'WordNet dictionary' };
+      }
+      const antonymFor = firstInThread && antonymTerm(packet.question);
+      const antonymList = antonymFor && await antonyms(antonymFor);
+      if (antonymList) {
+        onText(antonymList);
+        this.count('code');
+        return { text: antonymList, mood: 'curious', tier: 'code', detail: 'WordNet dictionary' };
+      }
+      const term = firstInThread && dictionaryTerm(packet.question);
+      const entry = term && await define(term, { maxSenses: sensesFor(personal.length) });
+      if (entry) {
+        onText(entry);
+        this.count('code');
+        return { text: entry, mood: 'curious', tier: 'code', detail: 'WordNet dictionary' };
       }
     }
 

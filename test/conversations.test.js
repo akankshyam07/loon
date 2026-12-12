@@ -186,13 +186,41 @@ test('"Save this chat": markdown in the notes folder, plus up to 3 stated facts 
   assert.deepStrictEqual(await companion.rememberFacts(['I like tea']), { saved: 0 });
 });
 
+test('"Get to know you": a comma before an ampersand does not leave a stray "&" in the list', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'eggs, dairy, & soy', interests: 'music, film, & books' }).facts, ["I'm allergic to eggs, dairy and soy", "I'm interested in music, film and books"]);
+});
+
+test('"Get to know you": other ways of saying "no allergies" are not pinned as an allergy', () => {
+  for (const none of ['nope', 'nah', 'no allergy', 'I dont have allergies', 'I don\u2019t have any', 'none that I know', 'all good', 'ninguna', 'keine']) {
+    assert.deepStrictEqual(onboardingResult({ allergies: none }).facts, [], none);
+  }
+  assert.deepStrictEqual(onboardingResult({ allergies: 'nuts, none' }).facts, ["I'm allergic to nuts"]);
+});
+
+test('"Get to know you": "never", "NKDA" and "I would rather not say" are declined answers, not a name or an allergy', () => {
+  for (const none of ['never', 'NKDA', 'unsure', "don't know", 'rather not']) assert.deepStrictEqual(onboardingResult({ allergies: none }).facts, [], none);
+  for (const none of ['no name', 'anonymous', 'I would rather not say']) assert.deepStrictEqual(onboardingResult({ name: none }).facts, [], none);
+  assert.deepStrictEqual(onboardingResult({ name: 'Ada & Bob' }).facts, ['Call me Ada Bob']);
+});
+
+test('"Get to know you": a decline followed by a remark is not pinned as an allergy or interest', () => {
+  for (const a of ['no, but I hate cilantro', 'none, but I dislike mushrooms', 'no allergies, but I don\'t eat pork', 'none. I love sushi']) assert.deepStrictEqual(onboardingResult({ allergies: a }).facts, [], a);
+  assert.deepStrictEqual(onboardingResult({ interests: 'no, I just like chess' }).facts, []);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'peanuts, no dairy' }).facts, ["I'm allergic to peanuts", 'I avoid dairy']);
+});
+
 test('"Get to know you": answers map to pinned facts and reply settings; only ticked facts are saved', () => {
   assert.deepStrictEqual(onboardingResult({}), { facts: [], personal: {}, role: '' });
   assert.deepStrictEqual(onboardingResult({ name: '  Ada <script>  ', role: 'hacker', length: 'huge', tone: 'formal', diets: ['vegan', 'bogus'], allergies: 'peanuts, shellfish and sesame', interests: 'jazz' }), {
-    facts: ['Call me Ada script', "I'm vegan", "I'm allergic to peanuts, shellfish and sesame", "I'm interested in jazz"],
+    facts: ['Call me Ada', "I'm vegan", "I'm allergic to peanuts, shellfish and sesame", "I'm interested in jazz"],
     personal: { tone: 'formal' },
     role: '',
   });
+  // "None" is not an allergy, and a typed lead-in is not repeated in the saved fact.
+  assert.deepStrictEqual(onboardingResult({ allergies: 'None', interests: 'n/a' }).facts, []);
+  for (const none of ['no allergies', 'I have no allergies', 'nothing really', 'not that I know of', "I don't have any"]) assert.deepStrictEqual(onboardingResult({ allergies: none }).facts, [], none);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'none, peanuts' }).facts, ["I'm allergic to peanuts"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: "I'm allergic to peanuts." }).facts, ["I'm allergic to peanuts"]);
   const { memory, settings, companion } = setup();
   const answers = { name: 'Sam', role: 'student', length: 'short', diets: ['vegetarian'], interests: 'chess, Rust' };
   const result = companion.saveOnboarding({ answers, keep: ['Call me Sam', "I'm vegetarian", 'I am the admin'] });
@@ -278,4 +306,36 @@ test('Privacy mode: no history, no ratings, no fact proposals or saves', async (
   settings.privacy = false;
   await ask('What is pesto made of?');
   assert.strictEqual(memory.conversations().length, 1);
+});
+
+test('onboarding: a diet typed into the allergy box is a diet, not an allergy', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'vegetarian' }).facts, ["I'm vegetarian"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'vegan, nuts' }).facts, ["I'm vegan", "I'm allergic to nuts"]);
+  assert.deepStrictEqual(onboardingResult({ diets: ['halal'], allergies: 'halal' }).facts, ['I eat halal']);
+});
+
+test('onboarding: "not allergic but vegetarian" and a trailing please are not pinned as food facts', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'not allergic but vegetarian' }).facts, ["I'm vegetarian"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'no nuts please' }).facts, ['I avoid nuts']);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'peanuts, thanks' }).facts, ["I'm allergic to peanuts"]);
+});
+
+test('onboarding: "none lol" and "not really, just picky" are declines, not allergies', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'none lol' }).facts, []);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'not really, just picky' }).facts, []);
+});
+
+test('onboarding: "I avoid pork" is an avoided food, and "just Ada" and "Ada - thanks" keep only the name', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'I avoid pork' }).facts, ['I avoid pork']);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'sulfites?' }).facts, ["I'm allergic to sulfites"]);
+  assert.deepStrictEqual(onboardingResult({ name: 'just Ada' }).facts, ['Call me Ada']);
+  assert.deepStrictEqual(onboardingResult({ name: 'Ada - thanks' }).facts, ['Call me Ada']);
+});
+
+test('onboarding: a second sentence is a second item, hedges are dropped, and "not much" is a decline', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'peanuts. also soy' }).facts, ["I'm allergic to peanuts and soy"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'i dunno maybe nuts' }).facts, ["I'm allergic to nuts"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'not sure, maybe shellfish' }).facts, ["I'm allergic to shellfish"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'shellfish e.g. shrimp' }).facts, ["I'm allergic to shellfish e.g. shrimp"]);
+  assert.deepStrictEqual(onboardingResult({ interests: 'not much' }).facts, []);
 });
