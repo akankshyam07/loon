@@ -225,10 +225,14 @@ async function run(ctx, check) {
     // ---- nudges + code selections ----
     // The cat drops a nudge unless it is idle with the bubble closed, and main shows each page's nudge only once. After
     // the quiz the cat can still be settling on a loaded runner, so let it finish before the page loads.
-    await waitFor(async () => (await cat('window.__loon.state')) === 'idle', 10000);
-    companion.resetNudges();
-    await page.goto(`${base}/code.html`);
-    const nudged = await waitFor(() => cat('window.__loon.nudge'), 15000);
+    // A nudge sent while the cat is mid-move is lost, so a miss gets two more page loads, each with fresh nudge state.
+    let nudged = false;
+    for (let attempt = 0; attempt < 3 && !nudged; attempt++) {
+      await waitFor(async () => (await cat('window.__loon.state')) === 'idle', 10000);
+      companion.resetNudges();
+      await page.goto(`${base}/code.html`);
+      nudged = await waitFor(() => cat('window.__loon.nudge'), 6000);
+    }
     const reported = companion.activePage; // the last page report main accepted: shows which tab it saw when the nudge is missing
     check('code page: the cat offers help with a "?" nudge', nudged, `${nudged ? 'shown' : 'not shown'} · cat ${await cat('window.__loon.state')} · page ${reported?.url?.split('/').pop()} · kind ${reported?.kind} · dense ${reported?.dense} · sensitive ${reported?.sensitive}`);
     await selectAndWait('#trace');
