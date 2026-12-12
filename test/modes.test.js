@@ -792,6 +792,12 @@ test('a dot before three digits groups thousands in "1.000 g" and "1.000 sheets"
   assert.deepStrictEqual(shopping.parseQuantity('0.500 kg'), { amount: 500, unit: 'g' });
 });
 
+test('"500ml x 6 bottles" counts the bottles and "1 lb. 8 oz." adds both measures', () => {
+  assert.deepStrictEqual(shopping.parseQuantity('500ml x 6 bottles'), { amount: 3000, unit: 'ml' });
+  assert.deepStrictEqual(shopping.parseQuantity('200 g x 3 packs'), { amount: 600, unit: 'g' });
+  assert.equal(Math.round(shopping.parseQuantity('1 lb. 8 oz.').amount), 680);
+});
+
 test('food: calories printed on the menu are read as numbers and rank the lightest picks', () => {
   const items = food.extractMenu('Caesar Salad $12 (520 cal)\nFried Chicken $14 900 cal\nGrilled Fish $15 410 kcal\nSoup $6');
   assert.deepEqual(items.map((i) => [i.name, i.price, i.calories]), [['Caesar Salad', 12, 520], ['Fried Chicken', 14, 900], ['Grilled Fish', 15, 410], ['Soup', 6, undefined]]);

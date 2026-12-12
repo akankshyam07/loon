@@ -5721,3 +5721,13 @@ As a user, two of these did the wrong thing. "remind me what we discussed" made 
 Fixed: "remind me what we discussed or talked about" now shows the history, and "find the chat where we talked about X" and "any chats about X" search the history for X. Tests added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "what was my first question", "how many questions have I asked", "list my past questions", "show my searches from last week", "continue where we left off" and the typo "hisotry" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-12 — shopping and unit price (thirty-second pass)
+
+Tried 70 size strings and 15 price strings such as "500ml x 6 bottles", "1 lb. 8 oz.", "16.9 fl oz (Pack of 24)", "Case of 24 (8 oz)", "5-lb bag", "1 kg 200 g", "$12.99 - $19.99" and "₹1,299.00". Most were already right.
+
+As a user, two gave wrong numbers. "500ml x 6 bottles" was read as one 500 ml bottle, so a six pack looked six times too expensive per ml. "1 lb. 8 oz." with a dot after lb was read as 1 lb, which dropped the 8 oz.
+
+Fixed: in parseQuantity in brain/shopping.js a trailing "x 6" now counts when a count word like bottles, cans or packs follows, and two measures separated by a dot now add up. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "2 - 12 oz cans" reads as one can, "8 oz, 3 count" reads as one 8 oz item, a price range still uses the low end, and "pack of twelve" and "500 mcg" are not read. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

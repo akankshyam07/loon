@@ -14,7 +14,7 @@ const NUMBER_WORDS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eig
 const MEASURE = /(\d+(?:[.,]\d+)?)[\s-]?(fl\.?\s?oz|fluid ounces?|(?:milli|kilo)?grams?|kilos?|milli?lit(?:er|re)s?|lit(?:er|re)s?|ounces?|pounds?|gallons?|quarts?|pints?|mg|kg|gr|gm|g|lbs?|oz|ml|cl|l|gal|qt|pt)\b/gi;
 // Two measures add up only when they sit side by side ("2 lb 4 oz"), not in "16 oz (1 lb)".
 const VULGAR = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
-const ADJACENT = /^\s*(?:and|,)?\s*$/;
+const ADJACENT = /^\.?\s*(?:and|,)?\s*$/;
 
 // "12 x 330ml" → 3960 ml · "2 lb 4 oz" → 1020.6 g · "pack of 6" → 6 count. Returns null when nothing parses.
 function parseQuantity(text) {
@@ -32,7 +32,7 @@ function parseQuantity(text) {
   // "3 x 12 pack" is thirty-six, the pack size is the second number.
   const packs = multi && !chain && t.match(/(\d+)\s*x\s*(\d+)[\s-]?(?:pack|pk)\b/);
   if (packs) count = Number(packs[1]) * Number(packs[2]);
-  const trailing = !multi && t.match(/[a-z.]\s*x\s*(\d+)\b(?!\s*[.,]?\d*\s*[a-z])/);
+  const trailing = !multi && t.match(/[a-z.]\s*x\s*(\d+)\b(?!\s*[.,]?\d*\s*(?!(?:cans?|bottles?|bags?|packs?|pcs|ct|count|pieces)\b)[a-z])/);
   if (trailing) count = Number(trailing[1]);
   const measures = [...t.matchAll(MEASURE)].map((m) => {
     const key = m[2].replace(/[.\s]/g, '');
