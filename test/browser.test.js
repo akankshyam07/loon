@@ -525,3 +525,9 @@ test('an AWS secret pasted after the word secret is redacted, ordinary uses of t
   for (const t of [`secret ${key}`, `secret access key: ${key}`, `Secret = ${key}`]) assert.doesNotMatch(redact(t).text, /wJalr/, t);
   assert.strictEqual(redact('my secret recipe uses 3 spices').count, 0);
 });
+
+test('redaction hides a value after "pwd is" and "passwd is" and keeps error messages', () => {
+  assert.equal(redact('pwd is 12345678').text, 'pwd is [redacted:secret]');
+  assert.equal(redact('my passwd: Tr0ub4dor').text, 'my passwd: [redacted:secret]');
+  assert.equal(redact('passwd is incorrect').count, 0);
+});

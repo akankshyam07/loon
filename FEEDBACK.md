@@ -5731,3 +5731,13 @@ As a user, two gave wrong numbers. "500ml x 6 bottles" was read as one 500 ml bo
 Fixed: in parseQuantity in brain/shopping.js a trailing "x 6" now counts when a count word like bottles, cans or packs follows, and two measures separated by a dot now add up. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "2 - 12 oz cans" reads as one can, "8 oz, 3 count" reads as one 8 oz item, a price range still uses the low end, and "pack of twelve" and "500 mcg" are not read. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-12 — memory and privacy, redaction (twenty-ninth pass)
+
+Tried 40 snippets such as pins, cards with expiry and cvv, short api keys, SSNs with spaces, connection strings, JSON secrets, reset links, bank numbers, one-time codes, AWS secrets and "pwd is 12345678".
+
+As a user, nearly everything clear was hidden. One miss stood out. "pwd is 12345678" and "passwd is ..." went through untouched, while "password is ..." was hidden.
+
+Fixed: the password rule now knows `pwd` and `passwd`. Test added in test/browser.test.js and checked to fail before the change. `npm test` shows the same 52 failures with and without the change, all from the sandbox install (WordNet data and dependencies).
+
+Left for later: "code 482910 is your verification code" (value before the label), "api key: 12345" and "secret: shh" (short values), "password: correct horse battery staple" (only the first word hidden), and date of birth, phone and email, which need a deliberate decision.
