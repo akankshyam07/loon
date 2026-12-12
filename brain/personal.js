@@ -262,7 +262,9 @@ function onboardingResult(answers = {}) {
   if (intolerances.length) facts.push(`I'm intolerant to ${joinList(intolerances)}`);
   if (avoided.length) facts.push(`I avoid ${joinList(avoided)}`);
   const interests = list(answers.interests);
-  if (interests.length) facts.push(`I'm interested in ${joinList(interests)}`);
+  // "I like to read" lists verbs, which "interested in" cannot hold.
+  const verbs = /^\s*i (?:like|love|enjoy) to\s/i.test(tidy(answers.interests, 200));
+  if (interests.length) facts.push(verbs ? `I like to ${joinList(interests)}` : `I'm interested in ${joinList(interests)}`);
   const personal = {};
   if (CHOICES.length.includes(answers.length)) personal.length = answers.length;
   if (CHOICES.tone.includes(answers.tone)) personal.tone = answers.tone;

@@ -403,6 +403,8 @@ test('onboarding: "N/A", "skip" and "none" are not saved as facts, and a nicknam
 
 test('onboarding: spoken lead-ins in the interests and allergy boxes are dropped', () => {
   assert.deepStrictEqual(onboardingResult({ interests: 'I like cooking' }).facts, ["I'm interested in cooking"]);
+  assert.deepStrictEqual(onboardingResult({ interests: 'I like to read and write' }).facts, ['I like to read and write']);
+  assert.deepStrictEqual(onboardingResult({ interests: 'i love to cook, travel' }).facts, ['I like to cook and travel']);
   assert.deepStrictEqual(onboardingResult({ interests: 'my interests are chess, hiking' }).facts, ["I'm interested in chess and hiking"]);
   assert.deepStrictEqual(onboardingResult({ allergies: 'my allergies are peanuts' }).facts, ["I'm allergic to peanuts"]);
 });
@@ -435,7 +437,7 @@ test('onboarding reads "I can\'t eat pork", "no gluten" and "I have a peanut all
   assert.deepStrictEqual(onboardingResult({ allergies: 'no gluten, soy' }).facts, ['I\'m allergic to soy', 'I avoid gluten']);
   assert.deepStrictEqual(onboardingResult({ allergies: 'I have a peanut allergy' }).facts, ["I'm allergic to peanut"]);
   assert.deepStrictEqual(onboardingResult({ allergies: 'nada' }).facts, []);
-  assert.deepStrictEqual(onboardingResult({ interests: 'I like to hike' }).facts, ["I'm interested in hike"]);
+  assert.deepStrictEqual(onboardingResult({ interests: 'I like to hike' }).facts, ['I like to hike']);
 });
 
 test('onboarding does not save a smiley, "not allergic to anything" or a severity word as an allergy', () => {

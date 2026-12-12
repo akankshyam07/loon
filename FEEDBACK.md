@@ -5681,3 +5681,13 @@ As a user, four kinds of selection offered Define when it makes no sense. A long
 Fixed: extension/lib/classify.js treats a name with three or more capitalised parts as code, and treats references, date ranges and key combos as not a word. Two-part names such as "PayPal" and "YouTube" stay brands. Test added in test/browser.test.js.
 
 Left for later: "UserRepository" (two parts) still offers Define because it looks like a brand. "Mr. Jones" still counts as a word. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-12 — onboarding, interests box (seventh pass)
+
+Tried 15 answers for the interests box such as "I like to read and write", "i love to cook", "I enjoy to sing", "reading, hiking", "I'm into AI and robots" and "i like making music 🎵".
+
+As a user, any answer that starts with "like to", "love to" or "enjoy to" was saved as "I'm interested in read and write" or "I'm interested in cook". That sentence then sits in memory and is fed to the model on later questions.
+
+Fixed: when the answer lists verbs after "I like/love/enjoy to", the fact is saved as "I like to read and write". Other answers keep the "interested in" wording. Test added in test/personal.test.js and checked to fail before the change. One older assertion expected "interested in hike" and now expects "I like to hike".
+
+Left for later: filler answers such as "anything really" and "stuff" are still saved as interests. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
