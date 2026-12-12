@@ -119,13 +119,13 @@ const KNOWN = [
     fix: ['In Node, add `"type": "module"` to package.json or rename the file to `.mjs`.', 'In a browser, load the script with `<script type="module">`.', 'If the project is CommonJS, use `require` and `module.exports` instead.'],
   },
   {
-    match: /Cannot find module|MODULE_NOT_FOUND|ERR_MODULE_NOT_FOUND|Module not found: (Error: )?Can't resolve/,
+    match: /Cannot find module|MODULE_NOT_FOUND|ERR_MODULE_NOT_FOUND|Module not found: (Error: )?Can't resolve/i,
     title: 'Module not found (Node)',
     explain: 'Node couldn’t resolve an import: the package isn’t installed, or the path is wrong.',
     fix: ['Run `npm install` (check it’s in package.json).', 'For relative imports, check the path and file extension (ESM needs `.js`).'],
   },
   {
-    match: /EADDRINUSE|Address already in use|Port \d+ (was |is )?already in use/i,
+    match: /EADDRINUSE|Address already in use|Port \d+ (was |is )?already in use|port is already allocated/i,
     title: 'Port already in use',
     explain: 'Another process is already listening on that port.',
     fix: ['Find it: `lsof -i :PORT`.', 'Stop that process, or run yours on a different port.'],
@@ -275,7 +275,7 @@ const KNOWN = [
     fix: ['Run it in a debugger (`lldb` or `gdb`) or with AddressSanitizer to see the line.', 'Check for null pointers, freed memory and out of range array access.', 'If it comes from a package, update it or try another version.'],
   },
   {
-    match: /CERTIFICATE_VERIFY_FAILED|certificate verify failed|unable to verify the first certificate|UNABLE_TO_VERIFY_LEAF_SIGNATURE|self[- ]signed certificate|x509: certificate|ERR_CERT_/i,
+    match: /CERTIFICATE_VERIFY_FAILED|certificate verify failed|unable to verify the first certificate|UNABLE_TO_VERIFY_LEAF_SIGNATURE|self[- ]signed certificate|x509: certificate|ERR_CERT_|PKIX path building failed/i,
     title: 'Certificate not trusted',
     explain: 'The TLS certificate could not be verified. Common causes are a company proxy, a self-signed certificate or a missing CA bundle.',
     fix: ['Point the tool at the right CA file (`NODE_EXTRA_CA_CERTS` or `SSL_CERT_FILE`).', 'Do not turn verification off except for a local test server.'],
@@ -317,7 +317,7 @@ const KNOWN = [
     fix: ['Scroll up to the first error before the `npm ERR!` lines.', 'Try `rm -rf node_modules && npm install` if it started after a dependency change.'],
   },
   {
-    match: /ETIMEDOUT|ECONNRESET|ESOCKETTIMEDOUT/,
+    match: /ETIMEDOUT|ECONNRESET|ESOCKETTIMEDOUT|SocketTimeoutException|(?:Read|Connect) timed out/,
     title: 'Network timeout or reset',
     explain: 'The connection hung or was dropped before a reply arrived.',
     fix: ['Check you can reach the host (`curl -v <url>`).', 'Check VPN, proxy or firewall settings.', 'Retry with a longer timeout, or with backoff if the server is busy.'],

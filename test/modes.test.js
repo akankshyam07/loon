@@ -911,3 +911,10 @@ test('menu: promos like "2 for 1" are not dishes and plain drinks are not picks'
   assert.doesNotMatch(food.recommend(items, 'vegetarian').text, /Coke/);
   assert.match(food.recommend(food.extractMenu('Coke $3\nWater $2'), 'lightest').text, /Coke/);
 });
+
+test('error table: lowercase module errors, Docker ports, Java timeouts and PKIX', () => {
+  assert.match(lookupKnown("error: cannot find module 'express'"), /Module not found/);
+  assert.match(lookupKnown('docker: Error response from daemon: port is already allocated'), /Port already in use/);
+  assert.match(lookupKnown('java.net.SocketTimeoutException: Read timed out'), /timeout/i);
+  assert.match(lookupKnown('javax.net.ssl.SSLHandshakeException: PKIX path building failed'), /Certificate not trusted/);
+});
