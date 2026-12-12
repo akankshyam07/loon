@@ -5701,3 +5701,13 @@ As a user, timers, reminders and plain calendar asks worked well. Two things ann
 Fixed: the do-not-disturb rule now also accepts "dnd" and "quiet mode", and the event title drops a leading "calendar event" or "event:". Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "cancel my timer", "pause timer" and "how much time is left" have no command and go to the model, which may promise something Loon cannot do. "new calendar event: dentist friday 3pm" and "focus mode for an hour and a half" are not read. "book a table for friday at 7pm" gives an event titled "table". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-12 — developer help, error table (fourth pass)
+
+Tried 25 pasted errors from Java, Python, Node, git and Postgres in the short form people copy from a terminal.
+
+As a user, three common ones from the last pass were still going to the model, which is slow and can be wrong. They were Java's "NoSuchElementException: No value present", a bare UnsupportedOperationException, and Python's "Object of type datetime is not JSON serializable".
+
+Fixed: added three entries to the error table in brain/errors.js with a plain explanation and fixes. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "error: cannot find module" in lower case and "IllegalArgumentException: bound must be positive" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

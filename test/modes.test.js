@@ -231,6 +231,9 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown("UnboundLocalError: local variable 'x' referenced before assignment"), /before it is set/);
   assert.match(lookupKnown('TypeError: list indices must be integers or slices, not str'), /Wrong kind of index/);
   assert.match(lookupKnown('ValueError: too many values to unpack (expected 2)'), /Unpacking the wrong number/);
+  assert.match(lookupKnown('java.util.NoSuchElementException: No value present'), /Optional/);
+  assert.match(lookupKnown('Exception in thread "main" java.lang.UnsupportedOperationException'), /List\.of/);
+  assert.match(lookupKnown('TypeError: Object of type datetime is not JSON serializable'), /default=str/);
   assert.match(lookupKnown('docker: Error response from daemon: Conflict. The container name "/web" is already in use by container abc.'), /docker rm/);
   assert.match(lookupKnown('fatal: The current branch feature has no upstream branch.\nTo push the current branch and set the remote as upstream, use'), /set-upstream/);
   assert.match(lookupKnown('Error: error:0308010C:digital envelope routines::unsupported\n  opensslErrorStack'), /openssl-legacy-provider/);

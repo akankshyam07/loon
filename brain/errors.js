@@ -377,6 +377,24 @@ const KNOWN = [
     fix: ['Count the names on the left and the items on the right, the message gives both numbers.', 'Looping over a dict gives only keys, so use `for k, v in d.items()`.', 'Use `a, *rest = items` when the length can vary.'],
   },
   {
+    match: /NoSuchElementException(?:: No value present)?|No value present/,
+    title: 'NoSuchElementException (Java)',
+    explain: 'Something asked for a value that is not there. Usually `Optional.get()` on an empty Optional, or `next()` on an exhausted iterator or scanner.',
+    fix: ['Use `optional.orElse(...)`, `orElseThrow(...)` or `ifPresent(...)` instead of `get()`.', 'Check `hasNext()` before `next()`.', 'Find out why the lookup came back empty, such as a wrong id or a missing row.'],
+  },
+  {
+    match: /UnsupportedOperationException/,
+    title: 'UnsupportedOperationException (Java)',
+    explain: 'The code tried to change something that cannot be changed. The usual cause is adding to a list from `List.of(...)`, `Arrays.asList(...)`, `Collections.unmodifiableList(...)` or `stream.toList()`.',
+    fix: ['Copy it first: `new ArrayList<>(list)`.', 'Create the list as an `ArrayList` if you plan to add or remove items.'],
+  },
+  {
+    match: /Object of type \w+ is not JSON serializable/,
+    title: 'Not JSON serializable (Python)',
+    explain: '`json.dumps` met a type it does not know how to write, most often `datetime`, `Decimal`, `set` or your own class.',
+    fix: ['Pass `default=str` to `json.dumps` for a quick fix.', 'Convert it yourself, for example `dt.isoformat()` or `list(my_set)`.', 'For your own classes, dump `obj.__dict__` or use a dataclass with `asdict`.'],
+  },
+  {
     match: /ImportError: cannot import name/,
     title: 'ImportError (Python)',
     explain: 'The module was found, but it has nothing with that name. Either the name is misspelled, your version is older, or two files import each other.',
