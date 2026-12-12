@@ -5781,3 +5781,13 @@ As a user, the most common miss was asking to soften a message. "Soften this", "
 Fixed: these wordings now map to the existing warmer task. Test added in test/voice.test.js.
 
 Left for later: combined asks ("fix grammar and make it shorter"), length targets ("make it 50 words", "cut it in half"), "make it a tweet", "draft a reply" and "make it sound smarter" still go to the model, which is fine for now. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-12 — typed questions, percent phrasings (calculator pass)
+
+Tried 47 typed sums such as "15% tip on $64.50", "what's 30 percent off 49.99", "5 ft to cm", "sqrt(144)", "half of 50", "80 with 10% off", "add 20% to 50" and "1000 minus 15%". Most were already instant and right.
+
+As a user, three natural ways to ask for a discount or a markup got no instant answer and went to the model. They were "80 with 10% off", "add 20% to 50" and "subtract 15% from 200", plus "take 10% off 80".
+
+Fixed: in brain/calc.js these wordings are rewritten into the forms the calculator already handles, so the number comes from code. Cases added to the calc test in test/brain.test.js.
+
+Left for later: "120 / 4 people", "3 dozen", date gaps such as "days until 2027-01-01", "1e3 + 5", full-width digits and "18% of 250 plus 250" still go to the model. Answers like "12." for "15% of 80" are terse but correct.

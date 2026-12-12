@@ -112,7 +112,9 @@ function calc(question) {
     .replace(/^add\s+(-?\d+(?:\.\d+)?)\s+(?:and|to)\s+(-?\d+(?:\.\d+)?)$/, '$1+$2').replace(/^(?:multiply\s+|(?:the\s+)?product of\s+)(\d+(?:\.\d+)?)\s+(?:and|by)\s+(\d+(?:\.\d+)?)$/, '$1*$2')
     .replace(/^(?:the\s+)?cube of\s+(\d+(?:\.\d+)?)$/, '$1 cubed').replace(/^(?:the\s+)?square of\s+(\d+(?:\.\d+)?)$/, '$1^2')
     .replace(/^(double|twice|triple)\s+(\d+(?:\.\d+)?)$/, (_, word, n) => `${n} * ${word === 'triple' ? 3 : 2}`)
-    .replace(/^(\d+(?:\.\d+)?)\s+with\s+(?:a\s+)?(\d+(?:\.\d+)?)\s*%\s*tip$/, '$2% tip on $1').trim();
+    .replace(/^(\d+(?:\.\d+)?)\s+with\s+(?:a\s+)?(\d+(?:\.\d+)?)\s*%\s*tip$/, '$2% tip on $1')
+    .replace(/^(\d+(?:\.\d+)?)\s+(?:with|after|less)\s+(\d+(?:\.\d+)?)\s*%\s*off$/, '$2% off $1').replace(/^take\s+(\d+(?:\.\d+)?)\s*%\s*off(?:\s+of)?\s+(\d+(?:\.\d+)?)$/, '$1% off $2')
+    .replace(/^add\s+(\d+(?:\.\d+)?)\s*%\s+to\s+(\d+(?:\.\d+)?)$/, '$2 + $1%').replace(/^(?:subtract|take away|remove)\s+(\d+(?:\.\d+)?)\s*%\s+from\s+(\d+(?:\.\d+)?)$/, '$2 - $1%').trim();
 
   let m = body.match(/^(\d+(?:\.\d+)?)\s*%\s*of\s+(\d+(?:\.\d+)?)$/);
   if (m) return `${cash(m[1] * m[2] / 100)}.`;
