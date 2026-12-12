@@ -130,8 +130,10 @@ function parseCommand(input, now = new Date()) {
   if ((m = text.match(/^(?:continue|resume|reopen|re-open|go back to|pick up) (?:my |our |the )(?!(?:last|latest|previous|recent|old|earlier)\b)(.+?) (?:chat|conversation)\??$/i))) return { action: 'recall', query: recallQuery(m[1]), resume: true };
   if ((m = text.match(/^(?:anything|something|stuff) (?:about|on) (.+?) in (?:my |the )?history\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
   if (/^(?:what (?:were|are) we (?:talking|chatting|discussing)(?: about)?|(?:what was )?(?:the )?(?:last|latest) thing (?:we|i) (?:talked|chatted|discussed|spoke)(?: about)?)(?: (?:today|yesterday|earlier|lately|recently|last (?:week|month)))?\??$/i.test(text)) return { action: 'recall', query: '' };
+  // "find the chat where we talked about spring boot" and "any chats about python" are history searches, not file searches.
+  if ((m = text.match(/^(?:find|pull up|show me) (?:the |that |my )?(?:chat|conversation|question) (?:where|in which|when) (?:i|we) (?:asked|talked|chatted|discussed|spoke)(?: you)?(?: about| on)? (.+?)\??$/i)) || (m = text.match(/^(?:any|got any|do i have any) (?:chats?|conversations?|questions?|searches) (?:about|on|for) (.+?)\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
   // "remind me what I asked" wants the history, not a reminder titled "what I asked".
-  if (/^remind me (?:of )?what i (?:asked|searched(?: for)?|looked up)(?: you)?\??$/i.test(text)) return { action: 'recall', query: '' };
+  if (/^remind me (?:of )?what (?:i|we) (?:asked|searched(?: for)?|looked up|discussed|talked(?: about)?|chatted(?: about)?)(?: you)?\??$/i.test(text)) return { action: 'recall', query: '' };
   // "in 10 minutes remind me to stretch" puts the time first. Only a head that is purely a time counts.
   if ((m = text.match(/^(.+?),?\s+remind ?me (?:to |about )?(.+)$/i)) && !extractWhen(m[1], now).rest && extractWhen(m[1], now).date) return parseCommand(`remind me to ${m[2]} ${m[1]}`, now);
   if ((m = text.match(/^remind ?(?:me|myself) (?:to |about |of )?(.+)$/i))) {

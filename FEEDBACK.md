@@ -5711,3 +5711,13 @@ As a user, three common ones from the last pass were still going to the model, w
 Fixed: added three entries to the error table in brain/errors.js with a plain explanation and fixes. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "error: cannot find module" in lower case and "IllegalArgumentException: bound must be positive" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-12 — history (eleventh pass)
+
+Tried 30 history phrasings such as "remind me what we discussed", "find the chat where we talked about spring boot", "any chats about python", "list my past questions", "show my searches from last week" and "continue where we left off".
+
+As a user, two of these did the wrong thing. "remind me what we discussed" made a reminder titled "what we discussed", and "find the chat where we talked about spring boot" searched my files for that sentence. "any chats about python" went to the model, which cannot see the history.
+
+Fixed: "remind me what we discussed or talked about" now shows the history, and "find the chat where we talked about X" and "any chats about X" search the history for X. Tests added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "what was my first question", "how many questions have I asked", "list my past questions", "show my searches from last week", "continue where we left off" and the typo "hisotry" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

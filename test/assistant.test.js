@@ -408,7 +408,8 @@ test('history questions drop time words and "you" instead of searching for them'
     assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '' }, q);
   }
   assert.deepStrictEqual(parseCommand('history for docker'), { action: 'recall', query: 'docker' });
-  for (const q of ['my last 5 searches', 'show last 10 searches', 'remind me what I asked']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '' }, q);
+  for (const q of ['my last 5 searches', 'show last 10 searches', 'remind me what I asked', 'remind me what we discussed', 'remind me what we talked about']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '' }, q);
+  for (const q of ['find the chat where we talked about docker', 'pull up the conversation where I asked about docker', 'any chats about docker?']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker' }, q);
   assert.strictEqual(parseCommand('searches'), null);
   assert.deepStrictEqual(parseCommand('find my question about redis'), { action: 'recall', query: 'redis' });
   assert.deepStrictEqual(parseCommand('did I look up kubernetes'), { action: 'recall', query: 'kubernetes' });
