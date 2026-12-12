@@ -102,6 +102,8 @@ function parseCommand(input, now = new Date()) {
   // "don't disturb me for 30 minutes" is how people ask for focus mode.
   if ((m = text.match(/^(?:(?:do not|don'?t) disturb(?: me)?|dnd|(?:be )?quiet(?: mode)?)(?: for)? (.+)$/i))) return parseCommand(`focus for ${m[1]}`, now);
   // Loon has no alarm clock of its own. Timers, alarms and "wake me" become Reminders, which the confirm card names.
+  // Loon cannot cancel a Reminder it made, so "cancel the 5 minute timer" must not start another one.
+  if (/^(?:cancel|stop|end|pause|delete|remove|clear|kill|reset) /i.test(text) && /\b(?:timers?|countdowns?)\b/i.test(text)) return null;
   // "egg timer 5 minutes" names the timer before its length.
   if ((m = text.match(/^(?:set |start )?(?:an? )?(?!(?:an?|the|my|set|start) )([a-z]+) timer (?:for |of )?(\d.*)$/i))) {
     const { date } = extractWhen(`in ${m[2].replace(/^\d+$/, '$& minutes')}`, now);

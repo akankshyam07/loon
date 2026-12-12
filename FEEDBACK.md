@@ -5751,3 +5751,13 @@ As a user, most acknowledgements were already instant. The ones that still cost 
 Fixed: the dismissal rule in brain/resolve.js now covers "i'm good", "all good", "we're good", "that's enough" and "enough". The goodbye rule accepts a leading "k", and the thanks rule accepts "bud" and a repeated "ty" or "thanks". Test extended in test/brain.test.js, with "all good points, explain more" and "i'm good at python, now what" kept going to the model.
 
 Left for later: "dankjewel", "yes" and "no" still go to the model, which is right for the last two since they answer a question. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-12 — reminders and timers, cancelling (thirty-second pass)
+
+Tried 14 phrasings such as "cancel my timer", "pause timer", "stop the timer", "clear my timers", "how much time is left", "what timers do i have" and "cancel the 5 minute timer".
+
+As a user, the worst one was "cancel the 5 minute timer". Loon read it as a request for a new 5 minute timer, so I asked to cancel and got a second reminder. The other phrasings return nothing from the command parser and go to the model.
+
+Fixed: in brain/commands.js a cancel, stop, pause, delete, remove, clear or reset request that names a timer is no longer parsed as a timer. "stop the focus timer" still ends focus. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: these phrasings now reach the model, which may promise to cancel a Reminder that Loon cannot cancel. A fixed honest reply ("I can't cancel a Reminder, open the Reminders app") would be better, as would "how much time is left" and "list my timers". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

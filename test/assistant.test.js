@@ -758,3 +758,9 @@ test('commands: "stop remembering that X" and "erase what you know about X" forg
   assert.deepStrictEqual(parseCommand('erase what you know about my job'), { action: 'forget', text: 'my job', all: false });
   assert.strictEqual(parseCommand('stop remembering my stuff').privacy, true);
 });
+
+test('commands: cancelling or pausing a timer does not start a new one', () => {
+  for (const t of ['cancel the 5 minute timer', 'cancel timer 5 minutes', 'stop my 10 min timer', 'pause the egg timer', 'delete the timer for 5 minutes']) assert.strictEqual(parseCommand(t, NOW), null, t);
+  assert.strictEqual(parseCommand('stop the focus timer', NOW).action, 'focus');
+  assert.strictEqual(parseCommand('5 minute timer', NOW).action, 'reminder');
+});
