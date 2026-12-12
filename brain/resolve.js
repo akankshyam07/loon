@@ -106,7 +106,7 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: 'Purring, thanks. *tail flick* What are we looking at?' }),
   },
   {
-    match: /^(?:(?:ok|okay|alright|great|perfect|cool|awesome|nice|got it|gotcha|makes sense|that helped|lol|haha|oh+|ah+)[ ,]+){0,2}(?:(?:many )?thanks+|thank you|thank u|thankyou|thanku|tnx|thanks a million|much obliged|(?:muchas )?gracias|merci(?: beaucoup)?|danke(?: sch[oö]n)?|grazie|obrigad[oa]|arigato|thx|thnx|thanx|tysm|tyvm|ty+|cheers|(?:much )?appreciated?(?: it)?)(?:[ ,]+(?:a lot|a ton|a bunch|so much|very much|again|kindly|mate|man|buddy|bro|friend|pal|that helps|that helped|that was (?:really |very )?helpful|loon|cat|for (?:that|this|the (?:help|answer|explanation)|your help|helping|explaining)))*$/,
+    match: /^(?:(?:ok|okay|alright|great|perfect|cool|awesome|nice|got it|gotcha|makes sense|that helped|lol|haha|oh+|ah+)[ ,]+){0,2}(?:(?:many )?thanks+|thank you|thank u|thankyou|thanku|tnx|thanks a million|much obliged|(?:muchas )?gracias|merci(?: beaucoup)?|danke(?: sch[oö]n)?|grazie|obrigad[oa]|arigato|thx|thnx|thanx|tysm|tyvm|ty+|cheers|(?:much )?appreciated?(?: it)?)(?:[ ,]+(?:a lot|a ton|a bunch|so much|very much|again|kindly|mate|man|buddy|bud|bro|ty|thanks|friend|pal|that helps|that helped|that was (?:really |very )?helpful|loon|cat|for (?:that|this|the (?:help|answer|explanation)|your help|helping|explaining)))*$/,
     answer: () => ({ mood: 'happy', text: 'Anytime. *purrs*' }),
   },
   {
@@ -132,12 +132,12 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: 'No worries. *tail flick* Ask away.' }),
   },
   {
-    match: /^(?:(?:ok|okay|alright|right|(?:many )?thanks|thank you|thx|ty)[ ,]+){0,2}(?:good ?night|night night|nighty night|night|gn|bye|bye bye|goodbye|see (?:you|ya)(?: later| soon| tomorrow| around)?|cya(?: later| soon)?|catch you later|ttyl|laters?|adios|bye for now|talk to you later|talk soon|take care|have a (?:good|great|nice) (?:one|day|night|evening|weekend)|sleep tight|gtg|gotta go|got to go|brb|that(?:'s| is) all(?: for now)?)(?: loon)?$/,
+    match: /^(?:(?:k|ok|okay|alright|right|(?:many )?thanks|thank you|thx|ty)[ ,]+){0,2}(?:good ?night|night night|nighty night|night|gn|bye|bye bye|goodbye|see (?:you|ya)(?: later| soon| tomorrow| around)?|cya(?: later| soon)?|catch you later|ttyl|laters?|adios|bye for now|talk to you later|talk soon|take care|have a (?:good|great|nice) (?:one|day|night|evening|weekend)|sleep tight|gtg|gotta go|got to go|brb|that(?:'s| is) all(?: for now)?)(?: loon)?$/,
     answer: () => ({ mood: 'sleepy', text: "Night! I'll keep watch. *curls up*" }),
   },
   {
     // A dismissal needs no model, and the goodbye reply to it was wrong. Bare "stop" and "cancel" stay with the model since they can mean a timer.
-    match: /^(?:(?:ok|okay|alright)[ ,]+)?(?:never ?mind|nvm|nm|forget (?:it|that)|drop it|no thanks|no thank you|nah thanks)(?: loon)?$/,
+    match: /^(?:(?:ok|okay|alright)[ ,]+)?(?:never ?mind|nvm|nm|forget (?:it|that)|drop it|no thanks|no thank you|nah thanks|(?:nope |no )?(?:all|i'?m|we'?re) good(?: thanks| thank you)?|that'?s enough|enough)(?: loon)?$/,
     answer: () => ({ mood: 'happy', text: "Okay, dropped. Ask me when you're ready." }),
   },
   {

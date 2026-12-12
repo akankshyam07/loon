@@ -5741,3 +5741,13 @@ As a user, nearly everything clear was hidden. One miss stood out. "pwd is 12345
 Fixed: the password rule now knows `pwd` and `passwd`. Test added in test/browser.test.js and checked to fail before the change. `npm test` shows the same 52 failures with and without the change, all from the sandbox install (WordNet data and dependencies).
 
 Left for later: "code 482910 is your verification code" (value before the label), "api key: 12345" and "secret: shh" (short values), "password: correct horse battery staple" (only the first word hidden), and date of birth, phone and email, which need a deliberate decision.
+
+## 2026-12-12 — follow-up conversations, closers (thirtieth pass)
+
+Tried 50 short replies inside a thread such as "got it thanks!", "thanks 🙏", "k thx bye", "thanks bud", "ty ty", "i'm good", "all good thanks", "nope all good", "that's enough", "good kitty" and "wonderful".
+
+As a user, most acknowledgements were already instant. The ones that still cost a model call were the natural ways to say I am done, such as "i'm good", "all good thanks", "nope all good" and "that's enough", plus "k thx bye", "thanks bud" and "ty ty".
+
+Fixed: the dismissal rule in brain/resolve.js now covers "i'm good", "all good", "we're good", "that's enough" and "enough". The goodbye rule accepts a leading "k", and the thanks rule accepts "bud" and a repeated "ty" or "thanks". Test extended in test/brain.test.js, with "all good points, explain more" and "i'm good at python, now what" kept going to the model.
+
+Left for later: "dankjewel", "yes" and "no" still go to the model, which is right for the last two since they answer a question. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

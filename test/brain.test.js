@@ -246,11 +246,11 @@ test('ladder: goodbyes and "that is all" in a thread get an instant reply, with 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
   const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
   const history = [{ question: 'explain tcp', answer: 'It is reliable.', target: 'fast' }];
-  for (const q of ['take care', 'night', "that's all", 'that is all for now', 'never mind', 'nevermind', 'nvm', 'thanks, that was helpful', 'thank you that helped', 'ok bye loon', 'talk to you later']) {
+  for (const q of ['take care', 'night', "that's all", 'that is all for now', 'never mind', 'nevermind', 'nvm', 'thanks, that was helpful', 'thank you that helped', 'ok bye loon', 'talk to you later', 'k thx bye', 'thanks bud', 'ty ty', "i'm good", 'all good thanks', 'nope all good', "that's enough"]) {
     assert.strictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false, history })).tier, 'code', q);
   }
   assert.strictEqual(asked, 0);
-  for (const q of ['never mind, explain udp', "that's all wrong", 'night mode in chrome', 'take care of the error']) {
+  for (const q of ['never mind, explain udp', "that's all wrong", 'night mode in chrome', 'take care of the error', 'all good points, explain more', "i'm good at python, now what"]) {
     assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false, history })).tier, 'code', q);
   }
 });
