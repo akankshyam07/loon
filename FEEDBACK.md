@@ -5801,3 +5801,13 @@ As a user, the worst problem was a plain product page with one price and an Add 
 Fixed: the page kind detector in extension/lib/page-kind.js now reads one or two prices next to an explicit "add to cart" or "buy now" button as shopping, unless the page has an article element. "Checkout" alone still does not count, so an order confirmation stays "other". Tests added in test/browser.test.js and checked to fail before the change.
 
 Left for later: a restaurant page that lists drink sizes in ounces with a cart button reads as shopping. leetcode.cn is still not treated as LeetCode. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-13 — food and menu, non-dish lines (thirty-third pass)
+
+Tried 4 messy menus (starters with a kids line and gift cards, a euro pizzeria, a one-line combo menu, a Vietnamese menu with opening hours) through extractMenu and all three goals.
+
+As a user, "Open daily 11" showed up as a likely vegetarian pick and "Mon-Fri 8 - 5" and "Gift cards available 25" were read as dishes. "Soup of the Day 6" was dropped as a real dish because "Day 6" looked like a day count.
+
+Fixed: lines with opening hours, weekday ranges, gift cards or reservations are no longer dishes, and "of the day" prices are kept. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a one-line combo like "Burger 12 - Fries 4 - Shake 5" becomes one odd item. "Soup of the Day" still counts as likely vegetarian with no ingredients. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

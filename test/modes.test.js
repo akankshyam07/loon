@@ -912,6 +912,11 @@ test('menu: promos like "2 for 1" are not dishes and plain drinks are not picks'
   assert.match(food.recommend(food.extractMenu('Coke $3\nWater $2'), 'lightest').text, /Coke/);
 });
 
+test('menu: opening hours and gift cards are not dishes, "Soup of the Day" is', () => {
+  const items = food.extractMenu('Soup of the Day 6\nOpen daily 11\nMon-Fri 8 - 5\nGift cards available 25\nTofu Banh Mi 9');
+  assert.deepStrictEqual(items.map((i) => i.name), ['Soup of the Day', 'Tofu Banh Mi']);
+});
+
 test('error table: lowercase module errors, Docker ports, Java timeouts and PKIX', () => {
   assert.match(lookupKnown("error: cannot find module 'express'"), /Module not found/);
   assert.match(lookupKnown('docker: Error response from daemon: port is already allocated'), /Port already in use/);

@@ -8,11 +8,11 @@ const PRICE = new RegExp(String.raw`([$€£฿¥₹₩]|\b(?:CHF|USD|EUR|GBP|TH
 const toNumber = (s) => Number(/^\d{1,3}(,\d{3})+/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.'));
 const WHOLE_CURRENCY = /^(¥|₩|JPY)$/;
 // Promos, fees and add-ons share the line shape of a dish but are not dishes. "gluten-free" is a dish.
-const NOT_A_DISH = /\b(off|(?<!-)free|delivery|tax|tip|service charge|discount|coupon|minimum|surcharge|bogo)\b|\b\d\s?for\s?\d\b|^\s*(add|extra|\+)/i;
+const NOT_A_DISH = /\b(off|(?<!-)free|delivery|tax|tip|service charge|discount|coupon|minimum|surcharge|bogo)\b|\b\d\s?for\s?\d\b|\b(gift cards?|reservations?|open (?:daily|\d)|opening hours|(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\s?[-–]\s?(?:mon|tue|wed|thu|fri|sat|sun))\b|^\s*(add|extra|\+)/i;
 // A plain drink is not a pick for "lightest" or "vegetarian". "Beer-battered cod" and "Coffee Cake" are dishes, so the whole name must be drink words.
 const DRINK = /^(?:(?:small|medium|large|regular|iced|hot|diet|zero|sparkling|still|fresh|bottled|canned|house|soft)\s+)*(?:coke|coca[- ]cola|pepsi|sprite|fanta|cola|soda|soft drink|water|acqua|agua|juice|orange juice|lemonade|tea|coffee|espresso|latte|cappuccino|beer|wine|red wine|white wine)(?:\s*\(.*\))?$/i;
 // A bare whole number after these words is a table, page or serving count, not a price
-const NOT_A_PRICE_NUMBER = /\b(table|section|page|step|serves?|size|no|number|pcs|pieces|day|days|menu|part|course|item|call|tel|phone|open|level|floor)\s+\d+\s*$/i;
+const NOT_A_PRICE_NUMBER = /\b(table|section|page|step|serves?|size|no|number|pcs|pieces|(?<!of the )day|days|menu|part|course|item|call|tel|phone|open|level|floor)\s+\d+\s*$/i;
 // "(520 cal)", "520 kcal" or "520 calories": a number the menu states, so code can use it as it is
 const CALORIES = /\s*\(?\b(\d{1,2}[,.]\d{3}|\d{2,4})\s?(?:kcal|cal(?:ories)?)\b\.?\)?/i;
 const HEAVY = { fried: 3, 'deep-fried': 4, crispy: 2, battered: 3, breaded: 2, creamy: 2, cream: 2, cheese: 1.5, cheesy: 2, alfredo: 3, aioli: 2, mayo: 2, butter: 1.5, bacon: 2, sausage: 2, loaded: 2, smothered: 2, gravy: 2, carbonara: 3, ranch: 1.5, hollandaise: 2, tempura: 3, gratin: 2, korma: 2, fries: 2, chips: 2, poutine: 3, katsu: 3, tonkatsu: 3, masala: 2, parmigiana: 2, 'double': 1.5, pastry: 2, brownie: 3, sundae: 3, cheesecake: 3, tiramisu: 3, milkshake: 3, 'ice cream': 2, pie: 2, 'cinnamon roll': 3, cheeseburger: 2, 'pulled pork': 2, 'pork belly': 3, 'chicken parmesan': 2, 'veal parmesan': 2 };
