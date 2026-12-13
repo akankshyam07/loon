@@ -756,3 +756,10 @@ test('dictionary and synonym asks accept "how do you define" and "a good word fo
   assert.strictEqual(synonymTerm('what is a good word for sad'), 'sad');
   assert.strictEqual(synonymTerm("what's a great word for big?"), 'big');
 });
+
+test('typed "definition of: X" and a bare "antonym X" reach the dictionary', () => {
+  const { dictionaryTerm, antonymTerm } = require('../brain/define');
+  assert.strictEqual(dictionaryTerm('definition of: ephemeral'), 'ephemeral');
+  assert.strictEqual(antonymTerm('antonym hot'), 'hot');
+  assert.strictEqual(antonymTerm('opposite hot?'), 'hot');
+});

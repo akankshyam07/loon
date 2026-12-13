@@ -5821,3 +5821,13 @@ As a user, the table held up well. Two common ones still went to the model. They
 Fixed: two entries added at the end of the table in brain/errors.js, so more specific entries such as NumberFormatException keep priority. Test extended in test/modes.test.js and checked to fail before the change.
 
 Left for later: Lombok "getter not generated" messages still go to the model. The "Whitelabel Error Page" answer says 404 without mentioning that it is Spring's fallback page.
+
+## 2026-12-13 — translation and definitions (thirty-first pass)
+
+Tried about 70 typed asks. These were translate phrasings ("translate to spanish", "translate this to german", "in spanish", "how do you say thank you in french"), dictionary asks, synonym asks and antonym asks, including a polite prefix, a colon, quotes and a trailing "lol".
+
+As a user, the dictionary matchers held up well. Two natural phrasings still went to the model. "definition of: ephemeral" with a colon after "of" found no term, and "antonym hot" or "opposite hot" without "of" found no antonym lookup.
+
+Fixed: the dictionary matcher accepts a colon after "definition of", and the antonym matcher no longer needs "of", "for" or "to". Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: typed "translate this to german" and "in spanish" still go to the model as plain questions, since the offline translator only targets English or Spanish. "what language is this" has no instant answer. The bare "the opposite" matches the antonym rule with the term "the", which is harmless but wrong. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install, same as before my change.
