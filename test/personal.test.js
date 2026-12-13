@@ -184,6 +184,9 @@ test('"Remember this?" detection: stated preferences and facts only', () => {
 test('style feedback: shorten, brevity, go deeper, too sassy, add some emoji, speak X to me', () => {
   for (const t of ['shorten your answers', 'use less words', 'brevity please']) assert.deepStrictEqual(parseFeedback(t)?.patch, { length: 'short' }, t);
   assert.deepStrictEqual(parseFeedback('go deeper', { length: 'normal' })?.patch, { length: 'detailed' });
+  for (const t of ['reply in short', 'answer in short']) assert.deepStrictEqual(parseFeedback(t)?.patch, { length: 'short' }, t);
+  for (const t of ['answer in detail', 'i like long answers', 'i prefer lengthy answers', 'give me thorough answers']) assert.deepStrictEqual(parseFeedback(t, { length: 'normal' })?.patch, { length: 'detailed' }, t);
+  for (const t of ['long story short', 'detail', 'full', 'thorough', 'how long is a mile']) assert.strictEqual(parseFeedback(t), null, t);
   for (const t of ['answer briefly', 'reply shortly', 'too lengthy', 'i prefer short answers', 'no essays']) assert.deepStrictEqual(parseFeedback(t)?.patch, { length: 'short' }, t);
   assert.deepStrictEqual(parseFeedback('i prefer detailed answers')?.patch, { length: 'detailed' });
   assert.deepStrictEqual(parseFeedback('stop emojis')?.patch, { emoji: false });

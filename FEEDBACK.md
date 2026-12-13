@@ -5851,3 +5851,13 @@ As a user, Spring annotations and Java declarations are what I select most while
 Fixed: extension/lib/classify.js treats common Spring annotations by name, any capitalised annotation with arguments, and public, private or protected declarations with static, final, void, class, interface or abstract as code. "@Sarah", "@user" and "public school" stay as they were. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "UserRepository" and "C++" still offer Define. A lone "Why?" counts as a word. "$5/mo" and "Q3 2025" offer Define. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-13 — settings by typing, reply length (twenty-fourth pass)
+
+Tried 40 style requests such as "be nicer", "use bullets", "reply in short", "answer in detail", "i like long answers", "give me thorough answers", "eli5", "no jargon" and "speak simply".
+
+As a user, "reply in short" and "i like long answers" were ignored by the code and went to the model, which says okay and forgets by the next turn. That is a small lie about a setting Loon can really change.
+
+Fixed: parseFeedback now accepts "reply/answer/respond in short", "answer/reply in detail", "long, lengthy, thorough, in-depth or full answers" and "longer answers". Bare words such as "detail" or "full" stay out on purpose. Tests added in test/personal.test.js.
+
+Left for later: bullets, "be nicer", "be blunt", "explain simpler", "eli5" and "no jargon" are still not settings, since there is no field for them. The 6 failures in `npm test` are the usual WordNet and demo ones.
