@@ -5891,3 +5891,13 @@ As a user, the saving and forgetting commands held up well. The bad one was "wha
 Fixed: the facts list now matches "about me" and "about myself" with trailing punctuation and "so far" or "then", and "what do you remember" with punctuation too. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "what's my name", "what have i told you", "who am i", "what are my preferences", "forget that" with nothing else, and typos like "rember that" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones.
+
+## 2026-12-13 — reminders, timers and calendar events (thirty-third pass)
+
+Tried 57 typed asks such as "remind me to call mom in 2 hours", "remind me at midnight", "timer for an hour and a half", "set alarm 7:15am", "put a meeting on my calendar tomorrow at 2pm called standup", "schedule a call with mom tomorrow at 10 for 30 minutes" and "add flight to nyc on jan 3 at 6:45am to my calendar". Reminders and timers came out right.
+
+As a user, calendar event names were the weak spot. "a meeting on my calendar called standup" was titled "meeting on my calendar called standup", "an event called birthday party" kept the word "called", and the flight example ended in a dangling "on".
+
+Fixed: the event title in brain/commands.js now drops "on my calendar" wherever it sits, the "called/named/titled" lead-in and a trailing preposition. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "schedule a call … tomorrow at 10 for 30 minutes" and "a 1 hour meeting tomorrow at 3" read the duration as the start time, so the event lands today and the title keeps "tomorrow at 10". "calendar: gym tomorrow 6am", "new event …", "block off friday 2-4pm" and "set up a meeting with the team" are not matched. "remind me to take meds at 8am and 8pm" makes one reminder titled "take meds and 8pm". `npm test` still shows 6 WordNet and demo failures from the sandbox install.

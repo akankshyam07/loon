@@ -151,7 +151,8 @@ function parseCommand(input, now = new Date()) {
   if ((m = text.match(/^(?:add|create|schedule|put|book) (?:an? )?(.+)$/i))) {
     const { date, rest, end } = extractWhen(m[1], now);
     if (date) {
-      const title = tidy(rest.replace(/^(?:an? )?(?:calendar )?event:?\s+/i, '').replace(/^(?:to|on) (?:my )?calendar\s*/i, '').replace(/\s*(?:to|on) (?:my )?calendar$/i, ''));
+      // "a meeting on my calendar called standup" is named standup, and "flight to nyc on jan 3 to my calendar" leaves a dangling "on".
+      const title = tidy(rest.replace(/\s*\b(?:to|on|in) (?:my )?calendar\b\s*/i, ' ').replace(/^(?:an? )?(?:calendar )?event:?\s+/i, '').replace(/^(?:(?:an? )?(?:meeting|event|call|appointment) )?(?:called|named|titled) /i, '').replace(/\s+(?:at|on|by|for|in|to)\s*$/i, ''));
       return { action: 'event', title: title || 'Event', start: date, end: end || new Date(date.getTime() + 60 * 60 * 1000) };
     }
   }

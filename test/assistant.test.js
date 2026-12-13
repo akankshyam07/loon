@@ -23,6 +23,10 @@ test('commands: reminders, events, open, find, notes, memory; questions fall thr
   assert.strictEqual(parseCommand('remind me to water plants', NOW).when, null);
   assert.strictEqual(parseCommand('remind me tomorrow to buy milk', NOW).title, 'buy milk');
   assert.strictEqual(parseCommand('remind me to', NOW), null);
+  // Event names drop "called", "on my calendar" and the dangling "on" left by the date.
+  for (const [q, title] of [['put a meeting on my calendar tomorrow at 2pm called standup', 'standup'], ['create an event called birthday party on dec 20', 'birthday party'], ['add flight to nyc on jan 3 at 6:45am to my calendar', 'flight to nyc']]) {
+    assert.strictEqual(parseCommand(q, NOW).title, title, q);
+  }
   assert.strictEqual(parseCommand('Could you please remind me to call mom at 5, thanks!', NOW).title, 'call mom');
   assert.deepStrictEqual(parseCommand('can you open Spotify', NOW), { action: 'open', target: 'Spotify', kind: 'app' });
   // Not app names, so no confirm card for an app that does not exist.
