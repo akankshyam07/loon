@@ -383,6 +383,7 @@ test('memory store: profile, BM25 recall with site boost, budget, history search
   // Typed shorthand and "save to memory" must reach the memory code, not the model that may claim to have saved something.
   assert.deepStrictEqual(parseCommand('what do u know about me'), { action: 'recall', facts: true });
   assert.deepStrictEqual(parseCommand('what do you remember'), { action: 'recall', facts: true });
+  for (const t of ['what do you know about me?!', 'what do you know about me!', 'what do you know about myself', 'what do you know about me then?', 'what do you remember?!']) assert.deepStrictEqual(parseCommand(t), { action: 'recall', facts: true }, t);
   assert.deepStrictEqual(parseCommand('save to memory: I work at Acme'), { action: 'remember', text: 'I work at Acme' });
   assert.deepStrictEqual(parseCommand("add to memory I'm left handed"), { action: 'remember', text: "I'm left handed" });
 });

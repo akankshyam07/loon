@@ -5881,3 +5881,13 @@ As a user, a throwaway answer was saved as a pinned fact. "stuff" became "I'm in
 Fixed: the shared no-answer rule in brain/personal.js now also treats these filler words as no answer, alone or as one item in a list. Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later: "everything" and "same as you" are still saved, because "everything" can be a real allergy answer. "not sure yet" is saved as "yet" because the hedge rule strips "not sure" first. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-13 — memory, asking what Loon knows (thirtieth pass)
+
+Tried 60 memory phrasings such as "remember that…", "forget that…", "stop remembering things", "what do you know about me", "what do you remember about me?", "what's my name", "what have i told you" and typos like "rember".
+
+As a user, the saving and forgetting commands held up well. The bad one was "what do you know about me?!" (or with "!" or "myself" or "then"). It was read as a lookup for a topic called "me" and answered "I don't know anything about "me" yet", even when Loon had saved facts. That is a wrong answer about my own data.
+
+Fixed: the facts list now matches "about me" and "about myself" with trailing punctuation and "so far" or "then", and "what do you remember" with punctuation too. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "what's my name", "what have i told you", "who am i", "what are my preferences", "forget that" with nothing else, and typos like "rember that" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones.
