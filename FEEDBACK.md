@@ -5831,3 +5831,13 @@ As a user, the dictionary matchers held up well. Two natural phrasings still wen
 Fixed: the dictionary matcher accepts a colon after "definition of", and the antonym matcher no longer needs "of", "for" or "to". Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: typed "translate this to german" and "in spanish" still go to the model as plain questions, since the offline translator only targets English or Spanish. "what language is this" has no instant answer. The bare "the opposite" matches the antonym rule with the term "the", which is harmless but wrong. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install, same as before my change.
+
+## 2026-12-13 — routines, "tell me" asks (twenty-second pass)
+
+Tried 30 routine phrasings such as "every morning at 8 tell me the weather", "every day at 9 am tell me a joke", "every hour on the hour stretch", "twice a day remind me to drink water", "every 30 min remind me to blink", a Spanish ask and a typo ("evry monday").
+
+As a user, schedules and reminders read back correctly. The odd case was "tell me the weather" or "show me a joke". Loon saved a routine that would pop up a notification reading "The weather", which promises content it never produces.
+
+Fixed: in parseAction, "tell me" and "show me" followed by "the", "a", "an" or "some" now become an ask routine that runs the question at fire time. "tell me lunch time" and "tell me to ..." still notify. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: "every weekday at 7:15am ask me what's my top priority" keeps "me" in the question. A typo like "evry" and Spanish phrasing are not parsed. The 6 failures in `npm test` are the usual sandbox ones.

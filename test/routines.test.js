@@ -32,6 +32,15 @@ test('routines: "o\'clock" and "all weekdays" do not leak into the message', () 
   assert.strictEqual(b.payload.message, 'Open mail');
 });
 
+test('routines: "tell me the weather" asks at run time instead of notifying "The weather"', () => {
+  for (const [text, question] of [['every morning at 8 tell me the weather', 'tell me the weather'], ['every day at 9 show me a joke', 'show me a joke']]) {
+    const r = R.parseRoutine(text, { now: NOW });
+    assert.strictEqual(r.action, 'ask');
+    assert.strictEqual(r.payload.question, question);
+  }
+  assert.strictEqual(R.parseRoutine('every day at 12pm tell me lunch time', { now: NOW }).action, 'notify');
+});
+
 test('routines: ~20 phrasings parse in code, and their wording reads back to the same schedule', () => {
   const cases = [
     ['every morning at 9 tell me my day', 'today', 'every day at 9:00 AM'],

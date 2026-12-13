@@ -315,12 +315,12 @@ function parseAction(rest, { pageUrl = null } = {}) {
     }
     return { action, payload: {}, understood: true };
   }
-  if ((m = text.match(/^(?:say|tell me|show me|notify me|ping me)(?: that| with)?[:\s]+(.+)$/i)) && !/^(?:what|how|why|when|where|who|which|if|about)\b/i.test(m[1])) {
+  if ((m = text.match(/^(?:say|tell me|show me|notify me|ping me)(?: that| with)?[:\s]+(.+)$/i)) && !/^(?:what|how|why|when|where|who|which|if|about|the|an?|some)\b/i.test(m[1])) {
     return { action: 'notify', payload: { message: cap(tidyMessage(m[1])) }, understood: true };
   }
   if ((m = text.match(/^(?:ask(?: you)?|run|answer)[:\s]+["“]?(.+?)["”]?$/i))) return { action: 'ask', payload: { question: m[1] }, understood: true };
   if (/\?$|^(?:what|how|why|when|where|who|which|is|are|does|do|can|should|tell me|give me|show me|summari[sz]e|explain)\b/i.test(text)) {
-    return { action: 'ask', payload: { question: text.replace(/^tell me\s+/i, '') }, understood: true };
+    return { action: 'ask', payload: { question: text.replace(/^tell me\s+(?!(?:the|an?|some)\b)/i, '') }, understood: true };
   }
   return { action: 'notify', payload: { message: cap(tidyMessage(text)) }, understood: false };
 }
