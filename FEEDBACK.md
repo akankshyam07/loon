@@ -5811,3 +5811,13 @@ As a user, "Open daily 11" showed up as a likely vegetarian pick and "Mon-Fri 8 
 Fixed: lines with opening hours, weekday ranges, gift cards or reservations are no longer dishes, and "of the day" prices are kept. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a one-line combo like "Burger 12 - Fries 4 - Shake 5" becomes one odd item. "Soup of the Day" still counts as likely vegetarian with no ingredients. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-13 — developer help, error table (sixth pass)
+
+Tried 60 pasted errors from Java, Spring, Node, Python, Rust, Go, git, SQL, React and shell tools.
+
+As a user, the table held up well. Two common ones still went to the model. They were Java's "IllegalArgumentException: bound must be positive" (and any other IllegalArgumentException) and Go's "cannot use x (variable of type int) as string value".
+
+Fixed: two entries added at the end of the table in brain/errors.js, so more specific entries such as NumberFormatException keep priority. Test extended in test/modes.test.js and checked to fail before the change.
+
+Left for later: Lombok "getter not generated" messages still go to the model. The "Whitelabel Error Page" answer says 404 without mentioning that it is Spring's fallback page.

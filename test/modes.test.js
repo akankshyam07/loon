@@ -225,6 +225,10 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.strictEqual(a.hash, b.hash);
   assert.match(lookupKnown('java.lang.NullPointerException\n at com.x.A.run(A.java:3)'), /NullPointerException \(Java\)[\s\S]*Likely fix/);
   assert.match(lookupKnown('Access to fetch at x has been blocked by CORS policy'), /CORS/);
+  assert.match(lookupKnown('java.lang.IllegalArgumentException: bound must be positive\n\tat java.base/java.util.Random.nextInt(Random.java:322)'), /IllegalArgumentException \(Java\)/);
+  assert.match(lookupKnown('java.lang.NumberFormatException: For input string: "abc"'), /Text isn’t a number/);
+  assert.match(lookupKnown('./main.go:9:14: cannot use x (variable of type int) as string value in argument to f'), /Type mismatch \(Go\)/);
+  assert.match(lookupKnown('cannot use x (type int) as type string in assignment'), /Type mismatch \(Go\)/);
   assert.match(lookupKnown('npm ERR! Missing script: "start"\n\nnpm ERR! To see a list of scripts, run:'), /npm script not found/);
   assert.match(lookupKnown("error: pathspec 'main' did not match any file(s) known to git"), /branch or file/);
   assert.match(lookupKnown("TypeError: Cannot destructure property 'a' of 'undefined' as it is undefined."), /Destructuring undefined/);

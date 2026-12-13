@@ -790,6 +790,18 @@ const KNOWN = [
     explain: 'An async call failed and nothing caught the error. Since Node 15 that stops the whole process.',
     fix: ['Wrap the `await` in `try/catch`, or add `.catch(...)` to the promise.', 'Look for a promise that is started but never awaited or returned.', 'The line above the message shows the real error. Fix that, not the warning.'],
   },
+  {
+    match: /cannot use [^\n]+ as [^\n]+ (?:value|type) in |cannot use [^\n]+\(type [^)]+\) as type /,
+    title: 'Type mismatch (Go)',
+    explain: 'Go does not convert between types on its own. A value of one type was passed or assigned where another type is expected.',
+    fix: ['Read the message: the first type is what you have, the second is what the code wants.', 'Convert it explicitly, for example `strconv.Itoa(n)` for int to string or `float64(n)` for int to float.', 'If the types should match, check where the variable was declared.'],
+  },
+  {
+    match: /IllegalArgumentException/,
+    title: 'IllegalArgumentException (Java)',
+    explain: 'A method was called with an argument it refuses, such as a negative size or a value outside the allowed range. The text after the colon says which rule was broken.',
+    fix: ['Read the message after `IllegalArgumentException:`. It usually names the bad value or the rule.', 'Open the first `at` line from your package to see the call that passed it.', 'Check the value where it is created, for example a zero or negative number that reached `Random.nextInt` or a size argument.'],
+  },
 ];
 
 function lookupKnown(text) {
