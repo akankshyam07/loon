@@ -665,6 +665,9 @@ test('json to dto: an object whose keys look like a map still gets a class with 
   const java = await jsonToDto('{"1st": 1, "my key": 2}', 'java');
   assert.match(java, /public class Root/);
   assert.doesNotMatch(java, /Converter/);
+  const kt = await jsonToDto('{"1st": 1, "my key": 2}', 'kotlin');
+  assert.match(kt, /data class Root/);
+  assert.doesNotMatch(kt, /HashMap|mapper/);
 });
 
 test('error table: TypeScript module errors, ESM mix-ups and empty JSON', () => {

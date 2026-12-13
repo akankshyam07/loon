@@ -5861,3 +5861,13 @@ As a user, "reply in short" and "i like long answers" were ignored by the code a
 Fixed: parseFeedback now accepts "reply/answer/respond in short", "answer/reply in detail", "long, lengthy, thorough, in-depth or full answers" and "longer answers". Bare words such as "detail" or "full" stay out on purpose. Tests added in test/personal.test.js.
 
 Left for later: bullets, "be nicer", "be blunt", "explain simpler", "eli5" and "no jargon" are still not settings, since there is no field for them. The 6 failures in `npm test` are the usual WordNet and demo ones.
+
+## 2026-12-13 — developer help, JSON to DTO (twenty-seventh pass)
+
+Tried 20 pasted payloads such as nested objects, snake_case keys, arrays of objects with a null field, empty arrays and objects, nested arrays, concatenated objects, a curl line, keys like "1st" and "my key", mixed-case keys and curly quotes, each as Java, TypeScript and Kotlin.
+
+As a user, the one bad result was Kotlin for `{"1st": 1, "my key": 2}`. I got `class Root(elements: Map...) : HashMap` calling a `mapper` that does not exist, and no fields. Java and TypeScript already gave a class with fields for the same input.
+
+Fixed: the retry that reads an object as fields instead of a map now also fires when Kotlin comes back as a HashMap class. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: integers too large for a long become double. The 6 failures in `npm test` are the usual WordNet and demo ones.

@@ -195,7 +195,8 @@ async function jsonToDto(json, language = 'java', name = 'Root') {
   // Keys like "2024-01" or "my key" make quicktype read the whole object as a Map, which leaves no class to show (an empty
   // block in TypeScript, converter boilerplate in Java). Pasting an object means wanting its fields, so retry without maps.
   let code = await generate(true);
-  if (!/\b(class|interface)\s+(?!Converter\b)\w/.test(code)) code = await generate(false);
+  // Kotlin renders the map as a class that extends HashMap, which is not a field list either.
+  if (!/\b(class|interface)\s+(?!Converter\b)\w/.test(code) || /^class \w+\(.*\) : HashMap</m.test(code)) code = await generate(false);
   const each = Array.isArray(parsed) ? ' (one per item in the array)' : '';
   return `**${label} types**${each}\n\`\`\`${lang}\n${code}\n\`\`\``;
 }
