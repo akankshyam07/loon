@@ -108,6 +108,8 @@
     const prices = body.match(PRICE) || [];
     // No leading \b: sites often render "$9.99Add to cart" with no space between price and button.
     const buyText = /(add to (cart|bag|basket|trolley)|buy (it )?now|checkout|in den warenkorb|ajouter au panier|a[ñn]adir al carrito|aggiungi al carrello|in (het )?winkelwagen|adicionar ao carrinho)\b/i.test(body);
+    // One product page shows one or two prices; only an explicit add-to-cart button counts there, not "checkout".
+    const cartButton = /add to (cart|bag|basket|trolley)|buy (it )?now/i.test(body);
     const foodWords = new Set((body.match(FOOD_WORDS) || []).map((w) => w.toLowerCase()));
     const { grade, avgSentence, words } = readability(text);
     const packSizes = buyText ? (body.match(PACK_SIZE) || []).length : 0;
@@ -117,7 +119,7 @@
     if (host === 'leetcode.com' && /^\/problems\//.test(location.pathname)) kind = 'leetcode';
     else if (hostMatches(host, EMAIL_HOSTS) || (host === 'icloud.com' && location.pathname.startsWith('/mail'))) kind = 'email';
     else if (types.has('Menu') || types.has('Restaurant') || (prices.length >= 5 && foodWords.size >= 3 && packSizes < 3)) kind = 'menu';
-    else if (types.has('Product') || types.has('ProductGroup') || types.has('Offer') || types.has('ItemList') || (prices.length >= 3 && buyText)) kind = 'shopping';
+    else if (types.has('Product') || types.has('ProductGroup') || types.has('Offer') || types.has('ItemList') || (prices.length >= 3 && buyText) || (prices.length >= 1 && cartButton && !doc.querySelector('article'))) kind = 'shopping';
     else if (hostMatches(host, CODE_DOMAINS) || doc.querySelectorAll('pre code, pre').length >= 2) kind = 'code';
     else if (doc.querySelector('article') || words > 600 || ['Article', 'NewsArticle', 'BlogPosting', 'ScholarlyArticle'].some((t) => types.has(t))) kind = 'article';
     else if (doc.querySelectorAll('form input:not([type="hidden"])').length >= 4) kind = 'form';

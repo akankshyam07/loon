@@ -234,6 +234,10 @@ test('page kinds: sensitive wins, shops and articles are recognized', async () =
     assert.strictEqual(page('<p>Welcome</p>', `https://${host}/`).kind, 'sensitive', host);
   }
   // Shops that price in kr, zł, Kč, yen or a trailing $ are still shops
+  // A single product page without JSON-LD has one price and a cart button
+  assert.strictEqual(page('<h1>Wireless mouse</h1><p>$19.99</p><button>Add to cart</button>').kind, 'shopping');
+  assert.strictEqual(page('<h1>Order complete</h1><p>Total $45.00</p><a>Checkout</a>').kind, 'other');
+  assert.strictEqual(page('<article><p>Costs $5 at the stall.</p><button>Add to cart</button></article>').kind, 'article');
   const shopHtml = (prices) => `<div>${prices.map((p) => `<p>Thing ${p}</p>`).join('')}<button>Add to cart</button></div>`;
   for (const prices of [['199 kr', '249 kr', '299,00 kr'], ['99,99 zł', '49 zł', '120 zł'], ['199 Kč', '299 Kč', '399 Kč'], ['1,980円', '2,980円', '3,980円'], ['99 PLN', '49 PLN', '20 PLN'], ['BRL 49,90', 'BRL 59,90', 'BRL 10,00'], ['19.99 $', '29.99 $', '39.99 $']]) {
     assert.strictEqual(page(shopHtml(prices)).kind, 'shopping', prices[0]);

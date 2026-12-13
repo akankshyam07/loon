@@ -5791,3 +5791,13 @@ As a user, three natural ways to ask for a discount or a markup got no instant a
 Fixed: in brain/calc.js these wordings are rewritten into the forms the calculator already handles, so the number comes from code. Cases added to the calc test in test/brain.test.js.
 
 Left for later: "120 / 4 people", "3 dozen", date gaps such as "days until 2027-01-01", "1e3 + 5", full-width digits and "18% of 250 plus 250" still go to the model. Answers like "12." for "15% of 80" are terse but correct.
+
+## 2026-12-13 — page kinds, single product pages (thirty-third pass)
+
+Tried 20 small pages such as a drinks menu with sizes and a cart button, a recipe article, a job board, a flight list, a pricing page, search results with cart buttons, an order confirmation, a sign-up form and a handful of hosts.
+
+As a user, the worst problem was a plain product page with one price and an Add to cart button reading as "other" when the site has no JSON-LD. That is the most common shopping page, and Loon stayed quiet on it instead of offering price and review help.
+
+Fixed: the page kind detector in extension/lib/page-kind.js now reads one or two prices next to an explicit "add to cart" or "buy now" button as shopping, unless the page has an article element. "Checkout" alone still does not count, so an order confirmation stays "other". Tests added in test/browser.test.js and checked to fail before the change.
+
+Left for later: a restaurant page that lists drink sizes in ounces with a cart button reads as shopping. leetcode.cn is still not treated as LeetCode. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
