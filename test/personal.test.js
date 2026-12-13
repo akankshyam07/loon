@@ -479,3 +479,11 @@ test('style feedback: "emoji off", "skip the jokes" and "english please"', () =>
   assert.deepStrictEqual(parseFeedback('english please').patch, { language: '' });
   assert.strictEqual(parseFeedback('spanish'), null);
 });
+
+test('onboarding does not save filler such as "anything really" or "tbd" as an interest or allergy', () => {
+  for (const filler of ['anything really', 'stuff', 'various', 'a bit of everything', 'lots of things', 'tbd', 'hmm', 'whatever']) {
+    assert.deepStrictEqual(onboardingResult({ interests: filler, allergies: filler }).facts, [], filler);
+  }
+  assert.deepStrictEqual(onboardingResult({ interests: 'reading, anything really' }).facts, ["I'm interested in reading"]);
+  assert.deepStrictEqual(onboardingResult({ allergies: 'eggs, whatever' }).facts, ["I'm allergic to eggs"]);
+});

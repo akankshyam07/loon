@@ -5871,3 +5871,13 @@ As a user, the one bad result was Kotlin for `{"1st": 1, "my key": 2}`. I got `c
 Fixed: the retry that reads an object as fields instead of a map now also fires when Kotlin comes back as a HashMap class. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: integers too large for a long become double. The 6 failures in `npm test` are the usual WordNet and demo ones.
+
+## 2026-12-13 — onboarding, filler answers (eighth pass)
+
+Tried 26 answers for the interests box and 9 for the allergy box, such as "anything really", "stuff", "various", "a bit of everything", "tbd", "hmm", "whatever", "you tell me" and "reading, anything really".
+
+As a user, a throwaway answer was saved as a pinned fact. "stuff" became "I'm interested in stuff", "tbd" became "I'm allergic to tbd" and "whatever" became "I'm allergic to whatever". Those facts are fed to the model and shown in food answers.
+
+Fixed: the shared no-answer rule in brain/personal.js now also treats these filler words as no answer, alone or as one item in a list. Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later: "everything" and "same as you" are still saved, because "everything" can be a real allergy answer. "not sure yet" is saved as "yet" because the hedge rule strips "not sure" first. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
