@@ -761,5 +761,5 @@ test('typed "definition of: X" and a bare "antonym X" reach the dictionary', () 
   const { dictionaryTerm, antonymTerm } = require('../brain/define');
   assert.strictEqual(dictionaryTerm('definition of: ephemeral'), 'ephemeral');
   assert.strictEqual(antonymTerm('antonym hot'), 'hot');
-  assert.strictEqual(antonymTerm('opposite hot?'), 'hot');
+  assert.strictEqual(antonymTerm('opposite day'), null); // a bare "opposite X" is a phrase, not a lookup
 });

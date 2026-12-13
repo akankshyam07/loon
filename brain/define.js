@@ -97,7 +97,7 @@ function synonymTerm(question) {
 }
 
 // "opposite of happy", "antonym for big" → the word, or null.
-const ANTONYM_ASK = /^(?:(?:give me |find me |what(?:'?s| is| are) )?(?:the |an |some )?(?:opposites?(?: words?)?|antonyms?|contrary)(?:\s+(?:of|for|to))?|what(?:'?s| is) the opposite of)\s+(?:the (?:word|term) )?["'“‘]?([\p{L}-]+)["'”’]?$|^(?:what(?:'?s| is) )?([\p{L}-]+)(?:'s)? (?:antonyms?|opposite)$/iu;
+const ANTONYM_ASK = /^(?:(?:give me |find me |what(?:'?s| is| are) )?(?:the |an |some )?(?:(?:opposites?(?: words?)?|contrary)\s+(?:of|for|to)|antonyms?(?:\s+(?:of|for|to))?)|what(?:'?s| is) the opposite of)\s+(?:the (?:word|term) )?["'“‘]?([\p{L}-]+)["'”’]?$|^(?:what(?:'?s| is) )?([\p{L}-]+)(?:'s)? (?:antonyms?|opposite)$/iu;
 
 function antonymTerm(question) {
   const m = cleanAsk(question).match(ANTONYM_ASK);
