@@ -5841,3 +5841,13 @@ As a user, schedules and reminders read back correctly. The odd case was "tell m
 Fixed: in parseAction, "tell me" and "show me" followed by "the", "a", "an" or "some" now become an ask routine that runs the question at fire time. "tell me lunch time" and "tell me to ..." still notify. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: "every weekday at 7:15am ask me what's my top priority" keeps "me" in the question. A typo like "evry" and Spanish phrasing are not parsed. The 6 failures in `npm test` are the usual sandbox ones.
+
+## 2026-12-13 — selection chips and classification (thirtieth pass)
+
+Tried about 60 selections such as "@Autowired", "@RestController", "public static void main", "UserRepository", "Mr. Jones", "LGTM", "C++", "$5/mo", "Q3 2025", "COVID-19", emoji, paths, errors and short commands.
+
+As a user, Spring annotations and Java declarations are what I select most while coding, and none of them got the code chips. "@Autowired" and "public static void main" were treated as plain sentences.
+
+Fixed: extension/lib/classify.js treats common Spring annotations by name, any capitalised annotation with arguments, and public, private or protected declarations with static, final, void, class, interface or abstract as code. "@Sarah", "@user" and "public school" stay as they were. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "UserRepository" and "C++" still offer Define. A lone "Why?" counts as a word. "$5/mo" and "Q3 2025" offer Define. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

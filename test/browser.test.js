@@ -535,3 +535,8 @@ test('redaction hides a value after "pwd is" and "passwd is" and keeps error mes
   assert.equal(redact('my passwd: Tr0ub4dor').text, 'my passwd: [redacted:secret]');
   assert.equal(redact('passwd is incorrect').count, 0);
 });
+
+test('Java annotations and access-modified declarations are code, but @mentions and "public school" are not', () => {
+  for (const t of ['@Autowired', '@RestController', '@GetMapping("/users")', '@Value("${port}")', 'public static void main', 'private final UserService service;']) assert.strictEqual(classifySelection(t), 'code', t);
+  for (const t of ['@Sarah', '@user', 'public school']) assert.notStrictEqual(classifySelection(t), 'code', t);
+});
