@@ -149,11 +149,17 @@ function parseCommand(input, now = new Date()) {
     return /^(?:to|about|of)$/i.test(title) ? null : { action: 'reminder', title, when: date && date > now ? date : null };
   }
   if ((m = text.match(/^(?:add|create|schedule|put|book) (?:an? )?(.+)$/i))) {
-    const { date, rest, end } = extractWhen(m[1], now);
+    // "for 30 minutes" is a length; chrono would read it as a start time ("in 30 minutes").
+    let length = null;
+    const withoutLength = m[1].replace(/\s+for (an?|\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?)\b/i, (all, n, unit) => {
+      length = (/^an?$/i.test(n) ? 1 : Number(n)) * (/^h/i.test(unit) ? 60 : 1) * 60 * 1000;
+      return '';
+    });
+    const { date, rest, end } = extractWhen(withoutLength, now);
     if (date) {
       // "a meeting on my calendar called standup" is named standup, and "flight to nyc on jan 3 to my calendar" leaves a dangling "on".
       const title = tidy(rest.replace(/\s*\b(?:to|on|in) (?:my )?calendar\b\s*/i, ' ').replace(/^(?:an? )?(?:calendar )?event:?\s+/i, '').replace(/^(?:(?:an? )?(?:meeting|event|call|appointment) )?(?:called|named|titled) /i, '').replace(/\s+(?:at|on|by|for|in|to)\s*$/i, ''));
-      return { action: 'event', title: title || 'Event', start: date, end: end || new Date(date.getTime() + 60 * 60 * 1000) };
+      return { action: 'event', title: title || 'Event', start: date, end: end || new Date(date.getTime() + (length || 60 * 60 * 1000)) };
     }
   }
   if (/^(?:(?:show|open|pull up)(?: me)? |what(?:'?s| is) in )?(?:my )?(?:(?:recent|past|previous|old) (?:questions|searches|lookups|history|chats|conversations)|(?:(?:chat|conversation|search|question) )?history(?: of (?:my )?(?:questions|searches|chats|conversations))?|recent activity)\??$/i.test(text) || /^(?:(?:what(?:'?s| is| was| were| are)?|show me|show|pull up) )?(?:my (?:(?:last|latest|recent|previous)(?: \d+)? )?|(?:last|latest|recent|previous)(?: \d+)? )(?:questions?|searches|lookups?|history)\??$/i.test(text) || /^(?:what(?:'?s| is| was) )?(?:my |the )?(?:last|latest|previous) (?:thing i (?:asked(?: you)?|searched(?: for)?|looked up)|search|question|lookup)\??$/i.test(text) || /^(?:show me |tell me )?what (?:(?:have|did) )?i (?:been )?(?:ask(?:ed)?|asking|look(?:ed|ing)? up|search(?:ed|ing)?|google[d]?|googling)(?: you| for)*(?: (?:so far|lately|recently|earlier|today|yesterday|last (?:week|month|time)))?\??$/i.test(text) || /^(?:(?:look (?:at|through)|go (?:through|over)|show(?: me)?) )(?:my |our )?(?:past|previous|old|earlier) (?:questions|chats|conversations|searches)\??$/i.test(text) || /^show(?: me)? (?:my )?(?:chat |conversation |search )?history from (?:today|yesterday|last (?:week|month))\??$/i.test(text) || /^(?:show(?: me)?|tell me) everything i (?:asked|searched)(?: (?:today|yesterday|earlier|lately|recently|so far))?\??$/i.test(text) || /^what (?:did|have) we (?:talk(?:ed)?|chat(?:ted)?|discuss(?:ed)?)(?: about)?(?: (?:today|yesterday|earlier|lately|recently|last (?:week|month)))?\??$/i.test(text)) return { action: 'recall', query: '' };

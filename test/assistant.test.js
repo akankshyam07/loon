@@ -28,6 +28,13 @@ test('commands: reminders, events, open, find, notes, memory; questions fall thr
     assert.strictEqual(parseCommand(q, NOW).title, title, q);
   }
   assert.strictEqual(parseCommand('Could you please remind me to call mom at 5, thanks!', NOW).title, 'call mom');
+  // "for 30 minutes" is how long the event runs, not when it starts.
+  const call = parseCommand('schedule a call with mom tomorrow at 10 for 30 minutes', NOW);
+  assert.strictEqual(call.title, 'call with mom');
+  assert.strictEqual(call.start.getHours(), 10);
+  assert.strictEqual(call.start.getDate(), new Date(NOW.getTime() + 24 * 60 * 60 * 1000).getDate());
+  assert.strictEqual(call.end - call.start, 30 * 60 * 1000);
+  assert.strictEqual(parseCommand('book a meeting tomorrow at 3pm for an hour', NOW).end - parseCommand('book a meeting tomorrow at 3pm for an hour', NOW).start, 60 * 60 * 1000);
   assert.deepStrictEqual(parseCommand('can you open Spotify', NOW), { action: 'open', target: 'Spotify', kind: 'app' });
   // Not app names, so no confirm card for an app that does not exist.
   for (const q of ['open a new tab', 'open an incognito window', 'open the file report.pdf', 'open Slack and Teams', 'open the link']) assert.strictEqual(parseCommand(q, NOW), null, q);

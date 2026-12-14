@@ -5911,3 +5911,13 @@ As a user, the tone and length edits were solid. Two common wordings missed the 
 Fixed: the router now corrects the usual misspellings of "professional" and drops a trailing "for work", "for my boss", "for an email" or "for email" before matching. Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "make it sound smarter", "less robotic", "more persuasive", "more engaging" and "make it a tweet" are not mapped on purpose, because the generic rewrite would ignore the tone asked for. Typos in other words ("shortr", "mkae") still go to the model. "Draft a reply" and "respond to this email" have no task of their own. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-14 — calendar events, durations (thirty-fourth pass)
+
+Tried 8 typed events such as "schedule a call with mom tomorrow at 10 for 30 minutes", "add dentist friday at 2pm for 1 hour", "book a meeting tomorrow at 3pm for an hour" and "add gym tomorrow 6am to 7am".
+
+As a user, any event with "for 30 minutes" or "for an hour" was wrong. The length was read as a start time ("in 30 minutes"), so the event landed today at the wrong hour and the title kept "tomorrow at 10". Calendar cards would have shown a plain mistake.
+
+Fixed: the event branch in brain/commands.js now takes "for N minutes/hours" or "for an hour" out first and uses it as the event length. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "a 1 hour meeting tomorrow at 3" is not matched at all, and "calendar: gym tomorrow 6am", "new event …" and "block off friday 2-4pm" still go to the model. `npm test` still shows 6 WordNet and demo failures from the sandbox install.
