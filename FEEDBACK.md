@@ -5901,3 +5901,13 @@ As a user, calendar event names were the weak spot. "a meeting on my calendar ca
 Fixed: the event title in brain/commands.js now drops "on my calendar" wherever it sits, the "called/named/titled" lead-in and a trailing preposition. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "schedule a call … tomorrow at 10 for 30 minutes" and "a 1 hour meeting tomorrow at 3" read the duration as the start time, so the event lands today and the title keeps "tomorrow at 10". "calendar: gym tomorrow 6am", "new event …", "block off friday 2-4pm" and "set up a meeting with the team" are not matched. "remind me to take meds at 8am and 8pm" makes one reminder titled "take meds and 8pm". `npm test` still shows 6 WordNet and demo failures from the sandbox install.
+
+## 2026-12-14 — writing tools, typed edits (fifth pass)
+
+Tried 68 typed edits on a selection, such as "make it profesional", "mkae it shorter", "make it sound more professional for work", "fix grammer", "hey loon make it shorter", "make it a tweet", "make it sound smarter" and "draft a reply".
+
+As a user, the tone and length edits were solid. Two common wordings missed the cached edit. A misspelled "profesional" and a trailing "for work" or "for my boss" sent the ask to the free model, which is slower and cannot replace the text in place.
+
+Fixed: the router now corrects the usual misspellings of "professional" and drops a trailing "for work", "for my boss", "for an email" or "for email" before matching. Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "make it sound smarter", "less robotic", "more persuasive", "more engaging" and "make it a tweet" are not mapped on purpose, because the generic rewrite would ignore the tone asked for. Typos in other words ("shortr", "mkae") still go to the model. "Draft a reply" and "respond to this email" have no task of their own. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.

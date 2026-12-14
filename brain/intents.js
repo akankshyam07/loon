@@ -79,7 +79,7 @@ function route(transcript, { awaitingConfirmation = false, speaking = false } = 
   }
   if (STOP.test(text)) return { type: 'stop' };
   // "simplify this paragraph" means the same as "simplify this"; the selection is what gets edited.
-  const key = text.replace(/\b(this|that) (paragraph|sentence|text|passage|message|email|section|selection)\b/g, '$1').replace(/\ba (lot|ton) (shorter|simpler)\b/, '$2').replace(/ (friend\w*|warm\w*|nice\w*|polite\w*|formal\w*|professional|casual|informal|relaxed) (way|manner)$/, ' $1 tone').replace(/ in (a )?(simple|plain|easy)( english| words| terms| language)?$/, ' simply');
+  const key = text.replace(/\b(this|that) (paragraph|sentence|text|passage|message|email|section|selection)\b/g, '$1').replace(/\ba (lot|ton) (shorter|simpler)\b/, '$2').replace(/\bprof+es+ional(ly)?\b/, 'professional$1').replace(/ for (work|my boss|an email|email)$/, '').replace(/ (friend\w*|warm\w*|nice\w*|polite\w*|formal\w*|professional|casual|informal|relaxed) (way|manner)$/, ' $1 tone').replace(/ in (a )?(simple|plain|easy)( english| words| terms| language)?$/, ' simply');
   for (const { re, route: r } of TEMPLATES) {
     const m = key.match(re);
     if (m) return r.slot ? { ...r, text: m[1] } : { ...r };

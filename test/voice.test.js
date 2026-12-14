@@ -316,3 +316,7 @@ test('"be quiet cat" and "go away" stop speech, "what\'s this mean" explains the
   assert.strictEqual(route('what does this mean in simple terms').task, 'simplify');
   assert.strictEqual(route('what is a cat').type, 'question');
 });
+
+test('a misspelled "professional" or a trailing "for work" still maps to the professional edit', () => {
+  for (const said of ['make it profesional', 'make it more proffesional', 'make it sound more professional for work', 'make this more formal for my boss']) assert.strictEqual(selectionTask(said), 'professional', said);
+});
