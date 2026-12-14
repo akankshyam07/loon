@@ -762,6 +762,21 @@ test('note phrasings: add to my notes, put in notes, note down, new note', () =>
   assert.strictEqual(parseCommand('save this to notes', NOW), null);
 });
 
+test('notes: show and search ask for the saved notes, open still means the Notes app', async () => {
+  for (const t of ['show my notes', 'list my notes', 'what notes do i have', 'show me my saved notes']) assert.deepStrictEqual(parseCommand(t, NOW), { action: 'notes', query: '' }, t);
+  assert.deepStrictEqual(parseCommand('search my notes for taxes', NOW), { action: 'notes', query: 'taxes' });
+  assert.deepStrictEqual(parseCommand('find my note about taxes', NOW), { action: 'notes', query: 'taxes' });
+  assert.strictEqual(parseCommand('open my notes', NOW).kind, 'app');
+  const dir = tmp();
+  const notes = new Notes(path.join(dir, 'notes'));
+  const actions = new Actions({ auditFile: path.join(dir, 'audit.jsonl'), notes, memory: new Memory(path.join(dir, 'memory.json')), executors: {} });
+  assert.match((await actions.execute({ action: 'notes', query: '' })).message, /haven't saved any notes/);
+  notes.save({ title: 'Quick note', text: 'file taxes by friday' });
+  assert.match((await actions.execute({ action: 'notes', query: '' })).message, /Quick note[\s\S]*file taxes by friday/);
+  assert.match((await actions.execute({ action: 'notes', query: 'taxes' })).message, /Notes about "taxes"/);
+  assert.match((await actions.execute({ action: 'notes', query: 'zebra' })).message, /couldn't find "zebra"/);
+});
+
 test('a quoted app name with "the" and "app" around it opens the bare name, and "fire up" opens apps', () => {
   assert.deepStrictEqual(parseCommand("open the 'Notes' app", NOW), { action: 'open', target: 'Notes', kind: 'app' });
   assert.deepStrictEqual(parseCommand('launch the "Slack" app', NOW), { action: 'open', target: 'Slack', kind: 'app' });

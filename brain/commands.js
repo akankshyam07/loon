@@ -203,6 +203,9 @@ function parseCommand(input, now = new Date()) {
   // "find my chat about docker" and "history docker" are history searches, not file searches.
   if ((m = text.match(/^(?:find|search for|search|look for|pull up)(?: me)?(?:(?: my| our| the| that| a) (?:chats?|conversations?|questions?|searches)| (?:chats?|conversations?|questions|searches)) (?:about|on|for|with|regarding) (.+?)\??$/i)) || (m = text.match(/^what was (?:that|the) (?!(?:thing|stuff|question|chat|conversation|search|one|last|first|next|time)\b)(\w+(?: \w+)?) (?:i|we) (?:looked up|searched(?: for)?|asked(?: you)? about|read about)\??$/i)) || (m = text.match(/^(?:what(?:'?s| is) )?(?:in )?my (?:chat |conversation |search )?history (?:about|on|for) (.+?)\??$/i)) || (m = text.match(/^history (?!(?:please|thanks|thank you|of|is|was|and|in|the|class|books?)\b)(?:(?:for|on|about) )?(.+?)\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
   if ((m = text.match(/^(?:(?:show|find|look up|pull up)(?: me)? )?(?:(?:my |all my )(?:past|previous|recent) (?:searches|questions|lookups)|everything i (?:asked|searched|looked up)) (?:about|for|on) (.+?)\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
+  // Notes Loon saved. "open my notes" still means the Notes app, so only show, list, read and search words count here.
+  if (/^(?:(?:show|list|read|pull up)(?: me)?(?: all)?|what(?:'?s| is) in|what notes (?:do i|have i got|did i (?:save|write))(?: have)?)(?: my| the)?(?: (?:saved|recent|latest))? notes\??$|^what notes do i have\??$/i.test(text)) return { action: 'notes', query: '' };
+  if ((m = text.match(/^(?:find|search|look (?:through|in)|search through)(?: for)?(?: in)? (?:my )?notes? (?:for|about|on) (.+?)\??$|^(?:find|search for|look for)(?: me)? (?:my|the) notes? (?:for|about|on) (.+?)\??$/i))) return { action: 'notes', query: tidy(m[1] || m[2]) };
   if (!/^find my (?:question|search)\b/i.test(text) && (m = text.match(/^(?:find|search for|look for|where is|where's)(?: my)? (.+?)(?: files?)?\??$/i))) {
     return { action: 'find', query: tidy(m[1]) };
   }
@@ -295,6 +298,7 @@ function describe(command) {
     case 'briefing': return command.project ? `Catch up on ${command.project}` : 'Catch up on your projects';
     case 'shortcut': return `Run the Shortcut "${command.name}"`;
     case 'note': return `Save a note: ${command.text}`;
+    case 'notes': return command.query ? `Search your notes for "${command.query}"` : 'Show your recent notes';
     case 'remember': return `Remember: ${command.text}`;
     case 'forget': return `Forget memories about "${command.text}"`;
     default: return command.action;

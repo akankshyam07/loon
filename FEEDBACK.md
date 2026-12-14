@@ -6001,3 +6001,13 @@ As a user, the worst problem was a wrong answer given with confidence. The class
 Fixed: a Windows line endings entry at the top of the table in brain/errors.js so it wins over the file-not-found entries, and four entries at the end. Test extended in test/modes.test.js.
 
 Left for later: Spring's Whitelabel Error Page, HttpMediaTypeNotSupportedException, pandas ParserError, pnpm peer dependency errors, Oracle ORA codes and API rate limit text still go to the model. `npm test` shows 6 failures here, all WordNet or demo tests that need the built dictionary data, the same as earlier runs.
+
+## 2026-12-14 — notes, showing and searching saved notes (fourth pass)
+
+Tried 21 note asks such as "show my notes", "list my notes", "search my notes for taxes", "what notes do i have", "read my notes", "find my note about taxes", "open my notes" and "clear my notes".
+
+As a user, I could save notes by typing but never read them back. "show my notes" and "search my notes for taxes" went to the model, which cannot see the notes folder and may invent an answer. "find my note about taxes" ran a file name search for "note about taxes" and found nothing.
+
+Fixed: parseCommand has a read-only notes action for show, list, read and search wordings, and Actions answers it from the saved notes (recent ones, or a search) without a confirm card, like history. Test added in test/assistant.test.js.
+
+Left for later: "clear my notes" and "delete my notes" have no command, and "open my notes" still opens Apple Notes. "where are my notes" goes to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

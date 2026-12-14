@@ -189,6 +189,8 @@ class Actions {
         case 'note':
           message = `Saved to ${this.notes.save({ title: 'Quick note', text: command.text })}.`;
           break;
+        case 'notes':
+          return { ok: true, message: formatNotes(command.query ? this.notes.search(command.query) : this.notes.entries().slice(0, 8), command.query), markdown: true };
         case 'remember':
           // Every memory goes into later prompts, so a password or key must not be saved.
           if (redact(command.text).count) { message = "That looks like a password or secret, so I won't keep it. Tell me something else to remember."; break; }
@@ -303,6 +305,17 @@ function ago(at, now = Date.now()) {
   return days < 7 ? `${days} days ago` : new Date(at).toLocaleDateString([], { month: 'short', day: 'numeric' });
 }
 
+function formatNotes(entries, query) {
+  if (!entries.length) return query ? `I couldn't find "${query}" in your notes.` : "You haven't saved any notes in the last 30 days.";
+  const lines = [query ? `**Notes about "${query}"**` : '**Recent notes**', ''];
+  for (const e of entries) {
+    lines.push(`- **${e.heading.replace(/^\d\d:\d\d(?: [AP]M)? · /, '')}** · ${e.day}`);
+    const body = e.body.replace(/\s+/g, ' ');
+    if (body) lines.push(`  ${body.slice(0, 140)}${body.length > 140 ? '…' : ''}`);
+  }
+  return lines.join('\n');
+}
+
 function formatHistory(episodes, query, now = Date.now()) {
   if (!episodes.length) return query ? `I don't have anything about "${query}" in your history.` : 'Your history is empty so far.';
   const lines = [query ? `**About "${query}"**` : '**Recently**', ''];
@@ -313,4 +326,4 @@ function formatHistory(episodes, query, now = Date.now()) {
   return lines.join('\n');
 }
 
-module.exports = { Actions, appleDate, formatDay, formatHistory, menuRef, permissionHint };
+module.exports = { Actions, appleDate, formatDay, formatHistory, formatNotes, menuRef, permissionHint };
