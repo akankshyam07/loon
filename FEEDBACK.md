@@ -5961,3 +5961,13 @@ As a user, "make your answers shorter" worked but "make your answers longer" did
 Fixed: parseFeedback now accepts "make your answers/replies longer or more detailed", "casual tone" and "turn off the (cat) jokes/puns". Tests added in test/personal.test.js.
 
 Left for later: non-English commands such as "répondez en français", "talk like a pirate", "use simple words" and "less cat" have no setting behind them. The 6 failures in `npm test` are the usual WordNet and demo ones.
+
+## 2026-12-14 — shopping and unit price (thirty-third pass)
+
+Tried 36 size strings and 8 price strings such as "2 - 12 oz cans", "8 oz, 3 count", "500ml×6", "pack of twelve", "half gallon", "1/2 gallon", "12-pack of 12 oz" and "$12.99 - $19.99". Most were already right.
+
+As a user, two gave wrong numbers. "500ml×6" with the multiplication sign was not read at all, so the product dropped out of the unit price ranking. "2 - 12 oz cans" was read as one can, so a two pack looked twice as expensive per gram.
+
+Fixed: in parseQuantity in brain/shopping.js the multiplication sign now becomes " x " so it works with or without spaces, and "N - M unit cans" counts N cans. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "8 oz, 3 count" and "12 ct 8 oz" still read as one 8 oz item, but the wording is ambiguous so I did not guess. "pack of twelve", "18 eggs" and "500 mcg" are not read. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -805,6 +805,11 @@ test('"500ml x 6 bottles" counts the bottles and "1 lb. 8 oz." adds both measure
   assert.equal(Math.round(shopping.parseQuantity('1 lb. 8 oz.').amount), 680);
 });
 
+test('"500ml×6" and "2 - 12 oz cans" count the multiplier', () => {
+  assert.deepStrictEqual(shopping.parseQuantity('500ml×6'), { amount: 3000, unit: 'ml' });
+  assert.equal(Math.round(shopping.parseQuantity('2 - 12 oz cans').amount), 680);
+});
+
 test('food: calories printed on the menu are read as numbers and rank the lightest picks', () => {
   const items = food.extractMenu('Caesar Salad $12 (520 cal)\nFried Chicken $14 900 cal\nGrilled Fish $15 410 kcal\nSoup $6');
   assert.deepEqual(items.map((i) => [i.name, i.price, i.calories]), [['Caesar Salad', 12, 520], ['Fried Chicken', 14, 900], ['Grilled Fish', 15, 410], ['Soup', 6, undefined]]);
