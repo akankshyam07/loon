@@ -5951,3 +5951,13 @@ As a user, most history asks were instant. "list my past questions" and "show my
 Fixed: "list" now works like "show" for past questions and chats, "show or list my questions, searches, chats or conversations from today, yesterday, last week or last month" opens the history, and "show my chats about X" searches it. "show questions about X" without "my" is left alone because it can be a quiz ask. Tests added in test/assistant.test.js.
 
 Left for later: "what was my first question", "how many questions have I asked", "continue where we left off", "what questions did i ask about java" and the typo "hisotry" still go to the model. The 6 failing tests in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-14 — settings by typing, reply style (twenty-fifth pass)
+
+Tried 40 style requests such as "make your answers longer", "casual tone", "turn off the cat puns", "be brief", "reply in 简体中文", "talk like a pirate" and "explain like im 5".
+
+As a user, "make your answers shorter" worked but "make your answers longer" did not, and "casual tone" and "turn off the cat puns" went to the model, which agrees and forgets.
+
+Fixed: parseFeedback now accepts "make your answers/replies longer or more detailed", "casual tone" and "turn off the (cat) jokes/puns". Tests added in test/personal.test.js.
+
+Left for later: non-English commands such as "répondez en français", "talk like a pirate", "use simple words" and "less cat" have no setting behind them. The 6 failures in `npm test` are the usual WordNet and demo ones.
