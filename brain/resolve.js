@@ -53,6 +53,25 @@ const CODE_ANSWERS = [
     },
   },
   {
+    // The model cannot know where the Mac is, and a small one guesses a zone.
+    match: /^what(?:'s| is) (?:my|the|our) (?:current |local )?time ?zone$|^what time ?zone (?:am i|are we) in$|^which time ?zone (?:am i|are we) in$/,
+    answer: () => {
+      const zone = new Intl.DateTimeFormat([], { timeZoneName: 'long' }).formatToParts(new Date()).find((p) => p.type === 'timeZoneName')?.value;
+      const id = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      return { mood: 'happy', text: `Your Mac is on ${zone ? `${zone} (${id})` : id}.` };
+    },
+  },
+  {
+    // Leap years are arithmetic, so code answers them, for this year or a named one.
+    match: /^(?:is|was) (?:it |\d{4} )a leap year(?: this year)?$/,
+    answer: (key) => {
+      const named = key.match(/\d{4}/);
+      const year = named ? +named[0] : new Date().getFullYear();
+      const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+      return { mood: 'happy', text: `${year} ${year < new Date().getFullYear() ? 'was' : 'is'}${leap ? '' : ' not'} a leap year.` };
+    },
+  },
+  {
     match: /^what day (?:is|was)(?: it)? (tomorrow|yesterday)$|^what(?:'s| is| was) (?:the date (tomorrow|yesterday)|(tomorrow|yesterday)'?s date|(tomorrow|yesterday))$/,
     answer: (key) => {
       const when = key.match(/tomorrow|yesterday/)[0];

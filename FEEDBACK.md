@@ -5931,3 +5931,13 @@ As a user, "what's my name" and "what have i told you" went to the model, which 
 Fixed: "what's/what is my name, diet, allergy, job, birthday or favorite X" now reads the saved facts, and "what have I told you" and "what have you learned about me" list them. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "who am i", "what are my preferences", "what did i tell you about my allergies", "show what you remember" and a bare "forget that" still go to the model. `npm test` still shows 6 WordNet and demo failures from the sandbox install.
+
+## 2026-12-14 — typed questions, time zone and leap year (calendar pass)
+
+Tried 30 typed questions such as "what year is it", "how many days till new years", "what week is it", "is it a leap year", "what time zone am i in", "100 f to c", "sqrt of 144" and "what is my ip".
+
+As a user, the clock and date answers were solid. "What time zone am I in" and "is it a leap year" went to the small model, which cannot know the zone of this Mac and can slip on leap year rules.
+
+Fixed: both are now instant code answers. The zone comes from the system, and the leap year check handles this year or a named year with the right tense. Test added in test/brain.test.js.
+
+Left for later: temperature answers read "100 f is about 37.7778 c", with no degree sign and four decimals. Existing tests lock that format, so it needs a deliberate change. "What week is it" has two meanings (ISO or US numbering) and still goes to the model. "How many weeks until 2027" and "days between jan 1 and mar 1" are not parsed. "Is it a leap year in 2028" is not matched.

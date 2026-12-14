@@ -763,3 +763,19 @@ test('typed "definition of: X" and a bare "antonym X" reach the dictionary', () 
   assert.strictEqual(antonymTerm('antonym hot'), 'hot');
   assert.strictEqual(antonymTerm('opposite day'), null); // a bare "opposite X" is a phrase, not a lookup
 });
+
+test('ladder: time zone and leap year questions are answered by code', async () => {
+  const brain = { modelId: () => 'fake', chat: async () => { throw new Error('model should not run'); } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  const ask = (q) => resolver.ask(q, { onText: () => {}, firstInThread: true });
+  for (const q of ['what time zone am i in', "what's my timezone", 'which time zone are we in?']) {
+    const r = await ask(q);
+    assert.strictEqual(r.tier, 'code', q);
+    assert.ok(r.text.includes(Intl.DateTimeFormat().resolvedOptions().timeZone), q);
+  }
+  assert.strictEqual((await ask('is 2028 a leap year')).text, '2028 is a leap year.');
+  assert.strictEqual((await ask('is 1900 a leap year?')).text, '1900 was not a leap year.');
+  assert.strictEqual((await ask('is 2000 a leap year')).text, '2000 was a leap year.');
+  assert.strictEqual((await ask('is it a leap year')).tier, 'code');
+});
