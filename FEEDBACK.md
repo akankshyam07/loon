@@ -5991,3 +5991,13 @@ As a user, thanks, praise, goodbyes and dismissals were already instant. The ann
 Fixed: the copy, save and read rule in brain/resolve.js now accepts "can u", "would you", more objects (this answer, the code, the reply), note destinations ("as a note", "to my notes"), "add that to my notes", "note that down" and "say it out loud". They point at the real Copy and Save to notes buttons. Test extended in test/brain.test.js and checked to fail before the change.
 
 Left for later: "remember that", "pin that", "mute", "be quiet", "stop talking" and "translate that to french" still go to the model. Bare "ok", "yes" and "sure" stay with the model on purpose since they can answer a question Loon asked. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-14 — developer help, error table (twenty-seventh pass)
+
+Tried 50 pasted errors from Node, Python, Java, Docker, git, SQL, shell and GPU tools.
+
+As a user, the worst problem was a wrong answer given with confidence. The classic `/bin/bash^M: bad interpreter: No such file or directory` (a script saved with Windows line endings) was explained as a missing file, which sends people hunting for a path that exists. Four other common errors went to the model, which were Node's "socket hang up", Docker's "pull access denied", CUDA "out of memory" and "Cannot convert undefined or null to object".
+
+Fixed: a Windows line endings entry at the top of the table in brain/errors.js so it wins over the file-not-found entries, and four entries at the end. Test extended in test/modes.test.js.
+
+Left for later: Spring's Whitelabel Error Page, HttpMediaTypeNotSupportedException, pandas ParserError, pnpm peer dependency errors, Oracle ORA codes and API rate limit text still go to the model. `npm test` shows 6 failures here, all WordNet or demo tests that need the built dictionary data, the same as earlier runs.

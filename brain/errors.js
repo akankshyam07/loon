@@ -29,6 +29,12 @@ const status = (code) => `(?<![:.\\d]|line )\\b${code}\\b(?!:\\d)`;
 
 const KNOWN = [
   {
+    match: /bad interpreter|\^M|\$'\\r': command not found/,
+    title: 'Windows line endings in a script',
+    explain: 'The script was saved with Windows (CRLF) line endings, so the shell reads a stray carriage return as part of the first line or of each command. The "No such file or directory" is about `/bin/bash^M`, not your script.',
+    fix: ['Convert the file: `sed -i \'s/\\r$//\' script.sh` (on macOS `sed -i \'\' \'s/\\r$//\' script.sh`) or `dos2unix script.sh`.', 'In git, set `* text=auto eol=lf` for shell scripts in `.gitattributes` so it does not come back.'],
+  },
+  {
     match: /NullPointerException/,
     title: 'NullPointerException (Java)',
     explain: 'Code used a variable that was `null` as if it held an object (called a method, read a field, unboxed it).',
@@ -801,6 +807,30 @@ const KNOWN = [
     title: 'IllegalArgumentException (Java)',
     explain: 'A method was called with an argument it refuses, such as a negative size or a value outside the allowed range. The text after the colon says which rule was broken.',
     fix: ['Read the message after `IllegalArgumentException:`. It usually names the bad value or the rule.', 'Open the first `at` line from your package to see the call that passed it.', 'Check the value where it is created, for example a zero or negative number that reached `Random.nextInt` or a size argument.'],
+  },
+  {
+    match: /socket hang up|ECONNRESET/,
+    title: 'Connection dropped (socket hang up)',
+    explain: 'The other side closed the connection before sending a full reply. The server crashed, hit a timeout, or refused the request, so the client sees a hang up.',
+    fix: ['Look at the server logs for a crash or timeout at the same moment.', 'Check the URL, port and protocol (http vs https).', 'Retry with a longer timeout, or with backoff if the server is busy.'],
+  },
+  {
+    match: /pull access denied|repository does not exist or may require ['"]?docker login/i,
+    title: 'Docker can’t pull that image',
+    explain: 'Docker could not download the image. The name is misspelled, the image does not exist, or it is private and you are not logged in.',
+    fix: ['Check the image name and tag for typos.', 'For a private image run `docker login` first.', 'Check the image exists on the registry for your CPU type (Apple Silicon needs an arm64 build or `--platform linux/amd64`).'],
+  },
+  {
+    match: /CUDA out of memory/i,
+    title: 'GPU out of memory (CUDA)',
+    explain: 'The model and data do not fit in the graphics card’s memory.',
+    fix: ['Lower the batch size first.', 'Use half precision (`.half()` or `torch.autocast`) or gradient checkpointing.', 'Run `nvidia-smi` to see if another process holds the memory.'],
+  },
+  {
+    match: /Cannot convert undefined or null to object/,
+    title: 'Object expected, got undefined or null (JavaScript)',
+    explain: 'Something like `Object.keys(x)` or `Object.entries(x)` was called on a value that is `undefined` or `null`.',
+    fix: ['Find the first line from your code in the stack trace.', 'Log the value just before that call to see why it is missing.', 'Default it: `Object.keys(x ?? {})`.'],
   },
 ];
 

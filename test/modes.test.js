@@ -227,6 +227,11 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('Access to fetch at x has been blocked by CORS policy'), /CORS/);
   assert.match(lookupKnown('java.lang.IllegalArgumentException: bound must be positive\n\tat java.base/java.util.Random.nextInt(Random.java:322)'), /IllegalArgumentException \(Java\)/);
   assert.match(lookupKnown('java.lang.NumberFormatException: For input string: "abc"'), /Text isn’t a number/);
+  assert.match(lookupKnown('bash: ./run.sh: /bin/bash^M: bad interpreter: No such file or directory'), /Windows line endings/);
+  assert.match(lookupKnown('Error: socket hang up\n    at connResetException (node:internal/errors:720:14)'), /socket hang up/);
+  assert.match(lookupKnown('Error response from daemon: pull access denied for foo, repository does not exist'), /pull that image/);
+  assert.match(lookupKnown('RuntimeError: CUDA out of memory. Tried to allocate 2.00 GiB'), /GPU out of memory/);
+  assert.match(lookupKnown('TypeError: Cannot convert undefined or null to object'), /undefined or null/);
   assert.match(lookupKnown('./main.go:9:14: cannot use x (variable of type int) as string value in argument to f'), /Type mismatch \(Go\)/);
   assert.match(lookupKnown('cannot use x (type int) as type string in assignment'), /Type mismatch \(Go\)/);
   assert.match(lookupKnown('npm ERR! Missing script: "start"\n\nnpm ERR! To see a list of scripts, run:'), /npm script not found/);
