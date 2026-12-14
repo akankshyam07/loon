@@ -5921,3 +5921,13 @@ As a user, any event with "for 30 minutes" or "for an hour" was wrong. The lengt
 Fixed: the event branch in brain/commands.js now takes "for N minutes/hours" or "for an hour" out first and uses it as the event length. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "a 1 hour meeting tomorrow at 3" is not matched at all, and "calendar: gym tomorrow 6am", "new event …" and "block off friday 2-4pm" still go to the model. `npm test` still shows 6 WordNet and demo failures from the sandbox install.
+
+## 2026-12-14 — memory, asking about saved facts (thirty-first pass)
+
+Tried 15 phrasings such as "what's my name", "whats my name", "what is my diet", "what have i told you", "what have you learned about me", "who am i", "what are my preferences" and "what did i tell you about my allergies".
+
+As a user, "what's my name" and "what have i told you" went to the model, which cannot see my saved facts and can make a name up. "do you remember my name" already read the memory, so the same question gave different answers by wording.
+
+Fixed: "what's/what is my name, diet, allergy, job, birthday or favorite X" now reads the saved facts, and "what have I told you" and "what have you learned about me" list them. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "who am i", "what are my preferences", "what did i tell you about my allergies", "show what you remember" and a bare "forget that" still go to the model. `npm test` still shows 6 WordNet and demo failures from the sandbox install.

@@ -395,6 +395,9 @@ test('memory store: profile, BM25 recall with site boost, budget, history search
   assert.deepStrictEqual(parseCommand('what do u know about me'), { action: 'recall', facts: true });
   assert.deepStrictEqual(parseCommand('what do you remember'), { action: 'recall', facts: true });
   for (const t of ['what do you know about me?!', 'what do you know about me!', 'what do you know about myself', 'what do you know about me then?', 'what do you remember?!']) assert.deepStrictEqual(parseCommand(t), { action: 'recall', facts: true }, t);
+  // Questions about saved personal facts must read the memory, not go to a model that can invent a name.
+  for (const t of ['what have i told you', 'what have you learned about me?']) assert.deepStrictEqual(parseCommand(t), { action: 'recall', facts: true }, t);
+  for (const [t, about] of [["what's my name", 'name'], ['whats my name?', 'name'], ['what is my diet', 'diet'], ["what's my favorite food", 'favorite food']]) assert.deepStrictEqual(parseCommand(t), { action: 'recall', about }, t);
   assert.deepStrictEqual(parseCommand('save to memory: I work at Acme'), { action: 'remember', text: 'I work at Acme' });
   assert.deepStrictEqual(parseCommand("add to memory I'm left handed"), { action: 'remember', text: "I'm left handed" });
 });
