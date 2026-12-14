@@ -5941,3 +5941,13 @@ As a user, the clock and date answers were solid. "What time zone am I in" and "
 Fixed: both are now instant code answers. The zone comes from the system, and the leap year check handles this year or a named year with the right tense. Test added in test/brain.test.js.
 
 Left for later: temperature answers read "100 f is about 37.7778 c", with no degree sign and four decimals. Existing tests lock that format, so it needs a deliberate change. "What week is it" has two meanings (ISO or US numbering) and still goes to the model. "How many weeks until 2027" and "days between jan 1 and mar 1" are not parsed. "Is it a leap year in 2028" is not matched.
+
+## 2026-12-14 — history (twelfth pass)
+
+Tried 30 history phrasings such as "list my past questions", "show my searches from last week", "show chats about python", "did i look up spring boot before", "what questions did i ask about java" and "continue where we left off".
+
+As a user, most history asks were instant. "list my past questions" and "show my searches from last week" went to the model, which cannot see the history, so it could only guess.
+
+Fixed: "list" now works like "show" for past questions and chats, "show or list my questions, searches, chats or conversations from today, yesterday, last week or last month" opens the history, and "show my chats about X" searches it. "show questions about X" without "my" is left alone because it can be a quiz ask. Tests added in test/assistant.test.js.
+
+Left for later: "what was my first question", "how many questions have I asked", "continue where we left off", "what questions did i ask about java" and the typo "hisotry" still go to the model. The 6 failing tests in `npm test` are the WordNet and demo ones from the sandbox install.
