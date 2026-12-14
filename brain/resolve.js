@@ -161,12 +161,12 @@ const CODE_ANSWERS = [
   },
   {
     // The model cannot copy, save or speak; it would claim it did. Point at the real buttons instead.
-    match: /^(?:(?:can|could) you )?(?:copy|save|read|speak)(?: (?:that|this|it|the answer))?(?: (?:to (?:my )?(?:clipboard|notes)|out loud|aloud))?$/,
+    match: /^(?:(?:can|could|would) (?:you|u) )?(?:(?:copy|save|read|speak)(?: (?:that|this|it|(?:the |this |that )?(?:answer|reply|response|code|text)))?(?: (?:to (?:my )?(?:clipboard|notes)|(?:as|to|in) (?:a |my )?notes?|out loud|aloud|to me))?|say (?:that|this|it) (?:out loud|aloud)|(?:add|put) (?:that|this|it) (?:to|in) my notes|note (?:that|this|it) down)$/,
     answer: (key) => ({
       mood: 'happy',
-      text: /^(?:(?:can|could) you )?copy/.test(key)
+      text: /^(?:(?:can|could|would) (?:you|u) )?copy/.test(key)
         ? 'Use the **Copy** button under my answer.'
-        : /^(?:(?:can|could) you )?save/.test(key)
+        : /^(?:(?:can|could|would) (?:you|u) )?(?:save|add|put|note)/.test(key)
           ? 'Use **Save to notes** under my answer, or the ⋯ menu for **Save this chat**.'
           : 'I read answers aloud when you ask by voice with ⌥⇧V, and Settings → Speak replies turns that on.',
     }),

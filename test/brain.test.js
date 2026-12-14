@@ -126,7 +126,7 @@ test('ladder: "copy that", "save that" and "read that out loud" point at the rea
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
   const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
   const history = [{ question: 'explain big o', answer: 'It measures growth.', target: 'fast' }];
-  for (const q of ['copy that', 'Copy it please', 'can you copy this?', 'save that', 'save it to notes', 'copy to clipboard', 'read that out loud', 'read it aloud']) {
+  for (const q of ['copy that', 'Copy it please', 'can you copy this?', 'save that', 'save it to notes', 'copy to clipboard', 'read that out loud', 'read it aloud', 'Copy this answer', 'can u copy that', 'copy the code', 'save this as a note', 'add that to my notes', 'note that down', 'read it to me', 'say it out loud']) {
     const r = await resolver.ask(q, { onText: () => {}, firstInThread: false, history });
     assert.strictEqual(r.tier, 'code', q);
     assert.match(r.text, /Copy|Save|aloud|voice/, q);

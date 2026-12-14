@@ -5981,3 +5981,13 @@ As a user, the menu questions I would actually say on a menu page went to the mo
 Fixed: the lightest template in brain/intents.js now takes "the lightest thing or dish on the menu", "lowest fat", "lowest calories" and "least calories" phrasings, and "what has the most protein" runs the protein chip. Test added in test/voice.test.js.
 
 Left for later: "is this vegetarian" and "any vegan options" have no task behind them. "which is the healthiest", "what's the price per ounce", "is this a good deal" and "translate this to spanish" go to the model. "start private mode" is read as a forget command with a privacy flag, which I did not dig into. The 6 failures in `npm test` are the usual WordNet and demo ones.
+
+## 2026-12-14 — follow-up conversations, copy and save asks (thirty-first pass)
+
+Tried 105 short messages inside a thread such as "try again", "tell me more", "undo that", "copy the code", "can u copy that", "save this as a note", "note that down", "read it to me", "say it out loud", "mute", "shut up" and "👍".
+
+As a user, thanks, praise, goodbyes and dismissals were already instant. The annoying ones were natural ways to ask for copy, save and read aloud. "Copy this answer", "can u copy that", "save this as a note" and "add that to my notes" went to the model, which can claim it copied or saved something when it cannot.
+
+Fixed: the copy, save and read rule in brain/resolve.js now accepts "can u", "would you", more objects (this answer, the code, the reply), note destinations ("as a note", "to my notes"), "add that to my notes", "note that down" and "say it out loud". They point at the real Copy and Save to notes buttons. Test extended in test/brain.test.js and checked to fail before the change.
+
+Left for later: "remember that", "pin that", "mute", "be quiet", "stop talking" and "translate that to french" still go to the model. Bare "ok", "yes" and "sure" stay with the model on purpose since they can answer a question Loon asked. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
