@@ -5971,3 +5971,13 @@ As a user, two gave wrong numbers. "500ml×6" with the multiplication sign was n
 Fixed: in parseQuantity in brain/shopping.js the multiplication sign now becomes " x " so it works with or without spaces, and "N - M unit cans" counts N cans. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "8 oz, 3 count" and "12 ct 8 oz" still read as one 8 oz item, but the wording is ambiguous so I did not guess. "pack of twelve", "18 eggs" and "500 mcg" are not read. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-14 — voice intents, menu asks (twenty-first pass)
+
+Tried 45 spoken asks such as "what is the lightest thing on the menu", "what's the lowest fat option", "which has the least calories", "what has the most protein", "is this vegetarian", "pick the cheapest" and "shh loon". Most page and edit asks were already instant.
+
+As a user, the menu questions I would actually say on a menu page went to the model, which cannot see the page. "What's the lowest fat option" and "which has the least calories" are the same ask as the Lightest chip.
+
+Fixed: the lightest template in brain/intents.js now takes "the lightest thing or dish on the menu", "lowest fat", "lowest calories" and "least calories" phrasings, and "what has the most protein" runs the protein chip. Test added in test/voice.test.js.
+
+Left for later: "is this vegetarian" and "any vegan options" have no task behind them. "which is the healthiest", "what's the price per ounce", "is this a good deal" and "translate this to spanish" go to the model. "start private mode" is read as a forget command with a privacy flag, which I did not dig into. The 6 failures in `npm test` are the usual WordNet and demo ones.

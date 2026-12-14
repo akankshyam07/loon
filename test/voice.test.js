@@ -301,6 +301,8 @@ test('spoken page-to-do and menu asks run the chip task', () => {
   for (const t of ['what am I supposed to do on this page', 'what do I need to do here', 'what do I have to do on this page']) assert.strictEqual(route(t).task, 'page_todo', t);
   for (const t of ['which is highest protein', "what's the highest protein option", 'which one has the most protein']) assert.strictEqual(route(t).task, 'food_protein', t);
   for (const t of ["what's vegetarian here", 'which ones are vegetarian']) assert.strictEqual(route(t).task, 'food_veg', t);
+  for (const t of ['what has the most protein', 'what is the lightest thing on the menu', "what's the lowest fat option", 'which has the least calories', 'which one is the lowest in calories', 'which one has the lowest fat']) assert.strictEqual(route(t).task, t.includes('protein') ? 'food_protein' : 'food_lightest', t);
+  assert.strictEqual(route('what is the lightest shade of blue').type, 'question');
   assert.strictEqual(route('what do I need to do to get a visa').type, 'question');
 });
 
