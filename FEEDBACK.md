@@ -6121,3 +6121,13 @@ As a user, the DTO output held up. Keys that need `@JsonProperty` got it and pla
 Fixed: three entries at the end of the table in brain/errors.js. Test extended in test/modes.test.js and checked to fail before the change.
 
 Left for later: HttpMediaTypeNotSupportedException and pnpm peer dependency errors still go to the model. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
+
+## 2026-12-15 — history (thirteenth pass)
+
+Tried 30 history phrasings such as "continue where we left off", "pick up where we left off", "what questions did i ask about java", "remind me what we were talking about", "did we talk about docker", "show older chats" and "delete the docker chat".
+
+As a user, the worst problem was "remind me what we were talking about", which created a reminder titled "what we were talking about" instead of looking at the history. "continue where we left off" and "what questions did i ask about java" went to the model, which cannot see the history or reopen a chat.
+
+Fixed: parseCommand in brain/commands.js sends these to the history search, and the "where we left off" phrasings reopen the last chat. Test extended in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "what was my first question", "how many questions have I asked", "show older chats", "delete the docker chat" and the typo "hisotry" still go to the model or nowhere. The 6 failing tests in `npm test` are the WordNet and demo ones from the sandbox install.
