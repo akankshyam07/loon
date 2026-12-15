@@ -170,10 +170,12 @@ async function run(ctx, check) {
       /on your Mac/.test(explained?.tier) && /<context source="selection"/.test(resolver.lastPrompt || ''), explained?.text.slice(0, 70));
 
     const deeperBefore = await tierCount();
-    await bubble(`[...document.querySelectorAll('.answer-tools button')].find((b) => b.textContent === 'Go deeper').click()`);
-    await waitFor(async () => (await tierCount()) > deeperBefore, 200000, 250);
-    const deeper = await lastAnswer();
-    check('Go deeper gives a longer answer', deeper && deeper.text.length > explained.text.length, `${explained?.text.length} → ${deeper?.text.length} chars`);
+    // The button comes with the finished answer. A missing one (a slow model on a loaded runner) fails this check
+    // and lets the rest of the part run, instead of throwing in the bubble and ending it.
+    const deeperClicked = await waitFor(() => bubble(`(() => { const b = [...document.querySelectorAll('.answer-tools button')].find((x) => x.textContent === 'Go deeper'); b?.click(); return Boolean(b); })()`), 30000, 500);
+    if (deeperClicked) await waitFor(async () => (await tierCount()) > deeperBefore, 200000, 250);
+    const deeper = deeperClicked ? await lastAnswer() : null;
+    check('Go deeper gives a longer answer', deeper && explained && deeper.text.length > explained.text.length, deeperClicked ? `${explained?.text.length} → ${deeper?.text.length} chars` : 'no "Go deeper" button after the answer');
 
     await select('#secret');
     await waitFor(() => /\[redacted:card\]/.test(companion.session.packet?.text || ''), 5000);
