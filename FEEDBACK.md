@@ -6111,3 +6111,13 @@ As a user, most answers were right. The miss was bill splitting worded as "split
 Fixed: the split rule in brain/calc.js accepts these wordings. Cases added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "1e3 + 5", "how many days until christmas" and "1 light year in km" still go to the model. Answers like "33.3333." and "709.7647 ml" show more decimals than a person wants. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-15 — developer help, DTOs and error table (twenty-eighth pass)
+
+Tried 12 JSON samples through the DTO generator for Java and TypeScript (snake case, hyphen and digit keys, the `class` keyword, mixed arrays, nulls, plain values, JSON lines) and 30 pasted errors.
+
+As a user, the DTO output held up. Keys that need `@JsonProperty` got it and plain values got an honest message. Three well known errors still went to the model, which were Spring's Whitelabel Error Page, Oracle ORA codes and pandas "Error tokenizing data".
+
+Fixed: three entries at the end of the table in brain/errors.js. Test extended in test/modes.test.js and checked to fail before the change.
+
+Left for later: HttpMediaTypeNotSupportedException and pnpm peer dependency errors still go to the model. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.

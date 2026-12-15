@@ -832,6 +832,24 @@ const KNOWN = [
     explain: 'Something like `Object.keys(x)` or `Object.entries(x)` was called on a value that is `undefined` or `null`.',
     fix: ['Find the first line from your code in the stack trace.', 'Log the value just before that call to see why it is missing.', 'Default it: `Object.keys(x ?? {})`.'],
   },
+  {
+    match: /Whitelabel Error Page/,
+    title: 'Whitelabel Error Page (Spring Boot)',
+    explain: 'Spring Boot has no controller or page for the address you opened, or the controller threw an error. The page only shows the status code, so the real reason is in the console.',
+    fix: ['Check the status line on the page. 404 means no mapping matched that path, 500 means the code threw.', 'Look in the console for the stack trace printed at the same moment.', 'Check the controller has `@RestController` or `@Controller` and the path in `@GetMapping`, and that the class sits under the main application class package so it is scanned.'],
+  },
+  {
+    match: /\bORA-\d{5}\b/,
+    title: 'Oracle database error (ORA code)',
+    explain: 'Oracle refused the statement. The five digit code after `ORA-` says why, for example ORA-00942 means the table or view does not exist or you have no right to see it, and ORA-01017 means a wrong username or password.',
+    fix: ['Search the exact code, such as `ORA-00942`, for its meaning.', 'For ORA-00942 check the table name, the schema prefix (`schema.table`) and that your user has SELECT rights on it.', 'Read the lines under the code, they often name the column or line that failed.'],
+  },
+  {
+    match: /ParserError: Error tokenizing data/,
+    title: 'CSV could not be parsed (pandas)',
+    explain: 'A row in the file has more or fewer columns than the header, usually because of an extra comma, an unquoted text field, or a different separator.',
+    fix: ['The message names the line. Open the file at that line and look for stray commas or quotes.', 'If the file uses semicolons or tabs, pass `sep=";"` or `sep="\\t"` to `read_csv`.', 'To skip bad rows while you investigate, use `on_bad_lines="skip"`.'],
+  },
 ];
 
 function lookupKnown(text) {

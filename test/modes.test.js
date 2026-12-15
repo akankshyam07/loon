@@ -232,6 +232,9 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('Error response from daemon: pull access denied for foo, repository does not exist'), /pull that image/);
   assert.match(lookupKnown('RuntimeError: CUDA out of memory. Tried to allocate 2.00 GiB'), /GPU out of memory/);
   assert.match(lookupKnown('TypeError: Cannot convert undefined or null to object'), /undefined or null/);
+  assert.match(lookupKnown('Whitelabel Error Page\nThis application has no explicit mapping for /error, so you are seeing this as a fallback.'), /Whitelabel Error Page \(Spring Boot\)/);
+  assert.match(lookupKnown('java.sql.SQLSyntaxErrorException: ORA-00942: table or view does not exist'), /Oracle database error/);
+  assert.match(lookupKnown('pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2'), /CSV could not be parsed/);
   assert.match(lookupKnown('./main.go:9:14: cannot use x (variable of type int) as string value in argument to f'), /Type mismatch \(Go\)/);
   assert.match(lookupKnown('cannot use x (type int) as type string in assignment'), /Type mismatch \(Go\)/);
   assert.match(lookupKnown('npm ERR! Missing script: "start"\n\nnpm ERR! To see a list of scripts, run:'), /npm script not found/);
