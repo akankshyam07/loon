@@ -6081,3 +6081,13 @@ As a user, "git rebase -i HEAD~3" was treated as a sentence and "docker compose 
 Fixed: extension/lib/classify.js knows more git, docker and kubectl subcommands (rebase, merge, log, diff, reset, stash, branch, fetch, compose, ps, logs, describe and a few more), and a price with a period such as "$5/mo" or "$12.99/month" is a price, not a word. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "UserRepository", "C++" and "Q3 2025" still offer Define. A lone "why?" stays a word because an existing test asks for that. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-15 — translation and definitions (thirty-second pass)
+
+Tried about 70 typed asks such as "translate hello to spanish", "translate this into German please", "say this in french", "what is this in spanish", "define: x", "what does lol mean", "what does ASAP mean", "define ephemeral and transient", "ephemeral meaning", plus synonyms and antonyms for happy, big, fast, cold, smart, run and angry.
+
+As a user, the definition and translation routing held up. Asks with a target language other than English skip the offline translator and reach the model, which is the right tier, and unknown slang or a two word term returns nothing from WordNet and falls through to the model. The weak spot is the quality of the WordNet lists. "fast" lists the noun "abstaining from food" before the adjective, "ephemeral" shows the noun sense first, "fast" synonyms start with "debauched, degenerate", "big" lists "bad", and the antonym of "angry" is "unangry".
+
+Tried to fix it by listing adjectives and verbs before nouns in `synonyms`. It made some words better ("test", "book") and others worse ("run" became "scat, scarper", "fast" still began with "debauched"), because the sense order wordpos returns is not by frequency and the index counts are not exposed. Reverted, no code change.
+
+Left for later: a frequency source for senses (the WordNet tag counts in the index files, read directly) would fix the order for definitions and synonyms together. "give me a word for happy" and "translate it to en" are not recognized. The failures in `npm test` here are the usual sandbox ones.
