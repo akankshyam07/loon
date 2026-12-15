@@ -6051,3 +6051,13 @@ As a user, the one real miss was a pasted list of backup codes ("backup codes: 8
 Fixed: the code rule now accepts "codes" and a list of codes separated by spaces or commas, each with a digit so prose like "recovery codes are stored safely" is untouched. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: codes made only of letters ("ABCD-EFGH-IJKL") are not hidden. "my password is long" is hidden although it is prose, which errs on the safe side. Phone numbers and emails are still left alone on purpose. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-15 — page kinds, shop pages in other languages (thirty-fourth pass)
+
+Tried 28 small pages such as mail hosts, GitHub and LeetCode urls, a recipe article with prices, a euro menu, bank hosts, a sign-up form and a product page with one price and a button in ten languages.
+
+As a user, a product page with one price and a button like "In den Warenkorb", "Ajouter au panier" or "Añadir al carrito" read as "other", so Loon stayed quiet on a shop in German, French, Spanish, Italian, Dutch or Portuguese. Only English buttons counted when the page had one or two prices.
+
+Fixed: the add-to-cart and buy-now phrases for those languages now live in one shared pattern in extension/lib/page-kind.js, used both for the many-prices check and the single-product check. "Checkout" still counts only on pages with several prices. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: leetcode.cn is still not treated as LeetCode. ing.com.au is not in the sensitive list. A long article in a main element under 600 words stays "other". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

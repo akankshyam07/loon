@@ -43,6 +43,9 @@
   const PRICE = /(?:[$€£¥₹]\s?\d[\d,]*(?:\.\d{2})?|\d[\d,.]*(?:[.,]\d{2})?\s?(?:USD|EUR|GBP|CHF|SEK|NOK|DKK|PLN|CZK|BRL|JPY|kr|zł|Kč|円|[€£$])(?!\w)|(?:CHF|BRL|PLN|CZK|SEK|NOK|DKK|Rs\.?)\s?\d[\d,]*(?:\.\d{2})?)/g;
   const FOOD_WORDS = /\b(entr[ée]es?|appetizers?|starters?|sides|desserts?|grilled|fried|roasted|sauce|salad|burger|sandwich|pasta|pizza|tacos?|soup|vegan|vegetarian|gluten|aioli|chicken|beef|tofu|dressing)\b/gi;
 
+  // No leading \b: sites often render "$9.99Add to cart" with no space between price and button.
+  const CART_BUTTON = /(add to (cart|bag|basket|trolley)|buy (it )?now|in den warenkorb|jetzt kaufen|ajouter au panier|acheter maintenant|a[ñn]adir al carrito|comprar ahora|aggiungi al carrello|in (het )?winkelwagen|adicionar ao carrinho)(?!\w)/i;
+
   // Pack sizes ("16 oz", "500g", "12 ct") mean a store shelf, even when the product names are food words.
   const PACK_SIZE = /\b\d+(?:\.\d+)?\s?(?:oz|lbs?|kg|g|ml|l|fl oz|ct|count|pack)\b/gi;
 
@@ -106,10 +109,9 @@
     const body = doc.body ? doc.body.innerText ?? doc.body.textContent ?? '' : '';
     const types = jsonLdTypes(doc);
     const prices = body.match(PRICE) || [];
-    // No leading \b: sites often render "$9.99Add to cart" with no space between price and button.
-    const buyText = /(add to (cart|bag|basket|trolley)|buy (it )?now|checkout|in den warenkorb|ajouter au panier|a[ñn]adir al carrito|aggiungi al carrello|in (het )?winkelwagen|adicionar ao carrinho)\b/i.test(body);
+    const buyText = /\b(checkout)\b/i.test(body) || CART_BUTTON.test(body);
     // One product page shows one or two prices; only an explicit add-to-cart button counts there, not "checkout".
-    const cartButton = /add to (cart|bag|basket|trolley)|buy (it )?now/i.test(body);
+    const cartButton = CART_BUTTON.test(body);
     const foodWords = new Set((body.match(FOOD_WORDS) || []).map((w) => w.toLowerCase()));
     const { grade, avgSentence, words } = readability(text);
     const packSizes = buyText ? (body.match(PACK_SIZE) || []).length : 0;

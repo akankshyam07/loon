@@ -237,6 +237,10 @@ test('page kinds: sensitive wins, shops and articles are recognized', async () =
   // A single product page without JSON-LD has one price and a cart button
   assert.strictEqual(page('<h1>Wireless mouse</h1><p>$19.99</p><button>Add to cart</button>').kind, 'shopping');
   assert.strictEqual(page('<h1>Order complete</h1><p>Total $45.00</p><a>Checkout</a>').kind, 'other');
+  // The same single product page with a button in another language
+  for (const [price, button] of [['49,99 €', 'In den Warenkorb'], ['49,99 €', 'Jetzt kaufen'], ['49,99 €', 'Ajouter au panier'], ['49,99 €', 'Añadir al carrito'], ['€49,99', 'Aggiungi al carrello'], ['€ 49,99', 'In winkelwagen'], ['R$ 49,99', 'Adicionar ao carrinho']]) {
+    assert.strictEqual(page(`<h1>Shoe</h1><p>${price}</p><button>${button}</button>`).kind, 'shopping', button);
+  }
   assert.strictEqual(page('<article><p>Costs $5 at the stall.</p><button>Add to cart</button></article>').kind, 'article');
   const shopHtml = (prices) => `<div>${prices.map((p) => `<p>Thing ${p}</p>`).join('')}<button>Add to cart</button></div>`;
   for (const prices of [['199 kr', '249 kr', '299,00 kr'], ['99,99 zł', '49 zł', '120 zł'], ['199 Kč', '299 Kč', '399 Kč'], ['1,980円', '2,980円', '3,980円'], ['99 PLN', '49 PLN', '20 PLN'], ['BRL 49,90', 'BRL 59,90', 'BRL 10,00'], ['19.99 $', '29.99 $', '39.99 $']]) {
