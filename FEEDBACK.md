@@ -6101,3 +6101,13 @@ As a user, tone, length and grammar asks were solid. A few common wordings misse
 Fixed: these wordings now map to the existing grammar, rewrite and bullets tasks. Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "make it shorter and simpler" (two edits at once), "make it sound human" and "less robotic", "remove filler words", "any mistakes?" and "flesh this out" still go to the model. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-15 — typed questions, bill splitting (calculator pass)
+
+Tried 30 typed math and conversion asks such as "5 miles in km", "20% tip on $45", "split 87.50 3 ways", "half of 90", "100 kmh in mph", "1e3 + 5" and "how many days until christmas".
+
+As a user, most answers were right. The miss was bill splitting worded as "split $120 4 ways", "split the bill 120 in 4" or "$120 divided among 4 people". Those went to the language model, which should not do the arithmetic.
+
+Fixed: the split rule in brain/calc.js accepts these wordings. Cases added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "1e3 + 5", "how many days until christmas" and "1 light year in km" still go to the model. Answers like "33.3333." and "709.7647 ml" show more decimals than a person wants. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.

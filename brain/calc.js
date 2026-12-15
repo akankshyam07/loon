@@ -143,10 +143,10 @@ function calc(question) {
     return `${pct >= 0 ? 'Up' : 'Down'} ${fmt(Math.abs(pct))}% (${fmt(+m[1])} to ${fmt(+m[2])}).`;
   }
 
-  // "$120 split 4 ways", "split 120 between 4"
-  m = body.match(/^(?:split\s+(\d+(?:\.\d+)?)\s+(?:between|among|by)\s+(\d+)(?:\s+people)?|(\d+(?:\.\d+)?)\s+split\s+(\d+)\s+ways?)$/);
+  // "$120 split 4 ways", "split 120 between 4", "split 87.50 3 ways", "split the bill 120 in 4"
+  m = body.match(/^(?:split\s+(?:the\s+(?:bill|check)\s+)?(\d+(?:\.\d+)?)\s+(?:(?:between|among|by|in)\s+(\d+)(?:\s+people)?|(\d+)\s+ways?)|(\d+(?:\.\d+)?)\s+(?:split\s+|divided\s+(?:between|among)\s+)(\d+)(?:\s+(?:ways?|people))?)$/);
   if (m) {
-    const [total, ways] = [+(m[1] || m[3]), +(m[2] || m[4])];
+    const [total, ways] = [+(m[1] || m[4]), +(m[2] || m[3] || m[5])];
     if (!ways) return 'Splitting between nobody has no answer.';
     return `${cash(total / ways)} each.`;
   }
