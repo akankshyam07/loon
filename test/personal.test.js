@@ -490,3 +490,10 @@ test('onboarding does not save filler such as "anything really" or "tbd" as an i
   assert.deepStrictEqual(onboardingResult({ interests: 'reading, anything really' }).facts, ["I'm interested in reading"]);
   assert.deepStrictEqual(onboardingResult({ allergies: 'eggs, whatever' }).facts, ["I'm allergic to eggs"]);
 });
+
+test('onboarding does not save "not sure yet" as an interest or allergy', () => {
+  for (const filler of ['not sure yet', 'not sure at all', 'not really sure', 'not sure yet lol']) {
+    assert.deepStrictEqual(onboardingResult({ interests: filler, allergies: filler }).facts, [], filler);
+  }
+  assert.deepStrictEqual(onboardingResult({ interests: 'not sure, maybe chess' }).facts, ["I'm interested in chess"]);
+});

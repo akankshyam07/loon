@@ -6061,3 +6061,13 @@ As a user, a product page with one price and a button like "In den Warenkorb", "
 Fixed: the add-to-cart and buy-now phrases for those languages now live in one shared pattern in extension/lib/page-kind.js, used both for the many-prices check and the single-product check. "Checkout" still counts only on pages with several prices. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: leetcode.cn is still not treated as LeetCode. ing.com.au is not in the sensitive list. A long article in a main element under 600 words stays "other". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-15 — onboarding, hedged filler answers (ninth pass)
+
+Tried 6 hedged answers for the interests and allergy boxes, such as "not sure yet", "not sure at all", "not really sure", "not sure yet lol" and "not sure, maybe chess".
+
+As a user, "not sure yet" was saved as the pinned fact "I'm interested in yet", and "not really sure" was saved as itself. "not sure at all" became "I'm interested in at all". Those facts go to the model and show in answers.
+
+Fixed: the shared no-answer rule in brain/personal.js now accepts "not (really) sure" with trailing "yet", "at all", "lol" or "haha". A hedge before a real answer still works. Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later: "everything" and "same as you" are still saved. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
