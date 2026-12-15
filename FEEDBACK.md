@@ -6091,3 +6091,13 @@ As a user, the definition and translation routing held up. Asks with a target la
 Tried to fix it by listing adjectives and verbs before nouns in `synonyms`. It made some words better ("test", "book") and others worse ("run" became "scat, scarper", "fast" still began with "debauched"), because the sense order wordpos returns is not by frequency and the index counts are not exposed. Reverted, no code change.
 
 Left for later: a frequency source for senses (the WordNet tag counts in the index files, read directly) would fix the order for definitions and synonyms together. "give me a word for happy" and "translate it to en" are not recognized. The failures in `npm test` here are the usual sandbox ones.
+
+## 2026-12-15 — writing tools, typed edits (sixth pass)
+
+Tried 100 typed edits on a selection, such as "fix punctuation", "fix capitalization", "proof read this", "polish it up", "bullet this", "convert to bullets", "list this", "any mistakes?" and "make it sound human".
+
+As a user, tone, length and grammar asks were solid. A few common wordings missed the cached edit and went to the free model. Asking to fix punctuation or capitalization, writing "proof read" as two words, "polish it up", and short bullet asks without an object ("convert to bullets", "bullet this").
+
+Fixed: these wordings now map to the existing grammar, rewrite and bullets tasks. Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "make it shorter and simpler" (two edits at once), "make it sound human" and "less robotic", "remove filler words", "any mistakes?" and "flesh this out" still go to the model. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.

@@ -103,6 +103,9 @@ test('short tone and trim asks map to their chip task', () => {
 
 test('bullet point and punchier asks map to their own replaceable tasks', () => {
   for (const said of ['turn this into bullet points', 'bullet points', 'make it a list', 'put this into bullets']) assert.strictEqual(selectionTask(said), 'bullets', said);
+  for (const said of ['convert to bullets', 'bullet this', 'turn into bullet points', 'list this']) assert.strictEqual(selectionTask(said), 'bullets', said);
+  for (const said of ['fix punctuation', 'fix the capitalization', 'proof read this']) assert.strictEqual(selectionTask(said), 'fix_grammar', said);
+  assert.strictEqual(selectionTask('polish it up'), 'rewrite');
   for (const said of ['make it punchier', 'punchier', 'make it sound more confident', 'make this more direct']) assert.strictEqual(selectionTask(said), 'punchier', said);
 });
 
