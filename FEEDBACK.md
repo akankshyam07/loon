@@ -6011,3 +6011,13 @@ As a user, I could save notes by typing but never read them back. "show my notes
 Fixed: parseCommand has a read-only notes action for show, list, read and search wordings, and Actions answers it from the saved notes (recent ones, or a search) without a confirm card, like history. Test added in test/assistant.test.js.
 
 Left for later: "clear my notes" and "delete my notes" have no command, and "open my notes" still opens Apple Notes. "where are my notes" goes to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-15 — notes, deleting notes (fifth pass)
+
+Tried 15 asks such as "delete my notes", "clear my notes", "wipe my notes", "trash my notes", "remove the note about milk", "forget my notes" and "where are my notes".
+
+As a user, none of the delete wordings did anything useful. They went to the model, which cannot touch the notes folder and may say it deleted them. "forget my notes" searched memories for a fact called "my notes" and reported nothing saved.
+
+Fixed: parseCommand now recognises delete, clear, wipe, trash and forget asks about notes, and Actions answers that notes are plain files and points to Settings → Notes → Open notes folder. Loon still never deletes notes itself, and memory is left alone. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "where are my notes", "where do you save notes" and "how many notes do i have" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -241,6 +241,8 @@ function parseCommand(input, now = new Date()) {
     const off = /^(?:(?:turn|switch) off (?:your |my )?privacy mode|(?:privacy|private) mode off|(?:turn|switch) on (?:your |my )?memory)[.!]?$/i.test(text);
     return { action: 'forget', text: 'privacy', all: true, privacy: true, ...(off ? { off: true } : {}) };
   }
+  // Notes are markdown files Loon never deletes itself. Without this "delete my notes" reached the model (or, with "forget", searched memories) and could claim it was done.
+  if (/^(?:delete|remove|erase|forget|clear|wipe|trash|reset) (?:all |every )?(?:of )?(?:(?:my|the|your) )?(?:saved )?notes?(?: (?:about|on|for) .+)?$/i.test(text)) return { action: 'forget', text: 'notes', all: true, notes: true };
   if (/^(?:delete|remove|erase|forget|clear|wipe|reset) (?:all )?(?:of )?(?:my |the |your )?(?:(?:chat |conversation |search )?history|(?:chats|conversations|searches|questions|past (?:chats|conversations|questions)))$/i.test(text)) return { action: 'forget', text: 'history', all: true, history: true };
   if (/^(?:delete|remove|erase|forget|clear|wipe) (?:absolutely )?(?:everything|all|what) (?:that )?you (?:know|remember|have saved|saved)(?: (?:about|on) me)?$/i.test(text)) return { action: 'forget', text: 'everything', all: true };
   if ((m = text.match(/^(?:delete|remove|erase|clear) (?:the |my |your )?(?:memory|memories|saved facts?) (?:about|of|on) (.+)$/i)) && tidy(m[1])) return { action: 'forget', text: tidy(m[1]), all: false };

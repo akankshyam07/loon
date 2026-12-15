@@ -296,6 +296,18 @@ test('actions: remember refuses a password', async () => {
   assert.strictEqual(memory.all().length, 0);
 });
 
+test('commands: deleting notes points to the notes folder instead of memory or the model', async () => {
+  for (const q of ['delete my notes', 'clear my notes', 'wipe notes', 'forget my notes', 'remove the note about milk']) assert.deepStrictEqual(parseCommand(q), { action: 'forget', text: 'notes', all: true, notes: true }, q);
+  assert.strictEqual(parseCommand('delete notes.txt'), null);
+  const dir = tmp();
+  const memory = new Memory(path.join(dir, 'memory.json'));
+  memory.add('Likes notes in markdown');
+  const actions = new Actions({ auditFile: path.join(dir, 'audit.jsonl'), notes: new Notes(path.join(dir, 'notes')), memory, executors: {} });
+  const result = await actions.execute({ action: 'forget', text: 'notes', all: true, notes: true });
+  assert.match(result.message, /Open notes folder/);
+  assert.strictEqual(memory.all().length, 1);
+});
+
 test('actions: executors only via execute, audit keeps metadata not content', async () => {
   const dir = tmp();
   const calls = [];

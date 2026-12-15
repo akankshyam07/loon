@@ -199,6 +199,7 @@ class Actions {
           break;
         case 'forget': {
           // A voice command is too easy to say by accident to wipe everything; word matching would also delete odd facts.
+          if (command.notes) { message = "I don't delete notes. They are plain files, so open Settings → Notes → Open notes folder and remove what you like."; break; }
           if (command.history) { message = "To clear your history, use Settings → History → Clear all history. I can't wipe it from here."; break; }
           if (command.privacy) { message = command.off ? "I can't switch that from here. Turn off Settings → Privacy mode and I'll remember and cache again." : "I can't switch that from here. Turn on Settings → Privacy mode and I won't remember or cache anything."; break; }
           if (command.vague) { message = 'Tell me what to forget, like "forget my allergy". You can also see everything I remember in Settings → Memory.'; break; }
