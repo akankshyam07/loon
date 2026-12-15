@@ -6041,3 +6041,13 @@ As a user, creating routines held up well. The one clear gap was "snooze my rout
 Fixed: "snooze" is now a timed pause when the text names routines. Bare "snooze" and "snooze my alarm" still go to the Reminders answer. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: "run the gym routine now" and "rename gym routine to workout" are not typed commands. "every quarter" and "every year on march 3" are not understood and the card asks. "delete all my routines please" searches for a routine named "all my routines please". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-15 — memory and privacy, redaction (thirtieth pass)
+
+Tried 50 snippets such as passwords, cards, SSNs, connection strings, API keys, OTP and backup codes, order numbers, hashes and UUIDs. Nearly everything was hidden, and ordinary numbers like tracking ids, hashes and totals stayed readable.
+
+As a user, the one real miss was a pasted list of backup codes ("backup codes: 8a7b-9c0d 1e2f-3a4b"). Only a single code after "backup code" was hidden, so the rest of the list went to the model.
+
+Fixed: the code rule now accepts "codes" and a list of codes separated by spaces or commas, each with a digit so prose like "recovery codes are stored safely" is untouched. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: codes made only of letters ("ABCD-EFGH-IJKL") are not hidden. "my password is long" is hidden although it is prose, which errs on the safe side. Phone numbers and emails are still left alone on purpose. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -540,3 +540,9 @@ test('Java annotations and access-modified declarations are code, but @mentions 
   for (const t of ['@Autowired', '@RestController', '@GetMapping("/users")', '@Value("${port}")', 'public static void main', 'private final UserService service;']) assert.strictEqual(classifySelection(t), 'code', t);
   for (const t of ['@Sarah', '@user', 'public school']) assert.notStrictEqual(classifySelection(t), 'code', t);
 });
+
+test('redaction hides a list of backup codes and keeps prose about them', () => {
+  assert.equal(redact('backup codes: 8a7b-9c0d 1e2f-3a4b').text, 'backup codes: [redacted:account]');
+  assert.equal(redact('recovery codes: 1234-5678, 9012-3456').text, 'recovery codes: [redacted:account]');
+  assert.equal(redact('recovery codes are stored safely').count, 0);
+});
