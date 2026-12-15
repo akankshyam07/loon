@@ -45,7 +45,7 @@
 
   const SQL = /^\s*(select\s+(distinct\s+)?(\*|[\w.()*`"]+(\s+as\s+\w+)?(\s*,\s*[\w.()*`"]+(\s+as\s+\w+)?)*)\s+from\s+\S|insert\s+into\b|update\s+\w+\s+set\b|delete\s+from\b|create\s+table\b)/i;
   // A known tool followed by a flag, a path or a subcommand, so "git is great" stays prose
-  const SHELL = /^\s*(\$\s+)?(sudo\s+)?(git|npm|npx|yarn|pnpm|docker|kubectl|apt|apt-get|brew|pip3?|curl|ssh|chmod|rm|mkdir|ls|cd|mvn|gradle|cargo|go|make|python3?|node|java)\s+(-\S|\S*[/~.]\S*|(install|run|add|remove|commit|push|pull|clone|checkout|status|build|update|start|test|init|up|down|exec|get|apply|clean|compile|package)\b)/;
+  const SHELL = /^\s*(\$\s+)?(sudo\s+)?(git|npm|npx|yarn|pnpm|docker|kubectl|apt|apt-get|brew|pip3?|curl|ssh|chmod|rm|mkdir|ls|cd|mvn|gradle|cargo|go|make|python3?|node|java)\s+(-\S|\S*[/~.]\S*|(install|run|add|remove|commit|push|pull|clone|checkout|status|build|update|start|test|init|up|down|exec|get|apply|clean|compile|package|rebase|merge|log|diff|reset|stash|branch|fetch|restore|switch|compose|ps|logs|describe|delete|create|config)\b)/;
 
   // One-line import and include statements have too few symbols for the density check
   const IMPORT = /^\s*(import\s+[\w{*][^\n]*\sfrom\s+['"]|import\s+[\w.]+(\.\*)?;|from\s+[\w.]+\s+import\s+\w|#include\s*[<"]|using\s+[\w.]+;|package\s+[\w.]+;)/;
@@ -63,7 +63,7 @@
   const NOT_A_WORD = /^(https?:\/\/|www\.)\S+$|^[^\s@]+@[^\s@]+\.\w+$|^(~|[A-Za-z]:\\|\.{0,2}\/)\S*[\/\\]\S*$|^[\w.-]+(\/[\w.-]+)*\/[\w-]+\.\w{1,5}(:\d+){0,2}$|^(isbn(-1[03])?:?\s*)?\d[\d-]{8,}[\dx]$|^(localhost|[\w-]+(\.[\w-]+)*\.(com|org|net|io|dev|app|ai|co|edu|gov|uk|de|fr|in|ca|au|me|tv|info|xyz))(:\d+)?(\/\S*)?$|^v\d+(\.\d+)+$|^#[0-9a-f]{3,8}$|^[@#]\w+$|^(e\.g|i\.e|vs|etc|cf|viz)\.?$|^\d{1,2}:\d{2}(:\d{2})?\s*([ap]\.?m\.?)?$|^[\w-]+\.(md|txt|pdf|json|ya?ml|csv|png|jpe?g|gif|zip|docx?|xlsx?|pptx?)$/i;
 
   // A date such as "Jan 5, 2025" and a number with its unit such as "10 kg" or "2 hours ago"
-  const DATE_OR_AMOUNT = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(st|nd|rd|th)?(,?\s+\d{4})?$|^\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(,?\s+\d{4})?$|^\d[\d.,]*\s*[^\s\d]+(\s+[^\s\d]+)?$|^[$€£¥₹]\s?\d[\d.,]*(\s*[a-z]{3})?$|^(sections?|figs?\.?|figures?|tables?|chapters?|pages?|pp?\.|steps?|lines?|appendix|§)\s*[\dA-Z][\w.-]*$|^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\s*[-–]\s*\d{1,2}$|^(ctrl|cmd|alt|shift|opt|option|control)\s*\+\s*\S+(\s*\+\s*\S+)*$/i;
+  const DATE_OR_AMOUNT = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(st|nd|rd|th)?(,?\s+\d{4})?$|^\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(,?\s+\d{4})?$|^\d[\d.,]*\s*[^\s\d]+(\s+[^\s\d]+)?$|^[$€£¥₹]\s?\d[\d.,]*(\s*[a-z]{3})?(\/(mo|month|yr|year|wk|week|day|hr|hour|person|night))?$|^(sections?|figs?\.?|figures?|tables?|chapters?|pages?|pp?\.|steps?|lines?|appendix|§)\s*[\dA-Z][\w.-]*$|^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\s*[-–]\s*\d{1,2}$|^(ctrl|cmd|alt|shift|opt|option|control)\s*\+\s*\S+(\s*\+\s*\S+)*$/i;
 
   // Code identifiers have no dictionary entry: getUserById, SpringBootApplication (three humps, so PayPal and YouTube stay brands), some_variable_name, MAX_RETRY_COUNT, __init__, --force. A one-letter prefix (iPhone, eBay) is a brand
   const IDENTIFIER = /^(__\w+__|--[a-z][\w-]*|-[a-zA-Z]|[a-z]{2,}[A-Z][a-z0-9]+\w*|[a-z][a-z0-9]*(_[a-z0-9]+)+|[A-Z][A-Z0-9]*(_[A-Z0-9]+)+|[A-Z][a-z0-9]+([A-Z][a-z0-9]+){2,})$/;

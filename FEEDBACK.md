@@ -6071,3 +6071,13 @@ As a user, "not sure yet" was saved as the pinned fact "I'm interested in yet", 
 Fixed: the shared no-answer rule in brain/personal.js now accepts "not (really) sure" with trailing "yet", "at all", "lol" or "haha". A hedge before a real answer still works. Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later: "everything" and "same as you" are still saved. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-15 — selection chips and classification (thirty-first pass)
+
+Tried about 65 selections such as "git rebase -i HEAD~3", "docker compose up", "git stash pop", "$5/mo", "Q3 2025", "COVID-19", "k8s", "CI/CD", emoji, SQL and short code lines.
+
+As a user, "git rebase -i HEAD~3" was treated as a sentence and "docker compose up" got Define, because only a short list of subcommands counted as shell. "$5/mo" got Define too.
+
+Fixed: extension/lib/classify.js knows more git, docker and kubectl subcommands (rebase, merge, log, diff, reset, stash, branch, fetch, compose, ps, logs, describe and a few more), and a price with a period such as "$5/mo" or "$12.99/month" is a price, not a word. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "UserRepository", "C++" and "Q3 2025" still offer Define. A lone "why?" stays a word because an existing test asks for that. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -545,6 +545,12 @@ test('Java annotations and access-modified declarations are code, but @mentions 
   for (const t of ['@Sarah', '@user', 'public school']) assert.notStrictEqual(classifySelection(t), 'code', t);
 });
 
+test('git and docker subcommands are code, "$5/mo" is a price', () => {
+  for (const t of ['git rebase -i HEAD~3', 'git stash pop', 'docker compose up', 'kubectl describe pod web']) assert.strictEqual(classifySelection(t), 'code', t);
+  for (const t of ['$5/mo', '$12.99/month']) assert.strictEqual(classifySelection(t), 'sentence', t);
+  assert.notStrictEqual(classifySelection('git is great'), 'code');
+});
+
 test('redaction hides a list of backup codes and keeps prose about them', () => {
   assert.equal(redact('backup codes: 8a7b-9c0d 1e2f-3a4b').text, 'backup codes: [redacted:account]');
   assert.equal(redact('recovery codes: 1234-5678, 9012-3456').text, 'recovery codes: [redacted:account]');
