@@ -940,3 +940,12 @@ test('error table: lowercase module errors, Docker ports, Java timeouts and PKIX
   assert.match(lookupKnown('java.net.SocketTimeoutException: Read timed out'), /timeout/i);
   assert.match(lookupKnown('javax.net.ssl.SSLHandshakeException: PKIX path building failed'), /Certificate not trusted/);
 });
+
+test('menu: a next dish with listed calories is not the previous dish description, and Spanish meat words count', () => {
+  const items = food.extractMenu('Chicken Bowl 14 | 650 cal\nVeggie Bowl 12 | 480 cal\nBurrito 13 | 900 cal');
+  assert.strictEqual(items[0].description, '');
+  assert.ok(!food.score(items[0]).reasons.includes('veggie'));
+  const [salad, paella] = food.extractMenu('Ensalada César 8€\nPaella de mariscos 16€').map(food.score);
+  assert.strictEqual(salad.likelyVegetarian, false);
+  assert.strictEqual(paella.likelyVegetarian, false);
+});

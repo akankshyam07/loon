@@ -6021,3 +6021,13 @@ As a user, none of the delete wordings did anything useful. They went to the mod
 Fixed: parseCommand now recognises delete, clear, wipe, trash and forget asks about notes, and Actions answers that notes are plain files and points to Settings → Notes → Open notes folder. Loon still never deletes notes itself, and memory is left alone. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "where are my notes", "where do you save notes" and "how many notes do i have" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-15 — food and menu, calories and Spanish words (thirty-fourth pass)
+
+Tried 9 menus such as a one-line combo, a euro pizzeria, dot leaders, all caps lines, a Spanish menu, a menu with "| 480 cal" on every line and a coffee size line, through extractMenu and all three goals.
+
+As a user, the worst problem was in menus that print calories. The next dish line ("Veggie Bowl 12 | 480 cal") became the description of the dish above it, so "Chicken Bowl" got a "veggie" lightness reason and a likely wrong rank. On a Spanish menu "Ensalada César" and "Paella de mariscos" style dishes were hard to judge, and "César" was offered as a vegetarian pick because the accent hid the Caesar rule.
+
+Fixed: a next line only counts as a description when it has no price once its calories are removed. The meat list knows César and common Spanish meat and fish words (mariscos, pollo, jamón, pescado, cerdo, ternera, atún, gambas, calamares and a few more). Test added in test/modes.test.js.
+
+Left for later: a one-line combo "Burger 12 - Fries 4 - Shake 5" is still one odd item. A size line like "Latte S 3.50 M 4.00 L 4.50" becomes one item. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
