@@ -661,3 +661,9 @@ test('words that only start like schedule filler do not match a routine', () => 
   assert.deepStrictEqual(R.matchRoutines(list, 'everyone'), []);
   assert.deepStrictEqual(R.matchRoutines(list, 'the friday one').map((r) => r.label), ['Submit timesheet']);
 });
+
+test('"snooze my routines for 2 hours" is a timed pause, bare "snooze" stays with Reminders', () => {
+  assert.deepStrictEqual(R.parseRoutineCommand('snooze my routines for 2 hours'), { action: 'routinePause', on: false, query: 'my routines', timed: true });
+  assert.strictEqual(R.parseRoutineCommand('snooze'), null);
+  assert.strictEqual(R.parseRoutineCommand('snooze my alarm'), null);
+});

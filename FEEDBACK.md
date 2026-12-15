@@ -6031,3 +6031,13 @@ As a user, the worst problem was in menus that print calories. The next dish lin
 Fixed: a next line only counts as a description when it has no price once its calories are removed. The meat list knows César and common Spanish meat and fish words (mariscos, pollo, jamón, pescado, cerdo, ternera, atún, gambas, calamares and a few more). Test added in test/modes.test.js.
 
 Left for later: a one-line combo "Burger 12 - Fries 4 - Shake 5" is still one odd item. A size line like "Latte S 3.50 M 4.00 L 4.50" becomes one item. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-15 — routines, creating and managing (twenty-third pass)
+
+Tried 30 routine phrasings such as "every weekday at 9am open github.com", "twice a day remind me to take meds", "every other day at 8am stretch", "everyday at 9 remind me", "every day except friday" and "every quarter", plus 19 management commands such as "pause routines for a week", "snooze my routines for 2 hours", "delete all my routines please" and "run the gym routine now".
+
+As a user, creating routines held up well. The one clear gap was "snooze my routines for 2 hours", which was not understood and fell through to the model, even though "pause routines for 2 hours" works.
+
+Fixed: "snooze" is now a timed pause when the text names routines. Bare "snooze" and "snooze my alarm" still go to the Reminders answer. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: "run the gym routine now" and "rename gym routine to workout" are not typed commands. "every quarter" and "every year on march 3" are not understood and the card asks. "delete all my routines please" searches for a routine named "all my routines please". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

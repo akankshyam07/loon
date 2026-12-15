@@ -444,7 +444,8 @@ function parseCommandWords(input) {
   const text = String(input).trim().replace(/[.!?]+$/, '');
   if (/^(?:(?:show|list|see|view)(?: me)?(?: all)?(?: of)? my routines|(?:what are )?my routines|(?:show|list) (?:all )?routines|what routines do i have)$/i.test(text)) return { action: 'routines' };
   let m;
-  if ((m = text.match(/^(pause|resume|unpause|disable|enable|turn off|turn on|switch off|switch on|mute|unmute) (.+)$/i))) {
+  // "snooze" only counts with the word routine: bare "snooze" belongs to the Reminders app (brain/resolve.js).
+  if ((m = text.match(/^(pause|resume|unpause|disable|enable|turn off|turn on|switch off|switch on|mute|unmute|snooze) (.+)$/i)) && !(/^snooze$/i.test(m[1]) && !/\broutines?\b/i.test(m[2]))) {
     const on = /^(?:resume|unpause|enable|turn on|switch on|unmute)$/i.test(m[1]);
     // Pauses have no timer, so "for a week" must not be read as a routine name (the weekly summary).
     if (!on && TIMED_PAUSE.test(m[2])) return { action: 'routinePause', on, query: m[2].replace(TIMED_PAUSE, '').trim(), timed: true };
