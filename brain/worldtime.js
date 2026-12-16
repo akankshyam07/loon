@@ -19,6 +19,12 @@ const ZONES = {
   // People type the zone they mean, so PST in July still shows Pacific time as the wall clock reads.
   pst: 'America/Los_Angeles', pdt: 'America/Los_Angeles', pt: 'America/Los_Angeles', est: 'America/New_York', edt: 'America/New_York', et: 'America/New_York',
   cst: 'America/Chicago', cdt: 'America/Chicago', ct: 'America/Chicago', mst: 'America/Denver', mdt: 'America/Denver', mt: 'America/Denver',
+  // Countries and states that sit in one zone, since people ask for the place, not the city.
+  uk: 'Europe/London', england: 'Europe/London', scotland: 'Europe/London', 'united kingdom': 'Europe/London', ireland: 'Europe/Dublin', germany: 'Europe/Berlin',
+  france: 'Europe/Paris', spain: 'Europe/Madrid', italy: 'Europe/Rome', portugal: 'Europe/Lisbon', netherlands: 'Europe/Amsterdam', switzerland: 'Europe/Zurich',
+  sweden: 'Europe/Stockholm', norway: 'Europe/Oslo', denmark: 'Europe/Copenhagen', finland: 'Europe/Helsinki', poland: 'Europe/Warsaw', greece: 'Europe/Athens', turkey: 'Europe/Istanbul',
+  egypt: 'Africa/Cairo', nigeria: 'Africa/Lagos', kenya: 'Africa/Nairobi', uae: 'Asia/Dubai', thailand: 'Asia/Bangkok', vietnam: 'Asia/Ho_Chi_Minh', korea: 'Asia/Seoul', 'south korea': 'Asia/Seoul',
+  philippines: 'Asia/Manila', 'new zealand': 'Pacific/Auckland', california: 'America/Los_Angeles', texas: 'America/Chicago',
   cet: 'Europe/Paris', bst: 'Europe/London', ist: 'Asia/Kolkata', jst: 'Asia/Tokyo', aest: 'Australia/Sydney',
 };
 const ASK = /^(?:what(?:'s|s| is)? (?:the )?)?(?:current |local )?time (?:now |is it )?(?:in|at) ([a-z][a-z .]*?)(?: now| today)?$|^(?:what(?:'s|s| is) )?(?:the )?(?:current |local )?([a-z][a-z .]*?) time(?: now| today)?$/;
@@ -32,12 +38,12 @@ function worldTime(key, now = new Date()) {
   const time = now.toLocaleTimeString([], { ...opts, hour: 'numeric', minute: '2-digit' });
   const day = now.toLocaleDateString([], { ...opts, weekday: 'long' });
   const sameDay = day === now.toLocaleDateString([], { weekday: 'long' });
-  const name = place.replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/^(?:nyc|la|utc|gmt|[pecm][sd]?t|cet|bst|ist|jst|aest)$/i, (m) => m.toUpperCase());
+  const name = place.replace(/^the /, '').replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/^(?:nyc|la|uk|uae|utc|gmt|[pecm][sd]?t|cet|bst|ist|jst|aest)$/i, (m) => m.toUpperCase());
   return `It's ${time}${sameDay ? '' : ` on ${day}`} in ${name}.`;
 }
 
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-const FAR = /^(?:what (?:day|date) (?:is it|will it be)|what(?:'s| is) the date) (?:in|after) (\d{1,4}|a|one) (day|week)s?(?: from now| from today)?$|^what (?:day|date) (?:is it|will it be) (\d{1,4}|a|one) (day|week)s? from (?:now|today)$|^what(?:'s| is) (\d{1,4}|a|one) (day|week)s? from (?:now|today)$/;
+const FAR = /^(?:what (?:day|date) (?:is it|will it be)|what(?:'s| is) the date) (?:in|after) (\d{1,4}|a|one) (day|week)s?(?: from now| from today)?$|^what (?:day|date) (?:is it|is|will it be) (\d{1,4}|a|one) (day|week)s? from (?:now|today)$|^what(?:'s| is) (?:the date )?(\d{1,4}|a|one) (day|week)s? from (?:now|today)$/;
 const AGO = /^what (?:day|date) (?:was it|was) (\d{1,4}|a|one) (day|week)s? ago$|^what(?:'s| is| was) (\d{1,4}|a|one) (day|week)s? ago$/;
 const NEAR = /^what (?:day|date) (?:is|was)(?: it)? (the day after tomorrow|the day before yesterday)$|^what(?:'s| is| was) (the day after tomorrow|the day before yesterday)(?:'s date)?$/;
 const YEAR_LEFT = /^(?:how many )?days (?:are )?left (?:in|of) (?:the|this) year$/;

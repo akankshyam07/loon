@@ -6241,3 +6241,13 @@ As a user, two codes that I would read off my phone went to the model. "security
 Fixed: the security code rule now accepts a space or "is" instead of a colon, and a new rule hides codes written as two groups of three after words like verification, 2FA, login and otp. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: codes made only of letters ("ABCD-EFGH-IJKL") and "wi-fi key is correct-horse-battery" are still not hidden. Both need a looser rule that could hide normal prose. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-16 — typed questions, world time and date math (ninth pass)
+
+Tried 36 phrasings such as "time in the uk", "what time is it in germany", "what time is it in california", "what day is 100 days from now", "what's the date 10 days from now", plus cities, zones and holidays.
+
+As a user, asking for the time in a country or state fell through to the model, which cannot know the time. "What day is 100 days from now" (without "it") also missed the instant answer.
+
+Fixed: worldTime now knows single-zone countries and a few states, and shows "UK" and "UAE" in capitals without "The". dateMath accepts "what day is N days from now" and "what's the date N days from now". Test added in test/brain.test.js.
+
+Left for later: "time difference between london and tokyo", "is it morning in tokyo", multi-zone countries (US, Canada, Brazil, Australia, Russia) and misspellings like "tokio". The 6 other failures in `npm test` are the WordNet and demo ones from the sandbox install.

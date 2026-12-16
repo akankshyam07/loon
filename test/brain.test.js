@@ -64,6 +64,15 @@ test('cache evicts least recently used and expires old entries', () => {
   assert.strictEqual(cache.get('a'), null);
 });
 
+test('worldTime knows countries and dateMath accepts "what day is N days from now"', () => {
+  const now = new Date('2026-12-16T22:05:00Z');
+  assert.match(worldTime('what time is it in germany', now), /in Germany\.$/);
+  assert.match(worldTime('time in the uk', now), /^It's 10:05 PM in UK\.$/);
+  assert.match(worldTime('what time is it in california', now), /2:05 PM in California/);
+  assert.match(dateMath('what day is 100 days from now', new Date(2026, 11, 16)), /^100 days from now is Friday, March 26\./);
+  assert.match(dateMath("what's the date 10 days from now", new Date(2026, 11, 16)), /^10 days from now is Saturday, December 26\./);
+});
+
 test('dateMath answers days until a weekday and dates N days away', () => {
   const monday = new Date(2026, 10, 16, 12);
   assert.strictEqual(dateMath('how many days until friday', monday), '4 days until Friday.');
