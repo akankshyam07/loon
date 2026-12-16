@@ -141,13 +141,15 @@ function parseCommand(input, now = new Date()) {
   if (/^remind me (?:of )?what (?:we|i) (?:were|was) (?:talking|chatting|discussing)(?: about)?\??$/i.test(text)) return { action: 'recall', query: '' };
   // "in 10 minutes remind me to stretch" puts the time first. Only a head that is purely a time counts.
   if ((m = text.match(/^(.+?),?\s+remind ?me (?:to |about )?(.+)$/i)) && !extractWhen(m[1], now).rest && extractWhen(m[1], now).date) return parseCommand(`remind me to ${m[2]} ${m[1]}`, now);
+  // "ping me in 20 min to leave" is a reminder. Without a time ("notify me when it ships") Loon can't watch for it, so it is left alone.
+  if ((m = text.match(/^(?:ping|alert|notify|nudge|buzz) me (.+)$/i)) && extractWhen(m[1], now).date) return parseCommand(`remind me ${m[1]}`, now);
   if ((m = text.match(/^remind ?(?:me|myself) (?:to |about |of )?(.+)$/i))) {
     const { date, rest } = extractWhen(m[1], now);
     // "remind me tomorrow to buy milk" and "next friday about the dentist" leave the "to"/"about" in front of the task.
     // "remind me on friday" has no task; a reminder titled "on friday" would be noise.
     // "remind me about this tomorrow" has no task text either; "this" alone says nothing when the reminder fires.
     const task = tidy(rest.replace(/^(?:to|about|of|that)\s+/i, ''));
-    const title = task && !/^(?:this|that|it)$/i.test(task) ? task : (date ? 'Reminder' : tidy(m[1]));
+    const title = task && !/^(?:this|that|it|again)$/i.test(task) ? task : (date ? 'Reminder' : tidy(m[1]));
     // A time already gone ("yesterday", "last friday") would fire at once or never; leave it blank so the card shows "no time".
     return /^(?:to|about|of)$/i.test(title) ? null : { action: 'reminder', title, when: date && date > now ? date : null };
   }

@@ -6161,3 +6161,13 @@ As a user, a few asks reached the confirm card and then failed. "open bing" trie
 Fixed: bing, duckduckgo, quora and imdb open as websites, "keychain" opens Keychain Access, a trailing "window" is dropped, and bare settings panes such as wifi, bluetooth and vpn go to the chat instead of a confirm card. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: typos such as "opne spotify" and "can you launch spotify for me real quick" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-16 — reminders and timers (reminder pass)
+
+Tried 43 phrasings such as "set a timer for 10 minutes", "timer for an hour and a half", "remind me in half an hour", "remind me at midnight to sleep", "wake me at 7", "ping me in 20 min", "alert me in 10 minutes to check the oven", "nudge me at 3pm to stretch", "remind me again in 10 minutes", "cancel my timer" and "notify me when the price drops". Recurring asks such as "remind me to take meds every day at 8am" already reach the routines parser first, so they are fine.
+
+As a user, "ping me in 20 min" and "alert me at 3pm to stretch" did nothing in code and went to the model, which could say it set something. "remind me again in 10 minutes" made a reminder titled "again".
+
+Fixed: in parseCommand, "ping", "alert", "notify", "nudge" and "buzz" me followed by a time now become a reminder. Without a time ("notify me when the price drops") they stay with the model, since Loon cannot watch for events. "again" counts as no task text, so the title is "Reminder". Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "text me in an hour" and "give me a reminder in 10 min to stretch" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

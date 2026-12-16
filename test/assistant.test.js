@@ -822,3 +822,12 @@ test('commands: cancelling or pausing a timer does not start a new one', () => {
   assert.strictEqual(parseCommand('stop the focus timer', NOW).action, 'focus');
   assert.strictEqual(parseCommand('5 minute timer', NOW).action, 'reminder');
 });
+
+test('commands: "ping me" with a time is a reminder, and "again" is not a title', () => {
+  const ping = parseCommand('alert me in 10 minutes to check the oven', NOW);
+  assert.strictEqual(ping.action, 'reminder');
+  assert.strictEqual(ping.title, 'check the oven');
+  assert.strictEqual(parseCommand('ping me at 5pm', NOW).title, 'Reminder');
+  assert.strictEqual(parseCommand('notify me when the price drops', NOW), null);
+  assert.strictEqual(parseCommand('remind me again in 10 minutes', NOW).title, 'Reminder');
+});
