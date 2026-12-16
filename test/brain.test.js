@@ -795,3 +795,11 @@ test('ladder: a lone thumbs-down in a thread asks what was off instead of callin
   assert.strictEqual(asked, 0);
   assert.notStrictEqual((await resolver.ask('👎 too long', { onText: () => {}, firstInThread: false, history })).tier, 'code');
 });
+
+test('calc binds a leading minus looser than a power', () => {
+  const { calc } = require('../brain/calc');
+  assert.match(calc('-2^2'), /= -4$/);
+  assert.match(calc('(-2)^2'), /= 4$/);
+  assert.match(calc('2^-1'), /= 0\.5$/);
+  assert.match(calc('3 * -2^2'), /= -12$/);
+});

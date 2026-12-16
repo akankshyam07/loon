@@ -6201,3 +6201,13 @@ As a user, the bad case was a euro price without decimals. "1.299 €" (the usua
 Fixed: parsePrice in brain/shopping.js now treats a dot before exactly three digits as a thousands separator when the price carries one of those currencies. Dollar and pound prices keep the dot as a decimal. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "6 ct 4 oz" reads as one 4 oz, "Size: 12 oz Count: 6" drops the count, "18 eggs" has no size, and "$4.99 $3.99" with no label takes the first price. The 6 failing tests in `npm test` are the WordNet ones from the sandbox install.
+
+## 2026-12-16 — typed questions, math and conversions (eighth pass)
+
+Tried about 100 inputs such as "-2^2", "2^3^2", "1,000 + 2,500", "half of 50", "5 ft 3 in in cm", "1.5 hours in minutes", "-5 c to f", "$20 - $5.50", "what percent of 80 is 20", "pi * 2", "one plus one" and "8 oz to ml".
+
+As a user, almost everything was already answered in code. The one wrong answer was "-2^2", which said 4. Most calculators and every maths class say -4, because the minus applies after the power. A wrong number stated with confidence is worse than a model call.
+
+Fixed: the arithmetic parser now applies a leading minus after the power, so "-2^2" is -4, "(-2)^2" is 4 and "2^-1" is 0.5. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "what percent of 80 is 20", "10 to the 2", "pi * 2", number words ("one plus one"), "5 + 5 equals" and "5/20 as a percent" still go to the model. "8 oz to ml" falls through, which is honest because ounces are ambiguous between weight and volume. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install and fail the same way without this change.

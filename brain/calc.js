@@ -51,16 +51,19 @@ function evaluate(src) {
     return v;
   };
   const term = () => {
-    let v = power();
-    while (peek() === '*' || peek() === '/') v = tokens[i++] === '*' ? v * power() : v / power();
+    let v = unary();
+    while (peek() === '*' || peek() === '/') v = tokens[i++] === '*' ? v * unary() : v / unary();
     return v;
   };
   const power = () => {
-    const base = unary();
-    return peek() === '^' ? (i++, base ** power()) : base;
+    const base = atom();
+    return peek() === '^' ? (i++, base ** unary()) : base;
   };
-  const unary = () => {
+  const unary = () => { // a minus binds looser than ^, so -2^2 is -4
     if (peek() === '-') { i++; return -unary(); }
+    return power();
+  };
+  const atom = () => {
     if (peek() === '(') {
       i++;
       const v = expr();
