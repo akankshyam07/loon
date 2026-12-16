@@ -6211,3 +6211,13 @@ As a user, almost everything was already answered in code. The one wrong answer 
 Fixed: the arithmetic parser now applies a leading minus after the power, so "-2^2" is -4, "(-2)^2" is 4 and "2^-1" is 0.5. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "what percent of 80 is 20", "10 to the 2", "pi * 2", number words ("one plus one"), "5 + 5 equals" and "5/20 as a percent" still go to the model. "8 oz to ml" falls through, which is honest because ounces are ambiguous between weight and volume. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install and fail the same way without this change.
+
+## 2026-12-16 — writing tools, typed edits (seventh pass)
+
+Tried 40 typed edits on a selection, such as "cut the fluff", "shrink this", "too wordy", "remove filler words", "flesh this out", "any mistakes?", "less robotic", "fix the tone" and two Spanish asks.
+
+As a user, the common tone and length asks were fine. Several natural ways to ask for a shorter or fuller text missed the cached edit and went to the free model.
+
+Fixed: "shrink this", "cut the fluff", "remove filler words", "too wordy" and "it's too long" now map to the shorter task, and "flesh this out" maps to longer. Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "any mistakes?", "less robotic", "fix the tone", "make it shorter and simpler", "rewrite as an email" and Spanish edit asks still go to the model. `npm test` shows the same 6 sandbox failures as earlier runs.

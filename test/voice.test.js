@@ -101,6 +101,11 @@ test('short tone and trim asks map to their chip task', () => {
   for (const [task, said] of Object.entries(cases)) for (const x of said) assert.strictEqual(selectionTask(x), task, x);
 });
 
+test('shrink, fluff and wordy asks map to shorter and flesh this out to longer', () => {
+  for (const said of ['shrink this', 'cut the fluff', 'remove filler words', 'too wordy', "it's too long"]) assert.strictEqual(selectionTask(said), 'shorter', said);
+  for (const said of ['flesh this out', 'flesh it out']) assert.strictEqual(selectionTask(said), 'longer', said);
+});
+
 test('bullet point and punchier asks map to their own replaceable tasks', () => {
   for (const said of ['turn this into bullet points', 'bullet points', 'make it a list', 'put this into bullets']) assert.strictEqual(selectionTask(said), 'bullets', said);
   for (const said of ['convert to bullets', 'bullet this', 'turn into bullet points', 'list this']) assert.strictEqual(selectionTask(said), 'bullets', said);
