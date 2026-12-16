@@ -48,6 +48,11 @@ test('commands: reminders, events, open, find, notes, memory; questions fall thr
   }
   const event = parseCommand('schedule meeting with Sam next Tuesday 10am', NOW);
   assert.deepStrictEqual([event.action, event.title, event.start.getDay(), event.start.getHours()], ['event', 'meeting with Sam', 2, 10]);
+  // Websites with no Mac app, "keychain" for Keychain Access, "finder window" for Finder, and settings panes that are not apps.
+  assert.deepStrictEqual(parseCommand('open bing', NOW), { action: 'open', target: 'https://www.bing.com', kind: 'url' });
+  assert.deepStrictEqual(parseCommand('open keychain', NOW), { action: 'open', target: 'Keychain Access', kind: 'app' });
+  assert.deepStrictEqual(parseCommand('open finder window', NOW), { action: 'open', target: 'finder', kind: 'app' });
+  for (const q of ['open wifi', 'open bluetooth', 'open vpn']) assert.strictEqual(parseCommand(q, NOW), null, q);
   assert.deepStrictEqual(parseCommand('open github.com', NOW), { action: 'open', target: 'https://github.com', kind: 'url' });
   assert.deepStrictEqual(parseCommand('open Spotify', NOW), { action: 'open', target: 'Spotify', kind: 'app' });
   // App names lose "the" and "app", file names are not websites, and "open it" has nothing to open.

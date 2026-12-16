@@ -6151,3 +6151,13 @@ As a user, plain minute and hour lengths, "dnd 1h", "stop focus" and "focus off"
 Fixed: parseCommand in brain/commands.js reads half an hour, an hour and a half, "1h30" and "1 hour 15 min", and accepts the "help me / let me / I need to" lead in. Tests added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "pomodoro 25", "focus till 3pm", "extend focus by 10 minutes", "how long is left on focus", "pause focus", "shh" and "start focusing" are still not commands. The 6 failing tests in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-16 — open and launch commands (eighteenth pass)
+
+Tried 90 asks such as "open bing", "open finder window", "open keychain", "open wifi", "open spotify!", "opne spotify", "open terminal and run ls", "open safari and go to apple.com" and a long list of Mac apps and websites.
+
+As a user, a few asks reached the confirm card and then failed. "open bing" tried an app called bing, "open finder window" an app called "finder window", "open keychain" an app that is really named Keychain Access, and "open wifi" an app called wifi. Pressing confirm on those does nothing useful.
+
+Fixed: bing, duckduckgo, quora and imdb open as websites, "keychain" opens Keychain Access, a trailing "window" is dropped, and bare settings panes such as wifi, bluetooth and vpn go to the chat instead of a confirm card. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: typos such as "opne spotify" and "can you launch spotify for me real quick" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
