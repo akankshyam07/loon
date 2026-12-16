@@ -6181,3 +6181,13 @@ As a user, "first of every month remind me to pay rent" gave a card titled "1th 
 Fixed: the monthly date reader in brain/routines.js now accepts the date without "the". Two cases added to test/routines.test.js and checked to fail before the change.
 
 Left for later: "clear my routines", "wipe my routines" and "stop reminding me" go to the model. "tous les jours à 9h rappelle-moi de boire" is not read as a routine. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-16 — follow-up conversations, reactions (thirty-second pass)
+
+Tried 75 short replies after an answer such as "ok", "more", "shorter", "eli5", "why?", "again", "are you sure?", "source?", "lol", "👍", "👎", "meow", "interesting", "bet" and "stop".
+
+As a user, nearly everything reached the model, which is right for "shorter", "why?" and "are you sure?". The odd one was a lone 👎 (or 🙄, 😕). The model got an emoji with nothing to answer and guessed, while the 👍 reply was instant.
+
+Fixed: a lone 👎, 😒, 🙄, 😕 or 😞 now gets an instant reply asking what was off. The 👎 button under the answer is unchanged. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "interesting", "true", "exactly", "bet" and "fair" still cost a model call and have no short reply. Bare "stop" and "cancel" stay with the model on purpose. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

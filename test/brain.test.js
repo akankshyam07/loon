@@ -779,3 +779,19 @@ test('ladder: time zone and leap year questions are answered by code', async () 
   assert.strictEqual((await ask('is 2000 a leap year')).text, '2000 was a leap year.');
   assert.strictEqual((await ask('is it a leap year')).tier, 'code');
 });
+
+test('ladder: a lone thumbs-down in a thread asks what was off instead of calling the model', async () => {
+  let asked = 0;
+  const brain = { modelId: () => 'fake', chat: async (_p, { onText }) => { asked++; onText('Sure.'); } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  const history = [{ question: 'explain tcp', answer: 'It is reliable.', target: 'fast' }];
+  for (const q of ['👎', '👎🏽'.slice(0, 2), '🙄', '😕']) {
+    let text = '';
+    const out = await resolver.ask(q, { onText: (t) => { text += t; }, firstInThread: false, history });
+    assert.strictEqual(out.tier, 'code', q);
+    assert.match(text, /what was off/, q);
+  }
+  assert.strictEqual(asked, 0);
+  assert.notStrictEqual((await resolver.ask('👎 too long', { onText: () => {}, firstInThread: false, history })).tier, 'code');
+});

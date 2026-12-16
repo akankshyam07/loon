@@ -147,6 +147,11 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: '*purrs*' }),
   },
   {
+    // A lone thumbs-down is feedback, not a question. The model has nothing to answer and would guess; asking what was off gets a real retry.
+    match: /^(?:[👎😒🙄😕😞]\uFE0F?[\s]*)+$/u,
+    answer: () => ({ mood: 'protective', text: "Sorry, that missed. Tell me what was off (too long, wrong, not what you meant) and I'll redo it." }),
+  },
+  {
     match: /^(?:(?:oops|whoops|ah|oh|ok|okay)[ ,]+)?(?:sorry|sry|my bad|my apologies|apologies|i(?:'m| am) sorry|sorry about that)(?: loon)?$/,
     answer: () => ({ mood: 'happy', text: 'No worries. *tail flick* Ask away.' }),
   },
