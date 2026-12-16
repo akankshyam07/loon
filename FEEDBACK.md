@@ -6191,3 +6191,13 @@ As a user, nearly everything reached the model, which is right for "shorter", "w
 Fixed: a lone 👎, 😒, 🙄, 😕 or 😞 now gets an instant reply asking what was off. The 👎 button under the answer is unchanged. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "interesting", "true", "exactly", "bet" and "fair" still cost a model call and have no short reply. Bare "stop" and "cancel" stay with the model on purpose. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-16 — shopping and unit price (thirty-fourth pass)
+
+Tried 60 size strings, 26 price strings and a few mixed lists, such as "12 x 12 fl oz", "Pack of 2, 32 oz", "1 pt 2 fl oz", "$4.99/lb", "1.299 €", "12.345 Kč" and lists with ties, weak ratings and mixed currencies. Sizes held up.
+
+As a user, the bad case was a euro price without decimals. "1.299 €" (the usual German shop style) was read as 1.29, so a laptop looked like a one euro item and won every ranking. The same happened with kr, Kč, zł, TL, Ft and ₽ prices.
+
+Fixed: parsePrice in brain/shopping.js now treats a dot before exactly three digits as a thousands separator when the price carries one of those currencies. Dollar and pound prices keep the dot as a decimal. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "6 ct 4 oz" reads as one 4 oz, "Size: 12 oz Count: 6" drops the count, "18 eggs" has no size, and "$4.99 $3.99" with no label takes the first price. The 6 failing tests in `npm test` are the WordNet ones from the sandbox install.

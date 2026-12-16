@@ -952,3 +952,12 @@ test('menu: a next dish with listed calories is not the previous dish descriptio
   assert.strictEqual(salad.likelyVegetarian, false);
   assert.strictEqual(paella.likelyVegetarian, false);
 });
+
+test('parsePrice reads a dot between thousands next to euro, krone, koruna and zloty prices', () => {
+  assert.strictEqual(shopping.parsePrice('1.299 €'), 1299);
+  assert.strictEqual(shopping.parsePrice('€ 1.299'), 1299);
+  assert.strictEqual(shopping.parsePrice('12.345 Kč'), 12345);
+  assert.strictEqual(shopping.parsePrice('1.299 zł'), 1299);
+  assert.strictEqual(shopping.parsePrice('1.299,99 €'), 1299.99);
+  assert.strictEqual(shopping.parsePrice('1.29 €'), 1.29);
+});
