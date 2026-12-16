@@ -114,6 +114,11 @@ test('commands: focus with the length first, and a reminder with only a day gets
   assert.deepStrictEqual(parseCommand('start a 25 minute focus', NOW), { action: 'focus', minutes: 25 });
   assert.deepStrictEqual(parseCommand('focus for an hour', NOW), { action: 'focus', minutes: 60 });
   assert.strictEqual(parseCommand('focus a', NOW), null);
+  assert.deepStrictEqual(parseCommand('focus for half an hour', NOW), { action: 'focus', minutes: 30 });
+  assert.deepStrictEqual(parseCommand('focus for an hour and a half', NOW), { action: 'focus', minutes: 90 });
+  assert.deepStrictEqual(parseCommand('focus for 1h30', NOW), { action: 'focus', minutes: 90 });
+  assert.deepStrictEqual(parseCommand('focus for 1 hour 15 min', NOW), { action: 'focus', minutes: 75 });
+  assert.deepStrictEqual(parseCommand('help me focus for 20 minutes', NOW), { action: 'focus', minutes: 20 });
   assert.strictEqual(parseCommand('remind me on friday', NOW).title, 'Reminder');
   for (const q of ['remind me about this tomorrow', 'remind me about that on friday', 'remind me about it tomorrow']) assert.strictEqual(parseCommand(q, NOW).title, 'Reminder', q);
 });

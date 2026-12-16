@@ -6141,3 +6141,13 @@ As a user, the worst problem was "stop replying in spanish" after setting Spanis
 Fixed: parseFeedback in brain/personal.js reads "stop (replying/speaking) in X", "no more X" and "don't reply in X" as back to English when X is the current reply language. "talk formally", "speak formally" and "write professionally" set the formal tone, and "in english please" works. Tests added in test/personal.test.js.
 
 Left for later: "emojis please", "explain in depth", "verbose mode" and non-English commands still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-16 — focus commands (focus pass)
+
+Tried 39 typed focus asks such as "focus for 45", "focus for half an hour", "help me focus for 20 minutes", "focus for 1h30", "pomodoro 25", "do not disturb for an hour", "stop focus", "focus till 3pm" and "how long is left on focus".
+
+As a user, plain minute and hour lengths, "dnd 1h", "stop focus" and "focus off" all worked. "focus for half an hour" and "focus for an hour and a half" were not understood, and "help me focus for 20 minutes" fell through to the model, which cannot start focus mode.
+
+Fixed: parseCommand in brain/commands.js reads half an hour, an hour and a half, "1h30" and "1 hour 15 min", and accepts the "help me / let me / I need to" lead in. Tests added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "pomodoro 25", "focus till 3pm", "extend focus by 10 minutes", "how long is left on focus", "pause focus", "shh" and "start focusing" are still not commands. The 6 failing tests in `npm test` are the usual WordNet and demo ones from the sandbox install.

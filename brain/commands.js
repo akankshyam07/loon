@@ -275,10 +275,15 @@ function parseCommand(input, now = new Date()) {
     return vague ? { action: 'forget', text: topic, all: false, vague: true } : { action: 'forget', text: all ? tidy(m[1]) : topic, all };
   }
   if (/^(?:good morning|(?:what'?s|what is) (?:on )?my (?:day|schedule|agenda)(?: (?:like )?today)?|my day|plan my day|what do i have today)\??$/i.test(text)) return { action: 'today' };
-  if ((m = text.match(/^(?:start (?:a )?)?focus(?: mode| timer| session)?(?: for)? (\d+(?:\.\d+)?|an?)\s*(m|mins?|minutes?|h|hrs?|hours?)?$/i)) || (m = text.match(/^(?:start |set )?(?:a |an )?(\d+(?:\.\d+)?)[\s-]*(m|mins?|minutes?|h|hrs?|hours?)? (?:focus(?: mode| timer| session)?|pomodoro)$/i))) {
+  if ((m = text.match(/^(?:(?:help me|let me|i (?:want|need) to) )?(?:start (?:a )?)?focus(?: mode| timer| session)?(?: for)? (\d+(?:\.\d+)?|an?)\s*(m|mins?|minutes?|h|hrs?|hours?)?$/i)) || (m = text.match(/^(?:start |set )?(?:a |an )?(\d+(?:\.\d+)?)[\s-]*(m|mins?|minutes?|h|hrs?|hours?)? (?:focus(?: mode| timer| session)?|pomodoro)$/i))) {
     const n = /^an?$/i.test(m[1]) ? 1 : Number(m[1]);
     if (/^an?$/i.test(m[1]) && !/^h/i.test(m[2] || '')) return null; // "focus a" is not a duration
     return { action: 'focus', minutes: Math.min(Math.round(n * (/^h/i.test(m[2] || '') ? 60 : 1)), 240) };
+  }
+  // Compound spans the single-number rule above cannot read: "half an hour", "an hour and a half", "1h30", "1 hour 15 min".
+  if ((m = text.match(/^(?:(?:help me|let me|i (?:want|need) to) )?(?:start )?focus(?:ing)?(?: mode| timer| session)?(?: for)? (half an hour|an hour and a half|(\d+)\s*h(?:ours?|rs?)?(?: and)?\s*(\d+)\s*(?:m|mins?|minutes?)?)$/i))) {
+    const mins = /^half/i.test(m[1]) ? 30 : /^an hour/i.test(m[1]) ? 90 : Number(m[2]) * 60 + Number(m[3]);
+    return { action: 'focus', minutes: Math.min(mins, 240) };
   }
   if (/^(?:(?:start|enable|turn on|switch on) (?:a )?)?focus(?: mode| timer| session)?(?: on)?$|^(?:start |set )?(?:a )?pomodoro$/i.test(text)) return { action: 'focus', minutes: 25 };
   return null;
