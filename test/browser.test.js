@@ -556,3 +556,10 @@ test('redaction hides a list of backup codes and keeps prose about them', () => 
   assert.equal(redact('recovery codes: 1234-5678, 9012-3456').text, 'recovery codes: [redacted:account]');
   assert.equal(redact('recovery codes are stored safely').count, 0);
 });
+
+test('redaction hides a spoken security code and a two-group 2FA code', () => {
+  assert.equal(redact('security code 789').text, 'security code [redacted:secret]');
+  assert.equal(redact('2FA code: 118 442').text, '2FA code: [redacted:secret]');
+  assert.equal(redact('your verification code is 482 913').text, 'your verification code is [redacted:secret]');
+  assert.equal(redact('the security code of the building is nice').count, 0);
+});

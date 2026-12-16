@@ -6231,3 +6231,13 @@ As a user, the saves, forgets and recalls mostly worked, and secrets are still r
 Fixed: "remember the/a/an" plus one or two words becomes a reminder to get that thing. Sentences with a verb such as "the sky is blue" still save as facts. Test added in test/assistant.test.js.
 
 Left for later: "remember i hate cilantro, and forget i like tea" is saved as one fact. It needs a two-step command. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-16 — memory and privacy, redaction (thirty-first pass)
+
+Tried 24 snippets such as pins, cvv, security codes, wifi keys, seed phrases, routing and account numbers, IBANs, otp and 2FA codes.
+
+As a user, two codes that I would read off my phone went to the model. "security code 789" without a colon was kept, and a code shown as two groups of three ("2FA code: 118 442") was kept because the generic code rule needs four characters.
+
+Fixed: the security code rule now accepts a space or "is" instead of a colon, and a new rule hides codes written as two groups of three after words like verification, 2FA, login and otp. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: codes made only of letters ("ABCD-EFGH-IJKL") and "wi-fi key is correct-horse-battery" are still not hidden. Both need a looser rule that could hide normal prose. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
