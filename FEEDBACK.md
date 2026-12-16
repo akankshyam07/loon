@@ -6221,3 +6221,13 @@ As a user, the common tone and length asks were fine. Several natural ways to as
 Fixed: "shrink this", "cut the fluff", "remove filler words", "too wordy" and "it's too long" now map to the shorter task, and "flesh this out" maps to longer. Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "any mistakes?", "less robotic", "fix the tone", "make it shorter and simpler", "rewrite as an email" and Spanish edit asks still go to the model. `npm test` shows the same 6 sandbox failures as earlier runs.
+
+## 2026-12-16 — memory commands (nineteenth pass)
+
+Tried 30 phrasings such as "remember the milk", "remember my wifi password is hunter2", "remember tomorrow is my sister's wedding", "forget my name", "forget i said that", "do you remember my dog's name" and "remember to forget nothing".
+
+As a user, the saves, forgets and recalls mostly worked, and secrets are still refused at save time. The annoying one was "remember the milk", which saved a fact called "the milk" and never reminded me of anything.
+
+Fixed: "remember the/a/an" plus one or two words becomes a reminder to get that thing. Sentences with a verb such as "the sky is blue" still save as facts. Test added in test/assistant.test.js.
+
+Left for later: "remember i hate cilantro, and forget i like tea" is saved as one fact. It needs a two-step command. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

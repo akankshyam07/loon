@@ -239,6 +239,8 @@ function parseCommand(input, now = new Date()) {
   // "remember to buy milk" is a to-do, so it becomes a reminder. A bare "remember to" or "remember me" saves nothing.
   if ((m = text.match(/^(?:remember|(?:do not|don'?t|never) (?:let me )?forget) to\s+(.+)$/i))) return parseCommand(`remind me to ${m[1]}`, now);
   if (/^(?:remember|(?:do not|don'?t|never) forget)(?: to| me| that| this)?[:,]?$/i.test(text)) return null;
+  // "remember the milk" is a short noun phrase, so it is a to-do, not the fact "the milk".
+  if ((m = text.match(/^(?:remember|(?:do not|don'?t|never) forget) ((?:the|a|an) \p{L}+(?: \p{L}+)?)$/iu)) && !/\b(?:is|are|was|were|am|has|have|had|will|means|does|do)\b/i.test(m[1])) return parseCommand(`remind me to get ${m[1]}`, now);
   // History is wiped in Settings only, like memory. Without this "forget my history" searched memories and the others reached the model, which might claim it cleared them.
   // Privacy mode is a Settings switch. Without this "stop remembering my stuff" reached the model, which might claim it had stopped.
   if (/^(?:(?:stop|quit) (?:remembering|saving|storing|keeping)(?: (?:anything|everything|(?:my )?(?:stuff|things|facts)))?(?: (?:about|on) me| of mine)?|(?:do not|don'?t|never) (?:remember|save|store|keep) (?:anything|everything)(?: (?:about|on) me)?(?: (?:from now on|anymore|any more|going forward))?|(?:turn|switch) (?:off|on) (?:your |my )?(?:memory|privacy mode)|(?:memory|privacy mode|private mode) (?:on|off)|(?:pause|disable) (?:your |my )?memory|(?:go|be|stay) private|(?:enable|start|use|turn on) (?:private|privacy) mode)[.!]?$/i.test(text)) {

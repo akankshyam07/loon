@@ -207,6 +207,10 @@ test('commands: remember to is a reminder, empty remembers save nothing, clearin
   assert.strictEqual(parseCommand('remember to buy milk').action, 'reminder');
   assert.strictEqual(parseCommand('remember to buy milk').title, 'buy milk');
   for (const t of ['remember to', 'remember me', 'remember:']) assert.strictEqual(parseCommand(t), null, t);
+  assert.strictEqual(parseCommand('remember the milk').action, 'reminder');
+  assert.strictEqual(parseCommand('remember the milk').title, 'get the milk');
+  assert.strictEqual(parseCommand('remember my name is Sam').action, 'remember');
+  assert.strictEqual(parseCommand('remember the sky is blue').action, 'remember');
   for (const t of ['clear your memory', 'delete my memories', 'wipe all memory']) assert.strictEqual(parseCommand(t).all, true, t);
 });
 
