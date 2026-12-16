@@ -59,6 +59,8 @@ test('routines: ~20 phrasings parse in code, and their wording reads back to the
     ['remind me to stretch every hour', 'reminder', 'every hour'],
     ['every half an hour remind me to blink', 'reminder', 'every 30 minutes'],
     ['on the 31st of every month at 9 remind me to pay rent', 'reminder', 'the 31st of every month at 9:00 AM'],
+    ['first of every month remind me to pay rent', 'reminder', 'the 1st of every month at 9:00 AM'],
+    ['15th of every month at 8 remind me to pay bills', 'reminder', 'the 15th of every month at 8:00 AM'],
     ['every 3 days remind me to back up my laptop', 'reminder', 'every 3 days at 9:00 AM'],
     ['every evening at 8 ask what should I study next?', 'ask', 'every day at 8:00 PM'],
     ['every week on thursday at noon tell me to order groceries', 'notify', 'every Thursday at 12:00 PM'],

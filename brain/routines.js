@@ -116,7 +116,7 @@ function parseSchedule(input, now = new Date(), { allowOnce = false } = {}) {
   const perDay = take(state, /\b(?:(once|twice)|(\d+|two|three|four|five|six)\s+times?)\s+(?:a|per|each)\s+day\b|\b(once|twice)\s+daily\b/i);
   const dayCount = perDay && ({ once: 1, twice: 2, two: 2, three: 3, four: 4, five: 5, six: 6 }[(perDay[1] || perDay[3] || perDay[2]).toLowerCase()] || Number(perDay[2]));
   const interval = take(state, new RegExp(`\\bevery\\s+(${COUNT}|other|an?|one|half an?)?\\s*(minutes?|mins?|hours?|hrs?)\\b(?:\\s+on the hour)?`, 'i')) || take(state, /\b(hourly)\b/i);
-  const monthDay = take(state, /\b(?:on\s+)?the\s+(\d{1,2})(?:st|nd|rd|th)?\s+of\s+(?:every|each|the)\s+month\b/i)
+  const monthDay = take(state, /\b(?:on\s+)?(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+of\s+(?:every|each|the)\s+month\b/i)
     || take(state, /\b(?:every|each)\s+month\s+on\s+the\s+(\d{1,2})(?:st|nd|rd|th)?\b/i)
     || take(state, /\bmonthly\s+on\s+the\s+(\d{1,2})(?:st|nd|rd|th)?\b/i)
     || take(state, /\b(?:every|each)\s+(\d{1,2})(?:st|nd|rd|th)\b(?!\s+days?\b)(?:\s+of\s+the\s+month)?/i)

@@ -6171,3 +6171,13 @@ As a user, "ping me in 20 min" and "alert me at 3pm to stretch" did nothing in c
 Fixed: in parseCommand, "ping", "alert", "notify", "nudge" and "buzz" me followed by a time now become a reminder. Without a time ("notify me when the price drops") they stay with the model, since Loon cannot watch for events. "again" counts as no task text, so the title is "Reminder". Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "text me in an hour" and "give me a reminder in 10 min to stretch" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-16 — routines, monthly dates (twenty-fourth pass)
+
+Tried 24 management commands such as "delete all my routines please", "pause everything", "clear my routines", "cancel the 9am one" and "pause routines until monday", plus 20 routine phrasings such as "nightly at 10pm remind me to sleep", "every other monday remind me to pay rent" and "first of every month remind me to pay rent".
+
+As a user, "first of every month remind me to pay rent" gave a card titled "1th of remind me to pay rent" with the 16th as the date, which is today's date plus one. "15th of every month" did the same. Only the form with "the" in front worked.
+
+Fixed: the monthly date reader in brain/routines.js now accepts the date without "the". Two cases added to test/routines.test.js and checked to fail before the change.
+
+Left for later: "clear my routines", "wipe my routines" and "stop reminding me" go to the model. "tous les jours à 9h rappelle-moi de boire" is not read as a routine. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
