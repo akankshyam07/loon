@@ -6131,3 +6131,13 @@ As a user, the worst problem was "remind me what we were talking about", which c
 Fixed: parseCommand in brain/commands.js sends these to the history search, and the "where we left off" phrasings reopen the last chat. Test extended in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "what was my first question", "how many questions have I asked", "show older chats", "delete the docker chat" and the typo "hisotry" still go to the model or nowhere. The 6 failing tests in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-16 — settings by typing, language and tone (twenty-sixth pass)
+
+Tried 58 phrasings such as "stop replying in spanish", "no more spanish", "talk formally", "in english please", "emojis please", "explain in depth", "verbose mode" and "répondez en français".
+
+As a user, the worst problem was "stop replying in spanish" after setting Spanish replies. It went to the model, which agrees and then forgets, so the setting stayed on. "talk formally" and "in english please" were also not understood.
+
+Fixed: parseFeedback in brain/personal.js reads "stop (replying/speaking) in X", "no more X" and "don't reply in X" as back to English when X is the current reply language. "talk formally", "speak formally" and "write professionally" set the formal tone, and "in english please" works. Tests added in test/personal.test.js.
+
+Left for later: "emojis please", "explain in depth", "verbose mode" and non-English commands still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -56,7 +56,7 @@ const FEEDBACK = [
   [/^(?:(?:use |with )?(?:less|fewer|no(?: more)?)|stop(?: using)?|stop with the|stop the|cut(?: out)? the|skip the|without|don'?t use|drop the|(?:remove|get rid of)(?: the| all)?|too many) emojis?(?: in (?:your |the )?(?:answers|replies))?$|^(?:turn )?emojis? off$|^(?:turn )?off (?:the )?emojis?$/, () => ({ emoji: false })],
   [/^(?:use more|use|more|add|add some|with) emojis?(?: again)?$|^(?:you can |go ahead and |you may )?(?:use|add) emojis? again$|^(?:bring|put|turn) (?:back )?(?:the |on )?emojis?(?: back)?(?: on)?$|^emojis? (?:back|again|on)$/, () => ({ emoji: true })],
   [/^(?:(?:back to |go back to )(?:normal|default|regular|usual|standard)(?: length)?|(?:normal|default|regular|medium|standard) (?:length|answers|replies)|(?:normal|default|regular|medium|standard) length (?:answers|replies))$/, () => ({ length: 'normal' })],
-  [/^(?:be |sound )?(?:more )?(?:formal|professional)(?: tone)?$|^too (?:casual|informal|silly)$/, () => ({ tone: 'formal' })],
+  [/^(?:be |sound |(?:talk|speak|write|reply|respond|answer) )?(?:more )?(?:formal(?:ly)?|professional(?:ly)?)(?: tone)?$|^too (?:casual|informal|silly)$/, () => ({ tone: 'formal' })],
   [/^(?:be (?:more )?serious|more serious|(?:be )?less playful|less silly|less cute|no jokes|fewer jokes|less jokes|no more jokes|stop (?:the |with the )?jokes|stop (?:the |with the )?(?:sass|snark|sarcasm)|stop joking(?: around)?|(?:drop|skip|cut) (?:the )?(?:jokes|puns)|(?:no|fewer|less|stop the) (?:cat )?puns|serious mode|turn off (?:the )?(?:cat )?(?:jokes|puns)|tone down (?:the )?(?:jokes|humou?r|sass|snark|sarcasm)|tone (?:it|things) down|(?:be )?(?:less|no) (?:sass|snark|sarcasm|humou?r|attitude)|(?:be )?less (?:sassy|snarky|sarcastic|silly|cute)|(?:stop being|don'?t be|do not be) (?:so |too )?(?:sassy|snarky|sarcastic|playful|silly|cute)|plainer|plain)$|^too (?:playful|silly|cute|sassy|snarky|sarcastic)$/, () => ({ tone: 'plain' })],
   [/^(?:reset|restore|default) (?:the |my |your )?(?:style|replies|reply style|answers|personality|tone and length)(?: to default)?$/, () => ({ length: 'normal', tone: 'playful', emoji: true })],
   [/^(?:be )?(?:(?:go )?back to playful|playful again|chill(?: out)?|(?:normal|default|usual) tone|(?:talk|speak|be|act|sound) (?:normal(?:ly)?|like (?:normal|yourself))|casual tone|(?:more )?(?:playful|fun|funny|casual|cute|sass|sassy|snark|snarky)|funnier|sassier|snarkier|cuter|less formal|less serious)$|^too (?:formal|serious|stiff)$|^stop being (?:so |too )?(?:formal|serious|stiff)$/, () => ({ tone: 'playful' })],
@@ -83,8 +83,13 @@ function parseFeedback(text, current = PERSONAL_DEFAULTS) {
     const [key, value] = Object.entries(patch)[0];
     return { patch, note: `Got it, ${NOTES[key][String(value)]}. Change it in Settings.` };
   }
-  const lang = t.match(/^(?:(?:reply|replies|answer|answers|respond|talk|speak|write)(?: to me| me)?(?: only)? in|only (?:reply|answer|respond|speak|write) in|(?:(?:switch|change|go) )?back to|(?:switch|change) to|use|speak) ([a-z]+)(?: to me)?(?: only| again)?$|^([a-z]+) only$|^(english)(?: again)?$/);
+  const lang = t.match(/^(?:(?:reply|replies|answer|answers|respond|talk|speak|write)(?: to me| me)?(?: only)? in|only (?:reply|answer|respond|speak|write) in|(?:(?:switch|change|go) )?back to|(?:switch|change) to|use|speak) ([a-z]+)(?: to me)?(?: only| again)?$|^([a-z]+) only$|^(?:in )?(english)(?: again)?$/);
   const name = lang && (lang[1] || lang[2] || lang[3]);
+  // "stop replying in spanish" means back to English, not "reply in spanish".
+  const stop = t.match(/^(?:stop|no more|don'?t|do not|quit) (?:(?:replying|answering|responding|talking|speaking|writing|reply|answer|respond|talk|speak|write)(?: to me)? in |using |speaking )?([a-z]+)$/);
+  if (stop && stop[1] !== 'english' && LANGUAGES.includes(stop[1]) && cleanPersonal(current).language.toLowerCase() === stop[1]) {
+    return { patch: { language: '' }, note: 'Got it, back to English from now on. Change it in Settings.' };
+  }
   if (name && LANGUAGES.includes(name)) {
     const language = name === 'english' ? '' : name[0].toUpperCase() + name.slice(1);
     return { patch: { language }, note: `Got it, ${language ? `I'll reply in ${language}` : 'back to English'} from now on. Change it in Settings.` };
