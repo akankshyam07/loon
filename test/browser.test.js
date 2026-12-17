@@ -563,3 +563,13 @@ test('redaction hides a spoken security code and a two-group 2FA code', () => {
   assert.equal(redact('your verification code is 482 913').text, 'your verification code is [redacted:secret]');
   assert.equal(redact('the security code of the building is nice').count, 0);
 });
+
+test('ING country sites are private and LeetCode China and contest problems are LeetCode pages', async () => {
+  const { parseHTML } = await import('linkedom');
+  const page = (url) => detectPage(parseHTML('<!doctype html><html><body><h1>Hi</h1></body></html>').document, new URL(url));
+  assert.strictEqual(page('https://www.ing.com.au/').kind, 'sensitive');
+  assert.strictEqual(page('https://mobilebanking.ing.be/').kind, 'sensitive');
+  assert.strictEqual(page('https://leetcode.cn/problems/two-sum/').kind, 'leetcode');
+  assert.strictEqual(page('https://leetcode.com/contest/weekly-contest-1/problems/foo/').kind, 'leetcode');
+  assert.strictEqual(page('https://leetcode.com/problemset/').kind, 'other');
+});

@@ -15,7 +15,7 @@
     'tiaa.org', 'ameriprise.com', 'merrilledge.com', 'edwardjones.com', 'login.yahoo.com', 'account.proton.me',
     'accounts.intuit.com', 'turbotax.intuit.com', 'dashboard.stripe.com', 'cash.app',
     'td.com', 'rbc.com', 'santander.co.uk', 'sbi.co.in', 'sparkasse.de', 'axisbank.com', 'web.whatsapp.com', 'web.telegram.org', 'app.signal.org', 'onlinesbi.sbi', 'zerodha.com', 'hmrc.gov.uk', 'tax.service.gov.uk',
-    'ing.com', 'ing.nl', 'ing.de', 'abnamro.nl', 'bbva.com', 'bbva.es', 'nubank.com.br', 'itau.com.br', 'usaa.com', 'navyfederal.org', 'creditkarma.com', 'mint.intuit.com', 'zellepay.com', 'cigna.com', 'aetna.com', 'bcbs.com', 'healthequity.com',
+    'ing.com', 'ing.nl', 'ing.de', 'ing.com.au', 'ing.be', 'ing.pl', 'ing.es', 'ing.it', 'ing.lu', 'ing.ro', 'abnamro.nl', 'bbva.com', 'bbva.es', 'nubank.com.br', 'itau.com.br', 'usaa.com', 'navyfederal.org', 'creditkarma.com', 'mint.intuit.com', 'zellepay.com', 'cigna.com', 'aetna.com', 'bcbs.com', 'healthequity.com',
     'bmo.com', 'scotiabank.com', 'cibc.com', 'westpac.com.au', 'anz.com', 'nab.com.au', 'bankwest.com.au', 'n26.com', 'starlingbank.com',
     'wealthfront.com', 'betterment.com', 'synchrony.com', 'tdameritrade.com', 'klarna.com', 'affirm.com', 'bitwarden.eu', '1password.eu', 'zocdoc.com',
     'checkout.stripe.com', 'pay.stripe.com', 'billing.stripe.com', 'labcorp.com', 'questdiagnostics.com', 'pay.google.com', 'pay.amazon.com', 'account.microsoft.com', 'console.aws.amazon.com', 'login.salesforce.com', 'studentaid.gov',
@@ -118,7 +118,7 @@
     const dense = words > 300 && (grade > 12 || avgSentence > 25);
 
     let kind = 'other';
-    if (host === 'leetcode.com' && /^\/problems\//.test(location.pathname)) kind = 'leetcode';
+    if ((host === 'leetcode.com' || host === 'leetcode.cn') && /^(\/contest\/[^/]+)?\/problems\//.test(location.pathname)) kind = 'leetcode';
     else if (hostMatches(host, EMAIL_HOSTS) || (host === 'icloud.com' && location.pathname.startsWith('/mail'))) kind = 'email';
     else if (types.has('Menu') || types.has('Restaurant') || (prices.length >= 5 && foodWords.size >= 3 && packSizes < 3)) kind = 'menu';
     else if (types.has('Product') || types.has('ProductGroup') || types.has('Offer') || types.has('ItemList') || (prices.length >= 3 && buyText) || (prices.length >= 1 && cartButton && !doc.querySelector('article'))) kind = 'shopping';

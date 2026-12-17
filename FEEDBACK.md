@@ -6271,3 +6271,13 @@ As a user, most English translate asks worked. "to english", "into english" and 
 Fixed: the translate intent now accepts "to/into english" on its own and "en" as the target. Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "what language is this" has no instant answer even though the translator can detect the language. Asks with another target language ("say it in french") go to the model, which is the right tier. A typo like "tranlate" goes to the model. The failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-17 — page kinds, bank and LeetCode hosts (thirty-fifth pass)
+
+Tried 30 pages such as Gmail, GitHub, Gist, Codeberg, a UK building society, several ING sites, a LeetCode contest page, leetcode.cn, an icon-only cart button, Google Docs and a pharmacy site.
+
+As a user, the worst problem was privacy. ing.com.au (and other ING country sites like ing.be and ing.pl) was read as an ordinary page, so Loon stayed active on a bank login. LeetCode problems on leetcode.cn and inside contests were also read as "other", so the coding chips never showed.
+
+Fixed: seven ING country hosts are now in the sensitive list, and the LeetCode check accepts leetcode.cn and /contest/name/problems/ paths. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: pages with a price and only an icon cart button, a bank on an unknown host with "sign in" in the title, gmx mail and docs.google.com are still "other". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
