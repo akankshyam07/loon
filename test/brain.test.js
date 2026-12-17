@@ -586,6 +586,14 @@ test('"word meaning of X" is a definition, not a synonym ask', () => {
   assert.strictEqual(synonymTerm('words meaning happy'), 'happy');
 });
 
+test('calc knows pi and remainders', () => {
+  const { calc } = require('../brain/calc');
+  assert.strictEqual(calc('what is pi'), 'π = 3.1416');
+  assert.strictEqual(calc('pi * 2'), 'π × 2 = 6.2832');
+  assert.strictEqual(calc('remainder of 17 / 5'), '17 mod 5 = 2');
+  assert.strictEqual(calc('pie 3+1'), null);
+});
+
 test('calc ignores polite wrapping around a sum', () => {
   const { calc } = require('../brain/calc');
   assert.match(calc('what is 15% of 80 please'), /^12\./);

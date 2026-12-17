@@ -106,6 +106,7 @@ function calc(question) {
   const body = q.slice(lead.length).replace(/\bfl\.?\s*oz\b|\bfluid ounces?\b/g, 'floz').replace(/[$€£]\s*(?=\d)/g, '').replace(/\s*(?:dollars|euros|bucks)$/, '')
     .replace(/^how many (\w+) (?:are |is )?(?:in|per) (?:(?:a|an|one) |(\d+(?:\.\d+)?) )?(\w+)$/, (_, to, n, from) => `${n || 1} ${from} to ${to}`)
     .replace(/^how many (\w+) (?:is|are) (\d+(?:\.\d+)?) (\w+)$/, '$2 $3 to $1').replace(/^how long is (\d+(?:\.\d+)?) (\w+) in (\w+)$/, '$1 $2 to $3').replace(/^to\s+/, '').replace(/°|\s+degrees?(?=\s+[cfk]\b|\s+(?:celsius|fahrenheit|kelvin))/g, '').replace(/\bpercent\b/g, '%').replace(/\b(?:miles|mile|mi) per hour\b/g, 'mph').replace(/\b(?:kilometers|kilometres|km) per hour\b/g, 'kph').replace(/\b(?:meters|metres|m) per second\b/g, 'mps').replace(/\bkm\/h\b/g, 'kph').replace(/\bm\/s\b/g, 'mps')
+    .replace(/^remainder of (\d+)\s*\/\s*(\d+)$/, '$1 mod $2')
     .replace(/^(?:(\d+)\s*(?:factorial|!)|factorial of\s+(\d+))$/, (_, a, b) => `${a || b} factorial`)
     .replace(/(\d)\s*(?:times|multiplied by)\s*(?=[\d(])/g, '$1*').replace(/(\d)\s*plus\s*(?=[\d(])/g, '$1+')
     .replace(/(\d)\s*minus\s*(?=[\d(])/g, '$1 - ').replace(/(\d)\s*(?:divided by|over)\s*(?=[\d(])/g, '$1/')
@@ -235,14 +236,14 @@ function calc(question) {
   }
 
   // "1.5k * 3": a k after a number means thousand, but only here, since "5 k to f" is kelvin above
-  const expression = body.replace(/−/g, '-').replace(/(\d(?:\.\d+)?)k\b/g, '($1*1000)').replace(/[x×]/g, '*').replace(/÷/g, '/');
+  const expression = body.replace(/−/g, '-').replace(/\bpi\b|π/g, `(${Math.PI})`).replace(/(\d(?:\.\d+)?)k\b/g, '($1*1000)').replace(/[x×]/g, '*').replace(/÷/g, '/');
   if (/^[\d\s.+\-*/^()]+$/.test(expression) && /\d\s*[-+*/^][-+*/^\s]*[\d(]|\d\s*\)/.test(expression)) {
     // "555-1234" is a phone number unless asked as a question or spaced out
     if (!lead && !/[+*/^]| - /.test(expression)) return null;
     const v = evaluate(expression);
     if (v !== null && !Number.isFinite(v) && /\/\s*0+(?![\d.])/.test(expression)) return 'That divides by zero, which has no answer.';
     const text = v === null ? null : fmt(v);
-    if (text) return `${body.replace(/\*/g, '×')} = ${money ? cash(v) : text}`;
+    if (text) return `${body.replace(/\bpi\b/g, 'π').replace(/\*/g, '×')} = ${money ? cash(v) : text}`;
   }
   return null;
 }

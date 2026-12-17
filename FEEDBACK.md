@@ -6351,3 +6351,13 @@ As a user, the worst problem was that "I have a peanut allergy" was never offere
 Fixed: the statement rules in brain/personal.js now cover "I have a X allergy", "I have food allergies" and "I'm on a X diet", and skip "a diet of rice". Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later: "use bullet points", "be blunt", "use metric units", "call me Sam" typed as feedback and "explain like I'm five" are not understood as style settings. "I'm trying to lose weight" is not offered as a memory. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
+
+## 2026-12-17 — typed questions, math and conversions (third pass)
+
+Tried about 90 typed sums, percentages, tips, splits and unit conversions such as "what's 15% of 200", "split 120 between 4", "5'10 in cm", "how many tablespoons in a cup", "1.5k * 3" and "100/0".
+
+As a user, nearly everything was answered in code. "pi * 2" and "what is pi" went to the model, which can get digits wrong, and "remainder of 17 / 5" also missed.
+
+Fixed: brain/calc.js now treats pi as a number inside sums and answers "what is pi", and reads "remainder of A / B" as a modulo. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "$5 in pounds" and "50 to 75 percent change" miss. Sums with spaced thousands such as "5 000 + 1", "30% off then 10% off 100", "3 km in m and cm", "light year" units and "dozen" go to the model. Exact conversions say "about" ("12 inches is about 1 feet"). `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
