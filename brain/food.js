@@ -3,7 +3,9 @@
 
 // "$9", "€11,50", "14.00 €" or a bare "13.50" or "11" at the end of the line. "$11 - 14" is one price (the lower one)
 const NUM = String.raw`\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:[.,]\d{1,2})?`;
-const PRICE = new RegExp(String.raw`([$€£฿¥₹₩]|\b(?:CHF|USD|EUR|GBP|THB|JPY)\b)\s?(${NUM})(?:\s?[-–—]\s?(?:${NUM})(?!\s?[a-z%\d]))?|(${NUM})\s?([€£฿¥₹₩]|\b(?:CHF|USD|EUR|GBP|THB|JPY)\b)|\s(\d+[.,]\d{1,2}|\d{1,3})\s*$`);
+// Words and symbols that mark a price in another currency: "kr 129", "189 kr", "22 zł", "Rs. 250", "R$ 45,90"
+const CUR = String.raw`R\$|[$€£฿¥₹₩₺₴₽₫₱₪]|(?<![\w])(?:CHF|USD|EUR|GBP|THB|JPY|SEK|NOK|DKK|PLN|CZK|INR|BRL|Rs\.?|[Kk]r\.?|KR|zł|Kč)(?![\w])`;
+const PRICE = new RegExp(String.raw`(${CUR})\s?(${NUM})(?:\s?[-–—]\s?(?:${NUM})(?!\s?[a-z%\d]))?|(${NUM})\s?(${CUR})|\s(\d+[.,]\d{1,2}|\d{1,3})\s*$`);
 // "1,200" is twelve hundred, "1,5" and "11,50" are decimal commas
 const toNumber = (s) => Number(/^\d{1,3}(,\d{3})+/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.'));
 const WHOLE_CURRENCY = /^(¥|₩|JPY)$/;

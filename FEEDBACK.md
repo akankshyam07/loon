@@ -6251,3 +6251,13 @@ As a user, asking for the time in a country or state fell through to the model, 
 Fixed: worldTime now knows single-zone countries and a few states, and shows "UK" and "UAE" in capitals without "The". dateMath accepts "what day is N days from now" and "what's the date N days from now". Test added in test/brain.test.js.
 
 Left for later: "time difference between london and tokyo", "is it morning in tokyo", multi-zone countries (US, Canada, Brazil, Australia, Russia) and misspellings like "tokio". The 6 other failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-17 — food and menu, other currencies (thirty-fifth pass)
+
+Tried 6 menus such as a Swedish menu with "kr 129" and "189 kr", a Polish "22 zł" line, "Rs. 250", "R$ 45,90", a market price lobster roll, a "Half 8 / Full 14" line and a coffee size line.
+
+As a user, the worst problem was non-dollar prices. "Köttbullar kr 129" became a dish called "Köttbullar kr", "Feijoada R$ 45,90" became "Feijoada R" shown at "$45.90", and "Grillad lax 189 kr" and "Pierogi 22 zł" were dropped, so the cat said nothing about half the menu.
+
+Fixed: the price reader knows kr, Rs, R$, zł, Kč, the other common currency symbols and a few more ISO codes, so names stay clean and the picks show the right currency. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "13.-" Swiss style prices, "MP" market price lines, half and full portion lines and size lines such as "Latte S 3.50 M 4.00 L 4.50" are still odd or dropped. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

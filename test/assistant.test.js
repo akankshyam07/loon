@@ -373,6 +373,11 @@ test('saved diet memory filters menu picks without a model', () => {
   assert.match(picks, /because you asked me to remember/);
 });
 
+test('menu prices in kroner, zloty, rupees and reais keep their currency and dish names', () => {
+  const items = extractMenu('Köttbullar kr 129\nGrillad lax 189 kr\nPad Thai Rs. 250\nFeijoada R$ 45,90\nPierogi 22 zł');
+  assert.deepEqual(items.map((i) => [i.name, i.price, i.currency]), [['Köttbullar', 129, 'kr'], ['Grillad lax', 189, 'kr'], ['Pad Thai', 250, 'Rs.'], ['Feijoada', 45.9, 'R$'], ['Pierogi', 22, 'zł']]);
+});
+
 test('desserts and cheeseburgers do not rank as the lightest picks', () => {
   const items = extractMenu('Chocolate Brownie Sundae $9\nCheesecake $8\nCheeseburger $14\nGarden Salad $9\nGrilled Chicken $13');
   const lines = recommend(items, 'lightest').text.split('\n').filter((l) => l.startsWith('- '));
