@@ -611,7 +611,7 @@ const KNOWN = [
     fix: ['Add `key={item.id}` to the outermost element inside `.map()`.', 'Use the array index only if the list never reorders.'],
   },
   {
-    match: /duplicate key value violates unique constraint|E11000 duplicate key|UNIQUE constraint failed|Duplicate entry .* for key/,
+    match: /duplicate key value violates unique constraint|E11000 duplicate key|UNIQUE constraint failed|Duplicate entry '.*'/,
     title: 'Duplicate value (SQL)',
     explain: 'An insert or update would create a second row with a value that must be unique.',
     fix: ['Check the constraint name in the message to see which column it protects.', 'Look the row up first, or use an upsert (`ON CONFLICT` / `ON DUPLICATE KEY UPDATE`).'],
@@ -621,6 +621,12 @@ const KNOWN = [
     title: 'Database constraint violated',
     explain: 'The database refused a write because it broke a rule: a duplicate unique value, a missing required column, or a foreign key that points nowhere.',
     fix: ['Read the `Caused by:` line, it names the constraint or column.', 'Check the entity has the field set and the value is not already in the table.', 'For a foreign key, save the parent row first.'],
+  },
+  {
+    match: /cannot find (?:value|function|type|macro) `[^`]+` in this scope|E0425|E0412/,
+    title: 'Name not found (Rust)',
+    explain: 'Rust could not find a variable, function or type with that name where you used it. It is usually a typo, a missing `use` line, or a variable declared inside a different block.',
+    fix: ['Check the spelling and the block the name was declared in.', 'Add a `use` line for it, for example `use std::collections::HashMap;`.', 'Run `rustc --explain E0425` for examples.'],
   },
   {
     match: /UnsupportedClassVersionError|class file (?:major )?version \d+/,
@@ -759,6 +765,12 @@ const KNOWN = [
     title: 'Value is not iterable (JavaScript)',
     explain: 'Code tried to spread, destructure or loop over something that is not an array or other iterable, often `undefined` or a plain object.',
     fix: ['Log the value just before the failing line: it is probably `undefined` because data has not loaded yet.', 'For a plain object use `Object.entries(x)` or `Object.keys(x)` instead of `for…of` or `[...x]`.', 'Default it: `const [a, b] = value ?? []`.'],
+  },
+  {
+    match: /Support for password authentication was removed/i,
+    title: 'GitHub no longer takes your password',
+    explain: 'GitHub stopped accepting account passwords for git over https in 2021, so the push or pull was refused before it started.',
+    fix: ['Create a personal access token in GitHub settings and use it in place of the password, or run `gh auth login`.', 'Or switch the remote to SSH with `git remote set-url origin git@github.com:OWNER/REPO.git`.'],
   },
   {
     match: /could not read (Username|Password) for|terminal prompts disabled|Authentication failed for 'https?:/i,

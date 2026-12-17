@@ -237,6 +237,9 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2'), /CSV could not be parsed/);
   assert.match(lookupKnown('./main.go:9:14: cannot use x (variable of type int) as string value in argument to f'), /Type mismatch \(Go\)/);
   assert.match(lookupKnown('cannot use x (type int) as type string in assignment'), /Type mismatch \(Go\)/);
+  assert.match(lookupKnown('remote: Support for password authentication was removed on August 13, 2021.\nfatal: Authentication failed for \'https://github.com/x/y.git/\''), /GitHub no longer takes your password/);
+  assert.match(lookupKnown('error[E0425]: cannot find value `count` in this scope'), /Name not found \(Rust\)/);
+  assert.match(lookupKnown('SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry \'a@b.c\' for key users.email'), /Duplicate value \(SQL\)/);
   assert.match(lookupKnown('npm ERR! Missing script: "start"\n\nnpm ERR! To see a list of scripts, run:'), /npm script not found/);
   assert.match(lookupKnown("error: pathspec 'main' did not match any file(s) known to git"), /branch or file/);
   assert.match(lookupKnown("TypeError: Cannot destructure property 'a' of 'undefined' as it is undefined."), /Destructuring undefined/);

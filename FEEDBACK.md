@@ -6321,3 +6321,13 @@ As a user, almost everything already reached the right chip. Two plain asks fell
 Fixed: the grammar template accepts "improve" and "gramar", and the shorter template accepts "a lot". Test added in test/voice.test.js and checked to fail before the change.
 
 Left for later: "write this in a friendlier way", "make it funnier", "make it sound less robotic" and "summarize this in one sentence" still go to the model, which is fine for open asks. Asks that combine two edits ("shorter and more professional") go to the model on purpose. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-17 — developer help, error table (twenty-ninth pass)
+
+Tried 82 pasted errors across git, Python, Node, Java, Rust, Go, SQL, Docker, Kubernetes and C builds.
+
+As a user, almost everything was answered instantly and correctly. Three common ones still went to the model. GitHub's "Support for password authentication was removed" was only half handled, a PHP "1062 Duplicate entry" line without "for key" missed the duplicate rule, and Rust's "cannot find value in this scope" had no entry.
+
+Fixed: a new GitHub password entry, a looser Duplicate entry match, and a Rust name-not-found entry in brain/errors.js. Test extended in test/modes.test.js and checked to fail before the change.
+
+Left for later: HttpMediaTypeNotSupportedException, Go "undefined: foo", C++ "does not name a template type", `ld: library not found`, "Unable to access jarfile" and Maven BUILD FAILURE with no cause still go to the model. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
