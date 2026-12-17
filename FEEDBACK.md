@@ -6311,3 +6311,13 @@ As a user, the most visible problem was that a date phrase left a stray "from" b
 Fixed: recallQuery in brain/commands.js drops a trailing "from", "since" or "during" once the date words are removed. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "show older chats", "show me yesterday's chats", "show my 5 last questions", "what was my first question", "delete my last chat" and "open previous conversation" (which lists instead of reopening) still miss. The 6 failing tests in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-17 — writing tools, typed edit asks (third pass)
+
+Tried 85 typed edit asks on a selection, such as "pls make this shorter 🙏", "can u make this shorter", "fix gramar", "make this more profesional", "shorten it a lot", "improve the grammar", "make it professional but friendly" and "write this in a friendlier way".
+
+As a user, almost everything already reached the right chip. Two plain asks fell through to the slow free question path, "improve the grammar" and "shorten it a lot". The misspelling "gramar" also missed.
+
+Fixed: the grammar template accepts "improve" and "gramar", and the shorter template accepts "a lot". Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "write this in a friendlier way", "make it funnier", "make it sound less robotic" and "summarize this in one sentence" still go to the model, which is fine for open asks. Asks that combine two edits ("shorter and more professional") go to the model on purpose. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
