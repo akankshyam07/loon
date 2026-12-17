@@ -6281,3 +6281,13 @@ As a user, the worst problem was privacy. ing.com.au (and other ING country site
 Fixed: seven ING country hosts are now in the sensitive list, and the LeetCode check accepts leetcode.cn and /contest/name/problems/ paths. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: pages with a price and only an icon cart button, a bank on an unknown host with "sign in" in the title, gmx mail and docs.google.com are still "other". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-17 — reminders, timers and focus (twenty-eighth pass)
+
+Tried 70 phrasings such as "remind me in half an hour", "timer 1h30", "wake me up at 7am", "remind me at noon to eat", "dnd for 2 hours", "focus until 3pm", "remind me on 12/30 to renew" and "remind me in 2 hours to move car 🚗".
+
+As a user, reminders and timers held up well. "focus until 3pm", "dnd until 5pm" and "quiet mode until noon" were not understood, so they went to the model, which cannot start focus mode.
+
+Fixed: focus and its do-not-disturb forms now accept "until", "till" and "til" with a clock time. The length is the minutes from now, capped at 240 like the other focus commands. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "focus for the next hour", "cancel reminders" and "what are my reminders" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

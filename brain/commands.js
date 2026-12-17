@@ -100,7 +100,7 @@ function parseCommand(input, now = new Date()) {
   // Before the timer rules below, which would read "stop the focus timer" as a timer and give up.
   if (/^(?:(?:stop|end|cancel|exit|quit|disable|leave)|(?:turn|switch) off) (?:the )?focus(?: mode| timer| session)?$|^focus(?: mode| timer| session)? off$/i.test(text)) return { action: 'focus', minutes: 0 };
   // "don't disturb me for 30 minutes" is how people ask for focus mode.
-  if ((m = text.match(/^(?:(?:do not|don'?t) disturb(?: me)?|dnd|(?:be )?quiet(?: mode)?)(?: for)? (.+)$/i))) return parseCommand(`focus for ${m[1]}`, now);
+  if ((m = text.match(/^(?:(?:do not|don'?t) disturb(?: me)?|dnd|(?:be )?quiet(?: mode)?)(?: for)? (.+)$/i))) return parseCommand(/^(?:until|till|til) /i.test(m[1]) ? `focus ${m[1]}` : `focus for ${m[1]}`, now);
   // Loon has no alarm clock of its own. Timers, alarms and "wake me" become Reminders, which the confirm card names.
   // Loon cannot cancel a Reminder it made, so "cancel the 5 minute timer" must not start another one.
   if (/^(?:cancel|stop|end|pause|delete|remove|clear|kill|reset) /i.test(text) && /\b(?:timers?|countdowns?)\b/i.test(text)) return null;
@@ -279,6 +279,11 @@ function parseCommand(input, now = new Date()) {
     return vague ? { action: 'forget', text: topic, all: false, vague: true } : { action: 'forget', text: all ? tidy(m[1]) : topic, all };
   }
   if (/^(?:good morning|(?:what'?s|what is) (?:on )?my (?:day|schedule|agenda)(?: (?:like )?today)?|my day|plan my day|what do i have today)\??$/i.test(text)) return { action: 'today' };
+  // "focus until 3pm" and "dnd till noon" end at a clock time; the session length is the minutes from now.
+  if ((m = text.match(/^focus(?: mode| timer| session)? (?:until|till|til) (.+)$/i))) {
+    const { date } = extractWhen(`at ${m[1].replace(/^at /i, '')}`, now);
+    return date && date > now ? { action: 'focus', minutes: Math.min(Math.ceil((date - now) / 60000), 240) } : null;
+  }
   if ((m = text.match(/^(?:(?:help me|let me|i (?:want|need) to) )?(?:start (?:a )?)?focus(?: mode| timer| session)?(?: for)? (\d+(?:\.\d+)?|an?)\s*(m|mins?|minutes?|h|hrs?|hours?)?$/i)) || (m = text.match(/^(?:start |set )?(?:a |an )?(\d+(?:\.\d+)?)[\s-]*(m|mins?|minutes?|h|hrs?|hours?)? (?:focus(?: mode| timer| session)?|pomodoro)$/i))) {
     const n = /^an?$/i.test(m[1]) ? 1 : Number(m[1]);
     if (/^an?$/i.test(m[1]) && !/^h/i.test(m[2] || '')) return null; // "focus a" is not a duration
