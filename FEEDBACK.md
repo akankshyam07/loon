@@ -6261,3 +6261,13 @@ As a user, the worst problem was non-dollar prices. "Köttbullar kr 129" became 
 Fixed: the price reader knows kr, Rs, R$, zł, Kč, the other common currency symbols and a few more ISO codes, so names stay clean and the picks show the right currency. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "13.-" Swiss style prices, "MP" market price lines, half and full portion lines and size lines such as "Latte S 3.50 M 4.00 L 4.50" are still odd or dropped. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-17 — translation and definitions, typed asks (thirty-third pass)
+
+Tried 28 asks on a selection such as "translate to english", "translate it to en", "to english", "english pls", "what language is this", "say it in french", "traduce esto", "tranlate" and "can you translate this".
+
+As a user, most English translate asks worked. "to english", "into english" and "translate it to en" did not match, so they went to the model as a plain question instead of the offline translator.
+
+Fixed: the translate intent now accepts "to/into english" on its own and "en" as the target. Test added in test/voice.test.js and checked to fail before the change.
+
+Left for later: "what language is this" has no instant answer even though the translator can detect the language. Asks with another target language ("say it in french") go to the model, which is the right tier. A typo like "tranlate" goes to the model. The failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
