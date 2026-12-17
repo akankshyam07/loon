@@ -6291,3 +6291,13 @@ As a user, reminders and timers held up well. "focus until 3pm", "dnd until 5pm"
 Fixed: focus and its do-not-disturb forms now accept "until", "till" and "til" with a clock time. The length is the minutes from now, capped at 240 like the other focus commands. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "focus for the next hour", "cancel reminders" and "what are my reminders" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-17 — onboarding, refusals in the name and list boxes (tenth pass)
+
+Tried 47 answers to the first-run boxes, such as "priya sharma", "Mary-Jane O'Neil", "hi! I'm Sam", "Akankshya (Aki)", "no known allergies", "soy & sesame", "K-pop, anime & F1" and "not sure yet".
+
+As a user, names and lists held up well. The one bad case was a pushy refusal. "none of your business" in the name box saved "Call me none of your business", which Loon would then say back to me.
+
+Fixed: "none of your business", "that's none of your concern" and "private" now count as declining to answer, in the name, allergy and interest boxes. Test added in test/conversations.test.js and checked to fail before the change.
+
+Left for later: a lowercase name like "priya sharma" is kept as typed, and "the cat" is accepted as a name. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

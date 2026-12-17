@@ -339,3 +339,9 @@ test('onboarding: a second sentence is a second item, hedges are dropped, and "n
   assert.deepStrictEqual(onboardingResult({ allergies: 'shellfish e.g. shrimp' }).facts, ["I'm allergic to shellfish e.g. shrimp"]);
   assert.deepStrictEqual(onboardingResult({ interests: 'not much' }).facts, []);
 });
+
+test('"Get to know you": "none of your business" is a refusal, not a name or an allergy', () => {
+  for (const no of ['none of your business', "That's none of your business", 'private']) {
+    assert.deepStrictEqual(onboardingResult({ name: no, allergies: no, interests: no }).facts, [], no);
+  }
+});
