@@ -171,10 +171,14 @@ test('"Remember this?" detection: stated preferences and facts only', () => {
     'call me Akku': 'Call me Akku',
     "I'm allergic to shellfish. Is this safe?": "I'm allergic to shellfish",
     "I don't eat pork": "I don't eat pork",
+    'I have a peanut allergy, is this ok?': 'I have a peanut allergy',
+    'I have food allergies': 'I have food allergies',
+    "i'm on a keto diet": "I'm on a keto diet",
   };
   for (const [message, fact] of Object.entries(yes)) assert.strictEqual(suggestMemory(message), fact, message);
   const no = ['Am I vegetarian?', 'Do I prefer tea or coffee?', 'If I were vegan what would I eat?', "I'm not sure about this", 'I love this!',
-    'I like it', "I'm looking for a cheap laptop", 'What is the capital of France?', 'I prefer?', "I'm a bit confused", 'remember to call mom'];
+    'I like it', "I'm looking for a cheap laptop", 'What is the capital of France?', 'I prefer?', "I'm a bit confused", 'remember to call mom',
+    'I have a diet coke', "I'm on a diet of rice"];
   for (const message of no) assert.strictEqual(suggestMemory(message), null, message);
   assert.strictEqual(secondPerson("I'm vegetarian"), "you're vegetarian");
   assert.strictEqual(secondPerson('My name is Akku'), 'your name is Akku');

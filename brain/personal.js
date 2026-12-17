@@ -102,6 +102,8 @@ const LEAD_IN = /^(?:(?:btw|by the way|fyi|also|oh|and|but|well|so|ok(?:ay)?|jus
 const STATEMENTS = [
   /^(?:i'?m|i am) (?:a |an )?(?:vegetarian|vegan|pescatarian|lactose[- ]intolerant|gluten[- ]free|celiac|diabetic|kosher|halal|left[- ]handed|colou?r ?blind)\b/i,
   /^(?:i'?m|i am) allergic to \w/i,
+  /^i have (?:an? )?(?:[\w-]+ )?allerg(?:y|ies)\b|^i have (?:a |an )?(?:food )?allergy (?:to|from) \w/i,
+  /^(?:i'?m|i am) (?:on|following|doing) (?:a |an )?[\w-]+ diet\b(?! of\b)/i,
   /^(?:i'?m|i am) (?:a |an )(?:student|developer|software engineer|engineer|designer|teacher|nurse|doctor|manager|product manager|data scientist|data analyst|researcher|writer|lawyer|accountant|freelancer|intern|parent|programmer)\b/i,
   /^(?:i'?m|i am) (?:from|based in|learning|studying|working on|training for) \S/i,
   /^i (?:really )?(?:prefer|love|hate|dislike|can'?t stand|don'?t like|do not like|don'?t eat|do not eat|never eat|avoid|like) (?!(?:it|this|that|these|those|them|you|to know|when you|how you)\b)\S/i,

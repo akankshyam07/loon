@@ -6341,3 +6341,13 @@ As a user, most selections got the right chips. "C++", "C#" and "Q3 2025" or "FY
 Fixed: NOT_A_WORD in extension/lib/classify.js now covers one-letter languages with ++ or #, and fiscal periods such as Q3 2025, H1 2026 and FY'25, so they get Explain. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "UserRepository" (two humps) still offers Define, and "this.state" and "foo.bar" are treated as words because an existing test expects "node.js" to be a word. `npm test` here shows 53 failures on the branch without my change, caused by the sandbox having no installed dependencies, and the count is the same with it.
+
+## 2026-12-17 — memory suggestions and style feedback (allergy pass)
+
+Tried 25 style feedback phrases such as "use bullet points", "be blunt", "use metric units", "call me Sam" and "explain like I'm five", plus 15 personal statements. I also tried about 35 routine schedules such as "every day at 8am and 8pm remind me to take meds". Those already end in a confirm card instead of a silent wrong schedule, so I made no change there.
+
+As a user, the worst problem was that "I have a peanut allergy" was never offered as a memory, although "I'm allergic to peanuts" was. The cat would then forget an allergy when I asked about a menu. "I'm on a keto diet" was missed the same way.
+
+Fixed: the statement rules in brain/personal.js now cover "I have a X allergy", "I have food allergies" and "I'm on a X diet", and skip "a diet of rice". Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later: "use bullet points", "be blunt", "use metric units", "call me Sam" typed as feedback and "explain like I'm five" are not understood as style settings. "I'm trying to lose weight" is not offered as a memory. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
