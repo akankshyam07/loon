@@ -302,6 +302,7 @@ function parseCommand(input, now = new Date()) {
 // time words and the "you (about)" of "what did I ask you about X".
 function recallQuery(raw) {
   return tidy(raw.replace(/\p{Extended_Pictographic}/gu, ' ').replace(/\b(?:today|yesterday|recently|lately|earlier|before(?: this)?|just now|(?:in|during|back in) (?:january|february|march|april|may|june|july|august|september|october|november|december)|the (?:other|previous) day|the day before yesterday|(?:last|this) (?:week|month|night|morning|time)|last|(?:(?:on|last) )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d+ (?:minutes?|hours?|days?|weeks?|months?) ago)\b/gi, ' ').replace(/\b(?:at|around|about) \d{1,2}(?::\d{2})? ?(?:am|pm)\b|\b(?:this|yesterday) (?:afternoon|evening)\b|\blast night\b/gi, ' ').replace(/\s+/g, ' ')
+    .replace(/\s+(?:from|since|during)\s*$|^\s*(?:from|since|during)\s*$/i, ' ').replace(/\s+/g, ' ')
     .replace(/^\s*(?:the )?(?:thing|stuff|something|anything)s?\b(?= (?:about|on|for)\b)/i, ' ').replace(/\s+/g, ' ')
     .replace(/^\s*(?:(?:you|u|loon)(?: (?:about|on|for))?|about|on|for|regarding|concerning)\b/i, ' ').replace(/\s+/g, ' '));
 }

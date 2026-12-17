@@ -844,3 +844,8 @@ test('commands: "ping me" with a time is a reminder, and "again" is not a title'
   assert.strictEqual(parseCommand('notify me when the price drops', NOW), null);
   assert.strictEqual(parseCommand('remind me again in 10 minutes', NOW).title, 'Reminder');
 });
+
+test('history searches drop the leftover "from" after a date phrase', () => {
+  assert.deepStrictEqual(parseCommand('history from last week'), { action: 'recall', query: '' });
+  assert.deepStrictEqual(parseCommand('find chat about java from last week'), { action: 'recall', query: 'java' });
+});

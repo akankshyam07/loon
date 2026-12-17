@@ -6301,3 +6301,13 @@ As a user, names and lists held up well. The one bad case was a pushy refusal. "
 Fixed: "none of your business", "that's none of your concern" and "private" now count as declining to answer, in the name, allergy and interest boxes. Test added in test/conversations.test.js and checked to fail before the change.
 
 Left for later: a lowercase name like "priya sharma" is kept as typed, and "the cat" is accepted as a name. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-17 — history (fourteenth pass)
+
+Tried 30 history phrasings such as "history from last week", "find chat about java from last week", "show older chats", "what was my first question", "delete my last chat" and "hisotry".
+
+As a user, the most visible problem was that a date phrase left a stray "from" behind. "history from last week" searched for the word "from" and "find chat about java from last week" searched for "java from", so the results were empty or wrong.
+
+Fixed: recallQuery in brain/commands.js drops a trailing "from", "since" or "during" once the date words are removed. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "show older chats", "show me yesterday's chats", "show my 5 last questions", "what was my first question", "delete my last chat" and "open previous conversation" (which lists instead of reopening) still miss. The 6 failing tests in `npm test` are the WordNet and demo ones from the sandbox install.
