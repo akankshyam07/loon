@@ -6331,3 +6331,13 @@ As a user, almost everything was answered instantly and correctly. Three common 
 Fixed: a new GitHub password entry, a looser Duplicate entry match, and a Rust name-not-found entry in brain/errors.js. Test extended in test/modes.test.js and checked to fail before the change.
 
 Left for later: HttpMediaTypeNotSupportedException, Go "undefined: foo", C++ "does not name a template type", `ld: library not found`, "Unable to access jarfile" and Maven BUILD FAILURE with no cause still go to the model. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
+
+## 2026-12-17 — selection chips and classification (thirty-second pass)
+
+Tried about 75 selections such as "serendipity", "C++", "Q3 2025", "50% off", "£5.99", "this.state", "Node.js", "UserRepository", dates, phone numbers, CJK text, quoted words and shell commands.
+
+As a user, most selections got the right chips. "C++", "C#" and "Q3 2025" or "FY'25" offered Define, which finds nothing for them.
+
+Fixed: NOT_A_WORD in extension/lib/classify.js now covers one-letter languages with ++ or #, and fiscal periods such as Q3 2025, H1 2026 and FY'25, so they get Explain. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "UserRepository" (two humps) still offers Define, and "this.state" and "foo.bar" are treated as words because an existing test expects "node.js" to be a word. `npm test` here shows 53 failures on the branch without my change, caused by the sandbox having no installed dependencies, and the count is the same with it.

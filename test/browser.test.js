@@ -551,6 +551,12 @@ test('git and docker subcommands are code, "$5/mo" is a price', () => {
   assert.notStrictEqual(classifySelection('git is great'), 'code');
 });
 
+test('C++ and fiscal periods get Explain, not Define', () => {
+  for (const t of ['C++', 'C#', 'Q3 2025', "FY'25"]) assert.strictEqual(classifySelection(t), 'sentence', t);
+  assert.strictEqual(classifySelection('serendipity'), 'word');
+  assert.strictEqual(classifySelection('ISO 8601'), 'word');
+});
+
 test('redaction hides a list of backup codes and keeps prose about them', () => {
   assert.equal(redact('backup codes: 8a7b-9c0d 1e2f-3a4b').text, 'backup codes: [redacted:account]');
   assert.equal(redact('recovery codes: 1234-5678, 9012-3456').text, 'recovery codes: [redacted:account]');
