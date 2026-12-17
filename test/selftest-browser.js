@@ -162,7 +162,7 @@ async function run(ctx, check) {
     const explained = await clickChip('explain');
     if (process.env.LOON_SHOTS) fs.writeFileSync(path.join(process.env.LOON_SHOTS, 'bubble-explain.png'), (await bubbleWin.webContents.capturePage()).toPNG());
     if (process.env.LOON_SHOTS) {
-      await bubble(`[...document.querySelectorAll('button[title="More actions"]')].pop().click()`);
+      await bubble(`[...document.querySelectorAll('button[title="More actions"]')].pop()?.click()`);
       await wait(300);
       fs.writeFileSync(path.join(process.env.LOON_SHOTS, 'bubble-menu.png'), (await bubbleWin.webContents.capturePage()).toPNG());
     }
