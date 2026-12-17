@@ -444,6 +444,8 @@ test('routines: "show my routines", "pause the water reminder", "delete the Frid
   assert.deepStrictEqual(R.parseRoutineCommand('mute reminders until tomorrow'), { action: 'routinePause', on: false, query: 'reminders', timed: true });
   assert.strictEqual(R.parseRoutineCommand('pause the weekly summary').timed, undefined);
   assert.deepStrictEqual(R.parseRoutineCommand('stop the vitamins routine'), { action: 'routinePause', on: false, query: 'the vitamins routine' });
+  assert.deepStrictEqual(R.parseRoutineCommand('clear the stretch routine'), { action: 'routineDelete', query: 'the stretch routine' });
+  assert.deepStrictEqual(R.parseRoutineCommand('wipe my routines'), { action: 'routineDelete', query: '' });
   assert.deepStrictEqual(R.parseRoutineCommand('stop reminding me to stretch'), { action: 'routinePause', on: false, query: 'stretch' });
   assert.deepStrictEqual(R.parseRoutineCommand('stop telling me to stretch again'), { action: 'routinePause', on: false, query: 'stretch' });
   assert.deepStrictEqual(R.parseRoutineCommand('turn the stretch routine back on'), { action: 'routinePause', on: true, query: 'the stretch routine' });

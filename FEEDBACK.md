@@ -6361,3 +6361,13 @@ As a user, nearly everything was answered in code. "pi * 2" and "what is pi" wen
 Fixed: brain/calc.js now treats pi as a number inside sums and answers "what is pi", and reads "remainder of A / B" as a modulo. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "$5 in pounds" and "50 to 75 percent change" miss. Sums with spaced thousands such as "5 000 + 1", "30% off then 10% off 100", "3 km in m and cm", "light year" units and "dozen" go to the model. Exact conversions say "about" ("12 inches is about 1 feet"). `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
+
+## 2026-12-17 — routines, clear and wipe (twenty-fifth pass)
+
+Tried 30 phrasings such as "clear my routines", "wipe my routines", "cancel the stretch routine", "no more routines", "routines off", "stop reminding me", "every tuesday and thursday at 6pm remind me to go gym" and "every night at 11 remind me to lock up 🔒".
+
+As a user, creating routines worked well in every case. But "clear my routines" and "wipe the stretch routine" were not understood as management commands and went on to the model, while "delete" and "remove" worked.
+
+Fixed: the routine command reader in brain/routines.js now treats clear, wipe, erase and "get rid of" like delete. Non-routine text such as "clear my history" is still left alone because the handler checks for a routine word. Two cases added to test/routines.test.js and checked to fail before the change.
+
+Left for later: "routines off", "no more routines" and a bare "stop reminding me" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
