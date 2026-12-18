@@ -382,6 +382,12 @@ test('menu prices in kroner, zloty, rupees and reais keep their currency and dis
   assert.deepEqual(items.map((i) => [i.name, i.price, i.currency]), [['Köttbullar', 129, 'kr'], ['Grillad lax', 189, 'kr'], ['Pad Thai', 250, 'Rs.'], ['Feijoada', 45.9, 'R$'], ['Pierogi', 22, 'zł']]);
 });
 
+test('a dietary tag or note after the price keeps the dish on the menu', () => {
+  const items = extractMenu('Pepperoni Pizza 14.5 (v)\nCurry 12 [VG]\nTacos 10 (3 pcs)\nSoup $6 | Bowl $8 (v)');
+  assert.deepEqual(items.map((i) => [i.name, i.price]), [['Pepperoni Pizza (v)', 14.5], ['Curry [VG]', 12], ['Tacos (3 pcs)', 10], ['Soup', 6]]);
+  assert.match(recommend(extractMenu('Chicken Gyoza 9 (veg)\nBeef Burger 12'), 'vegetarian').text, /Chicken Gyoza/);
+});
+
 test('desserts and cheeseburgers do not rank as the lightest picks', () => {
   const items = extractMenu('Chocolate Brownie Sundae $9\nCheesecake $8\nCheeseburger $14\nGarden Salad $9\nGrilled Chicken $13');
   const lines = recommend(items, 'lightest').text.split('\n').filter((l) => l.startsWith('- '));

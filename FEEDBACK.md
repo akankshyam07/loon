@@ -6431,3 +6431,13 @@ As a user, date questions about a named day went to the model, which has no cloc
 Fixed: dateMath in brain/worldtime.js now answers the weekday and date of a fixed date or holiday, and counts weeks as well as days. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "how many oz in a cup" (no unit kind), "a quarter cup" fractions, "half of 3/4 cup in tbsp" and "$12.99 for 3 how much each" still go to the model. Movable holidays such as Thanksgiving are not handled. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
+
+## 2026-12-18 — food and menu, notes after the price (thirty-sixth pass)
+
+Tried 10 messy menus such as size lines, Swiss "13.-" prices, emoji dishes, dotted leaders, "$12 Burger" price-first lines, bullet separated dishes and dishes tagged "(v)" or "[VG]" after the price.
+
+As a user, the worst problem was that any dish with a tag after the price vanished. "Pepperoni Pizza 14.5 (v)", "Curry 12 [VG]" and "Tacos 10 (3 pcs)" were dropped, so the cat never suggested them, and vegetarian dishes marked that way were lost from the vegetarian list.
+
+Fixed: a short bracketed note after a single price is set aside while the price is read and kept on the dish name, so "(v)" still counts for the vegetarian pick. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: Swiss "13.-" prices and price-first lines such as "$12 Burger" are still dropped. Size lines such as "Latte S 3.50 M 4.00 L 4.50" and "Cup 5 / Bowl 8" give a messy dish name. Several dishes on one bullet separated line become one dish. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
