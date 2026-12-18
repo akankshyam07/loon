@@ -52,6 +52,9 @@ function parseQuantity(text) {
     // "24 ct, 12 oz each" and "24 count 12 fl oz" are twenty-four of the size, not one.
     const each = !multi && t.match(/(\d+)[\s-]?(?:ct|count|pcs|pieces|cans|bottles)\b[\s,;(]*(?:\d+(?:\.\d+)?\s*(?:fl\.?\s?oz|ml|cl|l)\b|\d+(?:\.\d+)?\s*[a-z.]+\s*(?:each|per)\b|\d+(?:\.\d+)?\s*(?:oz|g)\s+(?:bars?|packets?|pouches|sticks|packs?|cups?|cookies)\b)/);
     if (each) count = Number(each[1]);
+    // Amazon-style variant lines: "Size: 12 oz Count: 6" is six of 12 oz.
+    const labeled = !multi && !each && /\bsize:/.test(t) && t.match(/\b(?:count|item count|pack size|qty|quantity):\s*(\d+)\b/);
+    if (labeled) count = Number(labeled[1]);
     return { amount: size * count, unit: first.base };
   }
   const dozen = t.match(/(?:(\d+(?:\.\d+)?)|\b(a|one)|\b(half))[\s-]?dozen\b/) || t.match(/\b(dozen)\b/);

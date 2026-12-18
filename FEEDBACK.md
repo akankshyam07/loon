@@ -6391,3 +6391,13 @@ As a user, almost all of them were answered instantly. Four common build errors 
 Fixed: four new entries in brain/errors.js with plain causes and fixes. Tests added in test/modes.test.js and checked to fail before the change.
 
 Left for later: HttpMediaTypeNotSupportedException and a bare Maven "BUILD FAILURE" with no cause line still go to the model. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
+
+## 2026-12-18 — shopping and unit price (thirty-fifth pass)
+
+Tried 23 size strings and 14 price strings such as "6 ct 4 oz", "Size: 12 oz Count: 6", "500g x 3", "12-pack of 12 fl oz cans", "8 oz (6 count)", "Was $5.99 Now $3.99", "5 for $10" and "$4.99 (was $6)". Most held up.
+
+As a user, the bad case was the variant line shops show after you pick an option, such as "Size: 12 oz Count: 6". It was read as one 12 oz, so a six pack looked six times cheaper per ounce than it is and won the ranking.
+
+Fixed: parseQuantity in brain/shopping.js now multiplies a labeled Count, Item count, Pack size, Qty or Quantity by a labeled Size. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "6 ct 4 oz" with no label is ambiguous (total or each), so it still reads as one 4 oz. "18 eggs" has no size, "$4.99 $3.99" with no label takes the first price and "5 for $10" reads as 2. `npm test` shows the same WordNet and demo failures as earlier runs, caused by the sandbox install.

@@ -22,6 +22,12 @@ test('parseQuantity handles multipacks, compound weights and counts', () => {
   assert.strictEqual(q('no size here'), null);
 });
 
+test('parseQuantity multiplies a labeled Count by the labeled Size', () => {
+  assert.strictEqual(Math.round(shopping.parseQuantity('Size: 12 oz Count: 6').amount), 2041);
+  assert.strictEqual(Math.round(shopping.parseQuantity('Count: 6 Size: 4 oz').amount), 680);
+  assert.strictEqual(Math.round(shopping.parseQuantity('Size: 12 oz').amount), 340);
+});
+
 test('parseQuantity reads "two 16 oz bottles" and "half a pound"', () => {
   assert.strictEqual(Math.round(shopping.parseQuantity('two 16 oz bottles').amount), 907);
   assert.strictEqual(Math.round(shopping.parseQuantity('half a pound').amount), 227);
