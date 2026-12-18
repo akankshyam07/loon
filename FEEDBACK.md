@@ -6481,3 +6481,13 @@ As a user, the worst miss was copying a line from a TypeScript build. `src/a.ts(
 Fixed: the selection classifier now finds `error TS…:` anywhere in the line and knows "FATAL EXCEPTION". Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "Killed: 9" and a HikariPool timeout have no table entry, so they go to the model. "Permission denied to enter the club" gets the file permission answer if someone asks to explain an error on prose, which only happens by hand. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-18 — history (fifteenth pass)
+
+Tried 25 history phrasings such as "chats about python", "what was that thing about css", "show older chats", "show me yesterday's chats", "recall", "wat did i ask", "historia" and "delete my last chat".
+
+As a user, the most visible problem was that plain wordings like "chats about python" and "what was that thing about css" went to the language model, which cannot see past chats. "show older chats" and "show me yesterday's chats" did the same.
+
+Fixed: parseCommand in brain/commands.js reads these as a history search or list. Tests added in test/assistant.test.js, and the parse returned null for all of them before the change.
+
+Left for later: "show my 5 last questions", "what was my first question", "delete my last chat" and "show conversations from monday" still miss. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
