@@ -202,6 +202,11 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: "I can't make calls or texts, place orders, lock or restart your Mac, control your browser tabs, play music or look up scores. I only see what you highlight or share. I can set a reminder, open an app, or explain a page you open." }),
   },
   {
+    // Trust questions. A small model would guess, and "yes, I see everything" or "no" would both be wrong.
+    match: /^(?:(?:can|could) you (?:see|hear)(?: me| my screen| what(?:'s| is) on my screen)?|what can you (?:see|hear)|(?:are|r) you (?:watching|listening|recording|spying)(?: (?:to )?(?:me|my screen))?|do you (?:watch|read|record|see|hear|listen to)(?: (?:me|my screen|everything))?|(?:are|r) you (?:always )?(?:on|reading my screen))(?: (?:right now|all the time|always))?$/,
+    answer: () => ({ mood: 'protective', text: "I only see text you highlight, or a page when you ask me about it. I read the screen only when you press **⌥⇧S** or **⌥⇧T**. The mic is off unless you press **⌥⇧V** or switch on \"Hey Loon\" in Settings. Private pages make me look away." }),
+  },
+  {
     // The History list is where chats are deleted; the model would claim it deleted this one.
     match: /^(?:(?:can|could) you )?(?:delete|remove|erase|forget)(?: (?:this|our|the|that))? (?:chat|conversation|thread)$/,
     answer: () => ({ mood: 'protective', text: 'I can\'t delete chats myself. Open Settings → History to remove one, or **Clear all history** to wipe them all.' }),

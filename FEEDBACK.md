@@ -6411,3 +6411,13 @@ As a user, the plain acknowledgements ("interesting", "true", "exactly", "k") ea
 Fixed: those acknowledgements now get the short tail-flick reply, the thanks and never-mind patterns accept the extra lead-ins. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "yes", "no", "sure", "right", "hmm", "huh?" and "done" stay with the model on purpose, since they can answer a question Loon just asked. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-18 — voice intents and trust questions (twenty-second pass)
+
+Tried 55 spoken phrasings such as "what's the gist", "uh explain this please", "shut it", "read this out loud", "copy that", "save that to notes", "zoom in", "scroll down", "are you listening", "can you see my screen" and "are you recording me".
+
+As a user, the worst gap was trust questions. "Can you see my screen", "are you listening" and "are you recording me" went to a small model that cannot know what Loon reads, so it could answer with a confident yes or no. Copy, save and read-aloud asks already get honest code answers.
+
+Fixed: a new instant answer in brain/resolve.js says what Loon reads (highlighted text, a page you ask about, the screen only on ⌥⇧S or ⌥⇧T) and when the mic is open. Test added in test/brain.test.js, with technical questions such as "can you see the difference between let and var" still going to the model.
+
+Left for later: "scroll down", "click the button", "refresh the page", "zoom in", "pin this" and "dark mode" still reach the model, which may claim it did them. "what is this saying" and "can you tell me what this says" are not matched as explain. "repeat that" and "say that again" go to the model. The 3 failures in `npm test` are the usual WordNet ones from the sandbox install.

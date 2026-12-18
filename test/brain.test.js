@@ -830,3 +830,19 @@ test('ladder: short acknowledgements mid-thread get an instant reply and never r
     assert.strictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false, history })).tier, 'code', q);
   }
 });
+
+test('ladder: "can you see my screen" and "are you listening" get a code answer that states what Loon reads', async () => {
+  let asked = 0;
+  const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  for (const q of ['can you see my screen?', 'what can you see', 'are you watching me', 'are you listening?', 'are you recording me', "Can you hear me", 'do you read my screen']) {
+    const out = await resolver.ask(q, { onText: () => {}, firstInThread: false });
+    assert.strictEqual(out.tier, 'code', q);
+    assert.match(out.text, /highlight/i, q);
+  }
+  assert.strictEqual(asked, 0);
+  for (const q of ['can you see the difference between let and var', 'are you listening to me explain python', 'what can you see in this chart']) {
+    assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false })).tier, 'code', q);
+  }
+});
