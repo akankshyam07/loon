@@ -6471,3 +6471,13 @@ As a user, most of these were already hidden. The two that were not were identif
 Fixed: a new rule in brain/redact.js hides a SIN or National Insurance number only when it follows its label and has the right shape, so words like "ni" and "sin" in normal sentences stay readable. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "username: bob password: p@ss w0rd" hides only the first word of a password with a space in it. Driving licence numbers, dates of birth and phone numbers are not hidden on purpose, since they are common in normal text.
+
+## 2026-12-18 — developer help, errors in terminal output (thirty-first pass)
+
+Tried 55 inputs, 30 real errors and 25 near misses, such as Python import errors, pip, git, Docker, Spring bean failures, CORS, Rust borrow errors, "Build succeeded with 0 errors", "0 failed, 12 passed" and prose with "404" in it. The known-error table answered every real error I sent.
+
+As a user, the worst miss was copying a line from a TypeScript build. `src/a.ts(3,5): error TS2304: Cannot find name 'x'.` is how tsc prints it, but the cat only knew the line when it started with "error TS", so I got word chips instead of Explain error. The Android line "E/AndroidRuntime: FATAL EXCEPTION: main" had the same problem.
+
+Fixed: the selection classifier now finds `error TS…:` anywhere in the line and knows "FATAL EXCEPTION". Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "Killed: 9" and a HikariPool timeout have no table entry, so they go to the model. "Permission denied to enter the club" gets the file permission answer if someone asks to explain an error on prose, which only happens by hand. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

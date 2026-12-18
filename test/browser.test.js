@@ -123,6 +123,9 @@ test('selection kinds treat unspaced CJK text by length', () => {
   assert.strictEqual(classifySelection('java.lang.IllegalStateException'), 'stacktrace');
   assert.strictEqual(classifySelection("Cannot read properties of undefined (reading 'x')"), 'stacktrace');
   assert.strictEqual(classifySelection("error TS2322: Type 'string' is not assignable to type 'number'."), 'stacktrace');
+  assert.strictEqual(classifySelection("src/a.ts(3,5): error TS2304: Cannot find name 'x'."), 'stacktrace');
+  assert.strictEqual(classifySelection("src/a.ts:3:5 - error TS2304: Cannot find name 'x'."), 'stacktrace');
+  assert.strictEqual(classifySelection('E/AndroidRuntime: FATAL EXCEPTION: main'), 'stacktrace');
   assert.strictEqual(classifySelection('Error'), 'word');
   assert.strictEqual(classifySelection('What is this?'), 'sentence');
   assert.strictEqual(classifySelection('¿Qué significa esto?'), 'sentence');
