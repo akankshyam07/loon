@@ -216,6 +216,23 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: "I can't undo things. My answers don't change your screen. If I saved a memory, tap **Undo** on its toast or delete it in Settings → Memory. Reminders live in your **Reminders** app." }),
   },
   {
+    // Size, mode, judgment, sounds and quitting are menu and Settings switches. The model said "sure, done!" and changed nothing.
+    match: /^(?:(?:can|could) you )?(?:(?:make (?:the cat|yourself|you|loon) |be |get )(?:a (?:bit|little) )?(?:bigger|larger|smaller)|(?:(?:switch|change|go) to |be |become |use )?(?:the )?(?:(?:study|developer|dev|shopping|food|research|work) (?:cat|mode)(?: mode)?|auto mode)|(?:stop being|be less|be more|no more|no) judg(?:y|mental|ing)|(?:turn|switch) (?:off|on) (?:the )?(?:judg(?:y|mental)(?: mode)?|(?:retro )?sounds?)|(?:mute|unmute)(?: (?:yourself|the sounds?))?|(?:go away|quit|exit|close|hide)(?: (?:loon|yourself))?)$/,
+    openingOnly: /^(?:mute|unmute|quit|exit|close|hide|go away|auto mode)$/,
+    answer: (key) => ({
+      mood: 'happy',
+      text: /bigger|larger|smaller/.test(key)
+        ? 'I can\'t resize myself. Right-click me and pick **Small**, **Medium** or **Large**.'
+        : /judg/.test(key)
+          ? 'Right-click me and tick or untick **Judgmental** to change how much sass I add.'
+          : /sound|mute/.test(key)
+            ? 'Settings → **Retro sounds** switches my chiptune blips on or off.'
+            : /cat|mode/.test(key)
+              ? 'Right-click me → **Mode** to pin one. **Auto** picks it from what you\'re doing.'
+              : 'Right-click me and choose **Quit Loon**. I can\'t close myself from here.',
+    }),
+  },
+  {
     // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
     match: /^(?:(?:can|could|would) you )?(?:(?:(?:cancel|delete|remove|clear|turn off|dismiss|stop|end)(?: all)?(?: (?:my|the|that|this))?(?: \d+[ -]?(?:min(?:ute)?s?|sec(?:ond)?s?|hours?|hrs?))? (?:timer|alarm|reminder)s?(?: (?:to|for|about) .+)?)|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?(?: (?:today|tomorrow|right now))?|do i have any (?:timer|alarm|reminder)s?(?: (?:set|today|tomorrow|pending))?|how (?:much time|long) (?:is )?left (?:on|for) (?:my|the) (?:timer|alarm)|(?:is|are) (?:my|the) (?:timer|alarm|reminder)s? (?:still )?(?:running|set|on)|what time is (?:my|the) (?:timer|alarm|reminder)(?: set(?: for)?)?)$/,
     answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),

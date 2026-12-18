@@ -6371,3 +6371,13 @@ As a user, creating routines worked well in every case. But "clear my routines" 
 Fixed: the routine command reader in brain/routines.js now treats clear, wipe, erase and "get rid of" like delete. Non-routine text such as "clear my history" is still left alone because the handler checks for a routine word. Two cases added to test/routines.test.js and checked to fail before the change.
 
 Left for later: "routines off", "no more routines" and a bare "stop reminding me" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-18 — settings by typing, cat controls (twenty-seventh pass)
+
+Tried 24 typed asks such as "make the cat bigger", "be quiet", "mute yourself", "switch to shopping cat", "developer cat mode", "stop being judgy", "turn off sounds", "put a hat on", "hide", "go away" and "quit".
+
+As a user, every one of them went to the model, which answered "sure, done!" while nothing changed. Size, mode, judgment and sounds are menu and Settings switches, and Loon cannot flip them from a typed line.
+
+Fixed: brain/resolve.js has a new instant answer that points at the real switch (right-click for size, Mode and Judgmental, Settings for Retro sounds, Quit Loon for quitting). Bare "mute", "quit", "hide" and similar only match as the first message, so "how do I quit vim" and mid-chat words still reach the model. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "be quiet", "shush", "go to sleep", "dark mode", costume asks ("wear a santa hat"), "turn on duo mode" and "what mode are you in" still go to the model and can promise a change. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

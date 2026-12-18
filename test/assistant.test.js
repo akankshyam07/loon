@@ -849,3 +849,18 @@ test('history searches drop the leftover "from" after a date phrase', () => {
   assert.deepStrictEqual(parseCommand('history from last week'), { action: 'recall', query: '' });
   assert.deepStrictEqual(parseCommand('find chat about java from last week'), { action: 'recall', query: 'java' });
 });
+
+test('typed asks to resize, mute, re-mode or quit the cat point at the real switches instead of reaching the model', async () => {
+  const dir = tmp();
+  const brain = { modelId: () => 'fake', hasSmart: () => false, chat: async (_p, { onText }) => onText('[mood:happy] Sure, done!') };
+  const resolver = new Resolver({ brain, settings: { privacy: true }, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  const ask = (q, firstInThread = true) => resolver.ask(q, { onText: () => {}, firstInThread });
+  for (const [q, want] of [['make the cat bigger', /Small.*Medium.*Large/], ['be a little smaller', /Small.*Medium.*Large/], ['switch to shopping cat', /Mode/], ['developer cat mode', /Mode/], ['stop being judgy', /Judgmental/], ['turn off sounds', /Retro sounds/], ['quit', /Quit Loon/]]) {
+    const out = await ask(q);
+    assert.strictEqual(out.tier, 'code', q);
+    assert.match(out.text, want, q);
+  }
+  // Mid-conversation, a bare "quit" or "mute" is about the topic, not the cat.
+  assert.strictEqual((await ask('quit', false)).tier, 'local');
+  assert.strictEqual((await ask('how do I quit vim')).tier, 'local');
+});
