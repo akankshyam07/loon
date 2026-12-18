@@ -579,3 +579,9 @@ test('ING country sites are private and LeetCode China and contest problems are 
   assert.strictEqual(page('https://leetcode.com/contest/weekly-contest-1/problems/foo/').kind, 'leetcode');
   assert.strictEqual(page('https://leetcode.com/problemset/').kind, 'other');
 });
+
+test('redaction catches Canadian SINs and UK National Insurance numbers when labelled', () => {
+  const { text } = redact('my SIN is 046 454 286, NI number AB123456C, national insurance number: JG 10 30 53 B');
+  assert.doesNotMatch(text, /046|454|AB123456C|JG 10/);
+  assert.strictEqual(redact('ni is 5 apples, the sin was 3 times').count, 0);
+});

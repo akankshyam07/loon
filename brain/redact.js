@@ -162,6 +162,11 @@ const RULES = [
     re: /\b(ssn|social security(?: number)?)(\s*(?:is\s*|[:#]\s*)?)\d{3}[ -]?\d{2}[ -]?\d{4}\b/gi,
     replace: (m, name, sep) => `${name}${sep}[redacted:ssn]`,
   },
+  {
+    kind: 'ssn',
+    re: /\b(sin|social insurance(?: number)?|ni(?: number)?|national insurance(?: number)?)(\s*(?:is\s*|[:#]\s*)?)(?:\d{3}[ -]\d{3}[ -]\d{3}|[A-CEGHJ-PR-TW-Z]{2}\s?\d{2}\s?\d{2}\s?\d{2}\s?[A-D])\b/gi,
+    replace: (m, name, sep) => `${name}${sep}[redacted:ssn]`,
+  },
   { kind: 'iban', re: /\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b/g, valid: ibanValid },
   { kind: 'card', re: /\b(?:\d[ -]?){12,18}\d\b/g, valid: (m) => luhnValid(m.replace(/\D/g, '')) },
   { kind: 'ssn', re: /\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g },

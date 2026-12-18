@@ -6461,3 +6461,13 @@ As a user, refusals and plain lists held up well. Two answers were saved wrongly
 Fixed: the severity note in brackets is removed before the word "allergy", and a trailing "lol" or "haha" is dropped from the name. Test added in test/conversations.test.js and checked to fail before the change.
 
 Left for later: "O'Brien, Sean" keeps only "O'Brien", "nobody" and "x" are accepted as names, "just dust" is saved as an allergy, and filler such as "like" stays in an interests list. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-18 — memory and privacy, redaction (thirty-second pass)
+
+Tried 27 snippets such as "my password is swordfish99", "pw:", SSNs with spaces, cards with expiry dates, .env lines, curl headers, German and Spanish labels, a Canadian SIN and a UK National Insurance number.
+
+As a user, most of these were already hidden. The two that were not were identifiers other countries use, "my SIN is 046 454 286" and "NI number AB123456C". Both went to the model as they were.
+
+Fixed: a new rule in brain/redact.js hides a SIN or National Insurance number only when it follows its label and has the right shape, so words like "ni" and "sin" in normal sentences stay readable. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "username: bob password: p@ss w0rd" hides only the first word of a password with a space in it. Driving licence numbers, dates of birth and phone numbers are not hidden on purpose, since they are common in normal text.
