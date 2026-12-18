@@ -239,6 +239,11 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('cannot use x (type int) as type string in assignment'), /Type mismatch \(Go\)/);
   assert.match(lookupKnown('remote: Support for password authentication was removed on August 13, 2021.\nfatal: Authentication failed for \'https://github.com/x/y.git/\''), /GitHub no longer takes your password/);
   assert.match(lookupKnown('error[E0425]: cannot find value `count` in this scope'), /Name not found \(Rust\)/);
+  assert.match(lookupKnown('./main.go:5:2: undefined: foo'), /Undefined name \(Go\)/);
+  assert.match(lookupKnown("main.cpp:3:1: error: 'vector' does not name a type"), /Unknown type \(C\+\+\)/);
+  assert.match(lookupKnown('ld: library not found for -lssl\nclang: error: linker command failed'), /Linker cannot find a library/);
+  assert.match(lookupKnown('/usr/bin/ld: cannot find -lz'), /Linker cannot find a library/);
+  assert.match(lookupKnown('Error: Unable to access jarfile app.jar'), /cannot find the jar file/);
   assert.match(lookupKnown('SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry \'a@b.c\' for key users.email'), /Duplicate value \(SQL\)/);
   assert.match(lookupKnown('npm ERR! Missing script: "start"\n\nnpm ERR! To see a list of scripts, run:'), /npm script not found/);
   assert.match(lookupKnown("error: pathspec 'main' did not match any file(s) known to git"), /branch or file/);

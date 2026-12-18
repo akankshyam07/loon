@@ -629,6 +629,30 @@ const KNOWN = [
     fix: ['Check the spelling and the block the name was declared in.', 'Add a `use` line for it, for example `use std::collections::HashMap;`.', 'Run `rustc --explain E0425` for examples.'],
   },
   {
+    match: /^(?:\S+\.go:\d+(?::\d+)?: )?undefined: \w+\s*$/m,
+    title: 'Undefined name (Go)',
+    explain: 'Go could not find that function, variable or type in the package. It is usually a typo, a name that starts with a lowercase letter in another package (so it is not exported), or a file that is not part of the build.',
+    fix: ['Check the spelling and the capitalization. Only names that start with a capital letter can be used from another package.', 'Add the missing import, or make sure the file declaring the name is in the same package and not excluded by a build tag.', 'When you run a single file with `go run main.go`, the other files in the package are skipped. Use `go run .` instead.'],
+  },
+  {
+    match: /does not name a type/,
+    title: 'Unknown type (C++)',
+    explain: 'The compiler met a type name it does not know yet. The usual causes are a missing `#include`, a missing `std::` prefix, or the type being declared further down the file.',
+    fix: ['Include the right header, for example `#include <vector>` for `std::vector`.', 'Write `std::vector`, or add `using namespace std;` if you prefer.', 'Declare the type before the line that uses it, or add a forward declaration.'],
+  },
+  {
+    match: /ld: library (?:not )?found|cannot find -l\w+/,
+    title: 'Linker cannot find a library',
+    explain: 'The build reached the linking step but the library named after `-l` is not installed, or the linker does not know where to look for it.',
+    fix: ['Install the library, for example with `brew install openssl` on macOS or the `-dev` package on Linux.', 'Tell the linker where it lives with `-L/path/to/lib`. On Homebrew that is often under `$(brew --prefix)/lib`.', 'Check the spelling. `-lssl` looks for `libssl`.'],
+  },
+  {
+    match: /Unable to access jarfile/,
+    title: 'Java cannot find the jar file',
+    explain: 'The path after `java -jar` does not point to a file Java can open from the folder you ran it in. The jar was not built, was built under another name, or you are in the wrong directory.',
+    fix: ['Run `ls target` or `ls build/libs` to see what was built, and use that exact file name.', 'Build it first, for example `mvn package` or `./gradlew build`.', 'Use the full path to the jar if you are not in the project folder.'],
+  },
+  {
     match: /UnsupportedClassVersionError|class file (?:major )?version \d+/,
     title: 'Java version too old for this code',
     explain: 'The class was compiled with a newer Java than the one running it.',

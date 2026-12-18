@@ -6381,3 +6381,13 @@ As a user, every one of them went to the model, which answered "sure, done!" whi
 Fixed: brain/resolve.js has a new instant answer that points at the real switch (right-click for size, Mode and Judgmental, Settings for Retro sounds, Quit Loon for quitting). Bare "mute", "quit", "hide" and similar only match as the first message, so "how do I quit vim" and mid-chat words still reach the model. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "be quiet", "shush", "go to sleep", "dark mode", costume asks ("wear a santa hat"), "turn on duo mode" and "what mode are you in" still go to the model and can promise a change. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-18 — developer help, error table (thirtieth pass)
+
+Tried 30 pasted errors such as Python ValueError and KeyError, Node EADDRINUSE and heap limit, git push rejects, Rust borrow errors, Spring HttpMediaTypeNotSupportedException, Go "undefined: foo", C++ "does not name a type", `ld: library not found` and "Unable to access jarfile".
+
+As a user, almost all of them were answered instantly. Four common build errors still went to the model, which is slow and can guess. They were Go undefined names, C++ unknown types, linker "library not found" and Java "Unable to access jarfile".
+
+Fixed: four new entries in brain/errors.js with plain causes and fixes. Tests added in test/modes.test.js and checked to fail before the change.
+
+Left for later: HttpMediaTypeNotSupportedException and a bare Maven "BUILD FAILURE" with no cause line still go to the model. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
