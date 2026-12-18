@@ -820,3 +820,13 @@ test('calc binds a leading minus looser than a power', () => {
   assert.match(calc('2^-1'), /= 0\.5$/);
   assert.match(calc('3 * -2^2'), /= -12$/);
 });
+
+test('ladder: short acknowledgements mid-thread get an instant reply and never reach the model', async () => {
+  const brain = { modelId: () => 'fake', chat: async () => { throw new Error('model should not run'); }, chatStream: async () => { throw new Error('model should not run'); } };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
+  const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  const history = [{ question: 'what is dns', answer: 'It maps names to addresses.', target: 'fast' }];
+  for (const q of ['interesting', "that's interesting", 'true', 'exactly', 'fair enough', 'bet', 'k', 'kk', 'okie', 'makes sense now', 'ohh i get it', 'I see, thanks', 'that makes sense thanks', 'very helpful, thank you', 'never mind thanks', 'haha nice']) {
+    assert.strictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false, history })).tier, 'code', q);
+  }
+});

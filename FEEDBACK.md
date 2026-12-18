@@ -6401,3 +6401,13 @@ As a user, the bad case was the variant line shops show after you pick an option
 Fixed: parseQuantity in brain/shopping.js now multiplies a labeled Count, Item count, Pack size, Qty or Quantity by a labeled Size. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "6 ct 4 oz" with no label is ambiguous (total or each), so it still reads as one 4 oz. "18 eggs" has no size, "$4.99 $3.99" with no label takes the first price and "5 for $10" reads as 2. `npm test` shows the same WordNet and demo failures as earlier runs, caused by the sandbox install.
+
+## 2026-12-18 — follow-up conversations, acknowledgements (thirty-third pass)
+
+Tried 63 short replies after an answer such as "interesting", "true", "exactly", "fair", "bet", "k", "okie", "I see, thanks", "that makes sense thanks", "very helpful, thank you", "never mind thanks", "haha nice", "yes", "no" and "hmm".
+
+As a user, the plain acknowledgements ("interesting", "true", "exactly", "k") each cost a model call and a wait, and a small model tends to answer them with another paragraph. "I see, thanks" and "never mind thanks" also missed the instant replies that "got it, thanks" already had.
+
+Fixed: those acknowledgements now get the short tail-flick reply, the thanks and never-mind patterns accept the extra lead-ins. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "yes", "no", "sure", "right", "hmm", "huh?" and "done" stay with the model on purpose, since they can answer a question Loon just asked. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

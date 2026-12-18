@@ -125,7 +125,7 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: 'Purring, thanks. *tail flick* What are we looking at?' }),
   },
   {
-    match: /^(?:(?:ok|okay|alright|great|perfect|cool|awesome|nice|got it|gotcha|makes sense|that helped|lol|haha|oh+|ah+)[ ,]+){0,2}(?:(?:many )?thanks+|thank you|thank u|thankyou|thanku|tnx|thanks a million|much obliged|(?:muchas )?gracias|merci(?: beaucoup)?|danke(?: sch[oö]n)?|grazie|obrigad[oa]|arigato|thx|thnx|thanx|tysm|tyvm|ty+|cheers|(?:much )?appreciated?(?: it)?)(?:[ ,]+(?:a lot|a ton|a bunch|so much|very much|again|kindly|mate|man|buddy|bud|bro|ty|thanks|friend|pal|that helps|that helped|that was (?:really |very )?helpful|loon|cat|for (?:that|this|the (?:help|answer|explanation)|your help|helping|explaining)))*$/,
+    match: /^(?:(?:ok|okay|alright|great|perfect|cool|awesome|nice|got it|gotcha|makes sense|that makes sense|i see|i get it|very helpful|that helped|lol|haha|oh+|ah+)[ ,]+){0,2}(?:(?:many )?thanks+|thank you|thank u|thankyou|thanku|tnx|thanks a million|much obliged|(?:muchas )?gracias|merci(?: beaucoup)?|danke(?: sch[oö]n)?|grazie|obrigad[oa]|arigato|thx|thnx|thanx|tysm|tyvm|ty+|cheers|(?:much )?appreciated?(?: it)?)(?:[ ,]+(?:a lot|a ton|a bunch|so much|very much|again|kindly|mate|man|buddy|bud|bro|ty|thanks|friend|pal|that helps|that helped|that was (?:really |very )?helpful|loon|cat|for (?:that|this|the (?:help|answer|explanation)|your help|helping|explaining)))*$/,
     answer: () => ({ mood: 'happy', text: 'Anytime. *purrs*' }),
   },
   {
@@ -133,7 +133,7 @@ const CODE_ANSWERS = [
     answer: () => ({ mood: 'happy', text: 'Aw, thanks. *purrs*' }),
   },
   {
-    match: /^(?:(?:ha){2,}h?|(?:he){2,}h?|lol+|lmao|lmfao|rofl|(?:that(?:'s| is) )?(?:funny|hilarious)|(?:ok |okay )?(?:got it|gotcha|(?:that )?makes sense|i see|understood|understand|noted|np|no problem|no worries|(?:you(?:'re| are) |ur )?welcome|yw))(?: (?:lol|loon))?$/,
+    match: /^(?:(?:ha){2,}h?|(?:he){2,}h?|lol+|lmao|lmfao|rofl|(?:that(?:'s| is) )?(?:funny|hilarious)|(?:ok |okay |ah+ |oh+ )?(?:got it|gotcha|(?:that )?makes sense(?: now)?|i see|i get it|understood|understand|noted|np|no problem|no worries|(?:you(?:'re| are) |ur )?welcome|yw)|(?:that(?:'s| is) )?(?:interesting|true|exactly|fair(?: enough)?|bet)|k+|okie|okey dokey|haha nice|(?:that was |very )?helpful)(?: (?:lol|loon))?$/,
     answer: () => ({ mood: 'happy', text: '*tail flick* Ask away whenever.' }),
   },
   {
@@ -161,7 +161,7 @@ const CODE_ANSWERS = [
   },
   {
     // A dismissal needs no model, and the goodbye reply to it was wrong. Bare "stop" and "cancel" stay with the model since they can mean a timer.
-    match: /^(?:(?:ok|okay|alright)[ ,]+)?(?:never ?mind|nvm|nm|forget (?:it|that)|drop it|no thanks|no thank you|nah thanks|(?:nope |no )?(?:all|i'?m|we'?re) good(?: thanks| thank you)?|that'?s enough|enough)(?: loon)?$/,
+    match: /^(?:(?:ok|okay|alright)[ ,]+)?(?:never ?mind(?: thanks)?|nvm|nm|forget (?:it|that)|drop it|no thanks|no thank you|nah thanks|(?:nope |no )?(?:all|i'?m|we'?re) good(?: thanks| thank you)?|that'?s enough|enough)(?: loon)?$/,
     answer: () => ({ mood: 'happy', text: "Okay, dropped. Ask me when you're ready." }),
   },
   {
