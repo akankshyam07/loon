@@ -472,6 +472,13 @@ test('grammar fixer leaves other languages and chat shorthand alone', async () =
   }
 });
 
+test('grammar fixer leaves informal spellings that Harper would turn into other words', async () => {
+  for (const text of ['see you tonite', 'ok untill friday']) {
+    assert.strictEqual((await fixGrammar(text)).fixed, text);
+  }
+  assert.strictEqual((await fixGrammar('Should of called earlier')).fixed, 'Should have called earlier');
+});
+
 test('grammar fixer keeps enquire and asap, and prefers the dropped letter', async () => {
   for (const text of ['I am writing to enquire about the job.', 'Please send it asap.']) {
     assert.strictEqual((await fixGrammar(text)).fixed, text);

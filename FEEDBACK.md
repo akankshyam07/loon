@@ -6441,3 +6441,13 @@ As a user, the worst problem was that any dish with a tag after the price vanish
 Fixed: a short bracketed note after a single price is set aside while the price is read and kept on the dish name, so "(v)" still counts for the vegetarian pick. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: Swiss "13.-" prices and price-first lines such as "$12 Burger" are still dropped. Size lines such as "Latte S 3.50 M 4.00 L 4.50" and "Cup 5 / Bowl 8" give a messy dish name. Several dishes on one bullet separated line become one dish. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-18 — writing tools, fix grammar (sixth pass)
+
+Tried 40 texts such as "see you tonite", "untill friday", "wensday", "definetly comming", "nite nite", "Its important to to note this", "Thanks for you're help" and chat lines with emoji.
+
+As a user, the worst problem was a fix that changed the meaning. "see you tonite" became "see you tone" and "untill friday" became "distill Friday", and the cat would offer to replace my selection with that.
+
+Fixed: a spelling fix that shortens a word by two letters or more is skipped, and a long single word is not swapped for a distant word (edit distance over 2) when Harper calls it a word choice. Phrases like "Should of" still become "Should have". Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "wensday" becomes "weekday", "definetly" becomes "defiantly" and "nite" becomes "nice" because Harper lists the wrong word first. "Its important to to note" and "your welcome" are not caught. "ill", "wont", "cant" and "im" are left alone. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

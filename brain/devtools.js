@@ -291,6 +291,10 @@ async function fixGrammar(text) {
     // boundary errors (alot → a lot) are real splits.
     if (['Spelling', 'Typo'].includes(l.lint_kind()) && (/\s/.test(to) || (to.length < word.length - 2 && word.toLowerCase().startsWith(to.toLowerCase())))) return false;
     if (l.lint_kind() === 'Spelling' && editDistance(word.toLowerCase(), to.toLowerCase()) > Math.max(2, Math.ceil(word.length / 3))) return false;
+    // Shortening a word by two letters or more is not a typo fix (tonite → tone), and a long word swapped for a distant
+    // one is a wrong guess (untill → distill). Phrases ("Should of" → "Should have") are left to Harper.
+    if (l.lint_kind() === 'Spelling' && to.length <= word.length - 2) return false;
+    if (l.lint_kind() === 'WordChoice' && /^\w{5,}$/.test(word) && editDistance(word.toLowerCase(), to.toLowerCase()) > 2) return false;
     return !(/^[A-Z][a-z]/.test(word) && to === word.toUpperCase()) && !(word.length > 1 && to.length === 1);
   };
   for (let i = 0; i < 40; i++) {
