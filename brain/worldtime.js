@@ -51,7 +51,9 @@ const UNTIL = /^(?:how (?:many days|long)|days) (?:is it |are there )?(?:until|t
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const HOLIDAYS = { christmas: [11, 25], 'christmas eve': [11, 24], halloween: [9, 31], "new year's day": [0, 1], 'new years day': [0, 1], 'new year': [0, 1], 'new years': [0, 1], "valentine's day": [1, 14], 'valentines day': [1, 14], valentines: [1, 14] };
-const UNTIL_DATE = /^(?:how (?:many days|long)|days) (?:is it |are there )?(?:until|till|to|before) (?:the )?(?:([a-z]+) (\d{1,2})(?:st|nd|rd|th)?|(\d{1,2})(?:st|nd|rd|th)? (?:of )?([a-z]+)|([a-z' ]+))$/;
+const DATE_PART = "(?:the )?(?:([a-z]+) (\\d{1,2})(?:st|nd|rd|th)?|(\\d{1,2})(?:st|nd|rd|th)? (?:of )?([a-z]+)|([a-z' ]+))";
+const UNTIL_DATE = new RegExp(`^(?:how (?:many (days|weeks)|long)|(days|weeks)) (?:is it |are there )?(?:until|till|to|before) ${DATE_PART}$`);
+const DAY_OF_DATE = new RegExp(`^(?:what day(?: of the week)? (?:is|does|will)|when is) ${DATE_PART}(?: fall on| be on| be)?$`);
 
 // A month and day, or a fixed-date holiday, as [month, day] or null when it is not a real date.
 function calendarDate(month, day, holiday) {
@@ -100,15 +102,25 @@ function dateMath(key, now = new Date()) {
     const days = (DAYS.indexOf(name) - today.getDay() + 7) % 7 || 7;
     return `${days} day${days === 1 ? '' : 's'} until ${name.replace(/^./, (c) => c.toUpperCase())}.`;
   }
+  // The next time a calendar date comes around, today included.
+  const nextDate = (when) => {
+    const target = new Date(today.getFullYear(), when[0], when[1]);
+    return target < today ? new Date(today.getFullYear() + 1, when[0], when[1]) : target;
+  };
+  const label = (target) => target.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
   const date = UNTIL_DATE.exec(key);
-  const when = date && calendarDate(date[1] || date[4], date[2] || date[3], date[5]);
+  const when = date && calendarDate(date[3] || date[6], date[4] || date[5], date[7]);
   if (when) {
-    let target = new Date(today.getFullYear(), when[0], when[1]);
-    if (target < today) target = new Date(today.getFullYear() + 1, when[0], when[1]);
+    const target = nextDate(when);
     const days = Math.round((target - today) / 864e5);
-    const label = target.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-    return days === 0 ? `That's today, ${label}.` : `${days} day${days === 1 ? '' : 's'} until ${label}.`;
+    const weeks = Math.round(days / 7);
+    if (days === 0) return `That's today, ${label(target)}.`;
+    if (date[1] === 'weeks' || date[2] === 'weeks') return `${days} days (about ${weeks} week${weeks === 1 ? '' : 's'}) until ${label(target)}.`;
+    return `${days} day${days === 1 ? '' : 's'} until ${label(target)}.`;
   }
+  const dayOf = DAY_OF_DATE.exec(key);
+  const named = dayOf && calendarDate(dayOf[1] || dayOf[4], dayOf[2] || dayOf[3], dayOf[5]);
+  if (named) return `${label(nextDate(named))}.`;
   return null;
 }
 

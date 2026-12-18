@@ -6421,3 +6421,13 @@ As a user, the worst gap was trust questions. "Can you see my screen", "are you 
 Fixed: a new instant answer in brain/resolve.js says what Loon reads (highlighted text, a page you ask about, the screen only on ⌥⇧S or ⌥⇧T) and when the mic is open. Test added in test/brain.test.js, with technical questions such as "can you see the difference between let and var" still going to the model.
 
 Left for later: "scroll down", "click the button", "refresh the page", "zoom in", "pin this" and "dark mode" still reach the model, which may claim it did them. "what is this saying" and "can you tell me what this says" are not matched as explain. "repeat that" and "say that again" go to the model. The 3 failures in `npm test` are the usual WordNet ones from the sandbox install.
+
+## 2026-12-18 — typed questions, dates (tenth pass)
+
+Tried 30 typed questions such as "whats 15% of 80", "tip on $64.50 at 18%", "100 f in c", "how many tbsp in a cup", "what time is it in tokyo", "how many days until new year", "how many weeks until march 1" and "what day is christmas". Math, tips, conversions and world time were answered instantly.
+
+As a user, date questions about a named day went to the model, which has no clock. "What day is Christmas", "when is Halloween" and "how many weeks until March 1" could get a confident wrong answer.
+
+Fixed: dateMath in brain/worldtime.js now answers the weekday and date of a fixed date or holiday, and counts weeks as well as days. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "how many oz in a cup" (no unit kind), "a quarter cup" fractions, "half of 3/4 cup in tbsp" and "$12.99 for 3 how much each" still go to the model. Movable holidays such as Thanksgiving are not handled. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.

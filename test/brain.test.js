@@ -104,6 +104,11 @@ test('dateMath answers days until a calendar date or a fixed holiday', () => {
   assert.strictEqual(dateMath('how many days until feb 30', day), null);
   assert.strictEqual(dateMath('how many days until thanksgiving', day), null);
   assert.strictEqual(dateMath('how many days until the weekend', day), null);
+  assert.strictEqual(dateMath('what day is christmas', day), 'Friday, December 25.');
+  assert.strictEqual(dateMath('what day of the week is march 1', day), 'Monday, March 1.');
+  assert.strictEqual(dateMath('when is halloween', day), 'Sunday, October 31.');
+  assert.strictEqual(dateMath('how many weeks until dec 25', day), '39 days (about 6 weeks) until Friday, December 25.');
+  assert.strictEqual(dateMath('when is a good time', day), null);
 });
 
 test('ladder: instant answers survive smart quotes, "?!", "right now" and a wake word', async () => {
