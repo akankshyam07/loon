@@ -6451,3 +6451,13 @@ As a user, the worst problem was a fix that changed the meaning. "see you tonite
 Fixed: a spelling fix that shortens a word by two letters or more is skipped, and a long single word is not swapped for a distant word (edit distance over 2) when Harper calls it a word choice. Phrases like "Should of" still become "Should have". Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "wensday" becomes "weekday", "definetly" becomes "defiantly" and "nite" becomes "nice" because Harper lists the wrong word first. "Its important to to note" and "your welcome" are not caught. "ill", "wont", "cant" and "im" are left alone. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-18 — onboarding, allergy wording and chatty names (eleventh pass)
+
+Tried 60 answers to the first-run boxes, such as "Dr. Priya Sharma", "Aki 🐱", "it's Sam lol", "peanut allergy (severe)", "not allergic to anything", "fish & chips", "I like to read" and "coding and, like, music".
+
+As a user, refusals and plain lists held up well. Two answers were saved wrongly. "peanut allergy (severe)" became "I'm allergic to peanut allergy", which is a bad line to feed the model on every food question. "it's Sam lol" became "Call me Sam lol".
+
+Fixed: the severity note in brackets is removed before the word "allergy", and a trailing "lol" or "haha" is dropped from the name. Test added in test/conversations.test.js and checked to fail before the change.
+
+Left for later: "O'Brien, Sean" keeps only "O'Brien", "nobody" and "x" are accepted as names, "just dust" is saved as an allergy, and filler such as "like" stays in an interests list. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -345,3 +345,8 @@ test('"Get to know you": "none of your business" is a refusal, not a name or an 
     assert.deepStrictEqual(onboardingResult({ name: no, allergies: no, interests: no }).facts, [], no);
   }
 });
+
+test('"Get to know you": "peanut allergy (severe)" saves the food, and "lol" is not part of a name', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'peanut allergy (severe)' }).facts, ["I'm allergic to peanut"]);
+  assert.deepStrictEqual(onboardingResult({ name: "it's Sam lol" }).facts, ['Call me Sam']);
+});
