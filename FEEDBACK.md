@@ -6571,3 +6571,13 @@ As a user, most selections got the right chips. "March 2025" and a bare version 
 Fixed: a month with a year now counts as a date and "v2" counts as a version, so both get Explain. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "HTTP 200", "fix the bug" and "UserRepository" still offer Define. `npm test` here shows the same 6 WordNet failures with and without the change, caused by the sandbox install.
+
+## 2026-12-19 — settings by typing, quiet and mode questions (twenty-eighth pass)
+
+Tried 20 typed asks such as "be quiet", "shush", "go to sleep", "nap time", "what mode are you in", "which mode am i in", "dark mode", "wear a santa hat" and "turn on duo mode".
+
+As a user, "be quiet" and "go to sleep" went to the model, which answered "okay, shhh" while nothing changed. Focus mode is the real switch for that. "What mode are you in" also went to the model, which cannot know.
+
+Fixed: the cat controls instant answer in brain/resolve.js now points "be quiet", "be silent", "shush", "hush", "go to sleep" and "take a nap" at Focus mode and Retro sounds, and "what mode are you in" at the Mode menu. Bare "shush", "hush" and "nap time" only match as the first message. Test added in test/assistant.test.js.
+
+Left for later: "dark mode", costume asks and "turn on duo mode" still go to the model and can promise a change. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.

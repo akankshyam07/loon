@@ -871,7 +871,7 @@ test('typed asks to resize, mute, re-mode or quit the cat point at the real swit
   const brain = { modelId: () => 'fake', hasSmart: () => false, chat: async (_p, { onText }) => onText('[mood:happy] Sure, done!') };
   const resolver = new Resolver({ brain, settings: { privacy: true }, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
   const ask = (q, firstInThread = true) => resolver.ask(q, { onText: () => {}, firstInThread });
-  for (const [q, want] of [['make the cat bigger', /Small.*Medium.*Large/], ['be a little smaller', /Small.*Medium.*Large/], ['switch to shopping cat', /Mode/], ['developer cat mode', /Mode/], ['stop being judgy', /Judgmental/], ['turn off sounds', /Retro sounds/], ['quit', /Quit Loon/]]) {
+  for (const [q, want] of [['make the cat bigger', /Small.*Medium.*Large/], ['be a little smaller', /Small.*Medium.*Large/], ['switch to shopping cat', /Mode/], ['developer cat mode', /Mode/], ['stop being judgy', /Judgmental/], ['turn off sounds', /Retro sounds/], ['quit', /Quit Loon/], ['be quiet', /Focus mode/], ['go to sleep', /Focus mode/], ['what mode are you in', /Mode/]]) {
     const out = await ask(q);
     assert.strictEqual(out.tier, 'code', q);
     assert.match(out.text, want, q);

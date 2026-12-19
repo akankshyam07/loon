@@ -222,19 +222,23 @@ const CODE_ANSWERS = [
   },
   {
     // Size, mode, judgment, sounds and quitting are menu and Settings switches. The model said "sure, done!" and changed nothing.
-    match: /^(?:(?:can|could) you )?(?:(?:make (?:the cat|yourself|you|loon) |be |get )(?:a (?:bit|little) )?(?:bigger|larger|smaller)|(?:(?:switch|change|go) to |be |become |use )?(?:the )?(?:(?:study|developer|dev|shopping|food|research|work) (?:cat|mode)(?: mode)?|auto mode)|(?:stop being|be less|be more|no more|no) judg(?:y|mental|ing)|(?:turn|switch) (?:off|on) (?:the )?(?:judg(?:y|mental)(?: mode)?|(?:retro )?sounds?)|(?:mute|unmute)(?: (?:yourself|the sounds?))?|(?:go away|quit|exit|close|hide)(?: (?:loon|yourself))?)$/,
-    openingOnly: /^(?:mute|unmute|quit|exit|close|hide|go away|auto mode)$/,
+    match: /^(?:(?:can|could) you )?(?:(?:make (?:the cat|yourself|you|loon) |be |get )(?:a (?:bit|little) )?(?:bigger|larger|smaller)|(?:(?:switch|change|go) to |be |become |use )?(?:the )?(?:(?:study|developer|dev|shopping|food|research|work) (?:cat|mode)(?: mode)?|auto mode)|(?:stop being|be less|be more|no more|no) judg(?:y|mental|ing)|(?:turn|switch) (?:off|on) (?:the )?(?:judg(?:y|mental)(?: mode)?|(?:retro )?sounds?)|(?:mute|unmute)(?: (?:yourself|the sounds?))?|(?:be (?:quiet|silent)|shush|hush|go to sleep|take a nap|nap time)|(?:what|which) mode (?:are you|am i) in|(?:go away|quit|exit|close|hide)(?: (?:loon|yourself))?)$/,
+    openingOnly: /^(?:mute|unmute|quit|exit|close|hide|go away|auto mode|shush|hush|nap time)$/,
     answer: (key) => ({
       mood: 'happy',
       text: /bigger|larger|smaller/.test(key)
         ? 'I can\'t resize myself. Right-click me and pick **Small**, **Medium** or **Large**.'
-        : /judg/.test(key)
-          ? 'Right-click me and tick or untick **Judgmental** to change how much sass I add.'
-          : /sound|mute/.test(key)
-            ? 'Settings → **Retro sounds** switches my chiptune blips on or off.'
-            : /cat|mode/.test(key)
-              ? 'Right-click me → **Mode** to pin one. **Auto** picks it from what you\'re doing.'
-              : 'Right-click me and choose **Quit Loon**. I can\'t close myself from here.',
+        : /quiet|silent|shush|hush|sleep|nap/.test(key)
+          ? 'Right-click me and tick **Focus mode** and I stay asleep and quiet. **Retro sounds** in Settings controls my blips.'
+          : /what|which/.test(key)
+            ? 'Right-click me → **Mode** shows which one is pinned. **Auto** picks from what you\'re doing.'
+            : /judg/.test(key)
+              ? 'Right-click me and tick or untick **Judgmental** to change how much sass I add.'
+              : /sound|mute/.test(key)
+                ? 'Settings → **Retro sounds** switches my chiptune blips on or off.'
+                : /cat|mode/.test(key)
+                  ? 'Right-click me → **Mode** to pin one. **Auto** picks it from what you\'re doing.'
+                  : 'Right-click me and choose **Quit Loon**. I can\'t close myself from here.',
     }),
   },
   {
