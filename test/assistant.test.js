@@ -886,3 +886,10 @@ test('"forget X and remember Y" is a swap, not one long forget topic', () => {
   assert.deepStrictEqual(parseCommand('please forget my old address, remember that I live in Oslo now'), { action: 'forget', text: 'my old address', all: false, remember: 'I live in Oslo now' });
   assert.strictEqual(parseCommand('forget everything about pork').remember, undefined);
 });
+
+test('menus with Swiss "13.-" prices and bullet separated dishes keep every dish', () => {
+  const swiss = extractMenu('Rösti 13.-\nGrilled Salmon 24.–\nSalat 9.-');
+  assert.deepEqual(swiss.map((i) => [i.name, i.price]), [['Rösti', 13], ['Grilled Salmon', 24], ['Salat', 9]]);
+  const bullets = extractMenu('Burger 12 • Salad 9 • Grilled Chicken 14');
+  assert.deepEqual(bullets.map((i) => [i.name, i.price]), [['Burger', 12], ['Salad', 9], ['Grilled Chicken', 14]]);
+});

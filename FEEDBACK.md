@@ -6581,3 +6581,13 @@ As a user, "be quiet" and "go to sleep" went to the model, which answered "okay,
 Fixed: the cat controls instant answer in brain/resolve.js now points "be quiet", "be silent", "shush", "hush", "go to sleep" and "take a nap" at Focus mode and Retro sounds, and "what mode are you in" at the Mode menu. Bare "shush", "hush" and "nap time" only match as the first message. Test added in test/assistant.test.js.
 
 Left for later: "dark mode", costume asks and "turn on duo mode" still go to the model and can promise a change. `npm test` shows the same 6 WordNet and demo failures as earlier runs, caused by the sandbox install.
+
+## 2026-12-19 — food and menu, Swiss prices and bullet lines (thirty-seventh pass)
+
+Tried 8 messy menus such as price-first lines, Swiss "13.-" prices, size lines, emoji dishes, euro prices with a decimal comma, bullet separated dishes and "MP" prices.
+
+As a user, the worst problems were that a Swiss menu gave no dishes at all, and that "Burger 12 • Salad 9 • Grilled Chicken 14" became one dish named "Burger 12 • Salad 9 • Grilled Chicken" at the last price.
+
+Fixed: "13.-" and "24.–" are read as whole prices, and a line whose bullet separated parts each hold a price is split into one dish per part. Calories after a bullet ("$28 • 1,150 cal") still stay with their dish. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: size lines such as "Latte S 3.50 M 4.00 L 4.50" and "Cup 5 / Bowl 8" still give a messy dish name. Price-first lines already work, so that earlier note is out of date. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

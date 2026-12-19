@@ -43,7 +43,11 @@ const TIPS = [
 
 // Menu items from plain text: a line with a price, optionally followed by a description line.
 function extractMenu(text) {
-  const lines = text.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  // "Rösti 13.-" is the Swiss way to write a whole-franc price. "Burger 12 • Salad 9" is two dishes on one line.
+  const lines = text.split('\n').flatMap((l) => {
+    const parts = l.split(/\s+[•·]\s+/);
+    return parts.length > 1 && parts.every((p) => PRICE.test(p.replace(CALORIES, '')) && /[^\d\s$€£.,]/.test(p)) ? parts : [l];
+  }).map((l) => l.replace(/(\d)\.[-–—]+(?=\s|$)/g, '$1').replace(/\s+/g, ' ').trim()).filter(Boolean);
   const items = [];
   for (let i = 0; i < lines.length; i++) {
     const cal = lines[i].match(CALORIES);
