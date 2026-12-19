@@ -511,3 +511,8 @@ test('"stop replying in spanish" returns to English and "talk formally" sets the
   assert.deepStrictEqual(parseFeedback('in english please')?.patch, { language: '' });
   for (const t of ['talk formally', 'speak more formally', 'write professionally']) assert.deepStrictEqual(parseFeedback(t)?.patch, { tone: 'formal' }, t);
 });
+
+test('onboardingResult keeps one name from "it is Ada" and "Ada from Ohio"', () => {
+  assert.deepStrictEqual(onboardingResult({ name: 'it is Ada' }).facts, ['Call me Ada']);
+  assert.deepStrictEqual(onboardingResult({ name: 'Ada from Ohio' }).facts, ['Call me Ada']);
+});

@@ -6591,3 +6591,13 @@ As a user, the worst problems were that a Swiss menu gave no dishes at all, and 
 Fixed: "13.-" and "24.–" are read as whole prices, and a line whose bullet separated parts each hold a price is split into one dish per part. Calories after a bullet ("$28 • 1,150 cal") still stay with their dish. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: size lines such as "Latte S 3.50 M 4.00 L 4.50" and "Cup 5 / Bowl 8" still give a messy dish name. Price-first lines already work, so that earlier note is out of date. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-19 — onboarding first run, name box (ninth pass)
+
+Tried 27 things a person types into the "Call me" box, such as "Dr. Ada Lovelace", "Ada, 28", "Ada!!", "it is Ada", "im Ada", "Ada from Ohio", "j.r.r. tolkien", names with accents and Chinese characters, and "prefer not to say".
+
+As a user, "it is Ada" was saved as "Call me it is Ada" and "Ada from Ohio" as "Call me Ada from Ohio". That fact is pinned and sent with every question.
+
+Fixed: onboardingResult strips a leading "it is" and cuts the name at "from". Test added in test/personal.test.js, it fails without the change. I first tried cutting at "/" too, but it broke the existing "N/A" and "Ada & Bob" tests, so I left that alone.
+
+Left for later: "Ada/Bob" still becomes "AdaBob". "Ada the great" keeps the title. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
