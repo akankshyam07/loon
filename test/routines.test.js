@@ -456,6 +456,12 @@ test('routines: "show my routines", "pause the water reminder", "delete the Frid
   assert.strictEqual(R.parseRoutineCommand('delete routine').query, '');
   assert.strictEqual(R.parseRoutineCommand('stop the routines').query, '');
   assert.strictEqual(R.parseRoutineCommand('delete the gym routine').query, 'the gym routine');
+  // "stop ... for today" is timed like "pause ... for today", so the caller can say pauses have no timer.
+  assert.deepStrictEqual(R.parseRoutineCommand('stop the stretch routine for today'), { action: 'routinePause', on: false, query: 'the stretch routine', timed: true });
+  // Bare switches name no routine, so the caller asks which one.
+  assert.deepStrictEqual(R.parseRoutineCommand('routines off'), { action: 'routinePause', on: false, query: '' });
+  assert.deepStrictEqual(R.parseRoutineCommand('routines on'), { action: 'routinePause', on: true, query: '' });
+  assert.deepStrictEqual(R.parseRoutineCommand('no more routines'), { action: 'routinePause', on: false, query: '' });
 });
 
 test('routines: tables are added to an existing memory.db without touching what is there', () => {

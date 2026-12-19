@@ -455,7 +455,12 @@ function parseCommandWords(input) {
   if ((m = text.match(/^turn (.+?) (?:back )?(on|off)$/i)) && mentionsRoutine(m[1])) return { action: 'routinePause', on: /^on$/i.test(m[2]), query: m[1] };
   if ((m = text.match(/^(?:delete|remove|cancel|clear|wipe|erase|get rid of) (.+)$/i))) return { action: 'routineDelete', query: m[1] };
   // "stop" is the reversible one: it pauses. Without a routine or reminder word it is left alone ("stop the music").
-  if ((m = text.match(/^stop (?:(?:reminding|telling) me (?:to |about |of )?(.+?)(?: again)?|(.+))$/i)) && (m[1] || mentionsRoutine(m[2]))) return { action: 'routinePause', on: false, query: m[1] || m[2] };
+  if ((m = text.match(/^stop (?:(?:reminding|telling) me (?:to |about |of )?(.+?)(?: again)?|(.+))$/i)) && (m[1] || mentionsRoutine(m[2]))) {
+    const query = m[1] || m[2];
+    return TIMED_PAUSE.test(query) ? { action: 'routinePause', on: false, query: query.replace(TIMED_PAUSE, '').trim(), timed: true } : { action: 'routinePause', on: false, query };
+  }
+  // "routines off" and "no more routines" name no routine: the empty query makes the caller ask which one.
+  if ((m = text.match(/^(?:(?:my |the )?routines? (on|off)|no more routines?)$/i))) return { action: 'routinePause', on: /^on$/i.test(m[1] || ''), query: '' };
   return null;
 }
 

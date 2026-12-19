@@ -6501,3 +6501,13 @@ As a user, the worst problem was private pages that Loon would still read. accou
 Fixed: a Google account rule for country domains in extension/lib/page-kind.js, and the other hosts added to the sensitive list. Test added in test/browser.test.js, and these hosts were not sensitive before the change.
 
 Left for later: other health system portals (Sutter, HealthPartners, UHS) and generic names such as "netbanking.example.com" are not caught, because a generic "secure." or "online." rule would hide normal shops. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-19 — routines, switches without a name (twenty-sixth pass)
+
+Tried 34 phrasings such as "routines off", "no more routines", "pause all routines", "stop my routines", "mute all routines", "turn routines back on", "stop the stretch routine for today", "delete the 9am routine" and "kill the stretch routine".
+
+As a user, "routines off" and "no more routines" went to the model, which cannot touch my routines and would just chat. Also "pause the gym routine for a week" got an honest answer that pauses have no timer, but "stop the stretch routine for today" quietly paused it with no end date.
+
+Fixed: parseRoutineCommand in brain/routines.js now reads "routines on", "routines off" and "no more routines" as switches with no name, so the cat asks which routine. "stop ... for today" is marked as timed like "pause ... for today". Cases added to test/routines.test.js and checked to fail before the change.
+
+Left for later: "kill the stretch routine", "skip the gym routine today" and "pls pause the water reminder" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
