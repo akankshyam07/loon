@@ -254,8 +254,9 @@ async function fixGrammar(text) {
     const misspelled = (await harper.lint(text)).filter((l) => ['Spelling', 'Typo'].includes(l.lint_kind())).length;
     if (misspelled * 2 >= words.length || !words.length) return { fixed: text, changes: [], notEnglish: true };
   }
-  let fixed = text;
-  const changes = [];
+  // Harper misses "your" for "you're" before these words. "your welcome message" and "your not-for-profit" stay as written.
+  let fixed = text.replace(/\b(your)(?=\s+(?:the|an?|going|not|welcome(?=\s*(?:[.!?,]|$)|\s+to\b))(?![\w-]))/gi, (w) => (/^Y/.test(w) ? "You're" : "you're"));
+  const changes = fixed === text ? [] : ['your → you\'re'];
   // Some of Harper's suggestions are wrong or undo each other, so a span is tried once and a few kinds are skipped:
   // an already capitalized word "fixed" to ALL CAPS (Sam → SAM) and a word cut to one letter (im → i, which loses the "am").
   const tried = new Set();

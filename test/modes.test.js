@@ -472,6 +472,15 @@ test('grammar fixer leaves other languages and chat shorthand alone', async () =
   }
 });
 
+test('grammar fixer turns "your" into "you\'re" before a verb or article, but not in "your welcome message"', async () => {
+  for (const [text, want] of [['Your the best', "You're the best"], ['Thanks, your welcome!', "Thanks, you're welcome!"], ['your going to love it', "you're going to love it"], ['Your a star', "You're a star"]]) {
+    assert.strictEqual((await fixGrammar(text)).fixed, want);
+  }
+  for (const text of ['Check your welcome message', 'Do your best', 'Your not-for-profit status']) {
+    assert.strictEqual((await fixGrammar(text)).fixed, text);
+  }
+});
+
 test('grammar fixer leaves informal spellings that Harper would turn into other words', async () => {
   for (const text of ['see you tonite', 'ok untill friday']) {
     assert.strictEqual((await fixGrammar(text)).fixed, text);
@@ -603,10 +612,11 @@ test('grammar fixer leaves code identifiers, stretched words and vowel-less abbr
   assert.ok((await fixGrammar('I recieve it')).fixed.includes('receive'));
 });
 
-test('grammar fixer leaves room numbers, "It\'s Dr. Smith\'s" and "Your the" alone', async () => {
-  for (const text of ['The meeting is in room 4B', "It's Dr. Smith's office", 'Your the best']) {
+test('grammar fixer leaves room numbers and "It\'s Dr. Smith\'s" alone, and never drops a word from "Your the"', async () => {
+  for (const text of ['The meeting is in room 4B', "It's Dr. Smith's office"]) {
     assert.strictEqual((await fixGrammar(text)).fixed, text);
   }
+  assert.ok(/the best/.test((await fixGrammar('Your the best')).fixed));
   assert.ok((await fixGrammar('Its a nice day')).fixed.startsWith("It's"));
 });
 

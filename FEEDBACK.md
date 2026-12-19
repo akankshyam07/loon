@@ -6531,3 +6531,13 @@ As a user, the arithmetic, tips, conversions and divide by zero cases all gave r
 Fixed: a reverse percent answer ("12 is 15% of 80"), "percentage" read like "percent", and "avg" with or without "of". Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "25% of 200 plus 5", "18% of 250 plus 5", number words ("two plus two"), "40 hours at $22.5/hr", "1 mile in km and m" and decimal commas ("2,5 * 4") still go to the model. The 6 failures in `npm test` here are the WordNet ones from the sandbox install.
+
+## 2026-12-19 — writing tools, your and you're (eighth pass)
+
+Tried 34 typed edit asks on a selection, such as "make it shorter pls", "could you make it warmer?", "mke it shorter", "make it 2 sentences", "reply to this" and "turn this into a tweet", and 36 texts for Fix grammar, such as "Your the best", "your welcome!", "Your going to love it", "me and him goes to school" and "Thankyou so much!!".
+
+As a user, the typed asks reached the right chip or fell to the model on purpose. The fixer was the weak spot. "your welcome!", "Your going to love it" and "Your a star" came back unchanged with "no changes", which is the most common mistake people make and the one a grammar tool is for.
+
+Fixed: fixGrammar in brain/devtools.js now turns "your" into "you're" before "the", "a", "an", "going", "not" and "welcome" at the end or before "to". "your welcome message" and "your not-for-profit" stay as written. Test added in test/modes.test.js and checked to fail before the change. The old test that kept "Your the best" unchanged was about Harper deleting a word, so it now checks that the word "the best" survives.
+
+Left for later: "me and him goes to school", "I seen him", "Thankyou" and "to to" are still missed by Harper. "I recieved you're email" fixes the spelling but not "you're". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
