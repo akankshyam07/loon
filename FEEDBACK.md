@@ -6541,3 +6541,13 @@ As a user, the typed asks reached the right chip or fell to the model on purpose
 Fixed: fixGrammar in brain/devtools.js now turns "your" into "you're" before "the", "a", "an", "going", "not" and "welcome" at the end or before "to". "your welcome message" and "your not-for-profit" stay as written. Test added in test/modes.test.js and checked to fail before the change. The old test that kept "Your the best" unchanged was about Harper deleting a word, so it now checks that the word "the best" survives.
 
 Left for later: "me and him goes to school", "I seen him", "Thankyou" and "to to" are still missed by Harper. "I recieved you're email" fixes the spelling but not "you're". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-19 — reminders and timers (twenty-ninth pass)
+
+Tried 75 phrasings such as "remind me in half an hour", "remind me at midnight", "remind me next monday", "set a timer for 1 hour 30 minutes", "alarm for 5:15 pm", "remind me tomorow to call", "remind me every monday to take out trash" and "remind me in 1h30 to x".
+
+As a user, almost everything held up. Recurring reminders go to the routine parser first, so the odd title from parseCommand alone never reaches the card. The one real miss was "remind me in 1h30 to call mom". The timer path understood "1h30" but reminders did not, so the card showed no time and the title "in 1h30 to call mom".
+
+Fixed: the "1h30" and "1h 15 min" reading now lives in extractWhen, so reminders, timers and alarms share it. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "remind me 10 minutes before the meeting" has no time and cannot know the meeting time. A typo like "tomorow" keeps the typo in the title with no time. "cancel my timer" and "what are my reminders" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

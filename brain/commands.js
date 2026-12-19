@@ -16,6 +16,8 @@ function extractWhen(text, now = new Date(), { morning = false } = {}) {
     .replace(/\bin (\d+)(?=\s+(?:to|and(?! a half)|so|that)\b|\s*$)/gi, 'in $1 minutes')
     .replace(/\b(quarter|half) (past|after) (\d{1,2})\b/gi, (all, part, _w, h) => `${h}:${part.toLowerCase() === 'half' ? '30' : '15'}`)
     .replace(/\bquarter to (\d{1,2})\b/gi, (all, h) => `${(Number(h) + 10) % 12 + 1}:45`)
+    // "in 1h30" is hours and minutes, not "1h" and a stray "30".
+    .replace(/\b(\d+)h(?:ours?|rs?)?\s*(\d{1,2})(?![\d:.]|\s*(?:am|pm|[ap]\b))(?:\s*m(?:in(?:ute)?s?)?\b)?/gi, '$1 hours $2 minutes')
     .replace(/\b(\d+) and a half (hour|minute|day|week)/gi, '$1.5 $2')
     .replace(/\ban? (hour|minute|day|week) and a half\b/gi, '1.5 $1s');
   // "the 5pm meeting at 4:30" holds two times; the one after a preposition is the reminder time.
@@ -111,7 +113,7 @@ function parseCommand(input, now = new Date()) {
   }
   if ((m = text.match(/^(?:set |start )?(?:an? )?(?:timer|countdown)(?: for| of)? (?:in )?(.+)$/i)) || (m = text.match(/^(?:set |start )?(?:an? )?(.+?)[\s-]timer(?: for (.+))?$/i))) {
     // "timer 1h30" and "timer 5" (minutes) are how people type it.
-    const length = m[1].replace(/^in /i, '').replace(/^(\d+):(\d{2})$/, '$1 minutes $2 seconds').replace(/^(\d+)h(?:ours?|rs?)?\s*(\d+)(?:m(?:ins?)?)?$/i, '$1 hours $2 minutes').replace(/^(\d+)$/, '$1 minutes').replace(/^(\d+(?:\.\d+)?)-(second|minute|hour)s?$/i, '$1 $2s');
+    const length = m[1].replace(/^in /i, '').replace(/^(\d+):(\d{2})$/, '$1 minutes $2 seconds').replace(/^(\d+)$/, '$1 minutes').replace(/^(\d+(?:\.\d+)?)-(second|minute|hour)s?$/i, '$1 $2s');
     const { date } = extractWhen(`in ${length}`, now);
     return date > now ? { action: 'reminder', title: m[2] ? `Timer is up for ${tidy(m[2])}` : 'Timer is up', when: date } : null;
   }

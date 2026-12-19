@@ -525,6 +525,13 @@ test('commands: "timer 1h30" and a bare number are timers, "on the 1st" is a dat
   assert.ok(rent.when > NOW);
 });
 
+test('commands: reminders read "in 1h30" like timers do', () => {
+  const r = parseCommand('remind me in 1h30 to call mom', NOW);
+  assert.strictEqual(r.title, 'call mom');
+  assert.strictEqual(r.when.getTime() - NOW.getTime(), 90 * 60000);
+  assert.strictEqual(parseCommand('remind me to call mom in 1h 15 min', NOW).when.getTime() - NOW.getTime(), 75 * 60000);
+});
+
 test('commands: "in 10 to check oven" means ten minutes', () => {
   const oven = parseCommand('remind me in 10 to check oven', NOW);
   assert.strictEqual(oven.title, 'check oven');
