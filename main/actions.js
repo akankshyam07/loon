@@ -65,6 +65,10 @@ const realExecutors = {
       await openExternal(target);
       return `Opened ${target}.`;
     }
+    if (kind === 'folder') {
+      await run('open', [target.replace(/^~/, require('os').homedir())]);
+      return `Opened ${target}.`;
+    }
     await run('open', ['-a', target]);
     return `Opened ${target}.`;
   },
@@ -185,12 +189,28 @@ class Actions {
         case 'note':
           message = `Saved to ${this.notes.save({ title: 'Quick note', text: command.text })}.`;
           break;
+        case 'notes':
+          return { ok: true, message: formatNotes(command.query ? this.notes.search(command.query) : this.notes.entries().slice(0, 8), command.query), markdown: true };
         case 'remember':
+          // Every memory goes into later prompts, so a password or key must not be saved.
+          if (redact(command.text).count) { message = "That looks like a password or secret, so I won't keep it. Tell me something else to remember."; break; }
           this.memory.add(command.text);
           message = "Got it. I'll remember that. (You can edit or delete it in Settings.)";
           break;
         case 'forget': {
+          // A voice command is too easy to say by accident to wipe everything; word matching would also delete odd facts.
+          if (command.notes) { message = "I don't delete notes. They are plain files, so open Settings → Notes → Open notes folder and remove what you like."; break; }
+          if (command.history) { message = "To clear your history, use Settings → History → Clear all history. I can't wipe it from here."; break; }
+          if (command.privacy) { message = command.off ? "I can't switch that from here. Turn off Settings → Privacy mode and I'll remember and cache again." : "I can't switch that from here. Turn on Settings → Privacy mode and I won't remember or cache anything."; break; }
+          if (command.vague) { message = 'Tell me what to forget, like "forget my allergy". You can also see everything I remember in Settings → Memory.'; break; }
+          if (command.all) { message = 'To wipe everything I remember, use Settings → Memory. I can forget one thing at a time here.'; break; }
           const removed = this.memory.forget(command.text);
+          if (command.remember) {
+            if (redact(command.remember).count) { message = `${removed.length ? 'Forgot the old one' : "I didn't have the old one saved"}, but the new one looks like a secret, so I won't keep it.`; break; }
+            this.memory.add(command.remember);
+            message = `${removed.length ? 'Forgot the old one and' : "I didn't have the old one saved, but"} I'll remember the new one.`;
+            break;
+          }
           message = removed.length ? `Forgot ${removed.length} thing${removed.length > 1 ? 's' : ''}.` : "I didn't have anything like that saved.";
           break;
         }
@@ -219,7 +239,7 @@ class Actions {
         }
         case 'recall':
           if (command.about) return { ok: true, message: require('../brain/graph').formatAbout(this.memory.about(command.about), command.about), markdown: true };
-          return { ok: true, message: command.facts ? formatFacts(this.memory.all()) : formatHistory(this.memory.searchEpisodes(command.query), command.query), markdown: true };
+          return { ok: true, message: command.facts ? formatFacts(this.memory.all()) : formatHistory(this.memory.searchEpisodes(command.query), command.query) + (command.resume ? '\n\nTo reopen one, use Settings → History → Continue.' : ''), markdown: true };
         case 'focus':
           message = this.onFocus(command.minutes);
           break;
@@ -292,6 +312,17 @@ function ago(at, now = Date.now()) {
   return days < 7 ? `${days} days ago` : new Date(at).toLocaleDateString([], { month: 'short', day: 'numeric' });
 }
 
+function formatNotes(entries, query) {
+  if (!entries.length) return query ? `I couldn't find "${query}" in your notes.` : "You haven't saved any notes in the last 30 days.";
+  const lines = [query ? `**Notes about "${query}"**` : '**Recent notes**', ''];
+  for (const e of entries) {
+    lines.push(`- **${e.heading.replace(/^\d\d:\d\d(?: [AP]M)? · /, '')}** · ${e.day}`);
+    const body = e.body.replace(/\s+/g, ' ');
+    if (body) lines.push(`  ${body.slice(0, 140)}${body.length > 140 ? '…' : ''}`);
+  }
+  return lines.join('\n');
+}
+
 function formatHistory(episodes, query, now = Date.now()) {
   if (!episodes.length) return query ? `I don't have anything about "${query}" in your history.` : 'Your history is empty so far.';
   const lines = [query ? `**About "${query}"**` : '**Recently**', ''];
@@ -302,4 +333,4 @@ function formatHistory(episodes, query, now = Date.now()) {
   return lines.join('\n');
 }
 
-module.exports = { Actions, appleDate, formatDay, formatHistory, menuRef, permissionHint };
+module.exports = { Actions, appleDate, formatDay, formatHistory, formatNotes, menuRef, permissionHint };
