@@ -6521,3 +6521,13 @@ As a user, the phrasings were all read well. Questions about languages other tha
 Fixed: candidates in brain/define.js now undoes a doubled consonant before "er" and "est" and turns "ying" into "ie". Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "colour" and other British spellings find nothing in WordNet, "what does ASAP stand for" is read as a dictionary term and then falls to the model, and typos like "tranlsate this" go to the model as plain questions. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-19 — typed questions, math and conversions (fourth pass)
+
+Tried 80 inputs such as "what's 15% of 80", "20% tip on $45.50", "split 120 between 5", "5'10 in cm", "$1,299.99 - 10%", "12 is 15% of what", "what percentage is 3 of 12", "avg 4 8 12", "0/0" and "1,5 + 2".
+
+As a user, the arithmetic, tips, conversions and divide by zero cases all gave right answers. The gaps were on the percent side. "12 is 15% of what" went to the model, which is slow for a sum. "what percentage is 3 of 12" missed because only the word "percent" was understood. "avg 4 8 12" missed because only "average of" was.
+
+Fixed: a reverse percent answer ("12 is 15% of 80"), "percentage" read like "percent", and "avg" with or without "of". Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "25% of 200 plus 5", "18% of 250 plus 5", number words ("two plus two"), "40 hours at $22.5/hr", "1 mile in km and m" and decimal commas ("2,5 * 4") still go to the model. The 6 failures in `npm test` here are the WordNet ones from the sandbox install.

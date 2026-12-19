@@ -854,3 +854,11 @@ test('ladder: "can you see my screen" and "are you listening" get a code answer 
     assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false })).tier, 'code', q);
   }
 });
+
+test('calc finds the whole behind a percent and accepts "percentage" and "avg"', () => {
+  const { calc } = require('../brain/calc');
+  assert.strictEqual(calc('12 is 15% of what'), '12 is 15% of 80.');
+  assert.strictEqual(calc('15% of what is 12'), '12 is 15% of 80.');
+  assert.strictEqual(calc('what percentage is 3 of 12'), '3 is 25% of 12.');
+  assert.strictEqual(calc('avg 4 8 12'), 'The average of 4, 8, 12 is 8.');
+});

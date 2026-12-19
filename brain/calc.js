@@ -105,7 +105,7 @@ function calc(question) {
   const cash = (n) => (money ? money[0] + n.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ',') : fmt(n));
   const body = q.slice(lead.length).replace(/\bfl\.?\s*oz\b|\bfluid ounces?\b/g, 'floz').replace(/[$€£]\s*(?=\d)/g, '').replace(/\s*(?:dollars|euros|bucks)$/, '')
     .replace(/^how many (\w+) (?:are |is )?(?:in|per) (?:(?:a|an|one) |(\d+(?:\.\d+)?) )?(\w+)$/, (_, to, n, from) => `${n || 1} ${from} to ${to}`)
-    .replace(/^how many (\w+) (?:is|are) (\d+(?:\.\d+)?) (\w+)$/, '$2 $3 to $1').replace(/^how long is (\d+(?:\.\d+)?) (\w+) in (\w+)$/, '$1 $2 to $3').replace(/^to\s+/, '').replace(/°|\s+degrees?(?=\s+[cfk]\b|\s+(?:celsius|fahrenheit|kelvin))/g, '').replace(/\bpercent\b/g, '%').replace(/\b(?:miles|mile|mi) per hour\b/g, 'mph').replace(/\b(?:kilometers|kilometres|km) per hour\b/g, 'kph').replace(/\b(?:meters|metres|m) per second\b/g, 'mps').replace(/\bkm\/h\b/g, 'kph').replace(/\bm\/s\b/g, 'mps')
+    .replace(/^how many (\w+) (?:is|are) (\d+(?:\.\d+)?) (\w+)$/, '$2 $3 to $1').replace(/^how long is (\d+(?:\.\d+)?) (\w+) in (\w+)$/, '$1 $2 to $3').replace(/^to\s+/, '').replace(/°|\s+degrees?(?=\s+[cfk]\b|\s+(?:celsius|fahrenheit|kelvin))/g, '').replace(/\bpercent(?:age)?\b/g, '%').replace(/\b(?:miles|mile|mi) per hour\b/g, 'mph').replace(/\b(?:kilometers|kilometres|km) per hour\b/g, 'kph').replace(/\b(?:meters|metres|m) per second\b/g, 'mps').replace(/\bkm\/h\b/g, 'kph').replace(/\bm\/s\b/g, 'mps')
     .replace(/^remainder of (\d+)\s*\/\s*(\d+)$/, '$1 mod $2')
     .replace(/^(?:(\d+)\s*(?:factorial|!)|factorial of\s+(\d+))$/, (_, a, b) => `${a || b} factorial`)
     .replace(/(\d)\s*(?:times|multiplied by)\s*(?=[\d(])/g, '$1*').replace(/(\d)\s*plus\s*(?=[\d(])/g, '$1+')
@@ -172,6 +172,13 @@ function calc(question) {
     return whole ? `${fmt(part)} is ${fmt(part / whole * 100)}% of ${fmt(whole)}.` : 'That divides by zero, which has no answer.';
   }
 
+  // "12 is 15% of what" and "15% of what is 12": the whole behind a part
+  m = body.match(/^(?:(\d+(?:\.\d+)?) is (\d+(?:\.\d+)?)\s*% of what|(\d+(?:\.\d+)?)\s*% of what is (\d+(?:\.\d+)?))$/);
+  if (m) {
+    const [part, pct] = m[1] ? [+m[1], +m[2]] : [+m[4], +m[3]];
+    return pct ? `${fmt(part)} is ${fmt(pct)}% of ${fmt(part / pct * 100)}.` : 'That divides by zero, which has no answer.';
+  }
+
   m = body.match(/^(?:sqrt\s*\(?|sqrt of\s+|(?:the\s+)?square root of\s+)(\d+(?:\.\d+)?)\)?$/);
   if (m) return `√${m[1]} = ${fmt(Math.sqrt(m[1]))}`;
 
@@ -180,7 +187,7 @@ function calc(question) {
   if (m) return +m[2] > 0 ? `${m[1]} ${m[2]} = ${fmt((m[1] === 'ln' ? Math.log : Math.log10)(m[2]))}` : 'That has no answer, a log needs a number above zero.';
 
   // "average of 4, 8, 15", "mean of 2 and 4", "average of 10 20 30" and "sum of 1 2 3"
-  m = body.match(/^(?:the\s+)?(average|mean|sum|total)\s+of\s+(-?\d+(?:\.\d+)?(?:\s*(?:,|and|&|\s)\s*(?:and\s+)?-?\d+(?:\.\d+)?)+)$/);
+  m = body.match(/^(?:the\s+)?(average|avg|mean|sum|total)\s+(?:of\s+)?(-?\d+(?:\.\d+)?(?:\s*(?:,|and|&|\s)\s*(?:and\s+)?-?\d+(?:\.\d+)?)+)$/);
   if (m) {
     const nums = m[2].match(/-?\d+(?:\.\d+)?/g).map(Number);
     const total = nums.reduce((a, b) => a + b, 0);
