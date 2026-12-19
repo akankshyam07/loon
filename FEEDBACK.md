@@ -6491,3 +6491,13 @@ As a user, the most visible problem was that plain wordings like "chats about py
 Fixed: parseCommand in brain/commands.js reads these as a history search or list. Tests added in test/assistant.test.js, and the parse returned null for all of them before the change.
 
 Left for later: "show my 5 last questions", "what was my first question", "delete my last chat" and "show conversations from monday" still miss. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-19 — page kinds, sensitive hosts (twentieth pass)
+
+Tried 52 hosts such as bank, wallet, health portal and account pages, plus look-alikes such as bing.com and smile.amazon.com.
+
+As a user, the worst problem was private pages that Loon would still read. accounts.google.co.uk and myaccount.google.de (Google sign-in on country domains), myaccount.microsoft.com, login.xero.com, app.quickbooks.intuit.com and the Cleveland Clinic patient portal were all treated as ordinary pages.
+
+Fixed: a Google account rule for country domains in extension/lib/page-kind.js, and the other hosts added to the sensitive list. Test added in test/browser.test.js, and these hosts were not sensitive before the change.
+
+Left for later: other health system portals (Sutter, HealthPartners, UHS) and generic names such as "netbanking.example.com" are not caught, because a generic "secure." or "online." rule would hide normal shops. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

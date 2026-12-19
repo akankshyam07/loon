@@ -31,10 +31,13 @@
     'huntington.com', 'fifththird.com', 'lendingclub.com', 'zelle.com', 'okx.com', 'bybit.com', 'kucoin.com', 'blockchain.com',
     'bitstamp.net', 'humana.com', 'unitedhealthcare.com', 'optum.com', 'onlinesbi.com',
     'cra-arc.gc.ca', 'portal.office.com', 'accounts.spotify.com', 'id.atlassian.com', 'messages.google.com', 'messenger.com',
+    'myaccount.microsoft.com', 'login.xero.com', 'quickbooks.intuit.com', 'my.sutterhealth.org', 'my.clevelandclinic.org',
   ];
   // Country sites of the same banks (wellsfargo.com.au, hsbc.co.uk, chase.co.uk); a look-alike such as
   // bankofamerica.com.evil.com does not match because only a two or three letter suffix may follow.
   const SENSITIVE_BRANDS = /(^|\.)(wellsfargo|chase|barclays|hsbc|paypal|citibank|bankofamerica|capitalone|americanexpress|revolut|coinbase)\.(com?\.)?[a-z]{2,3}$/;
+  // Google's sign-in and account pages also live on country domains (accounts.google.co.uk, myaccount.google.de).
+  const GOOGLE_ACCOUNT = /(^|\.)(accounts|myaccount)\.google\.(com?\.)?[a-z]{2,3}$/;
   const SENSITIVE_LABELS = /(^|\.)(mychart|myhealth|patientportal)[\w-]*\./;
   const CODE_DOMAINS = ['github.com', 'gitlab.com', 'bitbucket.org', 'stackoverflow.com', 'stackexchange.com', 'developer.mozilla.org'];
   const EMAIL_HOSTS = ['mail.google.com', 'outlook.live.com', 'outlook.office.com', 'outlook.office365.com', 'mail.yahoo.com',
@@ -101,7 +104,7 @@
     // A field marked autocomplete="new-password" belongs to a sign-up form, which is not a private page.
     const nameField = doc.querySelector('input:not([type="hidden" i], [type="checkbox" i], [type="radio" i], [type="button" i], [type="submit" i], [autocomplete="new-password" i]):is([name*="password" i], [id*="password" i], [name="passwd" i], [id="passwd" i], [name="pw" i], [name="pass" i], [placeholder*="password" i], [aria-label*="password" i])');
     const idField = doc.querySelector(':is(input, textarea):is([name^="ssn" i], [id^="ssn" i], [name="iban" i], [id="iban" i], [name="pin" i], [id="pin" i], [name="pwd" i], [id="pwd" i], [name*="passcode" i], [id*="passcode" i], [name*="social_security" i], [name*="social-security" i], [name*="socialsecurity" i], [name*="routing_number" i], [name*="routing-number" i], [name*="routingnumber" i], [name*="account_number" i], [name*="account-number" i], [name*="accountnumber" i], [name="routing" i], [id="routing" i], [name="otp" i], [id="otp" i], [name*="verification_code" i], [name*="verification-code" i], [name*="verificationcode" i], [name*="api_secret" i], [name*="api-secret" i], [name*="client_secret" i], [name*="client-secret" i], [name="totp" i], [name*="otp_code" i], [name*="otp-code" i], [name*="sms_code" i], [name*="sms-code" i], [name*="two_factor" i], [name*="two-factor" i], [name*="twofactor" i], [name*="mfa_code" i], [name*="mfa-code" i], [name*="seed_phrase" i], [name*="seed-phrase" i], [name*="recovery_phrase" i], [name*="recovery-phrase" i], [name*="private_key" i], [name*="private-key" i], [name*="login_pass" i], [name*="login-pass" i], [name*="user_pass" i], [name*="user-pass" i], [name*="passphrase" i], [id*="passphrase" i], [name*="secret_key" i], [name*="secret-key" i], [name*="access_token" i], [name*="access-token" i], [name*="auth_token" i], [name*="auth-token" i], [name="cardnum" i], [name="cardno" i], [name="tax_id" i], [name="tax-id" i], [name*="sort_code" i], [name*="sort-code" i], [name*="sortcode" i], [name="nino" i], [id="nino" i], [name="bsb" i], [name*="passport_number" i], [name*="passport-number" i], [name*="passportnumber" i], [name*="security_answer" i], [name*="security-answer" i], [name*="national_id" i], [name*="national-id" i], [name*="aadhaar" i], [name*="mnemonic" i], [name*="api_key" i], [name*="api-key" i], [name*="apikey" i], [name*="auth_code" i], [name*="auth-code" i], [name*="tfa_code" i], [name*="tfa-code" i])');
-    if (hostMatches(host, SENSITIVE_DOMAINS) || SENSITIVE_BRANDS.test(host) || SENSITIVE_LABELS.test(host) || passwordField || nameField || cardField || idField) {
+    if (hostMatches(host, SENSITIVE_DOMAINS) || SENSITIVE_BRANDS.test(host) || GOOGLE_ACCOUNT.test(host) || SENSITIVE_LABELS.test(host) || passwordField || nameField || cardField || idField) {
       return { kind: 'sensitive', sensitive: true, reason: passwordField || nameField ? 'password field' : cardField ? 'card field' : idField ? 'identity or bank field' : 'sensitive site' };
     }
 
