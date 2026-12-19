@@ -205,6 +205,12 @@ class Actions {
           if (command.vague) { message = 'Tell me what to forget, like "forget my allergy". You can also see everything I remember in Settings → Memory.'; break; }
           if (command.all) { message = 'To wipe everything I remember, use Settings → Memory. I can forget one thing at a time here.'; break; }
           const removed = this.memory.forget(command.text);
+          if (command.remember) {
+            if (redact(command.remember).count) { message = `${removed.length ? 'Forgot the old one' : "I didn't have the old one saved"}, but the new one looks like a secret, so I won't keep it.`; break; }
+            this.memory.add(command.remember);
+            message = `${removed.length ? 'Forgot the old one and' : "I didn't have the old one saved, but"} I'll remember the new one.`;
+            break;
+          }
           message = removed.length ? `Forgot ${removed.length} thing${removed.length > 1 ? 's' : ''}.` : "I didn't have anything like that saved.";
           break;
         }

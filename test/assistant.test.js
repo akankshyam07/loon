@@ -880,3 +880,9 @@ test('typed asks to resize, mute, re-mode or quit the cat point at the real swit
   assert.strictEqual((await ask('quit', false)).tier, 'local');
   assert.strictEqual((await ask('how do I quit vim')).tier, 'local');
 });
+
+test('"forget X and remember Y" is a swap, not one long forget topic', () => {
+  assert.deepStrictEqual(parseCommand("forget i'm vegetarian and remember i'm vegan"), { action: 'forget', text: "i'm vegetarian", all: false, remember: "i'm vegan" });
+  assert.deepStrictEqual(parseCommand('please forget my old address, remember that I live in Oslo now'), { action: 'forget', text: 'my old address', all: false, remember: 'I live in Oslo now' });
+  assert.strictEqual(parseCommand('forget everything about pork').remember, undefined);
+});

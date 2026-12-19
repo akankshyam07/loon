@@ -6551,3 +6551,13 @@ As a user, almost everything held up. Recurring reminders go to the routine pars
 Fixed: the "1h30" and "1h 15 min" reading now lives in extractWhen, so reminders, timers and alarms share it. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "remind me 10 minutes before the meeting" has no time and cannot know the meeting time. A typo like "tomorow" keeps the typo in the title with no time. "cancel my timer" and "what are my reminders" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-19 — memory commands (twentieth pass)
+
+Tried 38 phrasings such as "remember I'm allergic to peanuts", "pls remember i work at Acme", "forget my allergy", "what do you know about me", "can you remember that I like tea" and "forget i'm vegetarian and remember i'm vegan".
+
+As a user, the plain saves and forgets worked. The bad one was changing my mind in one sentence. "forget i'm vegetarian and remember i'm vegan" searched memory for the whole sentence, found nothing, and never saved that I am vegan.
+
+Fixed: "forget X and remember Y" (also with a comma or "then") is now one command. It forgets X, then saves Y, and still refuses a secret. The confirm label shows both parts. Test added in test/assistant.test.js.
+
+Left for later: "rember"/"remeber" typos, "could u remember …", "update my name to Sam" and "actually I'm vegan now" go to the model, which may claim it updated memory. "what did i tell you about my dog" is not a recall command. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

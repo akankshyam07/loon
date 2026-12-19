@@ -275,6 +275,9 @@ function parseCommand(input, now = new Date()) {
   if ((m = text.match(/^(?:stop remembering|un-?remember|(?:delete|erase|remove|clear) what you (?:know|remember) about) (?:that )?(?!(?:anything|everything|me|my (?:stuff|things|facts))$)(.+)$/i)) && tidy(m[1])) return parseCommand(`forget ${tidy(m[1])}`, now);
   if ((m = text.match(/^(?:(?:you can|you may|feel free to) )?forget[:,]?\s+(?:that )?(.+)$/i)) && !/^(?:about )?(?:it|that|this|me not)$/i.test(tidy(m[1]))) {
     const all = /^(?:about )?(?:everything|all|all of it|it all)$/i.test(tidy(m[1])) || /^(?:everything|all) about (?:me|myself)$/i.test(tidy(m[1]));
+    // "forget I'm vegetarian and remember I'm vegan" is a swap. Without the split the whole sentence was searched as one topic and nothing was saved.
+    const swap = !all && tidy(m[1]).match(/^(.+?)[,;]?\s+(?:and |then |& )?(?:also )?remember (?:that )?(.+)$/i);
+    if (swap && tidy(swap[1]) && tidy(swap[2])) return { action: 'forget', text: tidy(swap[1]).replace(/^about /i, ''), all: false, remember: tidy(swap[2]) };
     // "forget everything about pork" is one topic, not a wipe.
     const topic = tidy(m[1]).replace(/^(?:(?:everything|all) )?about (?=\S)/i, '').replace(/^what (?:i|we) (?:said|told you|mentioned) (?:about|on) (?=\S)/i, '');
     // "forget what I asked today" means the chat history, not a saved fact.
@@ -325,7 +328,7 @@ function describe(command) {
     case 'note': return `Save a note: ${command.text}`;
     case 'notes': return command.query ? `Search your notes for "${command.query}"` : 'Show your recent notes';
     case 'remember': return `Remember: ${command.text}`;
-    case 'forget': return `Forget memories about "${command.text}"`;
+    case 'forget': return command.remember ? `Forget "${command.text}" and remember: ${command.remember}` : `Forget memories about "${command.text}"`;
     default: return command.action;
   }
 }
