@@ -6561,3 +6561,13 @@ As a user, the plain saves and forgets worked. The bad one was changing my mind 
 Fixed: "forget X and remember Y" (also with a comma or "then") is now one command. It forgets X, then saves Y, and still refuses a secret. The confirm label shows both parts. Test added in test/assistant.test.js.
 
 Left for later: "rember"/"remeber" typos, "could u remember …", "update my name to Sam" and "actually I'm vegan now" go to the model, which may claim it updated memory. "what did i tell you about my dog" is not a recall command. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-19 — selection chips and classification (thirty-third pass)
+
+Tried about 80 selections such as "ephemeral," in quotes and brackets, "1,234.56", phone numbers, "ctrl+c", "UserRepository", "TL;DR", "March 2025", "v2", "HTTP 200", emoji, Spanish and French phrases and error names.
+
+As a user, most selections got the right chips. "March 2025" and a bare version like "v2" offered Define, which only finds the month or nothing.
+
+Fixed: a month with a year now counts as a date and "v2" counts as a version, so both get Explain. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "HTTP 200", "fix the bug" and "UserRepository" still offer Define. `npm test` here shows the same 6 WordNet failures with and without the change, caused by the sandbox install.

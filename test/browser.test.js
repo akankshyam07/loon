@@ -48,6 +48,7 @@ test('dates, amounts and unpunctuated questions are not words to define', () => 
   for (const t of ['Jan 5, 2025', '5 January 2025', '10 kg', '2 hours ago', 'what is this']) assert.strictEqual(classifySelection(t), 'sentence', t);
   assert.strictEqual(classifySelection('ephemeral'), 'word');
   assert.strictEqual(classifySelection('March'), 'word');
+  for (const t of ['March 2025', 'Sept. 2024', 'v2']) assert.strictEqual(classifySelection(t), 'sentence', t);
 });
 
 test('short questions, requests and full stops are sentences, names and words are not', () => {
