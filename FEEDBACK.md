@@ -6511,3 +6511,13 @@ As a user, "routines off" and "no more routines" went to the model, which cannot
 Fixed: parseRoutineCommand in brain/routines.js now reads "routines on", "routines off" and "no more routines" as switches with no name, so the cat asks which routine. "stop ... for today" is marked as timed like "pause ... for today". Cases added to test/routines.test.js and checked to fail before the change.
 
 Left for later: "kill the stretch routine", "skip the gym routine today" and "pls pause the water reminder" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-19 — translation and definitions (thirty-fourth pass)
+
+Tried 66 inputs such as "wat does ephemeral mean?", "define: ephemeral 🙂", "what does 'break a leg' mean", "another word for big", "what's the opposite of hot", "translate 🙂", "translate this to spanish", "how do you say hello in french", "traducir" and a set of word forms like "biggest", "lying" and "wolves".
+
+As a user, the phrasings were all read well. Questions about languages other than English go to the model on purpose. The weak spot was word forms, since "bigger", "biggest", "saddest" and "lying" never reached the base word. The dictionary tried "bigg" and "ly", so the cat said nothing useful for common words.
+
+Fixed: candidates in brain/define.js now undoes a doubled consonant before "er" and "est" and turns "ying" into "ie". Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "colour" and other British spellings find nothing in WordNet, "what does ASAP stand for" is read as a dictionary term and then falls to the model, and typos like "tranlsate this" go to the model as plain questions. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

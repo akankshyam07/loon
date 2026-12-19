@@ -630,6 +630,9 @@ test('define candidates reach the base word for -oes, -ves and possessive forms'
   assert.ok(candidates('knives').includes('knife'));
   assert.ok(candidates('shelves').includes('shelf'));
   assert.ok(candidates("dog's").includes('dog'));
+  assert.ok(candidates('bigger').includes('big'));
+  assert.ok(candidates('saddest').includes('sad'));
+  assert.ok(candidates('lying').includes('lie'));
 });
 
 test('dictionaryTerm accepts a three-word phrase', () => {
