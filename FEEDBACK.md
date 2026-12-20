@@ -6631,3 +6631,13 @@ As a user, the most visible problem was that short wordings like "my chats", "sh
 Fixed: parseCommand in brain/commands.js reads these as a history list. Test added in test/assistant.test.js, and the parse returned null for all of them before the change.
 
 Left for later: "what was my first question", "delete my last chat" and "show conversations from monday" still miss. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-20 — shopping and unit price (thirty-sixth pass)
+
+Tried 17 size strings and 9 price strings such as "8 oz, 3 count", "Pack of 6, 8 oz each", "Case of 24 (12 oz)", "pack of twelve 12 oz", "32 oz (2 lb)", "From $5", "$5.00 - $7.00", "Free" and "¥1,200". I also read through analyze and verdict for ranking edge cases.
+
+As a user, nothing new broke. The size and price readers gave the right numbers for every case that has one clear meaning. The cases that still read oddly are "8 oz, 3 count", "12 count, 8 oz" and "5 oz, 100 count". They can mean the weight of the whole pack or the weight of each item, and a wrong guess would state a confident wrong unit price, so I made no change.
+
+Fixed: nothing, no code change this run.
+
+Left for later: the same items as before. A price range still uses the low end, and a count next to a single size is read as one item of that size. Both need a deliberate product decision, for example saying "price range, not compared" in the table.
