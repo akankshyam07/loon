@@ -894,3 +894,15 @@ test('menus with Swiss "13.-" prices and bullet separated dishes keep every dish
   const bullets = extractMenu('Burger 12 • Salad 9 • Grilled Chicken 14');
   assert.deepEqual(bullets.map((i) => [i.name, i.price]), [['Burger', 12], ['Salad', 9], ['Grilled Chicken', 14]]);
 });
+
+test('calendar events without a verb and with a leading length are parsed', () => {
+  for (const [q, title] of [['calendar: gym tomorrow 6am', 'gym'], ['new event dentist friday 2pm', 'dentist'], ['event: standup tomorrow at 9:30', 'standup'], ['set up a meeting with the team tomorrow at 10', 'meeting with the team']]) {
+    const c = parseCommand(q, NOW);
+    assert.strictEqual(c && c.action, 'event', q);
+    assert.strictEqual(c.title, title, q);
+  }
+  const long = parseCommand('schedule a 90 minute meeting tomorrow at 3pm', NOW);
+  assert.strictEqual(long.title, 'meeting');
+  assert.strictEqual(long.end - long.start, 90 * 60 * 1000);
+  assert.strictEqual(parseCommand('make a note tomorrow at 3', NOW).action, 'note');
+});

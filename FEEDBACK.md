@@ -6681,3 +6681,13 @@ As a user, the plain "translate this to english" family was already handled. "tr
 Fixed: the translate intent accepts "for me" after the target language and "all of" before the selection. Test extended in test/voice.test.js and checked to fail before the change.
 
 Left for later: asks with a target other than English ("translate this to spanish", "how do you say X in french", "spanish for water") go to the model as questions, because the offline translator only targets English. Typos like "tranlsate" are not matched either.
+
+## 2026-12-20 — calendar events, verbless asks (thirty-fifth pass)
+
+Tried 20 phrasings such as "calendar: gym tomorrow 6am", "new event dentist friday 2pm", "event: gym tomorrow 6am", "set up a meeting with the team tomorrow at 10", "block off friday 2-4pm", "schedule a 1 hour meeting tomorrow at 3" and "add event yoga every tuesday at 6pm".
+
+As a user, the clear gap was that people often skip the verb or put the length first. These all went to the model, which cannot create a calendar card, so I would get a chatty answer and no event.
+
+Fixed: the event parser in brain/commands.js now accepts "set up", "block off", "new event", "calendar:" and "event:" openers, and reads a leading length such as "a 90 minute meeting". Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "yoga every tuesday" creates a one-time event titled "yoga every", which hides that Loon cannot repeat events. "a 1 hour meeting tomorrow at 3" and "meeting with bob next monday at 2pm" without any opener are still not matched, since a bare noun phrase is too easy to misread. `npm test` still shows 6 WordNet and demo failures from the sandbox install.

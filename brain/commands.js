@@ -155,10 +155,15 @@ function parseCommand(input, now = new Date()) {
     // A time already gone ("yesterday", "last friday") would fire at once or never; leave it blank so the card shows "no time".
     return /^(?:to|about|of)$/i.test(title) ? null : { action: 'reminder', title, when: date && date > now ? date : null };
   }
-  if ((m = text.match(/^(?:add|create|schedule|put|book) (?:an? )?(.+)$/i))) {
+  // "calendar: gym tomorrow 6am", "event: ..." and "new event ..." name the event without a verb.
+  if ((m = text.match(/^(?:(?:add|create|schedule|put|book|set up|block off) (?:an? )?|new (?=event|meeting|appointment)|(?:calendar|event):\s*|calendar event\s+)(.+)$/i))) {
     // "for 30 minutes" is a length; chrono would read it as a start time ("in 30 minutes").
     let length = null;
-    const withoutLength = m[1].replace(/\s+for (an?|\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?)\b/i, (all, n, unit) => {
+    const lead = m[1].replace(/^(?:an? )?(\d+(?:\.\d+)?|an?)[ -]?(hours?|hrs?|h|minutes?|mins?)(?:[ -]long)? (?=\w)/i, (all, n, unit) => {
+      length = (/^an?$/i.test(n) ? 1 : Number(n)) * (/^h/i.test(unit) ? 60 : 1) * 60 * 1000;
+      return '';
+    });
+    const withoutLength = lead.replace(/\s+for (an?|\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?)\b/i, (all, n, unit) => {
       length = (/^an?$/i.test(n) ? 1 : Number(n)) * (/^h/i.test(unit) ? 60 : 1) * 60 * 1000;
       return '';
     });
