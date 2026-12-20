@@ -6671,3 +6671,13 @@ As a user, most phrasings were answered instantly. Two common ones were not. A b
 Fixed: the instant answer key now removes several trailing fillers in a row, and "what time" alone gives the time. Test extended in test/brain.test.js and checked to fail before the change.
 
 Left for later: "what week number is it", "is it the weekend", "how long until 5pm", "two plus two" and "2,5 * 4" still go to the model. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-20 — translation, typed asks (thirty-fifth pass)
+
+Tried 40 typed and spoken asks such as "translate hello to spanish", "how do you say thank you in french", "spanish for water", "translate to english please", "translate it to english for me", "tranlsate this" and "translate this page to english".
+
+As a user, the plain "translate this to english" family was already handled. "translate it to english for me" and "translate all of this to english" were not, so they went to the model as free questions instead of the offline translator.
+
+Fixed: the translate intent accepts "for me" after the target language and "all of" before the selection. Test extended in test/voice.test.js and checked to fail before the change.
+
+Left for later: asks with a target other than English ("translate this to spanish", "how do you say X in french", "spanish for water") go to the model as questions, because the offline translator only targets English. Typos like "tranlsate" are not matched either.
