@@ -6611,3 +6611,13 @@ As a user, nothing wrong or dishonest turned up. Names are annotated with the or
 No code change this run.
 
 Left for later, all rare. Non-ASCII keys give odd field names (`empty`, `root`) though the `@JsonProperty` is correct. A Java mixed array like `[1,"a"]` becomes a union class with public fields that Jackson will not fill. An integer beyond 64 bits becomes `double`. A time-only string stays `String`.
+
+## 2026-12-20 — memory and privacy, redaction (thirty-third pass)
+
+Tried 30 snippets such as Wi-Fi passwords, PGPASSWORD env lines, JSON and curl headers, split card numbers, amex, SSNs with spaces, Mongo URLs, Spanish and German phrasing and a "password reset" sentence.
+
+As a user, almost everything was caught. The one real miss was a full-width colon, which phone and CJK keyboards type ("Password：hunter2"). The secret stayed visible.
+
+Fixed: the two main secret rules accept the full-width colon. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: an unquoted multi-word Wi-Fi password ("password: blue horse stapler") only hides the first word. Hiding the whole line risks eating normal sentences, so it needs a deliberate decision.

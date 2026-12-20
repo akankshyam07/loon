@@ -590,3 +590,8 @@ test('redaction catches Canadian SINs and UK National Insurance numbers when lab
   assert.doesNotMatch(text, /046|454|AB123456C|JG 10/);
   assert.strictEqual(redact('ni is 5 apples, the sin was 3 times').count, 0);
 });
+
+test('redaction catches secrets after a full-width colon', () => {
+  const { text } = redact('Password：hunter22 and api_key：abcd12345678');
+  assert.doesNotMatch(text, /hunter22|abcd12345678/);
+});
