@@ -6661,3 +6661,13 @@ As a user, the most common miss was git over HTTPS behind a proxy, "SSL certific
 Fixed: the certificate entry now matches "SSL certificate problem", and a line that is only "Killed" or "Killed: 9" maps to the exit 137 entry. Tests added in test/modes.test.js and checked to fail before the change.
 
 Left for later: a HikariPool timeout, "Operation not permitted", PHP SQLSTATE codes and MaxListenersExceededWarning have no entry. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-20 — typed questions and instant answers (fifth pass)
+
+Tried 45 typed questions about the time, date, world time, math, conversions, small talk and identity, such as "what time", "what's the time rn pls", "TIME", "time in new york now", "two plus two", "2,5 * 4", "is it the weekend" and "what week number is it".
+
+As a user, most phrasings were answered instantly. Two common ones were not. A bare "what time" went to the model, which cannot know the time. "what's the time rn pls" missed because only one trailing filler word was removed, so "rn pls" stopped the match.
+
+Fixed: the instant answer key now removes several trailing fillers in a row, and "what time" alone gives the time. Test extended in test/brain.test.js and checked to fail before the change.
+
+Left for later: "what week number is it", "is it the weekend", "how long until 5pm", "two plus two" and "2,5 * 4" still go to the model. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.

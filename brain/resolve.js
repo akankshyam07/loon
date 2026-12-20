@@ -28,7 +28,7 @@ const MOODS = ['happy', 'curious', 'judgy', 'sleepy', 'suspicious', 'focused', '
 // T1: answers that need no model. Time/date change, so these never go in the cache.
 const CODE_ANSWERS = [
   {
-    match: /^(what('?s| is) the |tell me the |the )?(current )?time( is it)?( now)?$|^what time (?:is it|it is)$/,
+    match: /^(what('?s| is) the |tell me the |the )?(current )?time( is it)?( now)?$|^what time(?: (?:is it|it is))?$/,
     // A bare "time" inside a conversation is a follow-up ("time complexity?"), not a clock question.
     openingOnly: /^(?:the |current )*time$/,
     answer: () => ({ mood: 'happy', text: `It's ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.` }),
@@ -280,7 +280,7 @@ function instantKey(text) {
     .replace(/^(?:(?:hey |hi |ok |okay )?loon|please|pls)[,:]?\s+/, '')
     .replace(/^(?:(?:can|could|would) you (?:please )?(?:tell|show) me|do you know|i (?:need|want) to know|tell me)\s+(?=what|the )/, '')
     .replace(/\bxmas\b/, 'christmas')
-    .replace(/\s+(?:right now|rn|please|pls)(?=[\s?!.]*$)/, '')
+    .replace(/(?:\s+(?:right now|rn|please|pls))+(?=[\s?!.]*$)/, '')
     // A reply that is only an emoji keeps it, so "👍" can be told from an empty message.
     .replace(/(?<=[^\s?!.\p{Extended_Pictographic}\uFE0F])[\s?!.\p{Extended_Pictographic}\uFE0F]+$/u, '');
 }
