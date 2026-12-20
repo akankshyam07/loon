@@ -281,7 +281,7 @@ const KNOWN = [
     fix: ['Run it in a debugger (`lldb` or `gdb`) or with AddressSanitizer to see the line.', 'Check for null pointers, freed memory and out of range array access.', 'If it comes from a package, update it or try another version.'],
   },
   {
-    match: /CERTIFICATE_VERIFY_FAILED|certificate verify failed|unable to verify the first certificate|UNABLE_TO_VERIFY_LEAF_SIGNATURE|self[- ]signed certificate|x509: certificate|ERR_CERT_|PKIX path building failed/i,
+    match: /CERTIFICATE_VERIFY_FAILED|certificate verify failed|unable to verify the first certificate|UNABLE_TO_VERIFY_LEAF_SIGNATURE|self[- ]signed certificate|x509: certificate|ERR_CERT_|PKIX path building failed|SSL certificate problem/i,
     title: 'Certificate not trusted',
     explain: 'The TLS certificate could not be verified. Common causes are a company proxy, a self-signed certificate or a missing CA bundle.',
     fix: ['Point the tool at the right CA file (`NODE_EXTRA_CA_CERTS` or `SSL_CERT_FILE`).', 'Do not turn verification off except for a local test server.'],
@@ -773,7 +773,7 @@ const KNOWN = [
     fix: ['Check the image name and tag for typos with `kubectl describe pod <pod>`.', 'For a private registry, create an image pull secret and reference it in the pod spec.', 'Check the node can reach the registry.'],
   },
   {
-    match: /exit(?:ed)? (?:with )?code 137|exit code: 137|\bOOMKilled\b/i,
+    match: /exit(?:ed)? (?:with )?code 137|exit code: 137|\bOOMKilled\b|^\s*(?:\[\d+\]\s+\d+\s+)?Killed(?::\s*9)?\s*$/im,
     title: 'Process killed, probably out of memory (exit 137)',
     explain: 'Exit code 137 means the process was killed with SIGKILL. In containers that is almost always the memory limit.',
     fix: ['Raise the memory limit for the container or pod, or give Docker Desktop more memory.', 'Find the leak or the large load, like reading a big file whole.', 'Confirm with `docker inspect <id>` (`OOMKilled`) or `kubectl describe pod <pod>`.'],

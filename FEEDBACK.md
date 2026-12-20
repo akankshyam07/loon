@@ -6651,3 +6651,13 @@ As a user, the clear gap was typing speed. "whats the weather like", "hows the w
 Fixed: the shared instantKey now restores the apostrophe in whats, hows, thats, whos, theres, heres, youre, theyre, dont, cant, didnt, isnt and doesnt, and "what's" in the weather rule accepts a missing apostrophe. Test extended in test/brain.test.js and checked to fail before the change.
 
 Left for later: "repeat that" and "say that again" go to the model, which has the thread and usually copes. "bookmark this page", "dark mode" and "pin this" still reach the model, which may claim it did them. The 6 failures in `npm test` are the usual WordNet ones from the sandbox install.
+
+## 2026-12-20 — developer help, error table (thirty-second pass)
+
+Tried 40 real error lines from Node, Java, Python, git, Docker, Kubernetes, Rust, Go and SQL. The known-error table answered 36.
+
+As a user, the most common miss was git over HTTPS behind a proxy, "SSL certificate problem", which has its own wording and skipped the certificate entry. A bare "Killed: 9" from a shell also went to the model.
+
+Fixed: the certificate entry now matches "SSL certificate problem", and a line that is only "Killed" or "Killed: 9" maps to the exit 137 entry. Tests added in test/modes.test.js and checked to fail before the change.
+
+Left for later: a HikariPool timeout, "Operation not permitted", PHP SQLSTATE codes and MaxListenersExceededWarning have no entry. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -335,6 +335,9 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('Back-off pulling image "foo:latest"\nImagePullBackOff'), /Image pull failed/);
   assert.match(lookupKnown('Container exited with code 137'), /exit 137/);
   assert.match(lookupKnown('Error: unable to verify the first certificate'), /Certificate not trusted/);
+  assert.match(lookupKnown("fatal: unable to access 'https://github.com/x.git/': SSL certificate problem: self signed certificate in certificate chain"), /Certificate not trusted/);
+  assert.match(lookupKnown('Killed: 9'), /exit 137/);
+  assert.equal(lookupKnown('He Killed it'), null);
   assert.match(lookupKnown("error: failed to push some refs to 'origin'"), /push rejected/);
   assert.match(lookupKnown('Main.java:5: error: cannot find symbol'), /Cannot find symbol/);
   assert.match(lookupKnown('FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory'), /Node ran out of memory/);
