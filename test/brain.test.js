@@ -733,7 +733,7 @@ test('ladder: weather, news and prices and "undo" get an honest instant answer, 
   const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
   const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
-  for (const q of ["what's the weather", 'weather in Paris', 'weather tomorrow?', 'is it going to rain', 'latest news', 'bitcoin price', 'stock price', 'undo', 'undo that', 'go back', 'take that back']) {
+  for (const q of ["what's the weather", 'weather in Paris', 'weather tomorrow?', 'is it going to rain', 'latest news', 'bitcoin price', 'stock price', 'whats the weather like', 'hows the weather', 'whats the score', 'whats on my calendar', 'undo', 'undo that', 'go back', 'take that back']) {
     const out = await resolver.ask(q, { onText: () => {}, firstInThread: false });
     assert.strictEqual(out.tier, 'code', q);
   }

@@ -188,7 +188,7 @@ const CODE_ANSWERS = [
   },
   {
     // Loon has no live data. A small model asked for the weather or a price would invent a number.
-    match: /^(?:(?:what(?:'s| is)|how(?:'s| is)|check|show me|tell me|get) (?:the |today'?s |tomorrow'?s )?)?(?:(?:weather|forecast|temperature)(?: (?:today|tonight|tomorrow|this week|outside|like))?(?: (?:in|for|at) [\p{L} .,'-]+)?|(?:latest |today'?s |top )?(?:news|headlines)|(?:bitcoin|btc|ethereum|eth|stock|share) price)$|^(?:is it|will it|is it going to) (?:rain|snow|be (?:sunny|cold|hot|raining))(?: (?:today|tonight|tomorrow|outside))?$/u,
+    match: /^(?:(?:what(?:'?s| is)|how(?:'s| is)|check|show me|tell me|get) (?:the |today'?s |tomorrow'?s )?)?(?:(?:weather|forecast|temperature)(?: (?:today|tonight|tomorrow|this week|outside|like))?(?: (?:in|for|at) [\p{L} .,'-]+)?|(?:latest |today'?s |top )?(?:news|headlines)|(?:bitcoin|btc|ethereum|eth|stock|share) price)$|^(?:is it|will it|is it going to) (?:rain|snow|be (?:sunny|cold|hot|raining))(?: (?:today|tonight|tomorrow|outside))?$/u,
     answer: () => ({ mood: 'happy', text: "I can't look up live things like weather, news or prices. I only know what's on your screen and what you tell me. Open a weather or news page and highlight it, and I'll explain it." }),
   },
   {
@@ -273,6 +273,10 @@ function normalize(text) {
 function instantKey(text) {
   return normalize(text)
     .replace(/[’‘]/g, "'")
+    // Typed fast or by voice, the apostrophe is often missing, and these stems are rarely real words.
+    .replace(/\b(what|how|that|who|there|here)s\b/g, "$1's")
+    .replace(/\b(you|they)re\b/g, "$1're")
+    .replace(/\b(don|can|didn|isn|doesn)t\b/g, "$1't")
     .replace(/^(?:(?:hey |hi |ok |okay )?loon|please|pls)[,:]?\s+/, '')
     .replace(/^(?:(?:can|could|would) you (?:please )?(?:tell|show) me|do you know|i (?:need|want) to know|tell me)\s+(?=what|the )/, '')
     .replace(/\bxmas\b/, 'christmas')

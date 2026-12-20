@@ -6641,3 +6641,13 @@ As a user, nothing new broke. The size and price readers gave the right numbers 
 Fixed: nothing, no code change this run.
 
 Left for later: the same items as before. A price range still uses the low end, and a count next to a single size is read as one item of that size. Both need a deliberate product decision, for example saying "price range, not compared" in the table.
+
+## 2026-12-20 — follow-up conversations, typing without apostrophes (thirty-fourth pass)
+
+Tried 37 short follow-up asks after an answer such as "scroll down", "click the button", "repeat that", "say that again", "bookmark this page", "turn on dark mode", "whats the weather like", "hows the weather" and "what did i ask earlier", plus 20 pairs written with and without the apostrophe.
+
+As a user, the clear gap was typing speed. "whats the weather like", "hows the weather", "thats all", "youre great", "whats the score" and "whats on my calendar" missed the instant answers that the apostrophe versions get, so a small model guessed at weather or a score. Scroll and click asks looked like a gap too, but Loon has a screen-control agent for them, so an instant "I can't" would have been wrong. I tried that answer, saw it was dishonest and reverted it.
+
+Fixed: the shared instantKey now restores the apostrophe in whats, hows, thats, whos, theres, heres, youre, theyre, dont, cant, didnt, isnt and doesnt, and "what's" in the weather rule accepts a missing apostrophe. Test extended in test/brain.test.js and checked to fail before the change.
+
+Left for later: "repeat that" and "say that again" go to the model, which has the thread and usually copes. "bookmark this page", "dark mode" and "pin this" still reach the model, which may claim it did them. The 6 failures in `npm test` are the usual WordNet ones from the sandbox install.
