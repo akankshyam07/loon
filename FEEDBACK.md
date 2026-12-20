@@ -6621,3 +6621,13 @@ As a user, almost everything was caught. The one real miss was a full-width colo
 Fixed: the two main secret rules accept the full-width colon. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: an unquoted multi-word Wi-Fi password ("password: blue horse stapler") only hides the first word. Hiding the whole line risks eating normal sentences, so it needs a deliberate decision.
+
+## 2026-12-20 — history (sixteenth pass)
+
+Tried 30 history phrasings such as "my chats", "show my last 3 chats", "show my 5 last questions", "chats from last week", "chats today", "find the chat about docker", "clear my chats" and "continue my last chat".
+
+As a user, the most visible problem was that short wordings like "my chats", "show my last 3 chats" and "chats today" went to the language model, which cannot see past chats and may make something up.
+
+Fixed: parseCommand in brain/commands.js reads these as a history list. Test added in test/assistant.test.js, and the parse returned null for all of them before the change.
+
+Left for later: "what was my first question", "delete my last chat" and "show conversations from monday" still miss. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

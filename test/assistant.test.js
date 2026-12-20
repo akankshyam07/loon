@@ -864,6 +864,7 @@ test('history searches drop the leftover "from" after a date phrase', () => {
   assert.deepStrictEqual(parseCommand('chats about python'), { action: 'recall', query: 'python' });
   assert.deepStrictEqual(parseCommand('what was that thing about css'), { action: 'recall', query: 'css' });
   for (const q of ['show older chats', "show me yesterday's chats"]) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '' }, q);
+  for (const q of ['my chats', 'show my last 3 chats', 'show my 5 last questions', 'chats from last week', 'chats today']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '' }, q);
 });
 
 test('typed asks to resize, mute, re-mode or quit the cat point at the real switches instead of reaching the model', async () => {
