@@ -6701,3 +6701,13 @@ As a user, the clear problem was a sign-up form that names its field `user_passw
 Fixed: the identity and bank field rule in extension/lib/page-kind.js now skips fields marked new-password, like the password name rule does. A real `type="password"` field still counts. Tests added in test/browser.test.js and checked to fail before the change.
 
 Left for later: chat pages on big sites (facebook.com/messages, instagram.com/direct, linkedin.com/messaging, x.com/messages, discord.com) are treated as ordinary pages because the detector only looks at hosts, not paths. A field named `pass_word` is not caught. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-20 — selection chips and classification (thirty-fourth pass)
+
+Tried 65 selections such as single words, quoted words, emoji, prices, file names, install commands, SQL, error lines, short sentences and hyphenated terms.
+
+As a user, the clear annoyance was selecting a file name such as "app.py", "index.html" or "Main.java" and getting a Define chip, since a file name has no dictionary entry. "npm i", "npm ci" and "pnpm i" also got Define instead of the code chips, and "$5 per lb" or "£4 / kg" were treated as a word.
+
+Fixed: common code file extensions (with an optional :line) now count as not a word, `i` and `ci` are install subcommands, and a price with a per-unit tail is an amount. Tests added in test/browser.test.js and checked to fail before the change.
+
+Left for later: "main.js", "Node.js" and "Next.js" still get Define, because an existing test treats them as brand names and `.js` is both. "Dockerfile" and "$3.99 each" are still read as a word. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
