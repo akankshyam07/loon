@@ -6601,3 +6601,13 @@ As a user, "it is Ada" was saved as "Call me it is Ada" and "Ada from Ohio" as "
 Fixed: onboardingResult strips a leading "it is" and cuts the name at "from". Test added in test/personal.test.js, it fails without the change. I first tried cutting at "/" too, but it broke the existing "N/A" and "Ada & Bob" tests, so I left that alone.
 
 Left for later: "Ada/Bob" still becomes "AdaBob". "Ada the great" keeps the title. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-20 — developer help, JSON to DTO (third pass)
+
+Tried 42 pasted payloads in Java, TypeScript and Kotlin, such as snake_case keys, keyword keys (class, default), numeric keys ("1st"), `$ref` and `@type`, non-ASCII keys, dates and times, null and empty arrays, mixed arrays, objects whose shape differs per array item, recursive parents, huge integers, `10.0` prices and class names that clash with Java types (List, String, Object, Item vs item).
+
+As a user, nothing wrong or dishonest turned up. Names are annotated with the original key whenever plain getters would not bind, optional fields come out as nullable, clashes get a distinct class name, and truncated or non-JSON input gets a plain "isn't valid JSON" reply.
+
+No code change this run.
+
+Left for later, all rare. Non-ASCII keys give odd field names (`empty`, `root`) though the `@JsonProperty` is correct. A Java mixed array like `[1,"a"]` becomes a union class with public fields that Jackson will not fill. An integer beyond 64 bits becomes `double`. A time-only string stays `String`.
