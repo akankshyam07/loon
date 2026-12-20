@@ -6691,3 +6691,13 @@ As a user, the clear gap was that people often skip the verb or put the length f
 Fixed: the event parser in brain/commands.js now accepts "set up", "block off", "new event", "calendar:" and "event:" openers, and reads a leading length such as "a 90 minute meeting". Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "yoga every tuesday" creates a one-time event titled "yoga every", which hides that Loon cannot repeat events. "a 1 hour meeting tomorrow at 3" and "meeting with bob next monday at 2pm" without any opener are still not matched, since a bare noun phrase is too easy to misread. `npm test` still shows 6 WordNet and demo failures from the sandbox install.
+
+## 2026-12-20 — page kinds, sign-up forms (twenty-first pass)
+
+Tried 38 hosts and form shapes such as banks, mail, chat sites, look-alike domains, and password fields with different names and autocomplete values.
+
+As a user, the clear problem was a sign-up form that names its field `user_password` or `login_password` while marking it `autocomplete="new-password"`. The identity field rule matched the name and the cat looked away on an ordinary registration page, even though the earlier fix said sign-up pages are not private.
+
+Fixed: the identity and bank field rule in extension/lib/page-kind.js now skips fields marked new-password, like the password name rule does. A real `type="password"` field still counts. Tests added in test/browser.test.js and checked to fail before the change.
+
+Left for later: chat pages on big sites (facebook.com/messages, instagram.com/direct, linkedin.com/messaging, x.com/messages, discord.com) are treated as ordinary pages because the detector only looks at hosts, not paths. A field named `pass_word` is not caught. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
