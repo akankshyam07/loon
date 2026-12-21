@@ -665,6 +665,12 @@ test('commands: "quarter past 3" and "half past 4" are times, and "egg timer 5 m
   assert.strictEqual(egg.title, 'Timer is up for egg');
   assert.strictEqual(egg.when.getTime() - NOW.getTime(), 5 * 60000);
   assert.strictEqual(parseCommand('set a pasta timer for 10 min', NOW).when.getTime() - NOW.getTime(), 10 * 60000);
+  // "9 tomorrow evening" is 9pm, and the part of the day does not stay in the title.
+  const evening = parseCommand('remind me at 9 tomorrow evening to take pills', NOW);
+  assert.deepStrictEqual([evening.title, evening.when.getDate(), evening.when.getHours()], ['take pills', 1, 21]);
+  assert.strictEqual(parseCommand('remind me tomorrow at 9 in the evening to call', NOW).when.getHours(), 21);
+  assert.strictEqual(parseCommand('remind me at 9 tomorrow morning to call', NOW).when.getHours(), 9);
+  assert.strictEqual(parseCommand('start a 5 minute countdown', NOW).when.getTime() - NOW.getTime(), 5 * 60000);
   const plain = parseCommand('set timer 2h', NOW);
   assert.strictEqual(plain.title, 'Timer is up');
   assert.strictEqual(plain.when.getTime() - NOW.getTime(), 120 * 60000);

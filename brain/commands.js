@@ -7,6 +7,8 @@ function extractWhen(text, now = new Date(), { morning = false } = {}) {
   text = dayOfMonth(text, now)
     .replace(/\b(?:end of (?:the )?(?:work ?)?day|eod|close of business|cob)\b/gi, 'at 5pm')
     .replace(/\b(\d+)\s*secs?\b/gi, '$1 seconds')
+    // "at 9 tomorrow evening" is 9pm; chrono reads the 9 as morning and leaves "evening" in the title.
+    .replace(/\b(1[01]|[1-9])(:\d{2})?(?!\s*(?:[ap]m?\b|:))((?:\s+(?:tomorrow|today))?)(?:\s+in the)?\s+(morning|afternoon|evening|night)\b/gi, (all, h, min = '', day, part) => `${h}${min}${/^morning$/i.test(part) ? 'am' : 'pm'}${day}`)
     // "7:15a" and "5p" are common shorthand; chrono only reads "am" and "pm".
     .replace(/\b(\d{1,2}(?::\d{2})?)([ap])\b(?!\.)/gi, '$1$2m')
     // chrono reads "weekend" but leaves "on the" or "at the" behind in the title. "at 1730" is a 24-hour time, not a year.
@@ -111,7 +113,7 @@ function parseCommand(input, now = new Date()) {
     const { date } = extractWhen(`in ${m[2].replace(/^\d+$/, '$& minutes')}`, now);
     return date > now ? { action: 'reminder', title: `Timer is up for ${m[1]}`, when: date } : null;
   }
-  if ((m = text.match(/^(?:set |start )?(?:an? )?(?:timer|countdown)(?: for| of)? (?:in )?(.+)$/i)) || (m = text.match(/^(?:set |start )?(?:an? )?(.+?)[\s-]timer(?: for (.+))?$/i))) {
+  if ((m = text.match(/^(?:set |start )?(?:an? )?(?:timer|countdown)(?: for| of)? (?:in )?(.+)$/i)) || (m = text.match(/^(?:set |start )?(?:an? )?(.+?)[\s-](?:timer|countdown)(?: for (.+))?$/i))) {
     // "timer 1h30" and "timer 5" (minutes) are how people type it.
     const length = m[1].replace(/^in /i, '').replace(/^(\d+):(\d{2})$/, '$1 minutes $2 seconds').replace(/^(\d+)$/, '$1 minutes').replace(/^(\d+(?:\.\d+)?)-(second|minute|hour)s?$/i, '$1 $2s');
     const { date } = extractWhen(`in ${length}`, now);

@@ -6751,3 +6751,13 @@ As a user, "open up spotify" reached the confirm card as an app called "up spoti
 Fixed: "open up" and "bring up" are now read as the verb, so the target is the app or site. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "opne spotify", "open calender", "start spotify", "yo open safari" and "go to youtube.com" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — reminders and timers (thirtieth pass)
+
+Tried 90 asks such as "remind me at 9 tomorrow evening to take pills", "remind me in a couple of minutes", "timer 1:30", "wake me at 6", "start a 5 minute countdown", "remind me jan 5 to pay" and several typos and word numbers.
+
+As a user, the clear problem was "remind me at 9 tomorrow evening" and "tomorrow at 9 in the evening". Both set the reminder for 9am and left "evening to ..." in the title, so the reminder fired twelve hours early with a messy name. "start a 5 minute countdown" was not understood at all.
+
+Fixed: extractWhen in brain/commands.js turns a bare hour followed by morning, afternoon, evening or night into am or pm and drops the word from the title. A "countdown" with a length in front is read as a timer. Tests added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "pomodoro 25", "snooze 10 minutes" and "rmind me" typos go to the model. "remind me to drink water every hour" is only caught because routines are tried first in the app. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
