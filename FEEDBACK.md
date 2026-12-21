@@ -6711,3 +6711,13 @@ As a user, the clear annoyance was selecting a file name such as "app.py", "inde
 Fixed: common code file extensions (with an optional :line) now count as not a word, `i` and `ci` are install subcommands, and a price with a per-unit tail is an amount. Tests added in test/browser.test.js and checked to fail before the change.
 
 Left for later: "main.js", "Node.js" and "Next.js" still get Define, because an existing test treats them as brand names and `.js` is both. "Dockerfile" and "$3.99 each" are still read as a word. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — routines, price watch links and "routine:" openers (twenty-seventh pass)
+
+Tried 30 phrasings such as "every weekday at 8:30 check my email", "every other day at 9 stretch", "every friday 5pm price check https://example.com/x", "routine: water every 2 hours", "every month on the 1st pay rent" and "every 90 minutes drink water".
+
+As a user, schedules and actions were read well. Two things were wrong. A price watch ignored a link I typed and only accepted the open Chrome page, so the card asked for a link I had just given. And "routine: water every 2 hours" produced a routine named "Routine: water".
+
+Fixed: parseAction in brain/routines.js takes an http link from the text for a price watch, and parseRoutine drops a leading "routine:", "new routine:" or "add a routine:". Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: "every day at 9 open github.com" is a plain notification, not an open-link routine. "every day at 7pm and 8pm", "every 2nd tuesday" and "run stretch now" or "rename stretch routine" typed commands are not understood. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

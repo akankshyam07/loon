@@ -308,7 +308,10 @@ function parseAction(rest, { pageUrl = null } = {}) {
   if ((m = text.match(/^(?:tell|ask|notify|ping) me to (.+)$/i))) return { action: 'notify', payload: { message: `Time to ${tidyMessage(m[1])}` }, understood: true };
   for (const [action, re] of ACTION_RULES) {
     if (!re.test(text)) continue;
-    if (action === 'priceWatch') return { action, payload: { url: pageUrl || '' }, understood: Boolean(pageUrl) };
+    if (action === 'priceWatch') {
+      const url = (text.match(/https?:\/\/[^\s<>"']+/i) || [pageUrl || ''])[0].replace(/[).,;!?]+$/, '');
+      return { action, payload: { url }, understood: Boolean(url) };
+    }
     if (action === 'briefing') {
       const project = text.match(/\b(?:on|in|with)\s+(?:my\s+|the\s+)?(.+?)(?:\s+project)?$/i);
       return { action, payload: { project: project ? project[1] : '' }, understood: true };
@@ -351,7 +354,7 @@ function labelFor(action, payload = {}) {
 // "every weekday at 8:30 summarize my calendar" → a routine draft, or null when the text isn't a routine.
 // Drafts with understood: false still become a confirm card, with whatever was read filled in.
 function parseRoutine(input, { now = new Date(), pageUrl = null } = {}) {
-  const text = stripPoliteness(input).replace(/[.!]+$/, '');
+  const text = stripPoliteness(input).replace(/^(?:(?:add|make|create|set up|new)\s+(?:a\s+|an\s+)?)?routine\s*:\s*/i, '').replace(/[.!]+$/, '');
   // Questions about schedules ("what runs every day at 9?") stay questions.
   if (/^(?:what|how|why|when|where|who|which|is|are|does|do|can|could|should|would|explain|define)\b/i.test(text)) return null;
   const { schedule, rest } = parseSchedule(text, now);

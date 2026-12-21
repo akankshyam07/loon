@@ -337,6 +337,14 @@ test('scheduler: Privacy mode pauses routines that read pages, history or may us
   assert.strictEqual((await routines.runNow(price.id)).ok, false);
 });
 
+test('parseRoutine: a link typed in the ask is the price watch page, and a "routine:" opener is not the name', () => {
+  const typed = R.parseRoutine('every friday 5pm check the price of https://example.com/x?id=3.', { now: NOW });
+  assert.deepStrictEqual([typed.payload.url, typed.understood], ['https://example.com/x?id=3', true]);
+  assert.strictEqual(R.parseRoutine('every day at 9 check the price of this page', { now: NOW, pageUrl: PAGE }).payload.url, PAGE);
+  assert.strictEqual(R.parseRoutine('routine: stretch every day at 9am', { now: NOW }).label, 'Stretch');
+  assert.strictEqual(R.parseRoutine('new routine: water every 2 hours', { now: NOW }).label, 'Water');
+});
+
 test('scheduler: price watch only nudges on a real drop, compares unit prices, waits for Chrome and the page', async () => {
   const { routines, clock, seen, fake, add } = rig({ connected: false });
   const oats = (price, size = '1 kg') => [{ name: `Oats ${size}`, price, currency: 'USD', sizeText: `Oats ${size}` }];
