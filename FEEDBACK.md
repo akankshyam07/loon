@@ -6731,3 +6731,13 @@ As a user, nearly all common asks hit the cached edit. Two small misses went to 
 Fixed: the proofread pattern in brain/intents.js accepts a hyphen, and the normalizer turns " & " into " and ". Test extended in test/voice.test.js and checked to fail before the change.
 
 Left for later: asks that combine two edits ("make it nicer and shorter", "fix the grammar and make it shorter") and length targets ("shorten it to one sentence", "cut this in half") go to the model, which is acceptable. Typos in the verb ("mak it shorter", "make it shortr") are not matched. "make it funnier" and "make it sound confident" also go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — settings by typing, reply style and language (twenty-ninth pass)
+
+Tried 50 requests such as "reply only in spanish", "respond in French please", "can you talk in hindi", "stop replying in spanish", "bring back the emojis", "fewer emojis", "professional tone", "be concise", "way too wordy", "talk less", "reply in tamil" and "respond in hinglish".
+
+As a user, nothing worth a code change turned up. Every clear request for a length, tone, emoji or language setting was matched by parseFeedback with the right patch, and earlier passes have covered the phrasings I would have reached for.
+
+Fixed: nothing. No code change this run.
+
+Left for later: "emojis please", "talk more", "explain more", "give details" and "respond in hinglish" go to the model. The first four are ambiguous (a setting or a one-off ask) and the last is not a language in the list, so I left them alone on purpose.
