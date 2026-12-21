@@ -6781,3 +6781,13 @@ As a user, the worst problem was changing my name by typing. "Change my name to 
 Fixed: the "call me" rule in parseCommand now also reads "change, update or set my name to X", "from now on my name is X" and a leading "actually". Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "remember my pin is 4921" is saved because the secret check only knows labelled secrets. "Don't forget my passport" is saved as the fact "my passport" rather than a reminder. Typos such as "remeber" and "rember" go to the model. "Edit memory" and "what did I tell you about food" are not matched. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — developer help, error table (thirty-third pass)
+
+Tried 62 pasted errors, including Node, Python, Java, Rust, Go, git, Maven, Axios, Windows shell and Laravel SQL messages, plus bare codes and a few false-positive traps.
+
+As a user, the table held up well. The most common gap was git's `index.lock: File exists` message, which fell through to the model even though the fix is the same every time. A Maven "BUILD FAILURE" line alone and a Puppeteer navigation timeout also miss, but they are too vague to answer in code.
+
+Fixed: new "Git lock file left behind" entry, covering index.lock, config lock and "Another git process seems to be running". Test added in test/modes.test.js.
+
+Left for later: Windows "The system cannot find the path specified" and a bare "exit code 1" have no entry. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.

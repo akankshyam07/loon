@@ -815,6 +815,12 @@ const KNOWN = [
     fix: ['To keep work you already made here, run `git switch -c my-branch`.', 'To go back to normal, run `git switch main` (or your branch name).', 'If you were only looking around, nothing is wrong.'],
   },
   {
+    match: /Unable to create '[^']*\.lock': File exists|could not lock config file .*: File exists|Another git process seems to be running/i,
+    title: 'Git lock file left behind',
+    explain: 'Git keeps a `.lock` file while it works, so two commands do not edit the repository at once. Either another git process (an editor, a GUI, a stuck command) is still running, or an earlier one crashed and left the file behind.',
+    fix: ['Close other git tools and wait a few seconds, then try again.', 'If nothing else is running, delete the file named in the message, for example `rm .git/index.lock`.', 'Do not delete it while a git command is still running.'],
+  },
+  {
     match: /Error acquiring the state lock/i,
     title: 'Terraform state is locked',
     explain: 'Another `terraform` run holds the lock on the state, or an earlier run crashed and left it behind.',
