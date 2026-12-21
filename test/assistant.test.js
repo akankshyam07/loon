@@ -48,6 +48,9 @@ test('commands: reminders, events, open, find, notes, memory; questions fall thr
   }
   const event = parseCommand('schedule meeting with Sam next Tuesday 10am', NOW);
   assert.deepStrictEqual([event.action, event.title, event.start.getDay(), event.start.getHours()], ['event', 'meeting with Sam', 2, 10]);
+  // "open up" and "bring up" are verbs, not part of the app name.
+  assert.deepStrictEqual(parseCommand('open up spotify', NOW), { action: 'open', target: 'spotify', kind: 'app' });
+  assert.deepStrictEqual(parseCommand('bring up reddit', NOW), { action: 'open', target: 'https://www.reddit.com', kind: 'url' });
   // Websites with no Mac app, "keychain" for Keychain Access, "finder window" for Finder, and settings panes that are not apps.
   assert.deepStrictEqual(parseCommand('open bing', NOW), { action: 'open', target: 'https://www.bing.com', kind: 'url' });
   assert.deepStrictEqual(parseCommand('open keychain', NOW), { action: 'open', target: 'Keychain Access', kind: 'app' });

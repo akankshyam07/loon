@@ -179,7 +179,7 @@ function parseCommand(input, now = new Date()) {
   if (/^(?:(?:show|list|pull up)(?: me)? )?my (?:(?:last|latest|recent|previous) )?(?:\d+ )?(?:(?:last|latest|recent|previous) )?(?:questions|searches|chats|conversations)\??$/i.test(text) || /^(?:chats|conversations|questions|searches) (?:from )?(?:today|yesterday|last (?:week|month))\??$/i.test(text)) return { action: 'recall', query: '' };
   // Looser wordings of the same ask: "wat did i ask", "what did you tell me earlier", "repeat my last question", "last conversation".
   if (/^(?:recall|(?:what|wat|wut) did (?:i|you) (?:ask|say|tell me|told me)(?: you| me)?(?: (?:earlier|before|last time|yesterday|today))?|(?:repeat|show|pull up|open)(?: me)?(?: my| our)? (?:last|latest|previous) (?:question|chat|conversation|search)|(?:show me |pull up |open )?(?:my |our )?(?:last|latest|previous) (?:chat|conversation)|show me (?:my|our) (?:chats|conversations))\??$/i.test(text)) return { action: 'recall', query: '' };
-  if ((m = text.match(/^(?:open|launch|fire up|boot up|start up) (.+)$/i))) {
+  if ((m = text.match(/^(?:open(?: up)?|launch|fire up|boot up|start up|bring up) (.+)$/i))) {
     // "the Calculator app" is a name macOS doesn't know. Files like "notes.txt" and "Node.js" are not websites.
     const raw = tidy(m[1].replace(/(?:\s*(?:\p{Extended_Pictographic}|\uFE0F))+$/u, '').replace(/ (?:for me|now|right now|real quick|quickly|asap)$/i, '')).replace(/^(["'“‘])(.+)["'”’]$/, '$2').replace(/^(?:the|my) /i, '');
     const target = raw.replace(/ app$/i, '').replace(/^(["'“‘])(.+)["'”’]$/, '$2').replace(/^(?!web )(\w+) browser$/i, '$1').replace(/^(\w+) window$/i, '$1');

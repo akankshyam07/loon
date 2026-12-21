@@ -6741,3 +6741,13 @@ As a user, nothing worth a code change turned up. Every clear request for a leng
 Fixed: nothing. No code change this run.
 
 Left for later: "emojis please", "talk more", "explain more", "give details" and "respond in hinglish" go to the model. The first four are ambiguous (a setting or a one-off ask) and the last is not a language in the list, so I left them alone on purpose.
+
+## 2026-12-21 — open and launch commands (nineteenth pass)
+
+Tried 75 asks such as "open up spotify", "bring up spotify", "open calender", "yo open safari", "start spotify", "go to youtube.com", "open a terminal" and a long list of apps, sites and folders.
+
+As a user, "open up spotify" reached the confirm card as an app called "up spotify", which fails after I press confirm. "bring up spotify" fell through to the model.
+
+Fixed: "open up" and "bring up" are now read as the verb, so the target is the app or site. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "opne spotify", "open calender", "start spotify", "yo open safari" and "go to youtube.com" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
