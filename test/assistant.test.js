@@ -920,3 +920,11 @@ test('calendar events without a verb and with a leading length are parsed', () =
   assert.strictEqual(long.end - long.start, 90 * 60 * 1000);
   assert.strictEqual(parseCommand('make a note tomorrow at 3', NOW).action, 'note');
 });
+
+test('commands: changing the name by typing saves it, and a bare statement or a back-call does not', () => {
+  for (const t of ['change my name to Sam', 'update my name to Sam', 'set my name to Sam', 'from now on my name is Sam', 'actually call me Sam']) {
+    assert.deepStrictEqual(parseCommand(t), { action: 'remember', text: 'Call me Sam' }, t);
+  }
+  assert.strictEqual(parseCommand('change my name to'), null);
+  assert.strictEqual(parseCommand('actually call me back'), null);
+});

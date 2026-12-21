@@ -6771,3 +6771,13 @@ As a user, the worst problem was a menu that lists calories as "Burger 12 - 850 
 Fixed: the leftover dash or dot after the calories are cut out is now trimmed along with the other dividers, in both places that clean it up. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: a menu with the price on its own line under the dish name ("Mushroom Risotto" then "$15") gives no dishes. Size lines such as "Latte S 3.50 M 4.00 L 4.50" still give a messy name. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — memory commands (twenty-first pass)
+
+Tried 37 phrasings such as "remember I'm allergic to peanuts", "note to self…", "I'm vegetarian, remember that", "forget my allergies", "wipe your memory", "change my name to Sam", "from now on my name is Sam", "actually call me Sam", "remember this: wifi is hunter2" and "show my memories".
+
+As a user, the worst problem was changing my name by typing. "Change my name to Sam", "update my name to Sam" and "from now on my name is Sam" matched nothing, so the language model answered and could say it had saved the new name when nothing was stored.
+
+Fixed: the "call me" rule in parseCommand now also reads "change, update or set my name to X", "from now on my name is X" and a leading "actually". Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "remember my pin is 4921" is saved because the secret check only knows labelled secrets. "Don't forget my passport" is saved as the fact "my passport" rather than a reminder. Typos such as "remeber" and "rember" go to the model. "Edit memory" and "what did I tell you about food" are not matched. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
