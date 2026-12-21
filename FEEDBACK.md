@@ -6721,3 +6721,13 @@ As a user, schedules and actions were read well. Two things were wrong. A price 
 Fixed: parseAction in brain/routines.js takes an http link from the text for a price watch, and parseRoutine drops a leading "routine:", "new routine:" or "add a routine:". Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: "every day at 9 open github.com" is a plain notification, not an open-link routine. "every day at 7pm and 8pm", "every 2nd tuesday" and "run stretch now" or "rename stretch routine" typed commands are not understood. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — writing tools, typed edit asks (ninth pass)
+
+Tried 80 typed edit asks such as "make it shorter", "tighten this up", "make this less rude", "MAKE IT SHORTER!!", "shorter pls", "remove the fluff", "proofread it", "fix grammar & spelling", "proof-read" and "make it sound more natural".
+
+As a user, nearly all common asks hit the cached edit. Two small misses went to the free model. "proof-read" with a hyphen did not match, and "fix grammar & spelling" failed because the ampersand was not read as "and".
+
+Fixed: the proofread pattern in brain/intents.js accepts a hyphen, and the normalizer turns " & " into " and ". Test extended in test/voice.test.js and checked to fail before the change.
+
+Left for later: asks that combine two edits ("make it nicer and shorter", "fix the grammar and make it shorter") and length targets ("shorten it to one sentence", "cut this in half") go to the model, which is acceptable. Typos in the verb ("mak it shorter", "make it shortr") are not matched. "make it funnier" and "make it sound confident" also go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
