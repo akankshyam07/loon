@@ -6821,3 +6821,13 @@ As a user, the worst one was "im allergic to eggs" typed without the apostrophe.
 Fixed: the lead-in removal accepts "im" as well as "i'm", and a lone "like" counts as filler. Test added in test/conversations.test.js and checked to fail before the change.
 
 Left for later: names such as "nobody", "x" and "none of ur business" are saved as "Call me …", "O'Brien, Sean" keeps only "O'Brien", "nut free" becomes "I avoid nut", and "just dust" and "sports lol" keep their filler words. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — selection chips and classification (thirty-fifth pass)
+
+Tried about 130 selections, including words with accents, prices, dates, paths, emoji, question openers, exceptions and copied shell lines.
+
+As a user, the word and sentence rules held up. Copied shell lines did not. "chmod +x run.sh", "export PATH=$PATH:/x", "./gradlew build", "> npm run dev", "cp -r a b" and "tar -xzf a.tar.gz" were offered Define as if they were English words, or Explain as a sentence, instead of the code chips.
+
+Fixed: the shell rule in extension/lib/classify.js accepts a "$", ">" or "%" prompt, "+x" style flags, `export NAME=value`, a leading "./script", and a few more common tools (wget, chown, cp, grep, tar, nvm, uvicorn). I left out words that are common in prose, such as source, kill, touch and cat. Test added in test/browser.test.js and it failed before the change.
+
+Left for later: "echo hello", "cat file.txt", "kill -9 1234", "source venv/bin/activate" and a bare "cd" still get Define. "go home." is read as code because "go" is a listed tool (this was already so). "Tell me more" and "Explain" alone count as a word. The 6 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.

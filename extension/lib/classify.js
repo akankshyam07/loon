@@ -45,7 +45,7 @@
 
   const SQL = /^\s*(select\s+(distinct\s+)?(\*|[\w.()*`"]+(\s+as\s+\w+)?(\s*,\s*[\w.()*`"]+(\s+as\s+\w+)?)*)\s+from\s+\S|insert\s+into\b|update\s+\w+\s+set\b|delete\s+from\b|create\s+table\b)/i;
   // A known tool followed by a flag, a path or a subcommand, so "git is great" stays prose
-  const SHELL = /^\s*(\$\s+)?(sudo\s+)?(git|npm|npx|yarn|pnpm|docker|kubectl|apt|apt-get|brew|pip3?|curl|ssh|chmod|rm|mkdir|ls|cd|mvn|gradle|cargo|go|make|python3?|node|java)\s+(-\S|\S*[/~.]\S*|(install|i|ci|run|add|remove|commit|push|pull|clone|checkout|status|build|update|start|test|init|up|down|exec|get|apply|clean|compile|package|rebase|merge|log|diff|reset|stash|branch|fetch|restore|switch|compose|ps|logs|describe|delete|create|config)\b)/;
+  const SHELL = /^\s*(export\s+[A-Za-z_]\w*=\S|\.\/[\w.-]+(\s|$)|([$>%]\s+)?(sudo\s+)?(git|npm|npx|yarn|pnpm|docker|kubectl|apt|apt-get|brew|pip3?|curl|wget|ssh|chmod|chown|rm|cp|mkdir|ls|cd|grep|tar|nvm|uvicorn|mvn|gradle|cargo|go|make|python3?|node|java)\s+([-+]\S|\S*[/~.]\S*|(install|i|ci|run|add|remove|commit|push|pull|clone|checkout|status|build|update|start|test|init|up|down|exec|get|apply|clean|compile|package|rebase|merge|log|diff|reset|stash|branch|fetch|restore|switch|compose|ps|logs|describe|delete|create|config)\b))/;
 
   // One-line import and include statements have too few symbols for the density check
   const IMPORT = /^\s*(import\s+[\w{*][^\n]*\sfrom\s+['"]|import\s+[\w.]+(\.\*)?;|from\s+[\w.]+\s+import\s+\w|#include\s*[<"]|using\s+[\w.]+;|package\s+[\w.]+;)/;

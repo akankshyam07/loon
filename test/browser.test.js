@@ -599,3 +599,8 @@ test('redaction catches secrets after a full-width colon', () => {
   const { text } = redact('Password：hunter22 and api_key：abcd12345678');
   assert.doesNotMatch(text, /hunter22|abcd12345678/);
 });
+
+test('copied shell lines with a prompt, +x flags, export or ./script get the code chips, and prose stays prose', () => {
+  for (const t of ['chmod +x run.sh', 'export FOO=bar', 'export PATH=$PATH:/x', './gradlew build', '> npm run dev', 'cp -r a b', 'tar -xzf a.tar.gz', 'grep -r foo .']) assert.strictEqual(classifySelection(t), 'code', t);
+  for (const t of ['source code.', 'Kill them.', 'touch base.', 'cp was late.']) assert.notStrictEqual(classifySelection(t), 'code', t);
+});
