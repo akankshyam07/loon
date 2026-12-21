@@ -862,3 +862,11 @@ test('calc finds the whole behind a percent and accepts "percentage" and "avg"',
   assert.strictEqual(calc('what percentage is 3 of 12'), '3 is 25% of 12.');
   assert.strictEqual(calc('avg 4 8 12'), 'The average of 4, 8, 12 is 8.');
 });
+
+test('calc does a percent then a sum, and hours at a rate', () => {
+  const { calc } = require('../brain/calc');
+  assert.strictEqual(calc('25% of 200 plus 5'), '55.');
+  assert.strictEqual(calc('18% of $250 - 5'), '$40.00.');
+  assert.strictEqual(calc('40 hours at $22.5/hr'), '$900.00.');
+  assert.strictEqual(calc('8 hrs at 15 an hour'), '120.');
+});

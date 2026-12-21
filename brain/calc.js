@@ -123,6 +123,14 @@ function calc(question) {
   let m = body.match(/^(\d+(?:\.\d+)?)\s*%\s*of\s+(\d+(?:\.\d+)?)$/);
   if (m) return `${cash(m[1] * m[2] / 100)}.`;
 
+  // "25% of 200 plus 5" reads as the percent first, then the sum
+  m = body.match(/^(\d+(?:\.\d+)?)\s*%\s*of\s+(\d+(?:\.\d+)?)\s*([+-])\s*(\d+(?:\.\d+)?)$/);
+  if (m) return `${cash(m[1] * m[2] / 100 + (m[3] === '+' ? 1 : -1) * m[4])}.`;
+
+  // "40 hours at $22.5/hr", "8 hrs @ 15 an hour"
+  m = body.match(/^(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\s+(?:at|@)\s+(\d+(?:\.\d+)?)\s*(?:\/|per|an|a)\s*(?:hr|hour|h)$/);
+  if (m) return `${money ? cash(m[1] * m[2]) : fmt(m[1] * m[2])}.`;
+
   // "250 plus 10%", "250 minus 10%", "80 less 25%" and "19.99 + 8.5% tax"; a price (tax or two decimals) stops at cents
   m = body.match(/^(\d+(?:\.\d+)?)\s*(\+|-|plus|minus|less)\s*(\d+(?:\.\d+)?)\s*%(\s+(?:sales\s+)?(?:tax|vat|gst))?$/);
   if (m) {

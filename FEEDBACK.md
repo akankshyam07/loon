@@ -6801,3 +6801,13 @@ As a user, the dictionary parsing held up well. The gap was how I refer to my ow
 Fixed: route() now treats "the selected text", "highlighted word", "what I selected" and "my selection" as "this" before matching templates, so every template picks them up. Test extended in test/voice.test.js and checked to fail before the change.
 
 Left for later: "defin x", "wht does x mean" and "is there a synonym for x" miss the instant dictionary. "what language is this" and "is this french" go to the model, and a small franc lookup could answer them. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — typed questions, math and conversions (fifth pass)
+
+Tried 40 typed sums such as "25% of 200 plus 5", "two plus two", "40 hours at $22.5/hr", "1 mile in km", "sqrt of 144", "$20 - 15%", "20% off 80", "3 dozen eggs times 2" and "fahrenheit to celsius 98.6".
+
+As a user, the plain arithmetic, conversions and percent answers were right. Two everyday money sums went to the model, which is slow for a sum. A percent followed by an add or subtract ("25% of 200 plus 5") and pay at an hourly rate ("40 hours at $22.5/hr").
+
+Fixed: calc now answers both in code, and keeps the currency symbol. Test added in test/brain.test.js and it returned no answer before the change.
+
+Left for later: number words ("two plus two"), decimal commas ("2,5 * 4"), "72 in celsius" with no source unit, "fahrenheit to celsius 98.6" and "tip on 60" without a rate still go to the model. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.
