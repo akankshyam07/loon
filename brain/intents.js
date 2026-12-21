@@ -79,8 +79,8 @@ function route(transcript, { awaitingConfirmation = false, speaking = false } = 
     if (NO.test(text)) return { type: 'no' };
   }
   if (STOP.test(text)) return { type: 'stop' };
-  // "simplify this paragraph" means the same as "simplify this"; the selection is what gets edited.
-  const key = text.replace(/\b(this|that) (paragraph|sentence|text|passage|message|email|section|selection)\b/g, '$1').replace(/\ba (lot|ton) (shorter|simpler)\b/, '$2').replace(/\bprof+es+ional(ly)?\b/, 'professional$1').replace(/ for (work|my boss|an email|email)$/, '').replace(/ (friend\w*|warm\w*|nice\w*|polite\w*|formal\w*|professional|casual|informal|relaxed) (way|manner)$/, ' $1 tone').replace(/ in (a )?(simple|plain|easy)( english| words| terms| language)?$/, ' simply');
+  // "the selected text" and "what I highlighted" are "this"; "simplify this paragraph" means the same as "simplify this"; the selection is what gets edited.
+  const key = text.replace(/\b(?:(?:the|my) )?(?:selected|highlighted)(?: (?:text|words?|sentence|paragraph|passage|part|bit))?\b|\bwhat i (?:selected|highlighted)\b|\b(?:the|my) (?:selection|highlight)\b/g, 'this').replace(/\b(this|that) (paragraph|sentence|text|passage|message|email|section|selection)\b/g, '$1').replace(/\ba (lot|ton) (shorter|simpler)\b/, '$2').replace(/\bprof+es+ional(ly)?\b/, 'professional$1').replace(/ for (work|my boss|an email|email)$/, '').replace(/ (friend\w*|warm\w*|nice\w*|polite\w*|formal\w*|professional|casual|informal|relaxed) (way|manner)$/, ' $1 tone').replace(/ in (a )?(simple|plain|easy)( english| words| terms| language)?$/, ' simply');
   for (const { re, route: r } of TEMPLATES) {
     const m = key.match(re);
     if (m) return r.slot ? { ...r, text: m[1] } : { ...r };

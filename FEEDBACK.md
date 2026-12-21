@@ -6791,3 +6791,13 @@ As a user, the table held up well. The most common gap was git's `index.lock: Fi
 Fixed: new "Git lock file left behind" entry, covering index.lock, config lock and "Another git process seems to be running". Test added in test/modes.test.js.
 
 Left for later: Windows "The system cannot find the path specified" and a bare "exit code 1" have no entry. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — translation and definitions (thirty-sixth pass)
+
+Tried about 100 typed and spoken asks, including "what does ephemeral mean", "meaning of 'ubiquitous'", "def of x", "what does pain mean in french", "synonyms for big", "translate the selected text", "summarize what I highlighted" and "translate this to hindi".
+
+As a user, the dictionary parsing held up well. The gap was how I refer to my own selection. "translate the selected text", "explain what I selected", "summarize the highlighted text" and "shorten my selection" all went to the model as free questions, so the offline translator and the instant edit tasks were skipped.
+
+Fixed: route() now treats "the selected text", "highlighted word", "what I selected" and "my selection" as "this" before matching templates, so every template picks them up. Test extended in test/voice.test.js and checked to fail before the change.
+
+Left for later: "defin x", "wht does x mean" and "is there a synonym for x" miss the instant dictionary. "what language is this" and "is this french" go to the model, and a small franc lookup could answer them. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
