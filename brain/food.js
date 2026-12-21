@@ -51,8 +51,8 @@ function extractMenu(text) {
   const items = [];
   for (let i = 0; i < lines.length; i++) {
     const cal = lines[i].match(CALORIES);
-    // "Bowl 14 | 450 cal" leaves the divider behind, which would hide the price at the end of the line
-    const full = cal ? lines[i].replace(CALORIES, '').replace(/\s*[|/·•,]\s*$/, '').trim() : lines[i];
+    // "Bowl 14 | 450 cal" or "Burger 12 - 850 cal" leaves the divider behind, which would hide the price at the end of the line
+    const full = cal ? lines[i].replace(CALORIES, '').replace(/\s*[|/·•,\-–—]\s*$/, '').trim() : lines[i];
     const tn = full.match(TRAILING_NOTE);
     const note = tn && full.slice(0, tn.index).match(new RegExp(PRICE.source, 'g'))?.length === 1 ? tn[1] : '';
     const line = note ? full.slice(0, tn.index) : full;
@@ -64,7 +64,7 @@ function extractMenu(text) {
     const dish = note && !name.includes(note) ? `${name} ${note}` : name;
     const next = lines[i + 1];
     // "Veggie Bowl 12 | 480 cal" is the next dish, not this one's description, once its calories are out of the way
-    const description = next && !PRICE.test(next.replace(CALORIES, '').replace(/\s*[|/·•,]\s*$/, '')) && next.length > 15 ? next : '';
+    const description = next && !PRICE.test(next.replace(CALORIES, '').replace(/\s*[|/·•,\-–—]\s*$/, '')) && next.length > 15 ? next : '';
     items.push({ name: dish, price: toNumber(m[2] || m[3] || m[5]), currency: m[1] || m[4] || '$', description, ...(cal && { calories: Number(cal[1].replace(/[,.]/, '')) }) });
   }
   return items;

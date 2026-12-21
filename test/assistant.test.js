@@ -904,6 +904,11 @@ test('menus with Swiss "13.-" prices and bullet separated dishes keep every dish
   assert.deepEqual(bullets.map((i) => [i.name, i.price]), [['Burger', 12], ['Salad', 9], ['Grilled Chicken', 14]]);
 });
 
+test('a dash before the calories does not hide a bare price', () => {
+  const items = extractMenu('Burger 12 - 850 cal\nSalad 9 – 320 cal\nWrap 10 | 540 cal');
+  assert.deepEqual(items.map((i) => [i.name, i.price, i.calories]), [['Burger', 12, 850], ['Salad', 9, 320], ['Wrap', 10, 540]]);
+});
+
 test('calendar events without a verb and with a leading length are parsed', () => {
   for (const [q, title] of [['calendar: gym tomorrow 6am', 'gym'], ['new event dentist friday 2pm', 'dentist'], ['event: standup tomorrow at 9:30', 'standup'], ['set up a meeting with the team tomorrow at 10', 'meeting with the team']]) {
     const c = parseCommand(q, NOW);

@@ -6761,3 +6761,13 @@ As a user, the clear problem was "remind me at 9 tomorrow evening" and "tomorrow
 Fixed: extractWhen in brain/commands.js turns a bare hour followed by morning, afternoon, evening or night into am or pm and drops the word from the title. A "countdown" with a length in front is read as a timer. Tests added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "pomodoro 25", "snooze 10 minutes" and "rmind me" typos go to the model. "remind me to drink water every hour" is only caught because routines are tried first in the app. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — food and menu, dash before calories (thirty-eighth pass)
+
+Tried 7 messy menus such as size lines, prices without a symbol, dot leaders, all caps dishes, vegan and meat look-alikes, names with the price on the next line, and calories after a dash.
+
+As a user, the worst problem was a menu that lists calories as "Burger 12 - 850 cal". No dish was found at all, so "lightest" said nothing on this menu looked like a match. With a "$" or a bracket around the calories it worked, so only bare prices failed.
+
+Fixed: the leftover dash or dot after the calories are cut out is now trimmed along with the other dividers, in both places that clean it up. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: a menu with the price on its own line under the dish name ("Mushroom Risotto" then "$15") gives no dishes. Size lines such as "Latte S 3.50 M 4.00 L 4.50" still give a messy name. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
