@@ -6811,3 +6811,13 @@ As a user, the plain arithmetic, conversions and percent answers were right. Two
 Fixed: calc now answers both in code, and keeps the currency symbol. Test added in test/brain.test.js and it returned no answer before the change.
 
 Left for later: number words ("two plus two"), decimal commas ("2,5 * 4"), "72 in celsius" with no source unit, "fahrenheit to celsius 98.6" and "tip on 60" without a rate still go to the model. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-21 — onboarding, typed allergy and interest boxes (twelfth pass)
+
+Tried 50 answers to the first-run boxes, such as "nobody", "x", "O'Brien, Sean", "just dust", "im allergic to eggs", "nut free", "music, like, art" and "sports lol".
+
+As a user, the worst one was "im allergic to eggs" typed without the apostrophe. It was saved as "I'm allergic to im allergic to eggs", which goes to the model on every food question. A stray "like" in an interests list was also kept ("music, like and art").
+
+Fixed: the lead-in removal accepts "im" as well as "i'm", and a lone "like" counts as filler. Test added in test/conversations.test.js and checked to fail before the change.
+
+Left for later: names such as "nobody", "x" and "none of ur business" are saved as "Call me …", "O'Brien, Sean" keeps only "O'Brien", "nut free" becomes "I avoid nut", and "just dust" and "sports lol" keep their filler words. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

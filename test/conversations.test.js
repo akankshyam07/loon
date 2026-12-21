@@ -350,3 +350,9 @@ test('"Get to know you": "peanut allergy (severe)" saves the food, and "lol" is 
   assert.deepStrictEqual(onboardingResult({ allergies: 'peanut allergy (severe)' }).facts, ["I'm allergic to peanut"]);
   assert.deepStrictEqual(onboardingResult({ name: "it's Sam lol" }).facts, ['Call me Sam']);
 });
+
+test('onboarding: "im allergic to eggs" without the apostrophe and a stray "like" are not saved as part of the list', () => {
+  assert.deepStrictEqual(onboardingResult({ allergies: 'im allergic to eggs' }).facts, ["I'm allergic to eggs"]);
+  assert.deepStrictEqual(onboardingResult({ interests: 'music, like, art' }).facts, ["I'm interested in music and art"]);
+  assert.deepStrictEqual(onboardingResult({ interests: 'imaging' }).facts, ["I'm interested in imaging"]);
+});
