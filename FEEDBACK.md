@@ -6881,3 +6881,13 @@ As a user, almost everything gave the right card. The worst problem was "remind 
 Fixed: a sentence that starts with "remind me" or "tell me", names a recurrence and lists two times now gets the same fix-it routine card as the every-first wording. A routine still holds one time of day, so the card asks the user to fix it. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: "every morning at 8 and every evening at 6 remind me ..." keeps only the first time and puts "6 remind me ..." in the message. "every quarter" is not a schedule. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-22 — developer help, typed DTO asks (fourth pass)
+
+Tried 36 typed asks such as "json to dto", "java dto", "dto", "make a spring dto", "make this a ts interface", "convert to typescript", "convert this to ts", "make it a ts type", "make dto in kotlin", "java record" and "json to go struct".
+
+As a user, the converter itself was fine, but about a third of natural phrasings never reached it and went to the language model, which writes a DTO slowly and with invented field types. The misses were "json to dto", a bare "dto", "java dto", spring and lombok variants, "make this a ts interface", "convert (this) to typescript" and "make dto in kotlin".
+
+Fixed: one extra template per language in brain/intents.js covers these shapes. Test cases added to test/voice.test.js and checked to fail before the change. The 6 failures in `npm test` are the same WordNet and demo ones that fail on main in this sandbox.
+
+Left for later: "java record" alone, python dataclass, Go struct and C# are not supported by the converter, so those still go to the model.
