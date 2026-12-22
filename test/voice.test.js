@@ -105,6 +105,9 @@ test('shrink, fluff and wordy asks map to shorter and flesh this out to longer',
   for (const said of ['shrink this', 'cut the fluff', 'remove filler words', 'too wordy', "it's too long"]) assert.strictEqual(selectionTask(said), 'shorter', said);
   for (const said of ['shorten it a lot', 'shorten this a lot']) assert.strictEqual(selectionTask(said), 'shorter', said);
   for (const said of ['improve the grammar', 'improve my spelling', 'fix gramar']) assert.strictEqual(selectionTask(said), 'fix_grammar', said);
+  for (const said of ['tighten', 'tighten up', 'tighten this up']) assert.strictEqual(selectionTask(said), 'shorter', said);
+  assert.strictEqual(selectionTask('polish'), 'rewrite');
+  assert.strictEqual(selectionTask('bullet point this'), 'bullets');
   for (const said of ['flesh this out', 'flesh it out']) assert.strictEqual(selectionTask(said), 'longer', said);
 });
 

@@ -6891,3 +6891,13 @@ As a user, the converter itself was fine, but about a third of natural phrasings
 Fixed: one extra template per language in brain/intents.js covers these shapes. Test cases added to test/voice.test.js and checked to fail before the change. The 6 failures in `npm test` are the same WordNet and demo ones that fail on main in this sandbox.
 
 Left for later: "java record" alone, python dataclass, Go struct and C# are not supported by the converter, so those still go to the model.
+
+## 2026-12-22 — writing tools, typed edit asks (tenth pass)
+
+Tried 45 typed edit asks such as "make it nicer", "tighten", "polish", "bullet point this", "make it sound more human", "make it shorter and friendlier", "hazlo más formal", "add emojis" and "make it sound like a pirate".
+
+As a user, the common asks were all cached. Three short asks that people really type went to the model with a selection, which is slow for a one word edit. "tighten" and "polish" alone were not matched, and "bullet point this" was not matched although "bullet this" was.
+
+Fixed: the shorter, rewrite and bullets patterns in brain/intents.js now accept "tighten" and "tighten up", "polish", and "bullet point this". Test extended in test/voice.test.js and checked to fail before the change.
+
+Left for later: combined edits, length targets ("make it 2 sentences"), "make it sound more human", "turn it into a tweet" and non-English edit asks go to the model, which is acceptable. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
