@@ -6831,3 +6831,13 @@ As a user, the word and sentence rules held up. Copied shell lines did not. "chm
 Fixed: the shell rule in extension/lib/classify.js accepts a "$", ">" or "%" prompt, "+x" style flags, `export NAME=value`, a leading "./script", and a few more common tools (wget, chown, cp, grep, tar, nvm, uvicorn). I left out words that are common in prose, such as source, kill, touch and cat. Test added in test/browser.test.js and it failed before the change.
 
 Left for later: "echo hello", "cat file.txt", "kill -9 1234", "source venv/bin/activate" and a bare "cd" still get Define. "go home." is read as code because "go" is a listed tool (this was already so). "Tell me more" and "Explain" alone count as a word. The 6 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-22 — history (seventeenth pass)
+
+Tried 32 phrasings such as "delete my last chat", "show conversations from monday", "chats this week", "what was my first question", "how many chats do i have" and "show my histroy".
+
+As a user, the worst one was "delete my last chat". It reached the model, which could say it had deleted something. Day names and "this week" in a history list ("show my chats from monday", "chats this week") also went to the model, which cannot see past chats.
+
+Fixed: parseCommand now reads "delete my last, latest, previous or first chat" as the history wipe that points to Settings, and accepts "this week", "this month" and day names in the history list. Test extended in test/assistant.test.js.
+
+Left for later: "what was my first question", "how many chats do i have", "show questions from last 3 days" and typos such as "hisotry" still miss. The 6 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
