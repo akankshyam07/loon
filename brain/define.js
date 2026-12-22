@@ -79,6 +79,8 @@ function dictionaryTerm(question) {
     .replace(/(?:,? (?:please|pls|for me|in english|exactly|lol|again|thanks|thx|btw|tho|loon))+$/i, '')
     .replace(/[\s?!.]*$/, '').replace(/ (?:even|actually|really|exactly)(?= means?$)/i, '').match(DICTIONARY_ASK);
   const term = m && (m[1] || m[2] || m[3]);
+  // "what does AI mean" is an acronym question, and WordNet would answer with a sloth or an army agency.
+  if (term && /^\p{Lu}{2,5}$/u.test(term) && /\p{Ll}/u.test(String(question))) return null;
   return term && !NOT_A_TERM.test(term) && !(/^life$/i.test(term) && /meaning of life$/i.test(String(question).trim().replace(/[\s?!.]*$/, ''))) ? term : null;
 }
 

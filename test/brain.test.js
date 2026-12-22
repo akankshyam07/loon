@@ -411,6 +411,14 @@ test('ladder: templates skip the model, repeats hit the cache, follow-ups do not
   assert.deepStrictEqual(resolver.counts.tiers, { code: 1, cache: 1, local: 2 });
 });
 
+test('dictionaryTerm leaves typed acronyms to the model', () => {
+  const { dictionaryTerm } = require('../brain/define');
+  assert.strictEqual(dictionaryTerm('what does AI mean?'), null);
+  assert.strictEqual(dictionaryTerm('define PM'), null);
+  assert.strictEqual(dictionaryTerm('WHAT DOES EPHEMERAL MEAN'), 'EPHEMERAL');
+  assert.strictEqual(dictionaryTerm('what does ephemeral mean'), 'ephemeral');
+});
+
 test('dictionaryTerm accepts a colon, a polite tail and "X meaning"', () => {
   const { dictionaryTerm } = require('../brain/define');
   assert.strictEqual(dictionaryTerm('define: ennui'), 'ennui');

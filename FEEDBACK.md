@@ -6931,3 +6931,13 @@ As a user, the size and price readers were fine. The one visible bug was in the 
 Fixed: the shared money formatter now falls back to USD like analyze does. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "$12.99 $9.99" reads the first price, which may be a struck-through old price. "-$5" reads as 5. Site extractors always label prices as USD, even on a euro page. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-22 — translation and definitions (thirty-seventh pass)
+
+Tried 34 typed dictionary, synonym, antonym, spelling and pronunciation asks such as "define: ephemeral", "whats ephemeral mean", "what does 'ephemeral' mean in english", "what does AI mean", "define 'on the fence'", "pronounce quinoa" and "define ephemeral and ubiquitous".
+
+As a user, the worst problem was a confident wrong answer. "what does AI mean?" was answered from WordNet with an army intelligence agency, because the lookup lowercases the term. The same would happen for "PM" and other short acronyms.
+
+Fixed: dictionaryTerm now returns null for a typed 2 to 5 letter all-caps term when the rest of the question is not shouted, so the model answers acronym questions. "WHAT DOES EPHEMERAL MEAN" still works. Test added in test/brain.test.js.
+
+Left for later: slang such as "what does lit mean" still gets the literature sense. "how do you spell necessary", "pronounce quinoa" and "etymology of salary" go to the model. `npm test` passes fully here (598 tests) after building the WordNet index with `npm run postinstall` in node_modules/wordpos.
