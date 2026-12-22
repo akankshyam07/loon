@@ -6901,3 +6901,13 @@ As a user, the common asks were all cached. Three short asks that people really 
 Fixed: the shorter, rewrite and bullets patterns in brain/intents.js now accept "tighten" and "tighten up", "polish", and "bullet point this". Test extended in test/voice.test.js and checked to fail before the change.
 
 Left for later: combined edits, length targets ("make it 2 sentences"), "make it sound more human", "turn it into a tweet" and non-English edit asks go to the model, which is acceptable. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-22 — reminders and timers (thirty-first pass)
+
+Tried 56 asks such as "remind me in 10 mins to check oven", "timer for an hour and a half", "remind me at noon", "remind me on friday", "remind me tmw morning to gym", "remind me in the evening to read", "set alarm for 6:45 am", "pomodoro" and "remind me 10 minutes before the meeting".
+
+As a user, times were right nearly everywhere. Two titles came out wrong. "remind me tmw morning to gym" was titled "tmw to gym" and "remind me in the evening to read" was titled "the to read", so the reminder would fire with a silly name.
+
+Fixed: extractWhen in brain/commands.js now reads "tmw", "tmr" and "2morrow" as tomorrow and drops "in the" before morning, afternoon and evening. Test extended in test/assistant.test.js.
+
+Left for later: "remind me 10 minutes before the meeting" asks for a time since Loon cannot see the calendar, which is honest. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -670,6 +670,9 @@ test('commands: "quarter past 3" and "half past 4" are times, and "egg timer 5 m
   assert.deepStrictEqual([evening.title, evening.when.getDate(), evening.when.getHours()], ['take pills', 1, 21]);
   assert.strictEqual(parseCommand('remind me tomorrow at 9 in the evening to call', NOW).when.getHours(), 21);
   assert.strictEqual(parseCommand('remind me at 9 tomorrow morning to call', NOW).when.getHours(), 9);
+  // "tmw" and "in the evening" must not leave words in the title.
+  assert.strictEqual(parseCommand('remind me tmw morning to gym', NOW).title, 'gym');
+  assert.strictEqual(parseCommand('remind me in the evening to read', NOW).title, 'read');
   assert.strictEqual(parseCommand('start a 5 minute countdown', NOW).when.getTime() - NOW.getTime(), 5 * 60000);
   const plain = parseCommand('set timer 2h', NOW);
   assert.strictEqual(plain.title, 'Timer is up');

@@ -9,6 +9,9 @@ function extractWhen(text, now = new Date(), { morning = false } = {}) {
     .replace(/\b(\d+)\s*secs?\b/gi, '$1 seconds')
     // "at 9 tomorrow evening" is 9pm; chrono reads the 9 as morning and leaves "evening" in the title.
     .replace(/\b(1[01]|[1-9])(:\d{2})?(?!\s*(?:[ap]m?\b|:))((?:\s+(?:tomorrow|today))?)(?:\s+in the)?\s+(morning|afternoon|evening|night)\b/gi, (all, h, min = '', day, part) => `${h}${min}${/^morning$/i.test(part) ? 'am' : 'pm'}${day}`)
+    // "in the evening" and "tmw" leave "the" or the abbreviation behind in the title.
+    .replace(/\bin the (?=(?:morning|afternoon|evening)\b)/gi, '')
+    .replace(/\b(?:tmw|tmr|2morrow)\b/gi, 'tomorrow')
     // "7:15a" and "5p" are common shorthand; chrono only reads "am" and "pm".
     .replace(/\b(\d{1,2}(?::\d{2})?)([ap])\b(?!\.)/gi, '$1$2m')
     // chrono reads "weekend" but leaves "on the" or "at the" behind in the title. "at 1730" is a 24-hour time, not a year.
