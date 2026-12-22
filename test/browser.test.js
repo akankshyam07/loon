@@ -610,3 +610,10 @@ test('redaction hides letters-only recovery codes in hyphen groups, and leaves p
   assert.doesNotMatch(redact('Backup code is wxyz-mnop-qrst-uvwx').text, /wxyz/);
   assert.strictEqual(redact('reset code: none yet').count, 0);
 });
+
+test('chat inboxes on big public sites are private pages but their public pages are not', async () => {
+  const { parseHTML } = await import('linkedom');
+  const page = (url) => detectPage(parseHTML('<!doctype html><html><body><h1>Hi</h1></body></html>').document, new URL(url));
+  for (const url of ['https://www.facebook.com/messages/t/123', 'https://www.instagram.com/direct/inbox/', 'https://www.linkedin.com/messaging/', 'https://x.com/messages', 'https://discord.com/channels/@me/42']) assert.strictEqual(page(url).kind, 'sensitive', url);
+  for (const url of ['https://www.facebook.com/somepage', 'https://www.linkedin.com/feed/', 'https://discord.com/channels/123/456', 'https://x.com/home']) assert.notStrictEqual(page(url).kind, 'sensitive', url);
+});

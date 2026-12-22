@@ -6861,3 +6861,13 @@ As a user, "say that again" and "what was my last question" went to the model. A
 Fixed: a new `recapFromThread` in brain/resolve.js answers "say that again", "repeat that", "what did you just say" and "what did I just ask" from the last turn of the thread, in code. It only applies when there is a previous turn. Test added in test/followup.test.js.
 
 Left for later: a bare "yes" or "go ahead" after an answer goes to the model, which may imply it did something. Loon has no pending-action state to confirm against, so that needs a design decision. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-22 — page kinds, chat inboxes on public sites (twenty-second pass)
+
+Tried 30 hosts and paths such as facebook.com/messages, instagram.com/direct, linkedin.com/messaging, x.com/messages, discord.com/channels/@me, plus public pages on the same sites.
+
+As a user, the worst one was a private chat inbox on a big site. The detector only looked at hosts, so Loon treated a Messenger or Instagram DM page as an ordinary page and could offer to read it.
+
+Fixed: extension/lib/page-kind.js now marks the chat inbox paths of those six sites as sensitive. Public pages on the same hosts (feed, profiles, server channels) are unchanged. Test added in test/browser.test.js and it failed before the change.
+
+Left for later: a field named `pass_word` is not caught, and other chat sites with path-only inboxes (reddit.com/chat, slack.com client paths) are not listed. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
