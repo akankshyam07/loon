@@ -6880,4 +6880,4 @@ As a user, almost everything gave the right card. The worst problem was "remind 
 
 Fixed: a sentence that starts with "remind me" or "tell me", names a recurrence and lists two times now gets the same fix-it routine card as the every-first wording. A routine still holds one time of day, so the card asks the user to fix it. Test added in test/routines.test.js and checked to fail before the change.
 
-Left for later: "every morning at 8 and every evening at 6 remind me ..." keeps only the first time and puts "6 remind me ..." in the message. "every quarter" is not a schedule. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+Left for later: "every morning at 8 and every evening at 6 remind me ..." keeps only the first time and puts "6 remind me ..." in the message. "every quarter" is not a schedule. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
