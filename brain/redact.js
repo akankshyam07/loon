@@ -158,6 +158,12 @@ const RULES = [
     replace: (m, name, sep) => `${name}${sep}[redacted:account]`,
   },
   {
+    kind: 'account',
+    re: /\b((?:backup|recovery|reset) codes?)(\s*(?:is\s*|[:#=]\s*))(?!\[redacted)[a-z]{3,8}(?:-[a-z]{3,8}){2,}\b/gi,
+    // letters-only codes in hyphen groups ("abcd-efgh-ijkl") have no digit for the rule above to key on
+    replace: (m, name, sep) => `${name}${sep}[redacted:account]`,
+  },
+  {
     kind: 'ssn',
     re: /\b(ssn|social security(?: number)?)(\s*(?:is\s*|[:#]\s*)?)\d{3}[ -]?\d{2}[ -]?\d{4}\b/gi,
     replace: (m, name, sep) => `${name}${sep}[redacted:ssn]`,

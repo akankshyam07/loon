@@ -6841,3 +6841,13 @@ As a user, the worst one was "delete my last chat". It reached the model, which 
 Fixed: parseCommand now reads "delete my last, latest, previous or first chat" as the history wipe that points to Settings, and accepts "this week", "this month" and day names in the history list. Test extended in test/assistant.test.js.
 
 Left for later: "what was my first question", "how many chats do i have", "show questions from last 3 days" and typos such as "hisotry" still miss. The 6 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-22 — memory and privacy, redaction (thirty-fourth pass)
+
+Tried 27 snippets such as PINs, CVVs, SSNs with spaces, "pw:", wifi passwords, routing and account numbers, OTPs, recovery codes, seed phrases, card numbers with dashes, API keys in curl headers and .env lines.
+
+As a user, nearly everything was hidden. The one clear leak was a letters-only recovery code like "recovery code: abcd-efgh-ijkl", because the account rule needs a digit in the value.
+
+Fixed: a new account rule hides hyphen-grouped letter codes after "backup", "recovery" or "reset" code. Test added in test/browser.test.js.
+
+Left for later: "wifi password: correct horse battery" hides only the first word, and a bare "token abc123def456ghi789" is not redacted. Both need a looser rule that could hide normal sentences. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.

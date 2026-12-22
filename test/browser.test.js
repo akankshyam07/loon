@@ -604,3 +604,9 @@ test('copied shell lines with a prompt, +x flags, export or ./script get the cod
   for (const t of ['chmod +x run.sh', 'export FOO=bar', 'export PATH=$PATH:/x', './gradlew build', '> npm run dev', 'cp -r a b', 'tar -xzf a.tar.gz', 'grep -r foo .']) assert.strictEqual(classifySelection(t), 'code', t);
   for (const t of ['source code.', 'Kill them.', 'touch base.', 'cp was late.']) assert.notStrictEqual(classifySelection(t), 'code', t);
 });
+
+test('redaction hides letters-only recovery codes in hyphen groups, and leaves prose alone', () => {
+  assert.doesNotMatch(redact('recovery code: abcd-efgh-ijkl').text, /abcd-efgh/);
+  assert.doesNotMatch(redact('Backup code is wxyz-mnop-qrst-uvwx').text, /wxyz/);
+  assert.strictEqual(redact('reset code: none yet').count, 0);
+});
