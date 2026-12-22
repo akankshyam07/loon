@@ -270,6 +270,15 @@ function normalize(text) {
 }
 
 // Typed questions arrive with smart quotes, "?!", "hey loon," and "right now"; strip those so the instant answers match.
+// "Say that again" and "what did I just ask?" are answered from the thread itself. A model asked to repeat would
+// paraphrase, and a small one sometimes answers the old question again.
+function recapFromThread(key, last) {
+  if (!last || !last.answer) return null;
+  if (/^(?:(?:can|could) you )?(?:say|repeat|read) (?:that|it|this)(?: again| back)?$|^(?:repeat|say again|come again|what did you (?:just )?say)$/.test(key)) return last.answer;
+  if (/^what (?:was|is) my (?:last|previous) (?:question|message)$|^what did i (?:just )?(?:ask|say)(?: you)?(?: (?:just )?(?:now|before))?$/.test(key) && last.question) return `You asked: "${last.question}"`;
+  return null;
+}
+
 function instantKey(text) {
   return normalize(text)
     .replace(/[’‘]/g, "'")
@@ -456,6 +465,12 @@ class Resolver {
         onText(text);
         this.count('code');
         return { text, mood, tier: 'code' };
+      }
+      const recap = history.length ? recapFromThread(key, history[history.length - 1]) : null;
+      if (recap) {
+        onText(recap);
+        this.count('code');
+        return { text: recap, mood: 'happy', tier: 'code' };
       }
       const abroad = worldTime(key);
       if (abroad) {

@@ -6851,3 +6851,13 @@ As a user, nearly everything was hidden. The one clear leak was a letters-only r
 Fixed: a new account rule hides hyphen-grouped letter codes after "backup", "recovery" or "reset" code. Test added in test/browser.test.js.
 
 Left for later: "wifi password: correct horse battery" hides only the first word, and a bare "token abc123def456ghi789" is not redacted. Both need a looser rule that could hide normal sentences. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-22 — follow-up conversations, repeat and recap (thirty-fifth pass)
+
+Tried 50 short follow-ups after an answer, such as "shorter", "tl;dr", "eli5", "why?", "another example", "in spanish", "are you sure", "tell me more", "yes", "go ahead", "say that again" and "what did I just ask you".
+
+As a user, "say that again" and "what was my last question" went to the model. A model asked to repeat tends to paraphrase, and a small one can answer the old question again. Everything else on the list is a real request for the model and has the thread history, so it is fine there.
+
+Fixed: a new `recapFromThread` in brain/resolve.js answers "say that again", "repeat that", "what did you just say" and "what did I just ask" from the last turn of the thread, in code. It only applies when there is a previous turn. Test added in test/followup.test.js.
+
+Left for later: a bare "yes" or "go ahead" after an answer goes to the model, which may imply it did something. Loon has no pending-action state to confirm against, so that needs a design decision. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
