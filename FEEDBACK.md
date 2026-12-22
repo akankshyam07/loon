@@ -6871,3 +6871,13 @@ As a user, the worst one was a private chat inbox on a big site. The detector on
 Fixed: extension/lib/page-kind.js now marks the chat inbox paths of those six sites as sensitive. Public pages on the same hosts (feed, profiles, server channels) are unchanged. Test added in test/browser.test.js and it failed before the change.
 
 Left for later: a field named `pass_word` is not caught, and other chat sites with path-only inboxes (reddit.com/chat, slack.com client paths) are not listed. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-22 — routines, reminder-first sentences with two times (twenty-eighth pass)
+
+Tried 37 routine phrasings such as "every weekday at 9am remind me to stand up", "twice a day remind me to take meds", "every other day at 7 remind me to water plants", "every 3rd of the month at 9", "every day @ 8 remind me to meditate 🧘", "every mon-fri at 8am open calendar" and "every quarter remind me to file taxes".
+
+As a user, almost everything gave the right card. The worst problem was "remind me to take meds every day at 9am and 9pm". No routine card appeared. Loon made a one-off reminder for 9am today titled "take meds every day and 9pm", so the recurring part was silently lost. The same sentence worded "every day at 9am and 9pm remind me to take meds" did get a card.
+
+Fixed: a sentence that starts with "remind me" or "tell me", names a recurrence and lists two times now gets the same fix-it routine card as the every-first wording. A routine still holds one time of day, so the card asks the user to fix it. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: "every morning at 8 and every evening at 6 remind me ..." keeps only the first time and puts "6 remind me ..." in the message. "every quarter" is not a schedule. The 5 failures in `npm test` are the WordNet and demo ones from the sandbox install.

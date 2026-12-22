@@ -140,6 +140,15 @@ test('routines: ~20 phrasings parse in code, and their wording reads back to the
   assert.deepStrictEqual([moon.schedule, moon.understood, moon.action, moon.payload.message], [null, false, 'notify', 'Hi']);
 });
 
+test('routines: a reminder-first sentence with two times still gets a routine card, not a one-off reminder', () => {
+  for (const text of ['remind me to take meds every day at 9am and 9pm', 'tell me to stand up every weekday at 10 and 2']) {
+    const draft = R.parseRoutine(text, { now: NOW });
+    assert.ok(draft, text);
+    assert.deepStrictEqual([draft.schedule, draft.understood], [null, false], text);
+  }
+  assert.strictEqual(R.parseRoutine('remind me to check every item twice', { now: NOW }), null);
+});
+
 test('routines: counts spelled as words work for intervals and one-off timers', () => {
   assert.strictEqual(R.parseSchedule('every two hours', NOW).schedule.minutes, 120);
   assert.strictEqual(R.parseSchedule('every thirty minutes', NOW).schedule.minutes, 30);

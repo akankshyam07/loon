@@ -361,7 +361,9 @@ function parseRoutine(input, { now = new Date(), pageUrl = null } = {}) {
   let leftover = rest;
   if (!schedule) {
     // "every blue moon tell me…": clearly meant as a routine, so it gets a card to fix; anything else isn't one.
-    const m = text.match(/^(?:every|each)\b.*?\b((?:tell|remind) me\b.*)$/i);
+    // "remind me to take meds every day at 9am and 9pm" too: the one-off reminder parser would keep only the first time.
+    const m = text.match(/^(?:every|each)\b.*?\b((?:tell|remind) me\b.*)$/i)
+      || text.match(/^((?=.*\bat\s+\d{1,2}(?::\d{2})?\s*(?:[ap]m)?\s*(?:,|and|&)\s*(?:at\s+)?\d)(?:tell|remind) me\b.*\b(?:(?:every|each)\s+(?:day|morning|evening|night|week\s?days?|weekends?|week|month|hour)|daily|nightly|hourly|weekly|monthly)\b.*)$/i);
     if (!m) return null;
     leftover = m[1];
   }
