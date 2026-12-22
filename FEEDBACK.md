@@ -6941,3 +6941,13 @@ As a user, the worst problem was a confident wrong answer. "what does AI mean?" 
 Fixed: dictionaryTerm now returns null for a typed 2 to 5 letter all-caps term when the rest of the question is not shouted, so the model answers acronym questions. "WHAT DOES EPHEMERAL MEAN" still works. Test added in test/brain.test.js.
 
 Left for later: slang such as "what does lit mean" still gets the literature sense. "how do you spell necessary", "pronounce quinoa" and "etymology of salary" go to the model. `npm test` passes fully here (598 tests) after building the WordNet index with `npm run postinstall` in node_modules/wordpos.
+
+## 2026-12-22 — focus and timer commands (second pass)
+
+Tried 45 phrasings such as "focus for one hour", "focus for thirty minutes", "pomodoro 50", "focus time", "dnd", "deep work for 2 hours", "timer 1:30", "5 minute timer", "pause focus" and "extend focus by 10 minutes".
+
+As a user, the worst problem was that lengths spoken as words did nothing. Voice typing writes "focus for one hour" or "thirty minutes", and both fell through to the language model. "pomodoro 50" also missed.
+
+Fixed in parseCommand. Focus phrases now read number words as digits, and "pomodoro 50" starts a 50 minute session. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later. "dnd" alone, "focus time", "pause focus", "extend focus" and "cancel timer" are not matched. A clock time more than four hours away ("focus until 5pm" at 10am) is capped at four hours without saying so. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

@@ -118,6 +118,13 @@ test('commands: timers, alarms and "reminder:" forms become reminders; "focus 90
   assert.strictEqual(parseCommand('timer', NOW), null);
 });
 
+test('commands: focus lengths spoken as words, and "pomodoro 50"', () => {
+  assert.deepStrictEqual(parseCommand('focus for one hour', NOW), { action: 'focus', minutes: 60 });
+  assert.deepStrictEqual(parseCommand('focus for thirty minutes', NOW), { action: 'focus', minutes: 30 });
+  assert.deepStrictEqual(parseCommand('focus for two hours', NOW), { action: 'focus', minutes: 120 });
+  assert.deepStrictEqual(parseCommand('pomodoro 50', NOW), { action: 'focus', minutes: 50 });
+});
+
 test('commands: focus with the length first, and a reminder with only a day gets a plain title', () => {
   assert.deepStrictEqual(parseCommand('start a 25 minute focus', NOW), { action: 'focus', minutes: 25 });
   assert.deepStrictEqual(parseCommand('focus for an hour', NOW), { action: 'focus', minutes: 60 });
