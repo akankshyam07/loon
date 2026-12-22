@@ -47,7 +47,14 @@ function extractMenu(text) {
   const lines = text.split('\n').flatMap((l) => {
     const parts = l.split(/\s+[•·]\s+/);
     return parts.length > 1 && parts.every((p) => PRICE.test(p.replace(CALORIES, '')) && /[^\d\s$€£.,]/.test(p)) ? parts : [l];
-  }).map((l) => l.replace(/(\d)\.[-–—]+(?=\s|$)/g, '$1').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  }).map((l) => l.replace(/(\d)\.[-–—]+(?=\s|$)/g, '$1').replace(/\s+/g, ' ').trim()).filter(Boolean).reduce((out, l) => {
+    // Pasted web menus often put the price on its own line under the dish name. A bare number only counts under a short name.
+    const prev = out[out.length - 1];
+    const alone = new RegExp(String.raw`^(?:(?:${CUR})\s?(?:${NUM})|(?:${NUM})\s?(?:${CUR})|(\d+[.,]\d{1,2}|\d{1,3}))$`).exec(l);
+    if (alone && prev && !PRICE.test(prev) && /[a-z]/i.test(prev) && (!alone[1] || (prev.length <= 40 && !/\d/.test(prev)))) out[out.length - 1] = `${prev} ${l}`;
+    else out.push(l);
+    return out;
+  }, []);
   const items = [];
   for (let i = 0; i < lines.length; i++) {
     const cal = lines[i].match(CALORIES);

@@ -6911,3 +6911,13 @@ As a user, times were right nearly everywhere. Two titles came out wrong. "remin
 Fixed: extractWhen in brain/commands.js now reads "tmw", "tmr" and "2morrow" as tomorrow and drops "in the" before morning, afternoon and evening. Test extended in test/assistant.test.js.
 
 Left for later: "remind me 10 minutes before the meeting" asks for a time since Loon cannot see the calendar, which is honest. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-22 — food and menu, price on its own line (thirty-ninth pass)
+
+Tried 10 messy menus such as a price on the line under the dish name, a bare number under the name, size lines, emoji marks, dot leaders with spaced cents, tabs, all caps and calories before the dish.
+
+As a user, the worst problem was a menu pasted from a website where each price sits on its own line under the dish ("Mushroom Risotto" then "$15"). No dish was found at all, so every question about the menu said nothing looked like a match.
+
+Fixed: a line that is only a price now joins the dish name above it before the menu is read. A bare number only joins under a short name with no digits, so "Table 4" and page numbers are left alone. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: size lines such as "Latte S 3.50 M 4.00 L 4.50" still give a messy name. Dot leaders with a spaced decimal ("12 . 50") give a wrong price. Calories written before the dish are not read. A layout of name, description, then price attaches the price to the description. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
