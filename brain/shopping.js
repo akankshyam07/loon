@@ -308,7 +308,11 @@ function verdict({ items, unit, cheapest, bestValue, premium, mixedUnits }, { ju
 }
 
 const short = (name) => (name.length > 42 ? `${name.slice(0, 40)}…` : name);
-const money = (item, value = item.price) => `${CURRENCY_SYMBOL[item.currency] || ''}${value.toFixed(2)}${CURRENCY_SYMBOL[item.currency] ? '' : ` ${item.currency}`}`;
+const money = (item, value = item.price) => {
+  // analyze() treats a missing currency as USD, so the display does too.
+  const code = item.currency || 'USD';
+  return `${CURRENCY_SYMBOL[code] || ''}${value.toFixed(2)}${CURRENCY_SYMBOL[code] ? '' : ` ${code}`}`;
+};
 
 // Markdown table for the bubble: top five by value, with badges.
 function renderTable(analysis) {

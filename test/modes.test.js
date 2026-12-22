@@ -997,3 +997,10 @@ test('parsePrice reads a dot between thousands next to euro, krone, koruna and z
   assert.strictEqual(shopping.parsePrice('1.299,99 €'), 1299.99);
   assert.strictEqual(shopping.parsePrice('1.29 €'), 1.29);
 });
+
+test('a product without a currency is shown in dollars, not as "undefined"', () => {
+  const analysis = shopping.analyze([{ name: 'Oats 500 g', price: 3 }, { name: 'Oats 1 kg', price: 5 }]);
+  assert.strictEqual(shopping.money(analysis.items[0]), '$3.00');
+  const text = `${shopping.verdict(analysis).text}\n${shopping.renderTable(analysis)}`;
+  assert.ok(!/undefined/.test(text), text);
+});

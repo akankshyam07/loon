@@ -6921,3 +6921,13 @@ As a user, the worst problem was a menu pasted from a website where each price s
 Fixed: a line that is only a price now joins the dish name above it before the menu is read. A bare number only joins under a short name with no digits, so "Table 4" and page numbers are left alone. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: size lines such as "Latte S 3.50 M 4.00 L 4.50" still give a messy name. Dot leaders with a spaced decimal ("12 . 50") give a wrong price. Calories written before the dish are not read. A layout of name, description, then price attaches the price to the description. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-22 — shopping and unit price (thirty-seventh pass)
+
+Tried 40 size strings and 18 price strings such as "6 x 12 fl oz", "1 pint", "1 dozen", "3 ct 5 oz", "1/2 gallon", "1.5 kg / 3.3 lb", "Net Wt 14.5 oz", "$.99", "CA$12.50" and "-$5", then ran analyze and verdict on duplicates, ties, unreadable sizes and mixed units.
+
+As a user, the size and price readers were fine. The one visible bug was in the verdict and table text. A product that arrives without a currency, which happens when the model reads the page, was shown as "3.00 undefined" even though the ranking treats it as dollars.
+
+Fixed: the shared money formatter now falls back to USD like analyze does. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "$12.99 $9.99" reads the first price, which may be a struck-through old price. "-$5" reads as 5. Site extractors always label prices as USD, even on a euro page. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
