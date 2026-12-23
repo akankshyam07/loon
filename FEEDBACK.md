@@ -7041,3 +7041,13 @@ As a user, the worst problem was a blog or news page being called a shopping pag
 Fixed: a page that declares an Article type (Article, NewsArticle, BlogPosting, ScholarlyArticle) no longer becomes shopping from ItemList, Product, ProductGroup or Offer data alone. Real prices and cart buttons still make it shopping. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: a long article with three prices and the word "checkout" is still read as shopping. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-23 — history (eighteenth pass)
+
+Tried 55 phrasings such as "what did we talk about yesterday", "search my chats for kubernetes", "delete all my chats", "resume my last conversation", "chats from 2 days ago", "how many chats do i have", "continue my chat about docker" and "continue the conversation about taxes".
+
+As a user, the worst one was asking to continue a chat by topic. "continue my chat about docker" and "go back to the chat about taxes" reached the model, which cannot reopen anything and may pretend it did. Only "continue the docker chat" worked.
+
+Fixed: parseCommand in brain/commands.js reads "continue, resume, reopen, go back to or back to (my, our, the) chat or conversation about X" as a resume of the matching chat. Test extended in test/assistant.test.js, and the parse returned null for all of them before the change.
+
+Left for later: "open the docker chat" is read as opening an app called "docker chat". "chats from 2 days ago", "how many chats do i have", "export my chats" and "continue talking about docker" still miss. The 6 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.

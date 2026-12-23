@@ -272,6 +272,7 @@ test('commands: "clear my history" points at Settings and never searches memorie
   assert.strictEqual(parseCommand('find the file about docker').action, 'find');
   assert.strictEqual(parseCommand('find my chat app').action, 'find');
   for (const q of ['continue the docker chat', 'go back to the docker conversation', 'resume our docker chat']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker', resume: true }, q);
+  for (const [q, query] of [['continue my chat about docker', 'docker'], ['resume the conversation about taxes', 'taxes'], ['go back to the chat about spring boot', 'spring boot'], ['can you continue my last chat about css', 'css']]) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query, resume: true }, q);
   for (const q of ['continue where we left off', 'pick up where we left off']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '', resume: true }, q);
   assert.deepStrictEqual(parseCommand('what questions did i ask about java'), { action: 'recall', query: 'java' });
   assert.deepStrictEqual(parseCommand('remind me what we were talking about'), { action: 'recall', query: '' });

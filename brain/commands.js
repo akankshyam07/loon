@@ -151,6 +151,7 @@ function parseCommand(input, now = new Date()) {
   if (/^(?:continue|resume|carry on|pick (?:it )?up|go back)(?: from)? where (?:we|i) (?:left off|stopped)\??$/i.test(text)) return { action: 'recall', query: '', resume: true };
   // "continue the docker chat" names the chat by topic; the history search finds it.
   if ((m = text.match(/^(?:continue|resume|reopen|re-open|go back to|pick up) (?:my |our |the )(?!(?:last|latest|previous|recent|old|earlier)\b)(.+?) (?:chat|conversation)\??$/i))) return { action: 'recall', query: recallQuery(m[1]), resume: true };
+  if ((m = text.match(/^(?:let'?s )?(?:continue|resume|reopen|re-open|go back to|pick up|back to) (?:my |our |the )?(?:(?:last|latest|previous|recent|old|earlier) )?(?:chat|conversation) (?:about|on|regarding) (.+?)\??$/i))) return { action: 'recall', query: recallQuery(m[1]), resume: true };
   if ((m = text.match(/^(?:anything|something|stuff) (?:about|on) (.+?) in (?:my |the )?history\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
   if ((m = text.match(/^what (?:questions|chats|conversations|searches) (?:did|have) (?:i|we) (?:ask|had?|search|look up)(?:ed)?(?: you)? (?:about|on|for) (.+?)\??$/i))) return { action: 'recall', query: recallQuery(m[1]) };
   if (/^(?:what (?:were|are) we (?:talking|chatting|discussing)(?: about)?|(?:what was )?(?:the )?(?:last|latest) thing (?:we|i) (?:talked|chatted|discussed|spoke)(?: about)?)(?: (?:today|yesterday|earlier|lately|recently|last (?:week|month)))?\??$/i.test(text)) return { action: 'recall', query: '' };
