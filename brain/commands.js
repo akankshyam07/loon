@@ -105,9 +105,9 @@ function parseCommand(input, now = new Date()) {
   // "what did you say about it" refers to the chat, not to a topic in the history.
   if (/^what (?:did|have) (?:you|we|i) (?:say|said|tell|told|talk|talked|discuss|discussed)(?: me)? (?:about|on) (?:it|that|this|them|those|these)\??$/i.test(text)) return null;
   // Before the timer rules below, which would read "stop the focus timer" as a timer and give up.
-  if (/^(?:(?:stop|end|cancel|exit|quit|disable|leave)|(?:turn|switch) off) (?:the )?focus(?: mode| timer| session)?$|^focus(?: mode| timer| session)? off$/i.test(text)) return { action: 'focus', minutes: 0 };
+  if (/^(?:(?:stop|end|cancel|exit|quit|disable|leave)|(?:turn|switch) off) (?:the )?focus(?: mode| timer| session)?$|^focus(?: mode| timer| session)? off$|^(?:dnd|do not disturb|don'?t disturb(?: me)?)(?: mode)? off$|^(?:(?:turn|switch) off|stop|end|disable) (?:dnd|do not disturb|don'?t disturb)(?: mode)?$/i.test(text)) return { action: 'focus', minutes: 0 };
   // "don't disturb me for 30 minutes" is how people ask for focus mode.
-  if ((m = text.match(/^(?:(?:do not|don'?t) disturb(?: me)?|dnd|(?:be )?quiet(?: mode)?)(?: for)? (.+)$/i))) return parseCommand(/^(?:until|till|til) /i.test(m[1]) ? `focus ${m[1]}` : `focus for ${m[1]}`, now);
+  if ((m = text.match(/^(?:(?:do not|don'?t) disturb(?: me)?|dnd|(?:be )?quiet(?: mode)?)(?: for)? (?!(?:me|mode)$)(.+)$/i))) return parseCommand(/^(?:until|till|til) /i.test(m[1]) ? `focus ${m[1]}` : `focus for ${m[1]}`, now);
   // Loon has no alarm clock of its own. Timers, alarms and "wake me" become Reminders, which the confirm card names.
   // Loon cannot cancel a Reminder it made, so "cancel the 5 minute timer" must not start another one.
   if (/^(?:cancel|stop|end|pause|delete|remove|clear|kill|reset) /i.test(text) && /\b(?:timers?|countdowns?)\b/i.test(text)) return null;
@@ -317,7 +317,7 @@ function parseCommand(input, now = new Date()) {
     const mins = /^half/i.test(m[1]) ? 30 : /^an hour/i.test(m[1]) ? 90 : Number(m[2]) * 60 + Number(m[3]);
     return { action: 'focus', minutes: Math.min(mins, 240) };
   }
-  if (/^(?:(?:start|enable|turn on|switch on) (?:a )?)?focus(?: mode| timer| session)?(?: on)?$|^(?:start |set )?(?:a )?pomodoro$/i.test(spoken)) return { action: 'focus', minutes: 25 };
+  if (/^(?:(?:start|enable|turn on|switch on) (?:a )?)?focus(?: mode| timer| session)?(?: on)?$|^(?:start |set )?(?:a )?pomodoro$|^(?:(?:turn on|switch on|enable) )?(?:dnd|do not disturb|don'?t disturb me|focus time)(?: mode)?$/i.test(spoken)) return { action: 'focus', minutes: 25 };
   return null;
 }
 

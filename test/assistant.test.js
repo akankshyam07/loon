@@ -125,6 +125,11 @@ test('commands: focus lengths spoken as words, and "pomodoro 50"', () => {
   assert.deepStrictEqual(parseCommand('pomodoro 50', NOW), { action: 'focus', minutes: 50 });
 });
 
+test('commands: bare "dnd" and "do not disturb" start focus, "dnd off" ends it', () => {
+  for (const q of ['dnd', 'do not disturb', "don't disturb me", 'focus time', 'turn on do not disturb']) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'focus', minutes: 25 }, q);
+  for (const q of ['dnd off', 'turn off do not disturb', 'do not disturb off']) assert.deepStrictEqual(parseCommand(q, NOW), { action: 'focus', minutes: 0 }, q);
+});
+
 test('commands: focus with the length first, and a reminder with only a day gets a plain title', () => {
   assert.deepStrictEqual(parseCommand('start a 25 minute focus', NOW), { action: 'focus', minutes: 25 });
   assert.deepStrictEqual(parseCommand('focus for an hour', NOW), { action: 'focus', minutes: 60 });

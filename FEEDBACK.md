@@ -6951,3 +6951,13 @@ As a user, the worst problem was that lengths spoken as words did nothing. Voice
 Fixed in parseCommand. Focus phrases now read number words as digits, and "pomodoro 50" starts a 50 minute session. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later. "dnd" alone, "focus time", "pause focus", "extend focus" and "cancel timer" are not matched. A clock time more than four hours away ("focus until 5pm" at 10am) is capped at four hours without saying so. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-23 — focus and timer commands (third pass)
+
+Tried 35 phrasings such as "dnd", "do not disturb", "don't disturb me", "focus time", "dnd off", "turn off do not disturb", "cancel timer", "mute for 10 minutes", "timer 1h30" and "half hour timer".
+
+As a user, the worst problem was that the most common way to ask for quiet did nothing. "dnd", "do not disturb" and "focus time" fell through to the language model. "don't disturb me" was read as a focus length of "me" and then dropped, and "dnd off" had no way to end focus.
+
+Fixed in parseCommand. Bare "dnd", "do not disturb", "don't disturb me" and "focus time" start a 25 minute focus session, and "dnd off", "do not disturb off" and "turn off do not disturb" end it. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later. "pause focus", "extend focus", "mute for 10 minutes", a bare "timer" and a trailing emoji on a timer ask are not matched. "cancel timer" correctly stays with the model since Loon cannot cancel a Reminder. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
