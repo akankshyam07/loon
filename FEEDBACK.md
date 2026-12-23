@@ -7011,3 +7011,13 @@ As a user, the worst problem was a typo. "Remeber I like tea" went to the langua
 Fixed: stripPoliteness now corrects the common misspellings of "remember" at the start of a command, and the forget rule drops "what you know about" from the topic. Test added in test/assistant.test.js and checked to fail before the change. Secrets such as a pin or card number are already refused by the action, so the older note about "my pin" no longer applies.
 
 Left for later: "edit memory" and "what did I tell you about food" are not matched. "Don't forget my passport" is still saved as the fact "my passport". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-23 — onboarding and reply style feedback (third pass)
+
+Tried 70 style phrases such as "make it longer", "be casual", "respond in hinglish", "speak french", "in french please", "stop using emojis please", "eli5", plus one word messages like "short", "polish" and "use python" to look for false positives.
+
+As a user, the style feedback is in good shape. The only miss that mattered was "in french please", which went to the model as a question instead of switching the reply language. One word messages and "use python" or "in python" do not change settings by accident, and the first turn guard in companion.js keeps follow-ups safe.
+
+Fixed: a whole message of "in <language>" now sets the reply language, the same as "reply in <language>". Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later: "respond in hinglish" and phrases in other languages ("répondez en français") are not understood. "eli5" and "talk like a pirate" go to the model, which is fine. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install, the same on main.

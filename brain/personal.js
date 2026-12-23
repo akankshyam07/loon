@@ -83,8 +83,8 @@ function parseFeedback(text, current = PERSONAL_DEFAULTS) {
     const [key, value] = Object.entries(patch)[0];
     return { patch, note: `Got it, ${NOTES[key][String(value)]}. Change it in Settings.` };
   }
-  const lang = t.match(/^(?:(?:reply|replies|answer|answers|respond|talk|speak|write)(?: to me| me)?(?: only)? in|only (?:reply|answer|respond|speak|write) in|(?:(?:switch|change|go) )?back to|(?:switch|change) to|use|speak) ([a-z]+)(?: to me)?(?: only| again)?$|^([a-z]+) only$|^(?:in )?(english)(?: again)?$/);
-  const name = lang && (lang[1] || lang[2] || lang[3]);
+  const lang = t.match(/^(?:(?:reply|replies|answer|answers|respond|talk|speak|write)(?: to me| me)?(?: only)? in|only (?:reply|answer|respond|speak|write) in|(?:(?:switch|change|go) )?back to|(?:switch|change) to|use|speak) ([a-z]+)(?: to me)?(?: only| again)?$|^([a-z]+) only$|^in ([a-z]+)$|^(english)(?: again)?$/);
+  const name = lang && (lang[1] || lang[2] || lang[3] || lang[4]);
   // "stop replying in spanish" means back to English, not "reply in spanish".
   const stop = t.match(/^(?:stop|no more|don'?t|do not|quit) (?:(?:replying|answering|responding|talking|speaking|writing|reply|answer|respond|talk|speak|write)(?: to me)? in |using |speaking )?([a-z]+)$/);
   if (stop && stop[1] !== 'english' && LANGUAGES.includes(stop[1]) && cleanPersonal(current).language.toLowerCase() === stop[1]) {
