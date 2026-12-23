@@ -242,6 +242,21 @@ const CODE_ANSWERS = [
     }),
   },
   {
+    // Cat style, costumes, duo mode and "sounds off" are Settings switches. The model said "done, switching now!" and changed nothing.
+    match: /^(?:(?:can|could) you )?(?:(?:(?:turn|switch) (?:the )?sounds? (?:off|on)|(?:turn|switch) (?:off|on) (?:the )?sounds?|(?:stop|silence|disable|enable) (?:the |your )?(?:sounds?|blips|beeps|chiptune)|sounds? (?:off|on)|no (?:more )?sounds?)|(?:(?:switch|change|go) to |use |be |become |turn into )(?:the |a )?(?:pixel|classic|retro) (?:cat|style|look|version)|(?:(?:turn|switch) (?:on|off)|enable|disable|start|stop) (?:the )?(?:duo|two cats?)(?: mode)?|(?:bring|get) (?:the )?other cat(?: along| out)?|(?:put|wear|put on|wear a|put on a|wear an|take off) (?:a |an |the |your )?(?:santa |witch |party |top |pirate |wizard )?(?:hat|costume|outfit)(?: on| off)?|(?:switch|change) (?:to )?(?:luna|soju))$/,
+    openingOnly: /^(?:sounds? (?:off|on)|no (?:more )?sounds?)$/,
+    answer: (key) => ({
+      mood: 'happy',
+      text: /sound|blip|beep|chiptune/.test(key)
+        ? 'Settings → **Retro sounds** switches my chiptune blips on or off.'
+        : /luna|soju|other cat|duo|two cat/.test(key)
+          ? 'Settings → **Your cat** has **Companion** to pick Luna or Soju, and **Bring the other cat along** for both on screen.'
+          : /pixel|classic|retro/.test(key)
+            ? 'Settings → **Your cat** → **Cat style** switches between Pixel and Classic.'
+            : 'Settings → **Your cat** → **Wardrobe** has the costumes. They are for the pixel cat.',
+    }),
+  },
+  {
     // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
     match: /^(?:(?:can|could|would) you )?(?:(?:(?:cancel|delete|remove|clear|turn off|dismiss|stop|end)(?: all)?(?: (?:my|the|that|this))?(?: \d+[ -]?(?:min(?:ute)?s?|sec(?:ond)?s?|hours?|hrs?))? (?:timer|alarm|reminder)s?(?: (?:to|for|about) .+)?)|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?(?: (?:today|tomorrow|right now))?|do i have any (?:timer|alarm|reminder)s?(?: (?:set|today|tomorrow|pending))?|how (?:much time|long) (?:is )?left (?:on|for) (?:my|the) (?:timer|alarm)|(?:is|are) (?:my|the) (?:timer|alarm|reminder)s? (?:still )?(?:running|set|on)|what time is (?:my|the) (?:timer|alarm|reminder)(?: set(?: for)?)?)$/,
     answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),

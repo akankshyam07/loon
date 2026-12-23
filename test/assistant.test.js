@@ -908,6 +908,19 @@ test('typed asks to resize, mute, re-mode or quit the cat point at the real swit
   assert.strictEqual((await ask('how do I quit vim')).tier, 'local');
 });
 
+test('typed asks for sounds off, cat style, duo mode and costumes point at Settings instead of reaching the model', async () => {
+  const dir = tmp();
+  const brain = { modelId: () => 'fake', hasSmart: () => false, chat: async (_p, { onText }) => onText('[mood:happy] Sure, done!') };
+  const resolver = new Resolver({ brain, settings: { privacy: true }, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  const ask = (q, firstInThread = true) => resolver.ask(q, { onText: () => {}, firstInThread });
+  for (const [q, want] of [['turn the sound off', /Retro sounds/], ['stop the sounds', /Retro sounds/], ['sounds off', /Retro sounds/], ['switch to the pixel cat', /Cat style/], ['use the classic look', /Cat style/], ['turn on duo mode', /Bring the other cat along/], ['switch to soju', /Companion/], ['put a santa hat on', /Wardrobe/]]) {
+    const out = await ask(q);
+    assert.strictEqual(out.tier, 'code', q);
+    assert.match(out.text, want, q);
+  }
+  assert.strictEqual((await ask('sounds off', false)).tier, 'local');
+});
+
 test('"forget X and remember Y" is a swap, not one long forget topic', () => {
   assert.deepStrictEqual(parseCommand("forget i'm vegetarian and remember i'm vegan"), { action: 'forget', text: "i'm vegetarian", all: false, remember: "i'm vegan" });
   assert.deepStrictEqual(parseCommand('please forget my old address, remember that I live in Oslo now'), { action: 'forget', text: 'my old address', all: false, remember: 'I live in Oslo now' });

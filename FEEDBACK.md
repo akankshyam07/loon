@@ -6981,3 +6981,13 @@ As a user, most dates and times were read correctly. The worst problem was holid
 Fixed in extractWhen. "on" followed by christmas, xmas, christmas eve, new year's eve or day, halloween or valentine's day is rewritten to the next such date before chrono reads it. "buy christmas gifts" keeps its title. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later. "remind me tomorrow at 25:00 to x" keeps "25:00" in the title and uses 10:00. "meeting with Dave on Jan 5 at 10am" with no verb is not a calendar event. "remind me at 10 to call" typed at exactly 10:00 gets no time. Holidays without "on", such as "for christmas", are not read. `npm test` passes fully here (601 tests) after `npm run postinstall` in node_modules/wordpos.
+
+## 2026-12-23 — settings by typing, looks and sounds (thirtieth pass)
+
+Tried 38 typed asks such as "turn the sound off", "sounds off", "no sound", "switch to the pixel cat", "classic cat", "turn on duo mode", "switch to soju", "put a santa hat on", "stop napping", "leave me alone" and "use gemini", through the resolver with a model stub that always says "Sure, done!".
+
+As a user, the worst problem was that the sound, cat style, duo and costume asks all reached the model, which would say it changed them while nothing moved. Earlier passes pointed size, mode and "turn off sounds" at the real switch, but "turn the sound off" and "stop the sounds" slipped past.
+
+Fixed in brain/resolve.js. A new instant answer covers sound phrasings, cat style, duo mode, companion and costume asks and names the Settings section that holds each switch. Bare "sounds off" and "no sound" only match as the first message. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later. "dark mode", "stop napping", "stay put", "stop following my cursor", "stop bugging me", "use gemini", "turn on voice" and "turn off hey loon" still reach the model and can promise a change. Bare "pixel cat" and "hide the cat" are not matched. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
