@@ -2,7 +2,7 @@
 const ZONES = {
   'new york': 'America/New_York', nyc: 'America/New_York', boston: 'America/New_York', miami: 'America/New_York', toronto: 'America/Toronto',
   chicago: 'America/Chicago', 'mexico city': 'America/Mexico_City', denver: 'America/Denver',
-  'los angeles': 'America/Los_Angeles', la: 'America/Los_Angeles', 'san francisco': 'America/Los_Angeles', seattle: 'America/Los_Angeles', vancouver: 'America/Vancouver',
+  'los angeles': 'America/Los_Angeles', la: 'America/Los_Angeles', 'san francisco': 'America/Los_Angeles', sf: 'America/Los_Angeles', seattle: 'America/Los_Angeles', vancouver: 'America/Vancouver',
   'sao paulo': 'America/Sao_Paulo', 'buenos aires': 'America/Argentina/Buenos_Aires',
   london: 'Europe/London', dublin: 'Europe/Dublin', lisbon: 'Europe/Lisbon', paris: 'Europe/Paris', berlin: 'Europe/Berlin', madrid: 'Europe/Madrid',
   rome: 'Europe/Rome', amsterdam: 'Europe/Amsterdam', zurich: 'Europe/Zurich', stockholm: 'Europe/Stockholm', athens: 'Europe/Athens', istanbul: 'Europe/Istanbul', moscow: 'Europe/Moscow',
@@ -38,7 +38,7 @@ function worldTime(key, now = new Date()) {
   const time = now.toLocaleTimeString([], { ...opts, hour: 'numeric', minute: '2-digit' });
   const day = now.toLocaleDateString([], { ...opts, weekday: 'long' });
   const sameDay = day === now.toLocaleDateString([], { weekday: 'long' });
-  const name = place.replace(/^the /, '').replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/^(?:nyc|la|uk|uae|utc|gmt|[pecm][sd]?t|cet|bst|ist|jst|aest)$/i, (m) => m.toUpperCase());
+  const name = place.replace(/^the /, '').replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/^(?:nyc|la|sf|uk|uae|utc|gmt|[pecm][sd]?t|cet|bst|ist|jst|aest)$/i, (m) => m.toUpperCase());
   return `It's ${time}${sameDay ? '' : ` on ${day}`} in ${name}.`;
 }
 

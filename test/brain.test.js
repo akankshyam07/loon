@@ -197,7 +197,7 @@ test('ladder: date questions and trailing emoji are answered by code, not guesse
   const brain = { modelId: () => 'fake', chat: async () => { throw new Error('model should not run'); } };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
   const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
-  const cases = [['what year is it', String(new Date().getFullYear())], ['what month is it?', new Date().toLocaleDateString([], { month: 'long' })], ['current date', 'It\u2019s|It\'s'], ["what's the day", "It's"], ['what day is tomorrow', 'Tomorrow is'], ['what day is yesterday', 'Yesterday was'], ['thanks 🙏', 'Anytime'], ['what time is it? 🕐', "It's"], ['how many days until christmas', /^\d+ days? until Christmas\.$|^Christmas is today\.$/], ['days till new year', /until New Year's Day\./]];
+  const cases = [['what year is it', String(new Date().getFullYear())], ['what month is it?', new Date().toLocaleDateString([], { month: 'long' })], ['current date', 'It\u2019s|It\'s'], ["what's the day", "It's"], ['what day is tomorrow', 'Tomorrow is'], ['what day is yesterday', 'Yesterday was'], ["tomorrow's date", 'Tomorrow is'], ['date tomorrow', 'Tomorrow is'], ['yesterdays date', 'Yesterday was'], ['what day will it be tomorrow', 'Tomorrow is'], ['thanks 🙏', 'Anytime'], ['what time is it? 🕐', "It's"], ['how many days until christmas', /^\d+ days? until Christmas\.$|^Christmas is today\.$/], ['days till new year', /until New Year's Day\./]];
   for (const [q, re] of cases) {
     const r = await resolver.ask(q, { onText: () => {}, firstInThread: true });
     assert.strictEqual(r.tier, 'code', q);
@@ -234,6 +234,7 @@ test('ladder: time in another city is answered by code, unknown places go to the
   assert.match(worldTime('what time is it in pst', noon), /^It's 12:00\s?PM in PST\.$/);
   assert.match(worldTime('time in est', noon), /^It's 3:00\s?PM in EST\.$/);
   assert.match(worldTime('what time is it in houston', noon), /^It's 2:00\s?PM in Houston\.$/);
+  assert.match(worldTime('time in sf', noon), /^It's 12:00\s?PM in SF\.$/);
   for (const q of ['bedtime', 'big time', 'what is lunch time', 'narnia time']) assert.strictEqual(worldTime(q), null, q);
   await resolver.ask('what time is it in narnia', { onText: () => {}, firstInThread: true });
   assert.strictEqual(asked, 1);

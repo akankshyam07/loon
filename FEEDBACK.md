@@ -6961,3 +6961,13 @@ As a user, the worst problem was that the most common way to ask for quiet did n
 Fixed in parseCommand. Bare "dnd", "do not disturb", "don't disturb me" and "focus time" start a 25 minute focus session, and "dnd off", "do not disturb off" and "turn off do not disturb" end it. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later. "pause focus", "extend focus", "mute for 10 minutes", a bare "timer" and a trailing emoji on a timer ask are not matched. "cancel timer" correctly stays with the model since Loon cannot cancel a Reminder. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-23 — typed questions and instant answers (sixth pass)
+
+Tried 45 asks such as "tomorrow's date", "date tomorrow", "yesterday's date", "what day will it be tomorrow", "what's the time in sf", "what time is it in utah", "days until my birthday", "how many weeks until 2027", plus tips, splits, percentages and unit conversions.
+
+As a user, the worst problem was a made-up date. "tomorrow's date", "date tomorrow" and "what day will it be tomorrow" went to the language model, which does not know today's date and would guess. "what's the time in sf" went to the model too.
+
+Fixed. The tomorrow and yesterday answer in brain/resolve.js now matches those phrasings, and "sf" is a known time zone name. Tests extended in test/brain.test.js.
+
+Left for later. "today date" and "what is the day today" still go to the model. "what time is it in utah", "time difference between london and tokyo", "what week is it" and "how many weeks until 2027" have no code answer. "100 f to c" prints "f" and "c" instead of °F and °C. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

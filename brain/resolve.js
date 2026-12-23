@@ -72,7 +72,7 @@ const CODE_ANSWERS = [
     },
   },
   {
-    match: /^what day (?:is|was)(?: it)? (tomorrow|yesterday)$|^what(?:'s| is| was) (?:the date (tomorrow|yesterday)|(tomorrow|yesterday)'?s date|(tomorrow|yesterday))$/,
+    match: /^what (?:day|date) (?:is|was|will it be)(?: it)? (?:tomorrow|yesterday)$|^(?:what(?:'s| is| was) )?(?:the )?(?:(?:date|day) (?:tomorrow|yesterday)|(?:tomorrow|yesterday)'?s date)$|^what(?:'s| is| was) (?:tomorrow|yesterday)$/,
     answer: (key) => {
       const when = key.match(/tomorrow|yesterday/)[0];
       const d = new Date();
