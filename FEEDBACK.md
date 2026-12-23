@@ -7031,3 +7031,13 @@ As a user, copied lines from the earlier left-for-later list still got Define or
 Fixed: the shell rule in extension/lib/classify.js now knows mv, touch, cat, echo, kill, head, tail, nano, vim and ruby when a flag or path follows. A path now needs a slash, a dotted file name or a lone dot, so a sentence ending in a full stop is prose. Test added in test/browser.test.js and it failed before the change.
 
 Left for later: "echo hello", "mkdir foo", "mv a b", "source venv/bin/activate" without a path-like token and "which node" still miss, because words after them look like prose. The 6 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-23 — page kinds, articles with product data (twenty-third pass)
+
+Tried article, blog and list pages with structured data, such as a "Top 10 pasta recipes" post with an ItemList, a news review that has a Product in its `about` field, a breadcrumb list and a recipe page.
+
+As a user, the worst problem was a blog or news page being called a shopping page. Any page with an ItemList or a nested Product type got the shopping kind, even when the page said it was an Article. Loon would then offer price and compare chips on a recipe roundup.
+
+Fixed: a page that declares an Article type (Article, NewsArticle, BlogPosting, ScholarlyArticle) no longer becomes shopping from ItemList, Product, ProductGroup or Offer data alone. Real prices and cart buttons still make it shopping. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: a long article with three prices and the word "checkout" is still read as shopping. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

@@ -184,6 +184,15 @@ test('selection kinds pick the right chips', () => {
   assert.strictEqual(classifySelection('hello there friend', { editable: true }), 'editable');
 });
 
+test('page kinds: an article that lists or mentions products is still an article', async () => {
+  const { parseHTML } = await import('linkedom');
+  const ld = (t) => `<script type="application/ld+json">${JSON.stringify(t)}</script>`;
+  const page = (html) => detectPage(parseHTML(`<!doctype html><html><body>${html}</body></html>`).document, new URL('https://example.com/'));
+  assert.strictEqual(page(ld({ '@type': 'ItemList', itemListElement: [] }) + ld({ '@type': 'BlogPosting' }) + '<p>Top 10 pasta recipes</p>').kind, 'article');
+  assert.strictEqual(page(ld({ '@type': 'NewsArticle', about: { '@type': 'Product' } }) + '<p>Review</p>').kind, 'article');
+  assert.strictEqual(page(ld({ '@type': 'Product' }) + '<p>Shoes</p>').kind, 'shopping');
+});
+
 test('page kinds: sensitive wins, shops and articles are recognized', async () => {
   const { parseHTML } = await import('linkedom');
   const page = (html, url = 'https://example.com/') => detectPage(parseHTML(`<!doctype html><html><body>${html}</body></html>`).document, new URL(url));
