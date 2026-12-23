@@ -6991,3 +6991,13 @@ As a user, the worst problem was that the sound, cat style, duo and costume asks
 Fixed in brain/resolve.js. A new instant answer covers sound phrasings, cat style, duo mode, companion and costume asks and names the Settings section that holds each switch. Bare "sounds off" and "no sound" only match as the first message. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later. "dark mode", "stop napping", "stay put", "stop following my cursor", "stop bugging me", "use gemini", "turn on voice" and "turn off hey loon" still reach the model and can promise a change. Bare "pixel cat" and "hide the cat" are not matched. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-23 — developer help, JSON to DTO (fifth pass)
+
+Tried 30 JSON samples through `jsonToDto` (nulls, mixed arrays, 20 digit ids, odd keys, keywords, two keys that differ only by case, unicode keys, concatenated objects, empty arrays) and 18 typed asks through the intent router.
+
+As a user, the generated types held up. The only soft spot is a 20 digit id, which becomes a double and loses digits. The typed asks were weaker. "json to pojo", "make dtos", "make this a java class", "make it a lombok class" and "kotlin dto" were not read as DTO tasks, so they went to the model as free questions.
+
+Fixed in brain/intents.js. Two new templates map those phrasings to the same code tier as the chips. Cases added to the existing DTO test in test/voice.test.js, which failed on them before the change.
+
+Left for later. Numbers beyond the long range could map to BigInteger or String. "json to c#", Go structs and Python models still go to the model. `npm test` shows the same 6 sandbox failures (WordNet and demo) as before.
