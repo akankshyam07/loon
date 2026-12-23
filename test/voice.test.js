@@ -43,6 +43,7 @@ test('spoken edits and explanations of a selection are templates', () => {
   const expected = {
     'Explain this to me': 'explain', 'explain it': 'explain', 'Make this shorter': 'shorter', 'shorten it': 'shorter',
     'Simplify it': 'simplify', 'make it easier': 'simplify', 'Rewrite this': 'rewrite',
+    'give me a shorter version': 'shorter', 'a simpler version of this': 'simplify', 'can I get a warmer version': 'warmer', 'give me a more formal version': 'professional',
     'Make this more professional': 'professional', 'make it friendlier': 'warmer', 'Summarize this': 'summarize',
     'make this a bit shorter': 'shorter', 'tighten this up': 'shorter', 'Rephrase this': 'rewrite',
     'make it sound professional': 'professional', 'rewrite this more professionally': 'professional',

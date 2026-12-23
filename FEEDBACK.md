@@ -7051,3 +7051,13 @@ As a user, the worst one was asking to continue a chat by topic. "continue my ch
 Fixed: parseCommand in brain/commands.js reads "continue, resume, reopen, go back to or back to (my, our, the) chat or conversation about X" as a resume of the matching chat. Test extended in test/assistant.test.js, and the parse returned null for all of them before the change.
 
 Left for later: "open the docker chat" is read as opening an app called "docker chat". "chats from 2 days ago", "how many chats do i have", "export my chats" and "continue talking about docker" still miss. The 6 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-23 — writing tools, "give me a shorter version" (eleventh pass)
+
+Tried 38 typed edit asks on a selection, such as "make it less passive aggressive", "give me a shorter version", "turn this into an email", "reply to this politely", "add emojis", "decline this politely" and "make it more casual and shorter".
+
+As a user, the common wordings worked. The one that annoyed me was "give me a shorter version", which went to the model as a free question instead of running the Shorter edit with its cache and code tiers.
+
+Fixed: the intent normalizer in brain/intents.js now reads "(give me) a shorter, simpler, longer, punchier, warmer or more formal version (of this)" as the matching edit. Cases added to the spoken edits test in test/voice.test.js, which failed before the change.
+
+Left for later: replies and emails ("reply to this politely", "turn this into an email"), emoji edits, tweet or LinkedIn rewrites and two-part asks like "more casual and shorter" still go to the model, since no fixed task covers them. `npm test` shows the same 6 sandbox failures (WordNet and demo).
