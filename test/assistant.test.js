@@ -950,3 +950,15 @@ test('commands: changing the name by typing saves it, and a bare statement or a 
   assert.strictEqual(parseCommand('change my name to'), null);
   assert.strictEqual(parseCommand('actually call me back'), null);
 });
+
+test('commands: "on christmas" and other holidays set the date and leave the title clean', () => {
+  const now = new Date(2026, 11, 23, 10, 0);
+  const r = parseCommand('remind me on christmas to call mom', now);
+  assert.strictEqual(r.title, 'call mom');
+  assert.deepStrictEqual([r.when.getMonth(), r.when.getDate(), r.when.getFullYear()], [11, 25, 2026]);
+  const eve = parseCommand('remind me on xmas eve to wrap', now);
+  assert.deepStrictEqual([eve.title, eve.when.getDate()], ['wrap', 24]);
+  const next = parseCommand("remind me on new year's day to call", now);
+  assert.deepStrictEqual([next.when.getFullYear(), next.when.getMonth(), next.when.getDate()], [2027, 0, 1]);
+  assert.strictEqual(parseCommand('remind me to buy christmas gifts', now).title, 'buy christmas gifts');
+});

@@ -4,7 +4,7 @@ const chrono = require('chrono-node');
 
 // Pulls the first date/time phrase out of text: { date, text-without-it } or { date: null }.
 function extractWhen(text, now = new Date(), { morning = false } = {}) {
-  text = dayOfMonth(text, now)
+  text = holiday(dayOfMonth(text, now), now)
     .replace(/\b(?:end of (?:the )?(?:work ?)?day|eod|close of business|cob)\b/gi, 'at 5pm')
     .replace(/\b(\d+)\s*secs?\b/gi, '$1 seconds')
     // "at 9 tomorrow evening" is 9pm; chrono reads the 9 as morning and leaves "evening" in the title.
@@ -72,6 +72,17 @@ function dayOfMonth(text, now) {
       if (c.getDate() === day && (i > 0 || day >= now.getDate())) return `${MONTHS[c.getMonth()]} ${day}`;
     }
     return all;
+  });
+}
+
+// chrono does not know holidays. Only "on <holiday>" is rewritten, so "buy christmas gifts" keeps its title.
+const HOLIDAYS = { '(?:christmas|xmas) eve': [11, 24], '(?:christmas|xmas)': [11, 25], 'new year\'?s eve': [11, 31], 'new year\'?s day': [0, 1], halloween: [9, 31], 'valentine\'?s day': [1, 14] };
+function holiday(text, now) {
+  return text.replace(new RegExp(`\\bon (${Object.keys(HOLIDAYS).join('|')})\\b`, 'i'), (all, name) => {
+    const [month, day] = HOLIDAYS[Object.keys(HOLIDAYS).find((k) => new RegExp(`^${k}$`, 'i').test(name))];
+    const d = new Date(now.getFullYear(), month, day, 12);
+    if (d < now) d.setFullYear(d.getFullYear() + 1);
+    return `${MONTHS[month]} ${day} ${d.getFullYear()}`;
   });
 }
 

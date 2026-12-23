@@ -6971,3 +6971,13 @@ As a user, the worst problem was a made-up date. "tomorrow's date", "date tomorr
 Fixed. The tomorrow and yesterday answer in brain/resolve.js now matches those phrasings, and "sf" is a known time zone name. Tests extended in test/brain.test.js.
 
 Left for later. "today date" and "what is the day today" still go to the model. "what time is it in utah", "time difference between london and tokyo", "what week is it" and "how many weeks until 2027" have no code answer. "100 f to c" prints "f" and "c" instead of °F and °C. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-23 — reminders and calendar (ninth pass)
+
+Tried 70 phrasings such as "remind me on monday morning to email sam", "remind me at 5 to leave", "remind me tmrw 9am to submit", "remind me next month to renew passport", "wake me up at 6:30", "remind me to stretch every hour" and "remind me on christmas to call".
+
+As a user, most dates and times were read correctly. The worst problem was holidays. "remind me on christmas to call" made a reminder with no time and the title "on christmas to call", so nothing would ever fire.
+
+Fixed in extractWhen. "on" followed by christmas, xmas, christmas eve, new year's eve or day, halloween or valentine's day is rewritten to the next such date before chrono reads it. "buy christmas gifts" keeps its title. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later. "remind me tomorrow at 25:00 to x" keeps "25:00" in the title and uses 10:00. "meeting with Dave on Jan 5 at 10am" with no verb is not a calendar event. "remind me at 10 to call" typed at exactly 10:00 gets no time. Holidays without "on", such as "for christmas", are not read. `npm test` passes fully here (601 tests) after `npm run postinstall` in node_modules/wordpos.
