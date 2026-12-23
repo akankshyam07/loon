@@ -605,6 +605,12 @@ test('copied shell lines with a prompt, +x flags, export or ./script get the cod
   for (const t of ['source code.', 'Kill them.', 'touch base.', 'cp was late.']) assert.notStrictEqual(classifySelection(t), 'code', t);
 });
 
+test('more copied shell lines get code chips, and sentences that start with a shell word or end in a full stop stay prose', () => {
+  for (const t of ['cat file.txt', 'kill -9 1234', 'tail -f log.txt', 'touch a.txt', 'nano ~/.zshrc', 'ruby -v', 'open .']) assert.notStrictEqual(classifySelection(t), 'word', t);
+  for (const t of ['cat file.txt', 'kill -9 1234', 'tail -f log.txt', 'touch a.txt', 'nano ~/.zshrc', 'ruby -v']) assert.strictEqual(classifySelection(t), 'code', t);
+  for (const t of ['go home.', 'cat food.', 'head to the store.']) assert.notStrictEqual(classifySelection(t), 'code', t);
+});
+
 test('redaction hides letters-only recovery codes in hyphen groups, and leaves prose alone', () => {
   assert.doesNotMatch(redact('recovery code: abcd-efgh-ijkl').text, /abcd-efgh/);
   assert.doesNotMatch(redact('Backup code is wxyz-mnop-qrst-uvwx').text, /wxyz/);

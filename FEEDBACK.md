@@ -7021,3 +7021,13 @@ As a user, the style feedback is in good shape. The only miss that mattered was 
 Fixed: a whole message of "in <language>" now sets the reply language, the same as "reply in <language>". Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later: "respond in hinglish" and phrases in other languages ("répondez en français") are not understood. "eli5" and "talk like a pirate" go to the model, which is fine. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install, the same on main.
+
+## 2026-12-23 — selection chips and classification (thirty-sixth pass)
+
+Tried about 50 copied terminal lines and bare command words, such as "echo hello", "cat file.txt", "kill -9 1234", "tail -f log.txt", "touch a.txt", "nano ~/.zshrc", "open .", "go home." and "cat food.".
+
+As a user, copied lines from the earlier left-for-later list still got Define or Explain instead of the code chips. Also "go home." was read as code because a trailing full stop counted as a path.
+
+Fixed: the shell rule in extension/lib/classify.js now knows mv, touch, cat, echo, kill, head, tail, nano, vim and ruby when a flag or path follows. A path now needs a slash, a dotted file name or a lone dot, so a sentence ending in a full stop is prose. Test added in test/browser.test.js and it failed before the change.
+
+Left for later: "echo hello", "mkdir foo", "mv a b", "source venv/bin/activate" without a path-like token and "which node" still miss, because words after them look like prose. The 6 failures in `npm test` here are the usual WordNet and demo ones from the sandbox install.
