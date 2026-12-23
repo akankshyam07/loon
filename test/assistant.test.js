@@ -975,3 +975,9 @@ test('commands: "on christmas" and other holidays set the date and leave the tit
   assert.deepStrictEqual([next.when.getFullYear(), next.when.getMonth(), next.when.getDate()], [2027, 0, 1]);
   assert.strictEqual(parseCommand('remind me to buy christmas gifts', now).title, 'buy christmas gifts');
 });
+
+test('commands: typed remember typos still save, and "forget what you know about X" searches X', () => {
+  assert.deepStrictEqual(parseCommand('remeber I like tea', NOW), { action: 'remember', text: 'I like tea' });
+  assert.deepStrictEqual(parseCommand("rember that I'm vegan", NOW), { action: 'remember', text: "I'm vegan" });
+  assert.deepStrictEqual(parseCommand('forget what you know about my sister', NOW), { action: 'forget', text: 'my sister', all: false });
+});

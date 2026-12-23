@@ -107,6 +107,8 @@ function stripPoliteness(input) {
     .replace(/^(?:(?:hey|ok|okay) )?(?:loon[,\s]+)?(?:(?:please|pls|plz|can you|could you|would you|will you)\s+)+/i, '')
     .replace(/^(?:(?:i (?:want|need|would like)|i'?d like) you to|you (?:should|must|need to|have to|ought to|can|could|may|will|better|gotta)(?: also)?|you['’](?:ll|d better)(?: also)?|(?:from now on|also|and|oh and|btw),?)\s+(?=(?:always )?(?:remember|forget|memori[sz]e)\b)/i, '')
     .replace(/[,\s]+(?:please|pls|plz|thanks|thank you)[.!?]*$/i, '')
+    // Typed "remeber" or "rember" would otherwise reach the model, which may claim it saved the fact.
+    .replace(/^(?:remeber|rember|remmeber|remembr|rememeber)\b/i, 'remember')
     .trim();
 }
 
@@ -303,7 +305,7 @@ function parseCommand(input, now = new Date()) {
     const swap = !all && tidy(m[1]).match(/^(.+?)[,;]?\s+(?:and |then |& )?(?:also )?remember (?:that )?(.+)$/i);
     if (swap && tidy(swap[1]) && tidy(swap[2])) return { action: 'forget', text: tidy(swap[1]).replace(/^about /i, ''), all: false, remember: tidy(swap[2]) };
     // "forget everything about pork" is one topic, not a wipe.
-    const topic = tidy(m[1]).replace(/^(?:(?:everything|all) )?about (?=\S)/i, '').replace(/^what (?:i|we) (?:said|told you|mentioned) (?:about|on) (?=\S)/i, '');
+    const topic = tidy(m[1]).replace(/^(?:(?:everything|all) )?about (?=\S)/i, '').replace(/^what (?:i|we) (?:said|told you|mentioned) (?:about|on) (?=\S)/i, '').replace(/^what you (?:know|remember|have saved) (?:about|on) (?=\S)/i, '');
     // "forget what I asked today" means the chat history, not a saved fact.
     if (!all && /^(?:what (?:i|we) (?:asked|searched|looked up|talked|chatted|discussed)\b|(?:my|the) (?:(?:last|latest|recent|previous) )?(?:questions?|searches|chats?|conversations?)\b)/i.test(topic)) return { action: 'forget', text: 'history', all: true, history: true };
     // "forget me" or "forget the last thing" names nothing to match, so the action asks instead of reporting an empty search.

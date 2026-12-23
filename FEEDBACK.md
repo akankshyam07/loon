@@ -7001,3 +7001,13 @@ As a user, the generated types held up. The only soft spot is a 20 digit id, whi
 Fixed in brain/intents.js. Two new templates map those phrasings to the same code tier as the chips. Cases added to the existing DTO test in test/voice.test.js, which failed on them before the change.
 
 Left for later. Numbers beyond the long range could map to BigInteger or String. "json to c#", Go structs and Python models still go to the model. `npm test` shows the same 6 sandbox failures (WordNet and demo) as before.
+
+## 2026-12-23 — memory commands (twenty-second pass)
+
+Tried 30 phrasings such as "remeber I like tea", "rember that I'm vegan", "don't forget my passport", "remember my pin is 4921", "forget what you know about my sister", "edit memory" and "what did I tell you about food".
+
+As a user, the worst problem was a typo. "Remeber I like tea" went to the language model, which can say it saved the fact when nothing was stored. "Forget what you know about my sister" searched memory for the whole phrase "what you know about my sister" and found nothing, so it said it had nothing saved.
+
+Fixed: stripPoliteness now corrects the common misspellings of "remember" at the start of a command, and the forget rule drops "what you know about" from the topic. Test added in test/assistant.test.js and checked to fail before the change. Secrets such as a pin or card number are already refused by the action, so the older note about "my pin" no longer applies.
+
+Left for later: "edit memory" and "what did I tell you about food" are not matched. "Don't forget my passport" is still saved as the fact "my passport". The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
