@@ -7061,3 +7061,13 @@ As a user, the common wordings worked. The one that annoyed me was "give me a sh
 Fixed: the intent normalizer in brain/intents.js now reads "(give me) a shorter, simpler, longer, punchier, warmer or more formal version (of this)" as the matching edit. Cases added to the spoken edits test in test/voice.test.js, which failed before the change.
 
 Left for later: replies and emails ("reply to this politely", "turn this into an email"), emoji edits, tweet or LinkedIn rewrites and two-part asks like "more casual and shorter" still go to the model, since no fixed task covers them. `npm test` shows the same 6 sandbox failures (WordNet and demo).
+
+## 2026-12-23 — food and menu, name then description then price (fortieth pass)
+
+Tried 9 messy menus such as name, description and price on three lines, spaced decimals, calories before the dish, size lines, euro prices with a decimal comma, a non-breaking space before the price, pound prices and "(6) $9 / (12) $16".
+
+As a user, the worst problem was a menu pasted from a website where the price sits under the description. The description became the dish name ("Arborio rice, wild mushrooms, parmesan") and the real dish name was lost, so answers named a dish that does not exist.
+
+Fixed: when a price-only line follows a description line, and the line above that is a short name with no commas or digits, the price now goes to the name line and the description stays under it. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: size lines such as "Latte S 3.50 M 4.00 L 4.50" and spaced decimals ("12 . 50") still give a wrong name or price. A section header followed by a description-like dish line could be taken as a name. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

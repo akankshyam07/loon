@@ -51,8 +51,12 @@ function extractMenu(text) {
     // Pasted web menus often put the price on its own line under the dish name. A bare number only counts under a short name.
     const prev = out[out.length - 1];
     const alone = new RegExp(String.raw`^(?:(?:${CUR})\s?(?:${NUM})|(?:${NUM})\s?(?:${CUR})|(\d+[.,]\d{1,2}|\d{1,3}))$`).exec(l);
-    if (alone && prev && !PRICE.test(prev) && /[a-z]/i.test(prev) && (!alone[1] || (prev.length <= 40 && !/\d/.test(prev)))) out[out.length - 1] = `${prev} ${l}`;
-    else out.push(l);
+    if (alone && prev && !PRICE.test(prev) && /[a-z]/i.test(prev) && (!alone[1] || (prev.length <= 40 && !/\d/.test(prev)))) {
+      // Name, then description, then price: the price belongs to the name line above the description
+      const name = out[out.length - 2];
+      if (name && (prev.includes(',') || prev.length > 40) && name.length <= 40 && name.length < prev.length && !/[,.:;\d]/.test(name) && !PRICE.test(name)) out.splice(-2, 2, `${name} ${l}`, prev);
+      else out[out.length - 1] = `${prev} ${l}`;
+    } else out.push(l);
     return out;
   }, []);
   const items = [];

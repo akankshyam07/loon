@@ -945,6 +945,11 @@ test('a price on its own line under the dish name belongs to that dish', () => {
   assert.deepEqual(items.map((i) => [i.name, i.price, i.description]), [['Mushroom Risotto', 15, 'Arborio rice, mushrooms and parmesan'], ['Grilled Salmon', 24, '']]);
 });
 
+test('a price under a dish name and its description goes to the name, not the description', () => {
+  const items = extractMenu('Mushroom Risotto\nArborio rice, wild mushrooms, parmesan\n$15\nGrilled Salmon\nLemon butter, seasonal greens\n$22');
+  assert.deepEqual(items.map((i) => [i.name, i.price, i.description]), [['Mushroom Risotto', 15, 'Arborio rice, wild mushrooms, parmesan'], ['Grilled Salmon', 22, 'Lemon butter, seasonal greens']]);
+});
+
 test('calendar events without a verb and with a leading length are parsed', () => {
   for (const [q, title] of [['calendar: gym tomorrow 6am', 'gym'], ['new event dentist friday 2pm', 'dentist'], ['event: standup tomorrow at 9:30', 'standup'], ['set up a meeting with the team tomorrow at 10', 'meeting with the team']]) {
     const c = parseCommand(q, NOW);
