@@ -610,6 +610,10 @@ test('calc knows pi and remainders', () => {
   assert.strictEqual(calc('pi * 2'), 'π × 2 = 6.2832');
   assert.strictEqual(calc('remainder of 17 / 5'), '17 mod 5 = 2');
   assert.strictEqual(calc('pie 3+1'), null);
+  // A bare oz beside a volume unit is a fluid ounce, beside a mass unit it stays an ounce.
+  assert.strictEqual(calc('how many oz in a cup'), '1 cup is about 8 oz.');
+  assert.strictEqual(calc('100 ml to oz'), '100 ml is about 3.3814 oz.');
+  assert.strictEqual(calc('16 oz in lb'), '16 oz is about 1 lb.');
 });
 
 test('calc ignores polite wrapping around a sum', () => {

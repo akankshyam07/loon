@@ -7131,3 +7131,13 @@ As a user, the worst problem was that "turn on focus mode" and "turn on privacy 
 Fixed in brain/resolve.js. A new instant answer points at the Focus mode and Privacy mode menu checkboxes, says the four shortcuts are fixed and lists them, and says to right-click the cat and pick Settings…. Bare "focus mode on" and "privacy mode on" only match as the first message. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later. "stop napping", "stay put", "stop wandering" and "stop following my cursor" still reach the model, and there is no switch for them to point at. "how do i pair the browser", "where is the history" and "how do I delete my memory" also still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-24 — typed questions and instant answers, ounces (seventh pass)
+
+Tried 68 typed math and conversion asks such as "20% tip on $45.50", "half of 50", "5'11 in cm", "350 f in c", "1.5k * 3", "how many oz in a cup", "100 ml to oz" and "2 liters to oz".
+
+As a user, the arithmetic, tips, percentages and temperatures were all right. The weak spot was ounces. "how many oz in a cup", "100 ml to oz", "12 oz to ml" and "how many oz in a liter" got no answer and went to the model, because a bare oz was only a weight.
+
+Fixed in brain/calc.js. A bare oz next to a volume unit now means a fluid ounce, and next to a weight unit it stays an ounce. Test added in test/brain.test.js and the three lines checked against the old behavior.
+
+Left for later: "5k in miles" and "marathon in km" are not understood, "five plus five" with number words is not understood, and "3 dozen eggs times 4" goes to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -86,6 +86,9 @@ function convert(value, from, to) {
     const c = from === 'C' ? value : from === 'F' ? (value - 32) * 5 / 9 : value - 273.15;
     return to === 'C' ? c : to === 'F' ? c * 9 / 5 + 32 : c + 273.15;
   }
+  // A bare "oz" next to a volume unit means fluid ounces ("how many oz in a cup").
+  if (from === 'oz' && to in UNITS.volume) from = 'floz';
+  else if (to === 'oz' && from in UNITS.volume) to = 'floz';
   for (const table of Object.values(UNITS)) {
     if (from in table && to in table) return value * table[from] / table[to];
   }
