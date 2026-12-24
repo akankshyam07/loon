@@ -7151,3 +7151,13 @@ As a user, the worst miss was a card number copied from a web page. Pages often 
 Fixed: the card and SSN rules accept no-break space, narrow no-break space and non-breaking hyphen between groups. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: dotted card numbers ("4111.1111.1111.1111"), a multi-word Wi-Fi password after a colon ("blue sky" keeps "sky"), "x-auth-token abcd1234..." with only a space, and OAuth `code=` query values. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-24 — shopping and unit price, table badges (thirty-eighth pass)
+
+Tried 33 price strings and 34 size strings such as "$12.99 ($0.54/oz)", "Sold out - $20", "case of 24 16.9 oz", "Pack of 3, 8 oz each" and "12-pack 12oz", then ran analyze, verdict and renderTable on one product, ties, eggs against bacon, products with no sizes, euro prices and sponsored items.
+
+As a user, the size and price readers were fine. The table was the problem. When the sentence said "I can't read the sizes, so I can't rank value" or "these are different kinds of products", the table still gave one row a 🏆 value badge, in one case a 3.2★ item with 10 reviews. A lone product also got 🏆 value and 💸 cheapest against nothing.
+
+Fixed in brain/shopping.js. The table now only shows the value and per-unit badges when at least two products share a unit kind, and the cheapest badge only when there is more than one product. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later. "$12.99 $9.99" reads the first price, which may be a struck-through old price. "$5.99/lb" is read as the whole price, so a per-pound produce price is not multiplied by the weight. "$1.5k" reads as 1.5. Two products tied on unit price still say "easy choice" for the cheaper one. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

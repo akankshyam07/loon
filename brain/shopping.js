@@ -316,10 +316,12 @@ const money = (item, value = item.price) => {
 
 // Markdown table for the bubble: top five by value, with badges.
 function renderTable(analysis) {
-  const { items, unit, cheapest, bestPerUnit, bestValue, pageWarnings } = analysis;
+  const { items, unit, cheapest, bestPerUnit, bestValue, pageWarnings, mixedUnits } = analysis;
+  // The verdict says there is no value ranking in these cases, so the table must not crown a winner either.
+  const valueRanked = !mixedUnits && items.filter((i) => i.unitPrice != null && i.quantity?.unit === unit).length > 1;
   const ranked = [...items].sort((a, b) => (a.unitPrice ?? Infinity) - (b.unitPrice ?? Infinity) || a.price - b.price).slice(0, 5);
   const rows = ranked.map((i) => {
-    const badges = [i === bestValue && '🏆 value', i === cheapest && '💸 cheapest', i === bestPerUnit && i !== bestValue && '⚖️ per unit'].filter(Boolean);
+    const badges = [valueRanked && i === bestValue && '🏆 value', items.length > 1 && i === cheapest && '💸 cheapest', valueRanked && i === bestPerUnit && i !== bestValue && '⚖️ per unit'].filter(Boolean);
     const per = i.unitPrice != null && i.quantity.unit === unit ? money(i, i.unitPrice * UNIT_FACTOR[unit]) : '—';
     return `| ${short(i.name)} | ${money(i)} | ${per} | ${[...badges, ...i.warnings].join(', ')} |`;
   });

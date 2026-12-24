@@ -1008,3 +1008,15 @@ test('a product without a currency is shown in dollars, not as "undefined"', () 
   const text = `${shopping.verdict(analysis).text}\n${shopping.renderTable(analysis)}`;
   assert.ok(!/undefined/.test(text), text);
 });
+
+test('the table crowns no value winner when the verdict cannot rank value', () => {
+  const unsized = shopping.analyze([
+    { name: 'Headphones B', price: 30, currency: 'USD', rating: 3.2, reviewCount: 10 },
+    { name: 'Headphones A', price: 50, currency: 'USD', rating: 4.5, reviewCount: 1200 },
+  ]);
+  assert.doesNotMatch(shopping.renderTable(unsized), /🏆|⚖️/);
+  assert.match(shopping.renderTable(unsized), /💸 cheapest/);
+  const mixed = shopping.analyze([{ name: 'Eggs 12 ct', price: 3, currency: 'USD' }, { name: 'Bacon 12 oz', price: 6, currency: 'USD' }]);
+  assert.doesNotMatch(shopping.renderTable(mixed), /🏆/);
+  assert.doesNotMatch(shopping.renderTable(shopping.analyze([{ name: 'Tide 92 oz', price: 19.99, currency: 'USD' }])), /🏆|💸/);
+});
