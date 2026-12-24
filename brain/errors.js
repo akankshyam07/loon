@@ -887,6 +887,30 @@ const KNOWN = [
     fix: ['Search the exact code, such as `ORA-00942`, for its meaning.', 'For ORA-00942 check the table name, the schema prefix (`schema.table`) and that your user has SELECT rights on it.', 'Read the lines under the code, they often name the column or line that failed.'],
   },
   {
+    match: /JSONDecodeError/,
+    title: 'Invalid JSON (Python)',
+    explain: 'Python tried to parse text that isn’t JSON. "Expecting value: line 1 column 1" usually means the text is empty or is an HTML error page.',
+    fix: ['Print `response.status_code` and `response.text` before calling `.json()`.', 'If you read a file, check that it is not empty and is saved as UTF-8 JSON.'],
+  },
+  {
+    match: /Failed to configure a DataSource/,
+    title: 'Spring has no database settings',
+    explain: 'Spring Boot found a database driver on the classpath but no `spring.datasource.url`, so it cannot connect.',
+    fix: ['Set `spring.datasource.url`, `username` and `password` in `application.properties` (or the profile you are running).', 'If you do not want a database yet, remove the driver dependency or exclude `DataSourceAutoConfiguration`.'],
+  },
+  {
+    match: /src refspec \S+ does not match any/,
+    title: 'Git has nothing to push on that branch',
+    explain: 'The branch name you pushed does not exist locally, usually because there is no commit yet or the branch is called something else (master vs main).',
+    fix: ['Run `git branch` to see the real name and push that one.', 'On a new repo, make a first commit before pushing.'],
+  },
+  {
+    match: /have diverged|Updates were rejected because the tip of your current branch is behind/,
+    title: 'Local and remote branches have diverged (Git)',
+    explain: 'Both your copy and the remote have commits the other does not, so Git cannot just fast-forward.',
+    fix: ['Run `git pull --rebase` to replay your commits on top of the remote ones, then push.', 'Fix any conflicts it stops on, then `git rebase --continue`.'],
+  },
+  {
     match: /ParserError: Error tokenizing data/,
     title: 'CSV could not be parsed (pandas)',
     explain: 'A row in the file has more or fewer columns than the header, usually because of an extra comma, an unquoted text field, or a different separator.',

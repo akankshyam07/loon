@@ -7071,3 +7071,13 @@ As a user, the worst problem was a menu pasted from a website where the price si
 Fixed: when a price-only line follows a description line, and the line above that is a short name with no commas or digits, the price now goes to the name line and the description stays under it. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: size lines such as "Latte S 3.50 M 4.00 L 4.50" and spaced decimals ("12 . 50") still give a wrong name or price. A section header followed by a description-like dish line could be taken as a name. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-24 — developer help, error table (thirty-fourth pass)
+
+Tried 90 pasted errors across Node, Python, Java and Spring, Rust, Go, git, Docker, Kubernetes, SQL and build tools.
+
+As a user, the table covered most of them. The misses were common ones for a Spring and Python developer. A Python `JSONDecodeError`, Spring's "Failed to configure a DataSource", git's `src refspec main does not match any` and "have diverged" all went to the model.
+
+Fixed: four new table entries with short fixes. Test lines added in test/modes.test.js, and the four inputs were misses before the change.
+
+Left for later: Maven "Failed to execute goal", Gradle "Task :compileJava FAILED", JAVA_HOME not set, MySQL syntax errors, `xcode-select` errors, "git: 'comit' is not a git command" and `fatal: bad object HEAD` are still not in the table. `npm test` shows the same 57 failing tests with and without this change in this sandbox, from missing built data and dependencies.

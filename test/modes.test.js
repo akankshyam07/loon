@@ -238,6 +238,10 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('Error response from daemon: pull access denied for foo, repository does not exist'), /pull that image/);
   assert.match(lookupKnown('RuntimeError: CUDA out of memory. Tried to allocate 2.00 GiB'), /GPU out of memory/);
   assert.match(lookupKnown('TypeError: Cannot convert undefined or null to object'), /undefined or null/);
+  assert.match(lookupKnown('json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)'), /Invalid JSON \(Python\)/);
+  assert.match(lookupKnown("Failed to configure a DataSource: 'url' attribute is not specified"), /no database settings/);
+  assert.match(lookupKnown("error: src refspec main does not match any"), /nothing to push/);
+  assert.match(lookupKnown("Your branch and 'origin/main' have diverged"), /diverged/);
   assert.match(lookupKnown('Whitelabel Error Page\nThis application has no explicit mapping for /error, so you are seeing this as a fallback.'), /Whitelabel Error Page \(Spring Boot\)/);
   assert.match(lookupKnown('java.sql.SQLSyntaxErrorException: ORA-00942: table or view does not exist'), /Oracle database error/);
   assert.match(lookupKnown('pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 2'), /CSV could not be parsed/);
