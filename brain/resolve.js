@@ -304,7 +304,7 @@ function normalize(text) {
 // paraphrase, and a small one sometimes answers the old question again.
 function recapFromThread(key, last) {
   if (!last || !last.answer) return null;
-  if (/^(?:(?:can|could) you )?(?:say|repeat|read) (?:that|it|this)(?: again| back)?$|^(?:repeat|say again|come again|what did you (?:just )?say)$/.test(key)) return last.answer;
+  if (/^(?:(?:can|could) you )?(?:say|repeat|read) (?:that|it|this)(?: again| back(?: to me)?| one more time)?$|^(?:repeat|say again|come again|pardon(?: me)?|huh|(?:sorry,? )?what|one more time|again|what did you (?:just )?say)$/.test(key)) return last.answer;
   if (/^what (?:was|is) my (?:last|previous) (?:question|message)$|^what did i (?:just )?(?:ask|say)(?: you)?(?: (?:just )?(?:now|before))?$/.test(key) && last.question) return `You asked: "${last.question}"`;
   return null;
 }

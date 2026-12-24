@@ -253,6 +253,9 @@ test('"say that again" and "what did I just ask" are answered from the thread in
   assert.strictEqual((await run('what did you just say?', history)).text, 'A lock for threads.');
   assert.strictEqual((await run('what did I just ask you', history)).text, 'You asked: "what is a mutex"');
   assert.strictEqual((await run('say that again', history)).tier, 'code');
+  for (const q of ['huh?', 'pardon', 'sorry what?', 'one more time', 'read that back to me', 'say that one more time']) {
+    assert.strictEqual((await run(q, history)).text, 'A lock for threads.', q);
+  }
   assert.strictEqual(t.calls.length, 0, 'no model call');
   assert.strictEqual((await run('say that again', [])).tier, 'local', 'nothing to repeat on a first turn');
 });

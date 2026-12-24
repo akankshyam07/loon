@@ -7111,3 +7111,13 @@ As a user, the asks themselves were all understood. The weak spot was the answer
 Fixed: for irregular verb forms the lemma is tried first, and for forms ending in -ed or -ing the verb senses come before the others. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later: "walked" still gives few verb synonyms because WordNet has few for "walk". "what does lit mean" answers with the literature sense and has no slang. "what does ASAP stand for" looks up "ASAP stand for" first, which is harmless but wasted. "translate this to spanish" and "how do you say X in french" still go to the language model, since the offline translator only goes to English.
+
+## 2026-12-24 — follow-up conversations, repeat requests (thirty-sixth pass)
+
+Tried 20 ways to ask for a repeat after an answer, such as "huh?", "pardon", "sorry what?", "one more time", "again?", "read that back to me", "say that one more time" and "what was my first question".
+
+As a user, the earlier recap fix covered "say that again" but not the short things people actually say when they miss an answer. "huh?", "pardon", "sorry what?" and "one more time" went to the model, which paraphrases or answers something new.
+
+Fixed: the recap match in brain/resolve.js now also takes "huh", "pardon", "what", "sorry what", "one more time", "again", "read that back to me" and "say that one more time". They only apply when the thread has a previous turn. Test extended in test/followup.test.js and checked to fail before the change.
+
+Left for later: "what was my first question" needs the oldest turn and still goes to the model. A bare "yes" after an answer is still undecided. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
