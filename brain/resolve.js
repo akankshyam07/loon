@@ -272,6 +272,21 @@ const CODE_ANSWERS = [
     }),
   },
   {
+    // Focus and Privacy mode are menu checkboxes, the hotkeys are fixed and Settings opens from the menu. The model said "done!" and changed nothing.
+    match: /^(?:(?:can|could) you )?(?:(?:turn|switch|go) (?:on|off|into|out of|to) (?:the )?(?:focus|privacy) mode|(?:enable|disable|start|stop|exit|leave|end) (?:the )?(?:focus|privacy) mode|(?:focus|privacy) mode (?:on|off)|(?:open|show|find|where(?:'?s| is| are)) (?:loon'?s |your |the |my )?(?:loon )?(?:settings|preferences)|(?:how (?:do i|to) )?(?:change|set|rebind|customi[sz]e|edit|remap) (?:the |your |loon'?s )?(?:hotkeys?|shortcuts?|keyboard shortcuts?)|how (?:do i|to) (?:open|find|get to) (?:the |loon'?s |your )?(?:loon )?settings)$/,
+    openingOnly: /^(?:focus mode (?:on|off)|privacy mode (?:on|off))$/,
+    answer: (key) => ({
+      mood: 'happy',
+      text: /focus/.test(key)
+        ? 'Right-click me and tick **Focus mode** and I stay asleep and quiet. Untick it and I\'m back.'
+        : /privacy/.test(key)
+          ? 'Right-click me and tick **Privacy mode** and I won\'t recall or learn anything. Untick it to go back.'
+          : /hotkey|shortcut|rebind|remap/.test(key)
+            ? 'My shortcuts are fixed. **⌥Space** asks me, **⌥⇧S** explains a screenshot, **⌥⇧T** teaches on screen and **⌥⇧V** talks to me.'
+            : 'Right-click me and pick **Settings…**. **History…** is right above it.',
+    }),
+  },
+  {
     // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
     match: /^(?:(?:can|could|would) you )?(?:(?:(?:cancel|delete|remove|clear|turn off|dismiss|stop|end)(?: all)?(?: (?:my|the|that|this))?(?: \d+[ -]?(?:min(?:ute)?s?|sec(?:ond)?s?|hours?|hrs?))? (?:timer|alarm|reminder)s?(?: (?:to|for|about) .+)?)|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?(?: (?:today|tomorrow|right now))?|do i have any (?:timer|alarm|reminder)s?(?: (?:set|today|tomorrow|pending))?|how (?:much time|long) (?:is )?left (?:on|for) (?:my|the) (?:timer|alarm)|(?:is|are) (?:my|the) (?:timer|alarm|reminder)s? (?:still )?(?:running|set|on)|what time is (?:my|the) (?:timer|alarm|reminder)(?: set(?: for)?)?)$/,
     answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),

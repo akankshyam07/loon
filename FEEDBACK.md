@@ -7121,3 +7121,13 @@ As a user, the earlier recap fix covered "say that again" but not the short thin
 Fixed: the recap match in brain/resolve.js now also takes "huh", "pardon", "what", "sorry what", "one more time", "again", "read that back to me" and "say that one more time". They only apply when the thread has a previous turn. Test extended in test/followup.test.js and checked to fail before the change.
 
 Left for later: "what was my first question" needs the oldest turn and still goes to the model. A bare "yes" after an answer is still undecided. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-24 — settings UI, focus and privacy mode, hotkeys, Settings location (twenty-fifth pass)
+
+Tried 28 typed asks such as "turn on focus mode", "privacy mode on", "open loon settings", "where are the settings", "change the hotkey", "how do i change the shortcut", "stop napping", "stay put" and "how do i pair the browser", through the resolver with a model stub that always says "Sure, done!".
+
+As a user, the worst problem was that "turn on focus mode" and "turn on privacy mode" got a cheerful "done" from the model while nothing changed. "change the hotkey" got the same, though the shortcuts are fixed. "open loon settings" and "where are the settings" never said where Settings is.
+
+Fixed in brain/resolve.js. A new instant answer points at the Focus mode and Privacy mode menu checkboxes, says the four shortcuts are fixed and lists them, and says to right-click the cat and pick Settings…. Bare "focus mode on" and "privacy mode on" only match as the first message. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later. "stop napping", "stay put", "stop wandering" and "stop following my cursor" still reach the model, and there is no switch for them to point at. "how do i pair the browser", "where is the history" and "how do I delete my memory" also still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
