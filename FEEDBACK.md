@@ -7161,3 +7161,13 @@ As a user, the size and price readers were fine. The table was the problem. When
 Fixed in brain/shopping.js. The table now only shows the value and per-unit badges when at least two products share a unit kind, and the cheapest badge only when there is more than one product. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later. "$12.99 $9.99" reads the first price, which may be a struck-through old price. "$5.99/lb" is read as the whole price, so a per-pound produce price is not multiplied by the weight. "$1.5k" reads as 1.5. Two products tied on unit price still say "easy choice" for the cheaper one. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-24 — writing tools, bare tone words (twelfth pass)
+
+Tried 90 typed edit asks on a selection, such as "make it sound smarter", "casual please", "in a professional tone", "slightly shorter", "less stiff" and "humanize this".
+
+As a user, most wordings worked. The annoying ones were the short tone asks, "casual please", "formal please" and "in a casual tone". The polite word is stripped, which left a bare "casual" that matched nothing, so the ask went to the model as a free question.
+
+Fixed in brain/intents.js. A bare "casual", "informal", "relaxed", "professional", "formal" or "polite", and "in a (more) ... tone", now run the matching edit. Cases added to the spoken edits test in test/voice.test.js, which failed before the change.
+
+Left for later. "slightly shorter", "a little warmer", "less stiff", "less robotic", "make it sound smarter", "humanize this" and "fix the tone" still go to the model. `npm test` shows the same 6 sandbox failures (WordNet and demo).
