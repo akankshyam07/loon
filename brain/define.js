@@ -112,9 +112,15 @@ async function synonyms(term, { max = 10 } = {}) {
     const WordPOS = require('wordpos');
     wordpos = new WordPOS();
   }
-  for (const candidate of candidates(term.toLowerCase())) {
+  const typed = term.toLowerCase();
+  // "went" and "said" are also nouns and adjectives ("go" → disco biscuit, "said" → aforesaid), so the verb comes first.
+  const forms = candidates(typed);
+  if (VERB_FORMS.has(typed)) forms.push(forms.shift());
+  for (const candidate of forms) {
     // WordNet lists adverb senses before adjectives ("big" → "boastfully, vauntingly"), which is rarely what was asked.
-    const senses = (await wordpos.lookup(candidate)).sort((a, b) => (a.pos === 'r') - (b.pos === 'r'));
+    let senses = (await wordpos.lookup(candidate)).sort((a, b) => (a.pos === 'r') - (b.pos === 'r'));
+    // "walked" means the verb first, not the walkway.
+    if (candidate !== typed && (VERB_FORMS.has(typed) || /(?:ed|ing)$/.test(typed))) senses = senses.sort((a, b) => (b.pos === 'v') - (a.pos === 'v'));
     const words = [...new Set(senses.flatMap((s) => s.synonyms).map((w) => w.replace(/\(\w\)$/, '').replace(/_/g, ' ')))]
       .filter((w) => w.toLowerCase() !== candidate);
     if (words.length) return `**${candidate}**: ${words.slice(0, max).join(', ')}`;

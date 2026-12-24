@@ -502,6 +502,10 @@ test('synonymTerm reads "synonym for X" and "another word for X"; synonyms lists
   assert.match(text, /^\*\*big\*\*: large/, 'adverb senses like "boastfully" come after the adjective ones');
   assert.doesNotMatch(text, /\(a\)|_/);
   assert.strictEqual(await synonyms('zzqxv'), null);
+  assert.match(await synonyms('said'), /^\*\*say\*\*: state, tell/, '"another word for said" means the verb, not "aforesaid"');
+  const went = await synonyms('went');
+  assert.match(went, /^\*\*go\*\*: travel/);
+  assert.doesNotMatch(went, /disco|XTC/);
 });
 
 test('dictionary, synonym and antonym asks accept "definition for" and "X synonym"', () => {

@@ -7101,3 +7101,13 @@ As a user, the worst problem was that the voice, wake word, smarter answers and 
 Fixed in brain/resolve.js. A new instant answer names the Settings section for each (Voice, Smarter answers) and says dark mode follows the Mac appearance. Bare "dark mode" and "use gemini" only match as the first message. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later. "stop napping", "stay put", "stop following my cursor", "open loon settings", "where are the settings" and "change the hotkey" still reach the model. "open settings" opens macOS System Settings, which may not be what a Loon user means. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-24 — translation and definitions, synonyms of verb forms (thirty-eighth pass)
+
+Tried 48 typed dictionary, synonym and antonym asks such as "whats ephemeral mean", "define: ephemeral", "what does 'break a leg' mean", "another word for said", "synonym happy", "opposite of 'good'", "what does ASAP stand for" and "define ephemeral and ubiquitous".
+
+As a user, the asks themselves were all understood. The weak spot was the answer to "another word for said" and "another word for went". "said" gave "aforesaid, aforementioned" and "went" gave "go: spell, tour, turn, Adam, ecstasy, XTC, disco biscuit", because the noun and adjective senses came before the verb.
+
+Fixed: for irregular verb forms the lemma is tried first, and for forms ending in -ed or -ing the verb senses come before the others. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later: "walked" still gives few verb synonyms because WordNet has few for "walk". "what does lit mean" answers with the literature sense and has no slang. "what does ASAP stand for" looks up "ASAP stand for" first, which is harmless but wasted. "translate this to spanish" and "how do you say X in french" still go to the language model, since the offline translator only goes to English.
