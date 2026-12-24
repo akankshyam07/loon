@@ -257,6 +257,21 @@ const CODE_ANSWERS = [
     }),
   },
   {
+    // Voice, wake word, smarter answers and dark mode are Settings or system switches. The model said "done!" and changed nothing.
+    match: /^(?:(?:can|could) you )?(?:(?:turn|switch) (?:on|off) (?:the )?(?:voice|speak(?:ing)? replies|wake word|hey loon|smarter answers)|(?:enable|disable|stop|start) (?:the )?(?:voice|speak(?:ing)? replies|wake word|hey loon|smarter answers)|(?:turn on |enable )?(?:dark|light) mode(?: on| off)?|(?:turn|switch) (?:on|off) (?:dark|light) mode|(?:use|switch to|connect) (?:my )?(?:claude|chatgpt|codex|gemini|openai|anthropic)(?: plan| account| key)?|(?:read|speak) (?:your |my )?(?:answers|replies) (?:out loud|aloud))$/,
+    openingOnly: /^(?:dark mode|light mode|use (?:claude|chatgpt|codex|gemini))$/,
+    answer: (key) => ({
+      mood: 'happy',
+      text: /dark|light/.test(key)
+        ? 'I follow your Mac\'s appearance, so switch Light or Dark in System Settings → Appearance and I match.'
+        : /claude|chatgpt|codex|gemini|openai|anthropic|smarter/.test(key)
+          ? 'Settings → **Smarter answers** is where you pick your Claude or ChatGPT plan, or paste an API key (Gemini has a free tier). Everything stays on this Mac until you do.'
+          : /hey loon|wake/.test(key)
+            ? 'Settings → **Voice** has the **"Hey Loon"** switch. It is off by default.'
+            : 'Settings → **Voice** has **Speak replies** and the **"Hey Loon"** switch. ⌥⇧V talks to me either way.',
+    }),
+  },
+  {
     // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
     match: /^(?:(?:can|could|would) you )?(?:(?:(?:cancel|delete|remove|clear|turn off|dismiss|stop|end)(?: all)?(?: (?:my|the|that|this))?(?: \d+[ -]?(?:min(?:ute)?s?|sec(?:ond)?s?|hours?|hrs?))? (?:timer|alarm|reminder)s?(?: (?:to|for|about) .+)?)|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?(?: (?:today|tomorrow|right now))?|do i have any (?:timer|alarm|reminder)s?(?: (?:set|today|tomorrow|pending))?|how (?:much time|long) (?:is )?left (?:on|for) (?:my|the) (?:timer|alarm)|(?:is|are) (?:my|the) (?:timer|alarm|reminder)s? (?:still )?(?:running|set|on)|what time is (?:my|the) (?:timer|alarm|reminder)(?: set(?: for)?)?)$/,
     answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),

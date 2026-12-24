@@ -7091,3 +7091,13 @@ As a user, nearly everything gave the right card. The one bad case was "every mo
 Fixed: a sentence with a second "and every … at <time>" now gets the same fix-it card as other two-time wordings, with the message "stretch" intact. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later: "every year on dec 25", "every christmas" and Spanish phrasings are not schedules. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-24 — settings UI, voice, wake word and smarter answers (twenty-fourth pass)
+
+Tried 31 typed asks such as "turn on voice", "turn off hey loon", "enable the wake word", "turn on speak replies", "dark mode", "use gemini", "switch to claude", "turn on smarter answers", "stop napping" and "open loon settings", through the resolver with a model stub that always says "Sure, done!".
+
+As a user, the worst problem was that the voice, wake word, smarter answers and dark mode asks all reached the model, which would say it changed them while nothing moved. Earlier passes covered sounds, cat style and mode but not these Settings sections.
+
+Fixed in brain/resolve.js. A new instant answer names the Settings section for each (Voice, Smarter answers) and says dark mode follows the Mac appearance. Bare "dark mode" and "use gemini" only match as the first message. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later. "stop napping", "stay put", "stop following my cursor", "open loon settings", "where are the settings" and "change the hotkey" still reach the model. "open settings" opens macOS System Settings, which may not be what a Loon user means. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
