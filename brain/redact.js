@@ -165,7 +165,7 @@ const RULES = [
   },
   {
     kind: 'ssn',
-    re: /\b(ssn|social security(?: number)?)(\s*(?:is\s*|[:#]\s*)?)\d{3}[ -]?\d{2}[ -]?\d{4}\b/gi,
+    re: /\b(ssn|social security(?: number)?)(\s*(?:is\s*|[:#]\s*)?)\d{3}[ \u00a0\u2011-]?\d{2}[ \u00a0\u2011-]?\d{4}\b/gi,
     replace: (m, name, sep) => `${name}${sep}[redacted:ssn]`,
   },
   {
@@ -174,8 +174,9 @@ const RULES = [
     replace: (m, name, sep) => `${name}${sep}[redacted:ssn]`,
   },
   { kind: 'iban', re: /\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b/g, valid: ibanValid },
-  { kind: 'card', re: /\b(?:\d[ -]?){12,18}\d\b/g, valid: (m) => luhnValid(m.replace(/\D/g, '')) },
-  { kind: 'ssn', re: /\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g },
+  // web pages often use a no-break space or a non-breaking hyphen between the groups
+  { kind: 'card', re: /\b(?:\d[ \u00a0\u202f\u2011-]?){12,18}\d\b/g, valid: (m) => luhnValid(m.replace(/\D/g, '')) },
+  { kind: 'ssn', re: /\b(?!000|666|9\d\d)\d{3}[-\u2011](?!00)\d{2}[-\u2011](?!0000)\d{4}\b/g },
 ];
 
 // Returns { text, count, kinds } — count is shown in the bubble footer ("2 redacted").

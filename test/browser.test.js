@@ -626,6 +626,13 @@ test('redaction hides letters-only recovery codes in hyphen groups, and leaves p
   assert.strictEqual(redact('reset code: none yet').count, 0);
 });
 
+test('redaction catches card and SSN numbers copied with no-break spaces or non-breaking hyphens', () => {
+  assert.strictEqual(redact('card 4111\u00a01111\u00a01111\u00a01111').text, 'card [redacted:card]');
+  assert.strictEqual(redact('card 4111\u202f1111\u202f1111\u202f1111').count, 1);
+  assert.strictEqual(redact('ssn: 123\u201145\u20116789').text, 'ssn: [redacted:ssn]');
+  assert.strictEqual(redact('my number is 123\u201145\u20116789').count, 1);
+}); 
+
 test('chat inboxes on big public sites are private pages but their public pages are not', async () => {
   const { parseHTML } = await import('linkedom');
   const page = (url) => detectPage(parseHTML('<!doctype html><html><body><h1>Hi</h1></body></html>').document, new URL(url));

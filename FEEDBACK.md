@@ -7141,3 +7141,13 @@ As a user, the arithmetic, tips, percentages and temperatures were all right. Th
 Fixed in brain/calc.js. A bare oz next to a volume unit now means a fluid ounce, and next to a weight unit it stays an ounce. Test added in test/brain.test.js and the three lines checked against the old behavior.
 
 Left for later: "5k in miles" and "marathon in km" are not understood, "five plus five" with number words is not understood, and "3 dozen eggs times 4" goes to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-24 — memory and privacy, redaction (thirty-fifth pass)
+
+Tried 80 snippets such as card numbers in several layouts, SSNs, passwords in prose, .env lines, OAuth query strings, Wi-Fi passwords and tokens in headers.
+
+As a user, the worst miss was a card number copied from a web page. Pages often put a no-break space between the digit groups, and the card rule only knew a normal space, so the full number went to the model. The same happened to an SSN written with non-breaking hyphens.
+
+Fixed: the card and SSN rules accept no-break space, narrow no-break space and non-breaking hyphen between groups. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: dotted card numbers ("4111.1111.1111.1111"), a multi-word Wi-Fi password after a colon ("blue sky" keeps "sky"), "x-auth-token abcd1234..." with only a space, and OAuth `code=` query values. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
