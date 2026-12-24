@@ -27,6 +27,7 @@
   function looksLikeJson(text) {
     const t = text.trim();
     if (!/^[[{]/.test(t) || t.length < 2) return false;
+    if (/^\[\d+\]$/.test(t)) return false; // a citation marker such as [1], not data
     try {
       JSON.parse(t);
       return true;
@@ -51,7 +52,7 @@
   const IMPORT = /^\s*(import\s+[\w{*][^\n]*\sfrom\s+['"]|import\s+[\w.]+(\.\*)?;|from\s+[\w.]+\s+import\s+\w|#include\s*[<"]|using\s+[\w.]+;|package\s+[\w.]+;)/;
 
   // Short snippets have too few symbols for the density check, so "console.log('hi')" and "x += 1" would get Define. Java annotations are listed by name so an @Sarah mention is not code
-  const SNIPPET = /^[\w$.]+\(.*\);?$|^[a-z_$][\w$.[\]]*\s*([-+*\/%|&^]|\*\*|\?\?|\|\|)?={1,3}\s*\S|=>|^[A-Z]\w*<[\w<>,.?\s\[\]]+>$|^\s*(pub\s+)?fn\s+\w+\s*\(|^<\/?[a-z][\w-]*(\s[^<>]*)?\/?>$|^@(Autowired|Override|Bean|Component|Service|Repository|Controller|RestController|Configuration|Entity|Test|Transactional|Data|Getter|Setter|Builder|RequestMapping|GetMapping|PostMapping|PathVariable|RequestBody|SpringBootApplication)\b|^@[A-Z]\w*\(.*\)$|^(public|private|protected)\s.*\b(static|final|void|class|interface|abstract)\b/;
+  const SNIPPET = /^[\w$.]+\(.*\);?$|^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) \/\S*$|^[a-z_$][\w$.[\]]*\s*([-+*\/%|&^]|\*\*|\?\?|\|\|)?={1,3}\s*\S|=>|^[A-Z]\w*<[\w<>,.?\s\[\]]+>$|^\s*(pub\s+)?fn\s+\w+\s*\(|^<\/?[a-z][\w-]*(\s[^<>]*)?\/?>$|^@(Autowired|Override|Bean|Component|Service|Repository|Controller|RestController|Configuration|Entity|Test|Transactional|Data|Getter|Setter|Builder|RequestMapping|GetMapping|PostMapping|PathVariable|RequestBody|SpringBootApplication)\b|^@[A-Z]\w*\(.*\)$|^(public|private|protected)\s.*\b(static|final|void|class|interface|abstract)\b/;
 
   function looksLikeCommand(text) {
     const lines = text.split('\n').filter((l) => l.trim());

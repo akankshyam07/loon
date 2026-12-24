@@ -29,6 +29,9 @@ test('bare javac, zsh, HTTP and Chrome error names get the error chips, and an e
   for (const t of ['@user', '#hashtag', 'e.g.', 'vs.', 'i.e.', 'etc.']) assert.strictEqual(classifySelection(t), 'sentence', t);
   for (const t of ['$1,200 USD', '€9.99 EUR']) assert.strictEqual(classifySelection(t), 'sentence', t);
   for (const t of ['app.py', 'index.html', 'Main.java', 'src/app.ts:42', '$5 per lb', '£4 / kg']) assert.strictEqual(classifySelection(t), 'sentence', t);
+  for (const t of ['GET /api/users', 'POST /login', 'DELETE /items/42']) assert.strictEqual(classifySelection(t), 'code', t);
+  assert.strictEqual(classifySelection('[12]'), 'sentence');
+  assert.strictEqual(classifySelection('[1, 2]'), 'json');
   for (const t of ['npm i', 'npm ci', 'pnpm i']) assert.strictEqual(classifySelection(t), 'code', t);
   for (const t of ['at Foo.bar (file.js:10:5)', '  at Object.<anonymous> (/app/index.js:3:9)']) assert.strictEqual(classifySelection(t), 'stacktrace', t);
 });

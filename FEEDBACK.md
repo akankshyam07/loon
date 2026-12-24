@@ -7181,3 +7181,13 @@ As a user, the worst problem was a vegetarian pick that is not vegetarian. Eleve
 Fixed: these dish names now count as meat in brain/food.js. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: ambiguous names such as Pad Thai, Teriyaki Bowl, Tikka Masala, Hot Pot, corn chowder and biscuits and gravy still read as vegetarian unless the description says otherwise. "Side Fries" shows up as a vegetarian pick for a full meal. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install and fail without this change too.
+
+## 2026-12-24 — selection chips and classification, routes and citation markers (thirty-seventh pass)
+
+Tried 80 selections such as accented words, prices, dates, versions, emoji, hashtags, URLs, SQL, identifiers, CJK and Spanish questions, "GET /api/users", "a + b" and "[1]".
+
+As a user, the worst misses were an HTTP route like "GET /api/users" getting the Define chip as if it were a word, and a Wikipedia style citation marker "[12]" being treated as JSON data with the JSON chips.
+
+Fixed: a method followed by a path is now code, and a lone bracketed number is prose. Real arrays such as "[1, 2]" stay JSON. Test added in test/browser.test.js.
+
+Left for later: "a + b" and "(a)" still get Define. "x ≥ 5" style math is not looked at. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install and also fail without my change.
