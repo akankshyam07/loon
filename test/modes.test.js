@@ -214,6 +214,12 @@ test('menu: lightest, protein and vegetarian picks with tips and a warning', () 
   assert.match(veg, /ask the restaurant about allergens/);
 });
 
+test('menu: dishes that always hold meat but do not say so are not called vegetarian', () => {
+  for (const name of ['Zuppa Toscana', 'Pot Roast', 'Scotch Egg', 'Pad Kra Pao', 'Larb Gai', 'Chicken Satay', 'Hawaiian Pizza', 'Loco Moco', 'Spam Musubi', 'Birria Tacos', 'Souvlaki Plate']) {
+    assert.strictEqual(food.score({ name, description: '' }).likelyVegetarian, false, name);
+  }
+});
+
 test('menu: dishes with hidden meat or fish are not called vegetarian', () => {
   for (const name of ['Caesar Salad', 'Cobb Salad', 'Spaghetti Carbonara', 'Ragù Pappardelle', 'French Onion Soup']) {
     assert.strictEqual(food.score({ name, description: '' }).likelyVegetarian, false, name);

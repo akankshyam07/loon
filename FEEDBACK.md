@@ -7171,3 +7171,13 @@ As a user, most wordings worked. The annoying ones were the short tone asks, "ca
 Fixed in brain/intents.js. A bare "casual", "informal", "relaxed", "professional", "formal" or "polite", and "in a (more) ... tone", now run the matching edit. Cases added to the spoken edits test in test/voice.test.js, which failed before the change.
 
 Left for later. "slightly shorter", "a little warmer", "less stiff", "less robotic", "make it sound smarter", "humanize this" and "fix the tone" still go to the model. `npm test` shows the same 6 sandbox failures (WordNet and demo).
+
+## 2026-12-24 — food and menu, dishes with meat hidden in the name (forty-first pass)
+
+Tried six small menus and about 50 single dish names, such as "Zuppa Toscana", "Pot Roast", "Scotch Egg", "Pad Kra Pao", "Larb", "Chicken Satay", "Hawaiian Pizza", "Loco Moco", "Spam Musubi", "Birria Tacos" and "Souvlaki".
+
+As a user, the worst problem was a vegetarian pick that is not vegetarian. Eleven classic meat dishes were listed under "Likely vegetarian" because the meat is not spelled out in the name. Zuppa Toscana (sausage) and Hawaiian Pizza (ham) were the most likely to bite.
+
+Fixed: these dish names now count as meat in brain/food.js. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: ambiguous names such as Pad Thai, Teriyaki Bowl, Tikka Masala, Hot Pot, corn chowder and biscuits and gravy still read as vegetarian unless the description says otherwise. "Side Fries" shows up as a vegetarian pick for a full meal. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install and fail without this change too.
