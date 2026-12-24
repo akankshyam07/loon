@@ -149,6 +149,12 @@ test('routines: a reminder-first sentence with two times still gets a routine ca
   assert.strictEqual(R.parseRoutine('remind me to check every item twice', { now: NOW }), null);
 });
 
+test('routines: two schedules joined by "and every" get a fix-it card with the full message', () => {
+  const draft = R.parseRoutine('every morning at 8 and every evening at 6 remind me to stretch', { now: NOW });
+  assert.deepStrictEqual([draft.schedule, draft.understood, draft.payload.message], [null, false, 'stretch']);
+  assert.strictEqual(R.parseRoutine('every morning at 8 remind me to stretch', { now: NOW }).understood, true);
+});
+
 test('routines: counts spelled as words work for intervals and one-off timers', () => {
   assert.strictEqual(R.parseSchedule('every two hours', NOW).schedule.minutes, 120);
   assert.strictEqual(R.parseSchedule('every thirty minutes', NOW).schedule.minutes, 30);

@@ -154,6 +154,9 @@ function parseSchedule(input, now = new Date(), { allowOnce = false } = {}) {
   // "at 9 and 5": the second bare hour would otherwise end up at the front of the message.
   if (timeMatch && /\b(?:at|@)\s*\d{1,2}(?::\d{2})?\s*(?:,|\band|&)\s*(?:at\s+)?\d{1,2}(?::\d{2})?\b(?!\s*(?:min|hour|hr|x\b|times|reps))/i.test(input)) return { schedule: null, rest: tidyRest(state.text) };
 
+  // "every morning at 8 and every evening at 6": a second schedule, which one routine cannot hold.
+  if (timeMatch && /\b(?:and|&|,)\s*(?:then\s+)?(?:every|each)\s+[a-z]+\s+(?:at|@)\s*\d/i.test(input)) return { schedule: null, rest: tidyRest(state.text) };
+
   const recurring = window || interval || perDay || monthDay || everyN || everyWeeks || days || weekly || daily;
   if (!recurring) {
     if (!allowOnce) return { schedule: null, rest: tidyRest(input) };

@@ -7081,3 +7081,13 @@ As a user, the table covered most of them. The misses were common ones for a Spr
 Fixed: four new table entries with short fixes. Test lines added in test/modes.test.js, and the four inputs were misses before the change.
 
 Left for later: Maven "Failed to execute goal", Gradle "Task :compileJava FAILED", JAVA_HOME not set, MySQL syntax errors, `xcode-select` errors, "git: 'comit' is not a git command" and `fatal: bad object HEAD` are still not in the table. `npm test` shows the same 57 failing tests with and without this change in this sandbox, from missing built data and dependencies.
+
+## 2026-12-24 — routines, two schedules in one sentence (twenty-ninth pass)
+
+Tried 28 routine phrasings such as "every sunday evening remind me to plan the week", "every other friday at 5pm remind me to submit timesheet", "every 15 minutes remind me to blink", "every day at midnight remind me to backup", "remind me every monday at 9am to send report" and "every morning at 8 and every evening at 6 remind me to stretch".
+
+As a user, nearly everything gave the right card. The one bad case was "every morning at 8 and every evening at 6 remind me to stretch". The card showed the 8am schedule and a message of "6 remind me to stretch", so the second schedule was lost and the text was garbled.
+
+Fixed: a sentence with a second "and every … at <time>" now gets the same fix-it card as other two-time wordings, with the message "stretch" intact. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later: "every year on dec 25", "every christmas" and Spanish phrasings are not schedules. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
