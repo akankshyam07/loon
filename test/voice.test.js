@@ -62,6 +62,7 @@ test('spoken edits and explanations of a selection are templates', () => {
     'make this a lot shorter': 'shorter', 'rewrite this in a professional tone': 'professional', 'explain this in simple terms': 'simplify',
     'make this more casual': 'casual', 'make it casual': 'casual', 'make it sound less formal': 'casual', 'write this more casually': 'casual',
     'more casual': 'casual', 'casual please': 'casual', 'in a casual tone': 'casual', 'professional please': 'professional', 'in a formal tone': 'professional', 'rewrite this in a casual tone': 'casual',
+    'slightly shorter': 'shorter', 'a little warmer': 'warmer', 'a bit longer': 'longer', 'less stiff': 'warmer', 'less robotic': 'warmer', 'humanize this': 'warmer', 'less casual': 'professional',
     'friendlier tone': 'warmer', 'a warmer tone': 'warmer', 'a more professional tone': 'professional', 'more casual tone': 'casual', 'rewrite in a friendly tone': 'warmer',
     'tidy this up': 'rewrite', 'tidy up this': 'rewrite', 'write this better': 'rewrite', 'polish my text': 'rewrite', 'rewrite it for me': 'rewrite', 'less wordy': 'shorter',
     'simplify this for me': 'simplify', 'make it easier to read': 'simplify', 'rewrite in a professional tone': 'professional', 'rephrase it in a more formal tone': 'professional',

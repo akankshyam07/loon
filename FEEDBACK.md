@@ -7291,3 +7291,13 @@ As a user, nearly all of them were hidden. The one that kept leaking was a Wi-Fi
 Fixed: the multi-word passphrase rule now also covers "wifi password", "wifi pass" and "wifi pw", and runs before the generic name and value rule so it sees the whole phrase. Messages like "wifi password is wrong" stay readable. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later: a bare "token abc123def456ghi789" with no colon, dotted card numbers and OAuth `code=` values. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-25 — writing tools, softened and plain-language tone asks (thirteenth pass)
+
+Tried 40 typed edit asks on a selection, such as "slightly shorter", "a little warmer", "less stiff", "less robotic", "humanize this", "less casual", "make it pro", "spice it up" and "proofread".
+
+As a user, the plain ones worked. The softened ones did not, so "slightly shorter" and "a little warmer" went to the model as free questions. The model then rewrote my text without the replace and copy actions. "less stiff", "less robotic" and "humanize this" missed too, and "less casual" did nothing.
+
+Fixed in brain/intents.js. A leading "slightly", "somewhat" or "a bit/little" is dropped before matching. "less stiff", "less robotic", "less corporate", "more human" and "humanize" run the warmer edit. "less casual" runs the professional edit. Cases added to the spoken edits test in test/voice.test.js, which failed before the change.
+
+Left for later. "make it sound smarter", "spice it up", "make it pro", "fix the tone" and Spanish asks like "más corto" still go to the model. `npm test` shows the same 6 sandbox failures (WordNet and demo).
