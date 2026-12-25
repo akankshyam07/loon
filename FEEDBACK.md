@@ -7241,3 +7241,13 @@ As a user, nearly all were read correctly, and recurring phrases are caught by t
 Fixed in brain/commands.js. "for <holiday> to ..." is now read like "on <holiday>". "buy gifts for christmas" keeps its title and gets no date. Test extended in test/assistant.test.js and checked to fail before the change.
 
 Left for later. "remind me when i get home" has no time and keeps the whole phrase as the title. "remind me 10 minutes before the meeting" has no calendar link. "tomorrow at 25:00" keeps "25:00" in the title. `npm test` passes fully (614 tests).
+
+## 2026-12-25 — typed questions and instant answers, number words (eighth pass)
+
+Tried 30 typed math and conversion asks such as "five plus five", "what is twenty five times four", "5k in miles", "marathon in km", "3 dozen eggs times 4", "1e3 * 2", "how many minutes in a week", "10 stone in kg" and "a third of 90".
+
+As a user, digits, percentages, tips, splits and unit conversions were all right. The miss was spoken style sums. "five plus five" and "twenty five times four" went to the model, which is slower for something code can do exactly.
+
+Fixed in brain/calc.js. Number words from zero to ninety-nine are turned into digits only when the question has plus, minus, times or divided by, so "how many cups in one gallon" is untouched. Test extended in test/brain.test.js and checked to fail before the change.
+
+Left for later. "5k in miles", "marathon in km", "3 dozen eggs times 4", "half a dozen times 3" and "1e3 * 2" are not understood. "how many days until christmas" goes to the model. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

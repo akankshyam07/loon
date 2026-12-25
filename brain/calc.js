@@ -95,9 +95,19 @@ function convert(value, from, to) {
   return null;
 }
 
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const NUMBER_WORD = new RegExp(`\\b(?:(${TENS.slice(2).join('|')})(?:[ -](${ONES.slice(1, 10).join('|')}))?|(${ONES.join('|')}))\\b`, 'g');
+
+// Spoken sums ("five plus five") only turn into digits next to an operator word, so "one gallon" stays a unit question.
+function digitsForSum(q) {
+  if (!/\b(?:plus|minus|times|multiplied by|divided by)\b/.test(q)) return q;
+  return q.replace(NUMBER_WORD, (_, tens, unit, one) => String(one ? ONES.indexOf(one) : TENS.indexOf(tens) * 10 + (unit ? ONES.indexOf(unit) : 0)));
+}
+
 // Returns the answer text, or null when the question isn't plain math.
 function calc(question) {
-  const q = stripPoliteness(question).toLowerCase().replace(/[’‘]/g, "'").replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/[\s?!.=]+$/, (tail, at, all) => (tail[0] === '!' && /^\D*\d+$/.test(all.slice(0, at)) ? '!' : '')).trim(); // "5!" keeps its "!"
+  const q = digitsForSum(stripPoliteness(question).toLowerCase()).replace(/[’‘]/g, "'").replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/[\s?!.=]+$/, (tail, at, all) => (tail[0] === '!' && /^\D*\d+$/.test(all.slice(0, at)) ? '!' : '')).trim(); // "5!" keeps its "!"
 
   const lead = q.match(LEAD)[0];
   // Rates change daily and Loon has none, so the model would invent one. Say so instead.
