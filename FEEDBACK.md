@@ -7211,3 +7211,13 @@ As a user, most answers were cleaned well. The annoying ones were name refusals.
 Fixed in brain/personal.js. "whatever you want", "up to you", "doesn't matter", "don't call me anything" and "no thanks" now count as no answer. Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later. "i have a nut allergy" reads as "allergic to nut". An emoji only answer such as a peanut is dropped without a word. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-25 — routines, morning and evening in one sentence (thirtieth pass)
+
+Tried 30 routine sentences such as "every day at 9 remind me to take vitamins", "every other day at 7pm", "every first monday of the month", "twice a day", "every 90 minutes", "evry day", an emoji message and a Chinese one.
+
+As a user, most were read correctly or honestly declined. The bad one was "every morning and evening remind me to brush". The card said "every day at 9:00 AM" and the evening run was dropped without a word, while "at 9am and 5pm" was already declined.
+
+Fixed in brain/routines.js. Two parts of the day joined by "and", a comma, a slash or "&" are now declined, so the card asks instead. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later. "every year on march 3" and "every christmas" are declined, which is honest but means no yearly routines. Typos such as "evry day" and Chinese phrasing are not read. A bare "remind me daily at noon" makes a routine with the message "Remind me". The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

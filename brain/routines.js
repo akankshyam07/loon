@@ -103,6 +103,8 @@ function parseSchedule(input, now = new Date(), { allowOnce = false } = {}) {
   if (/\b(?:every|each)\s+\d{1,2}(?:st|nd|rd|th)\s*(?:,|and|&)\s*(?:the\s+)?\d{1,2}(?:st|nd|rd|th)\b/i.test(state.text)) return { schedule: null, rest: tidyRest(state.text) };
   // "first monday of every month" has no schedule shape here; reading it as today's date would be quietly wrong.
   if (new RegExp(String.raw`\b(?:${ORDINAL_WORDS.join('|')}|last|\d{1,2}(?:st|nd|rd|th))\s+(?:${DAY_WORD})\s+of\s+(?:every|each|the)\s+month\b|\b(?:every\s+month|monthly)\s+on\s+the\s+(?:${ORDINAL_WORDS.join('|')}|last)\s+(?:${DAY_WORD})\b`, 'i').test(state.text)) return { schedule: null, rest: tidyRest(state.text) };
+  // "every morning and evening" is two runs a day, and one routine holds one time.
+  if (/\b(?:morning|afternoon|evening|night)s?\s*(?:,|\/|\band\b|&)\s*(?:every\s+|in\s+the\s+)?(?:morning|afternoon|evening|night)s?\b/i.test(state.text)) return { schedule: null, rest: tidyRest(state.text) };
   const at = now.getTime();
   const done = (schedule) => ({ schedule, rest: tidyRest(state.text) });
 

@@ -613,6 +613,15 @@ test('"every week day" means weekdays, not weekly plus a stray word', () => {
   assert.strictEqual(s.label, 'Check mail');
 });
 
+test('"every morning and evening" is not read as morning only', () => {
+  for (const text of ['every morning and evening remind me to brush', 'every day morning/night remind me to take pills']) {
+    const r = R.parseRoutine(text, { now: NOW });
+    assert.strictEqual(r.schedule, null, text);
+    assert.strictEqual(r.understood, false, text);
+  }
+  assert.strictEqual(R.parseRoutine('every morning remind me to brush', { now: NOW }).schedule.time, '09:00');
+});
+
 test('"every 3rd thursday" is declined instead of becoming the 3rd of every month', () => {
   assert.equal(R.parseRoutine('every 3rd thursday at 4 meeting', { now: NOW }), null);
   assert.equal(R.parseRoutine('every 1st monday at 9 standup', { now: NOW }), null);
