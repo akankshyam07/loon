@@ -7231,3 +7231,13 @@ As a user, "open the docker chat" was read as opening an app called "docker chat
 Fixed: parseCommand in brain/commands.js reads "open (my, our, the) X chat or conversation" as a resume of the matching chat. Test extended in test/assistant.test.js.
 
 Left for later: "continue talking about docker" and "keep talking about docker" are not read as resumes, because inside a live thread they mean keep going. "how many chats do i have", "export my chats" and "chats from 2 days ago" still go to the model.
+
+## 2026-12-25 — reminders and calendar (tenth pass)
+
+Tried 27 phrasings such as "remind me at 10 to call mom", "remind me in an hour and a half", "remind me the day after tomorrow", "remind me eod", "remind me every monday to bin", "schedule dentist friday 2pm" and "remind me when i get home to call".
+
+As a user, nearly all were read correctly, and recurring phrases are caught by the routine parser before the one-time path. The one clear miss was "remind me for christmas to wrap presents". It got no date and the title "for christmas to wrap presents", so it would never fire.
+
+Fixed in brain/commands.js. "for <holiday> to ..." is now read like "on <holiday>". "buy gifts for christmas" keeps its title and gets no date. Test extended in test/assistant.test.js and checked to fail before the change.
+
+Left for later. "remind me when i get home" has no time and keeps the whole phrase as the title. "remind me 10 minutes before the meeting" has no calendar link. "tomorrow at 25:00" keeps "25:00" in the title. `npm test` passes fully (614 tests).

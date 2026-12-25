@@ -75,10 +75,10 @@ function dayOfMonth(text, now) {
   });
 }
 
-// chrono does not know holidays. Only "on <holiday>" is rewritten, so "buy christmas gifts" keeps its title.
+// chrono does not know holidays. Only "on <holiday>" and "for <holiday> to ..." are rewritten, so "buy christmas gifts" keeps its title.
 const HOLIDAYS = { '(?:christmas|xmas) eve': [11, 24], '(?:christmas|xmas)': [11, 25], 'new year\'?s eve': [11, 31], 'new year\'?s day': [0, 1], halloween: [9, 31], 'valentine\'?s day': [1, 14] };
 function holiday(text, now) {
-  return text.replace(new RegExp(`\\bon (${Object.keys(HOLIDAYS).join('|')})\\b`, 'i'), (all, name) => {
+  return text.replace(new RegExp(`\\b(?:on|for(?= (?:${Object.keys(HOLIDAYS).join('|')}) to\\b)) (${Object.keys(HOLIDAYS).join('|')})\\b`, 'i'), (all, name) => {
     const [month, day] = HOLIDAYS[Object.keys(HOLIDAYS).find((k) => new RegExp(`^${k}$`, 'i').test(name))];
     const d = new Date(now.getFullYear(), month, day, 12);
     if (d < now) d.setFullYear(d.getFullYear() + 1);

@@ -1006,6 +1006,9 @@ test('commands: "on christmas" and other holidays set the date and leave the tit
   const next = parseCommand("remind me on new year's day to call", now);
   assert.deepStrictEqual([next.when.getFullYear(), next.when.getMonth(), next.when.getDate()], [2027, 0, 1]);
   assert.strictEqual(parseCommand('remind me to buy christmas gifts', now).title, 'buy christmas gifts');
+  const forDay = parseCommand('remind me for christmas to wrap presents', now);
+  assert.deepStrictEqual([forDay.title, forDay.when.getMonth(), forDay.when.getDate()], ['wrap presents', 11, 25]);
+  assert.strictEqual(parseCommand('remind me to buy gifts for christmas', now).title, 'buy gifts for christmas');
 });
 
 test('commands: typed remember typos still save, and "forget what you know about X" searches X', () => {
