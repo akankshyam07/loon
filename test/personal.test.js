@@ -356,6 +356,12 @@ test('"no more jokes" and "im vegetarian" typed without an apostrophe', () => {
   assert.strictEqual(suggestMemory('im vegetarian'), "I'm vegetarian");
 });
 
+test('onboarding treats name refusals as no answer', () => {
+  for (const name of ["don't call me anything", 'whatever you want', 'up to you', 'no thanks']) {
+    assert.deepStrictEqual(onboardingResult({ name }).facts, [], name);
+  }
+});
+
 test('onboarding drops a typed "my name is" and repeated list items', () => {
   assert.deepStrictEqual(onboardingResult({ name: 'my name is Ada' }).facts, ['Call me Ada']);
   assert.deepStrictEqual(onboardingResult({ name: "I'm Sam" }).facts, ['Call me Sam']);

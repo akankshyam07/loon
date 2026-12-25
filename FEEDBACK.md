@@ -7201,3 +7201,13 @@ As a user, the page kinds were sensible. The gap was private chats. Slack, Micro
 Fixed in extension/lib/page-kind.js. The Slack, Teams and Skype web apps and the Reddit message and chat paths now count as sensitive. Public Reddit and Slack marketing pages stay normal. Test extended in test/browser.test.js and checked to fail before the change.
 
 Left for later. An article with three prices and a "Buy now" button is read as a shopping page. Google Docs, Drive and Notion are not treated as private. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-25 — onboarding, name refusals (thirteenth pass)
+
+Tried about 90 answers for the name, allergy and interest boxes, such as "dont call me anything", "whatever you want", "Max!!", "😀 Max", "Ana (she/her)", "nuts & soy", "anime/manga" and "music, films, football etc".
+
+As a user, most answers were cleaned well. The annoying ones were name refusals. "dont call me anything" and "whatever you want" were saved as the fact "Call me whatever you want", so the cat would repeat it back.
+
+Fixed in brain/personal.js. "whatever you want", "up to you", "doesn't matter", "don't call me anything" and "no thanks" now count as no answer. Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later. "i have a nut allergy" reads as "allergic to nut". An emoji only answer such as a peanut is dropped without a word. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
