@@ -519,6 +519,9 @@ test('redaction hides a password with no separator and a three digit security co
 });
 
 test('redact hides a spoken passphrase after "is" but not messages about it', () => {
+  assert.strictEqual(redact('wifi password: correct horse battery').text, 'wifi password: [redacted:secret]');
+  assert.strictEqual(redact('The Wi-Fi password is blue sky 42! Thanks').text, 'The Wi-Fi password is [redacted:secret]! Thanks');
+  assert.strictEqual(redact('wifi password is wrong').text, 'wifi password is wrong');
   assert.strictEqual(redact('my passphrase is correct horse battery. Can you check it?').text, 'my passphrase is [redacted:secret]. Can you check it?');
   assert.strictEqual(redact('passphrase is: blue cheese wheel').text, 'passphrase is: [redacted:secret]');
   for (const ok of ['the passphrase is required', 'passphrase is incorrect', 'Passphrase is too short', 'passphrase is correct']) assert.strictEqual(redact(ok).text, ok);

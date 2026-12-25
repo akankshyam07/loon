@@ -7281,3 +7281,13 @@ As a user, the table held up. The misses were ones a Spring developer hits daily
 Fixed: three new table entries with short fixes. Test lines added in test/modes.test.js, and the three inputs were misses before the change.
 
 Left for later: Gradle "Task :compileJava FAILED", MySQL "ERROR 1064", `xcode-select` errors and `fatal: bad object HEAD` are still not in the table. `npm test` shows the same 6 failures with and without this change, from the missing WordNet data in this sandbox.
+
+## 2026-12-25 — memory and privacy, redaction (thirty-sixth pass)
+
+Tried 25 snippets such as spoken passwords, pw and PIN lines, CVV, SSN with spaces, API keys, connection strings, quoted secrets with spaces, German and Spanish labels, bank numbers and one-time codes.
+
+As a user, nearly all of them were hidden. The one that kept leaking was a Wi-Fi password with several words, as in "wifi password: correct horse battery". Only the first word was hidden and "horse battery" went to the model.
+
+Fixed: the multi-word passphrase rule now also covers "wifi password", "wifi pass" and "wifi pw", and runs before the generic name and value rule so it sees the whole phrase. Messages like "wifi password is wrong" stay readable. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later: a bare "token abc123def456ghi789" with no colon, dotted card numbers and OAuth `code=` values. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

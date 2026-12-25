@@ -46,6 +46,14 @@ const RULES = [
   { kind: 'connection-string', re: /\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@]+:[^\s@/]+@[^\s]+/gi },
   {
     kind: 'secret',
+    re: /\b(passphrase|wi-?fi\s+(?:password|pass|pw))(\s*[:=]\s*|\s+is\s*:?\s*)(?!\[redacted)([^\n.!?]{3,})/gi,
+    // a phrase is several words, so the one-word rule below would leave the rest of it showing
+    // "is correct horse battery" is a phrase, but "is correct" alone is a message
+    valid: (m) => !/\sis\s+(?:(?:too|not|a|an|the|required|used|stored|hashed|encrypted)\b|(?:incorrect|invalid|wrong|missing|empty|expired|weak|strong|correct|valid|blank|mandatory|optional|changed|updated|reset|saved|set|hidden)\s*$)/i.test(m),
+    replace: (m, name, sep) => `${name}${sep}[redacted:secret]`,
+  },
+  {
+    kind: 'secret',
     re: /\b([\w.-]*(?:password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|account[_-]?key|client[_-]?secret|private[_-]?key|session[_-]?id|sessid)[\w-]*)(["']?\s*[:=：]\s*)(?:(["'])([^"'\n]{4,})\3|([^\s"',;]{4,}))/gi,
     replace: (m, name, sep, quote) => `${name}${sep}${quote || ''}[redacted:secret]${quote || ''}`,
   },
@@ -75,14 +83,6 @@ const RULES = [
     replace: (m, head) => `${head}[redacted:token]`,
   },
   { kind: 'token', re: /\bBasic\s+[A-Za-z0-9+\/]{12,}={0,2}/g },
-  {
-    kind: 'secret',
-    re: /\b(passphrase)(\s*[:=]\s*|\s+is\s*:?\s*)(?!\[redacted)([^\n.!?]{3,})/gi,
-    // a phrase is several words, so the one-word rule below would leave the rest of it showing
-    // "is correct horse battery" is a phrase, but "is correct" alone is a message
-    valid: (m) => !/\sis\s+(?:(?:too|not|a|an|the|required|used|stored|hashed|encrypted)\b|(?:incorrect|invalid|wrong|missing|empty|expired|weak|strong|correct|valid|blank|mandatory|optional|changed|updated|reset|saved|set|hidden)\s*$)/i.test(m),
-    replace: (m, name, sep) => `${name}${sep}[redacted:secret]`,
-  },
   {
     kind: 'secret',
     re: /\b((?:password|passwd|pwd|passcode|passphrase|mot de passe|mdp|contraseña|clave|passwort|kennwort|pw|pin|cvv|cvc)(?:\s*\([^)\n]{1,40}\))?)(\s+(?:is|est|es|ist)\s*[:=：]?\s*|\s*[:=：]\s*)(?:(["'])(?!\[redacted)([^"'\n]{3,})\3|(?!\[redacted)([^\s"',;]{3,}))/gi,
