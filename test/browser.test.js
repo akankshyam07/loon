@@ -639,6 +639,6 @@ test('redaction catches card and SSN numbers copied with no-break spaces or non-
 test('chat inboxes on big public sites are private pages but their public pages are not', async () => {
   const { parseHTML } = await import('linkedom');
   const page = (url) => detectPage(parseHTML('<!doctype html><html><body><h1>Hi</h1></body></html>').document, new URL(url));
-  for (const url of ['https://www.facebook.com/messages/t/123', 'https://www.instagram.com/direct/inbox/', 'https://www.linkedin.com/messaging/', 'https://x.com/messages', 'https://discord.com/channels/@me/42']) assert.strictEqual(page(url).kind, 'sensitive', url);
-  for (const url of ['https://www.facebook.com/somepage', 'https://www.linkedin.com/feed/', 'https://discord.com/channels/123/456', 'https://x.com/home']) assert.notStrictEqual(page(url).kind, 'sensitive', url);
+  for (const url of ['https://www.facebook.com/messages/t/123', 'https://www.instagram.com/direct/inbox/', 'https://www.linkedin.com/messaging/', 'https://x.com/messages', 'https://discord.com/channels/@me/42', 'https://app.slack.com/client/T1/C1', 'https://teams.microsoft.com/v2/', 'https://www.reddit.com/message/inbox', 'https://www.reddit.com/chat/']) assert.strictEqual(page(url).kind, 'sensitive', url);
+  for (const url of ['https://www.facebook.com/somepage', 'https://www.linkedin.com/feed/', 'https://discord.com/channels/123/456', 'https://x.com/home', 'https://www.reddit.com/r/cats/', 'https://slack.com/pricing']) assert.notStrictEqual(page(url).kind, 'sensitive', url);
 });

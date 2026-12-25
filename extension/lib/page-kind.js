@@ -14,7 +14,7 @@
     'myaccount.google.com', 'signin.aws.amazon.com',
     'tiaa.org', 'ameriprise.com', 'merrilledge.com', 'edwardjones.com', 'login.yahoo.com', 'account.proton.me',
     'accounts.intuit.com', 'turbotax.intuit.com', 'dashboard.stripe.com', 'cash.app',
-    'td.com', 'rbc.com', 'santander.co.uk', 'sbi.co.in', 'sparkasse.de', 'axisbank.com', 'web.whatsapp.com', 'web.telegram.org', 'app.signal.org', 'onlinesbi.sbi', 'zerodha.com', 'hmrc.gov.uk', 'tax.service.gov.uk',
+    'td.com', 'rbc.com', 'santander.co.uk', 'sbi.co.in', 'sparkasse.de', 'axisbank.com', 'web.whatsapp.com', 'web.telegram.org', 'app.signal.org', 'app.slack.com', 'teams.microsoft.com', 'teams.live.com', 'web.skype.com', 'onlinesbi.sbi', 'zerodha.com', 'hmrc.gov.uk', 'tax.service.gov.uk',
     'ing.com', 'ing.nl', 'ing.de', 'ing.com.au', 'ing.be', 'ing.pl', 'ing.es', 'ing.it', 'ing.lu', 'ing.ro', 'abnamro.nl', 'bbva.com', 'bbva.es', 'nubank.com.br', 'itau.com.br', 'usaa.com', 'navyfederal.org', 'creditkarma.com', 'mint.intuit.com', 'zellepay.com', 'cigna.com', 'aetna.com', 'bcbs.com', 'healthequity.com',
     'bmo.com', 'scotiabank.com', 'cibc.com', 'westpac.com.au', 'anz.com', 'nab.com.au', 'bankwest.com.au', 'n26.com', 'starlingbank.com',
     'wealthfront.com', 'betterment.com', 'synchrony.com', 'tdameritrade.com', 'klarna.com', 'affirm.com', 'bitwarden.eu', '1password.eu', 'zocdoc.com',
@@ -41,7 +41,7 @@
   // Chat inboxes on sites that are otherwise public, so the host alone cannot decide.
   const CHAT_PATHS = [
     ['facebook.com', /^\/messages(\/|$)/], ['instagram.com', /^\/direct(\/|$)/], ['linkedin.com', /^\/messaging(\/|$)/],
-    ['x.com', /^\/messages(\/|$)/], ['twitter.com', /^\/messages(\/|$)/], ['discord.com', /^\/channels\/@me(\/|$)/],
+    ['x.com', /^\/messages(\/|$)/], ['reddit.com', /^\/(message|chat)(\/|$)/], ['twitter.com', /^\/messages(\/|$)/], ['discord.com', /^\/channels\/@me(\/|$)/],
   ];
   const SENSITIVE_LABELS = /(^|\.)(mychart|myhealth|patientportal)[\w-]*\./;
   const CODE_DOMAINS = ['github.com', 'gitlab.com', 'bitbucket.org', 'stackoverflow.com', 'stackexchange.com', 'developer.mozilla.org'];

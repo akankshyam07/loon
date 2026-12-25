@@ -7191,3 +7191,13 @@ As a user, the worst misses were an HTTP route like "GET /api/users" getting the
 Fixed: a method followed by a path is now code, and a lone bracketed number is prose. Real arrays such as "[1, 2]" stay JSON. Test added in test/browser.test.js.
 
 Left for later: "a + b" and "(a)" still get Define. "x ≥ 5" style math is not looked at. The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install and also fail without my change.
+
+## 2026-12-25 — page kinds, work chat inboxes (twenty-fourth pass)
+
+Tried 12 small pages (recipe with prices, pricing page, signup form, empty cart, stack trace, one code block) and 32 addresses such as Slack, Teams, Reddit messages, Gmail, bank look-alikes and health sites.
+
+As a user, the page kinds were sensible. The gap was private chats. Slack, Microsoft Teams, Skype and Reddit messages were treated as ordinary pages, so Loon would stay awake over a conversation, while WhatsApp, Telegram, Signal and Messenger already made it look away.
+
+Fixed in extension/lib/page-kind.js. The Slack, Teams and Skype web apps and the Reddit message and chat paths now count as sensitive. Public Reddit and Slack marketing pages stay normal. Test extended in test/browser.test.js and checked to fail before the change.
+
+Left for later. An article with three prices and a "Buy now" button is read as a shopping page. Google Docs, Drive and Notion are not treated as private. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
