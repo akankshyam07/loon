@@ -7251,3 +7251,13 @@ As a user, digits, percentages, tips, splits and unit conversions were all right
 Fixed in brain/calc.js. Number words from zero to ninety-nine are turned into digits only when the question has plus, minus, times or divided by, so "how many cups in one gallon" is untouched. Test extended in test/brain.test.js and checked to fail before the change.
 
 Left for later. "5k in miles", "marathon in km", "3 dozen eggs times 4", "half a dozen times 3" and "1e3 * 2" are not understood. "how many days until christmas" goes to the model. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-25 — developer help, JSON to DTO typed asks (sixth pass)
+
+Tried 15 JSON samples through `jsonToDto` (20 digit ids, nested objects, keywords, odd keys, mixed arrays, exponents, unicode keys) and 30 typed asks through the intent router.
+
+As a user, the generated types held up. The typed asks still missed common wording. "json to java record", "java classes from json", a bare "pojo", "create a DTO for this response" and "ts types please" went to the model as free questions instead of the code tier.
+
+Fixed in brain/intents.js with two new templates for the Java and TypeScript tasks. Cases added to the existing DTO test in test/voice.test.js, which failed on them before the change.
+
+Left for later. "json to python dataclass", Go structs, C# classes, "make a type for this" and "json -> java" still go to the model. A 20 digit id still becomes a double. `npm test` shows the same 6 sandbox failures (WordNet and demo) as before.
