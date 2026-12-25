@@ -271,7 +271,7 @@ test('commands: "clear my history" points at Settings and never searches memorie
   for (const q of ['find the question i asked about docker', 'find the thing I asked about docker', 'what did you say last time about docker', 'what was that thing i asked about earlier regarding docker']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker' }, q);
   assert.strictEqual(parseCommand('find the file about docker').action, 'find');
   assert.strictEqual(parseCommand('find my chat app').action, 'find');
-  for (const q of ['continue the docker chat', 'go back to the docker conversation', 'resume our docker chat']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker', resume: true }, q);
+  for (const q of ['continue the docker chat', 'go back to the docker conversation', 'resume our docker chat', 'open the docker chat', 'open my docker conversation']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: 'docker', resume: true }, q);
   for (const [q, query] of [['continue my chat about docker', 'docker'], ['resume the conversation about taxes', 'taxes'], ['go back to the chat about spring boot', 'spring boot'], ['can you continue my last chat about css', 'css']]) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query, resume: true }, q);
   for (const q of ['continue where we left off', 'pick up where we left off']) assert.deepStrictEqual(parseCommand(q), { action: 'recall', query: '', resume: true }, q);
   assert.deepStrictEqual(parseCommand('what questions did i ask about java'), { action: 'recall', query: 'java' });

@@ -7221,3 +7221,13 @@ As a user, most were read correctly or honestly declined. The bad one was "every
 Fixed in brain/routines.js. Two parts of the day joined by "and", a comma, a slash or "&" are now declined, so the card asks instead. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later. "every year on march 3" and "every christmas" are declined, which is honest but means no yearly routines. Typos such as "evry day" and Chinese phrasing are not read. A bare "remind me daily at noon" makes a routine with the message "Remind me". The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-25 — history, opening a chat by name (nineteenth pass)
+
+Tried 19 phrasings such as "open the docker chat", "continue talking about docker", "how many chats do i have", "export my chats", "chats from 2 days ago", "reopen the docker conversation" and "open chat history".
+
+As a user, "open the docker chat" was read as opening an app called "docker chat", which then failed. Every other way to resume a chat worked.
+
+Fixed: parseCommand in brain/commands.js reads "open (my, our, the) X chat or conversation" as a resume of the matching chat. Test extended in test/assistant.test.js.
+
+Left for later: "continue talking about docker" and "keep talking about docker" are not read as resumes, because inside a live thread they mean keep going. "how many chats do i have", "export my chats" and "chats from 2 days ago" still go to the model.
