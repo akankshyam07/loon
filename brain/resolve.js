@@ -317,10 +317,12 @@ function normalize(text) {
 // Typed questions arrive with smart quotes, "?!", "hey loon," and "right now"; strip those so the instant answers match.
 // "Say that again" and "what did I just ask?" are answered from the thread itself. A model asked to repeat would
 // paraphrase, and a small one sometimes answers the old question again.
-function recapFromThread(key, last) {
+function recapFromThread(key, history) {
+  const last = history[history.length - 1];
   if (!last || !last.answer) return null;
-  if (/^(?:(?:can|could) you )?(?:say|repeat|read) (?:that|it|this)(?: again| back(?: to me)?| one more time)?$|^(?:repeat|say again|come again|pardon(?: me)?|huh|(?:sorry,? )?what|one more time|again|what did you (?:just )?say)$/.test(key)) return last.answer;
+  if (/^(?:(?:(?:sorry|wait),? )?(?:can|could) you )?(?:say|repeat|read|tell me)(?: (?:that|it|this))?(?: (?:again|back(?: to me)?|one more time|once more))$|^(?:(?:(?:sorry|wait),? )?(?:can|could) you )?(?:say|repeat|read) (?:that|it|this)$|^(?:repeat|say again|come again|pardon(?: me)?|huh|eh|(?:sorry|wait),? what|what|what was that|what did you (?:just )?say|what (?:was|is) (?:your|the) (?:last )?(?:answer|reply)|one more time|once more|again|i (?:didn'?t|did not) (?:catch|hear|get) that|i missed that)$/.test(key)) return last.answer;
   if (/^what (?:was|is) my (?:last|previous) (?:question|message)$|^what did i (?:just )?(?:ask|say)(?: you)?(?: (?:just )?(?:now|before))?$/.test(key) && last.question) return `You asked: "${last.question}"`;
+  if (/^what (?:was|is) my (?:first|original) (?:question|message)$|^what did i (?:ask|say)(?: you)? first$/.test(key) && history[0].question) return `You asked: "${history[0].question}"`;
   return null;
 }
 
@@ -511,7 +513,7 @@ class Resolver {
         this.count('code');
         return { text, mood, tier: 'code' };
       }
-      const recap = history.length ? recapFromThread(key, history[history.length - 1]) : null;
+      const recap = history.length ? recapFromThread(key, history) : null;
       if (recap) {
         onText(recap);
         this.count('code');

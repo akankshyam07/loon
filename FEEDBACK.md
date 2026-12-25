@@ -7301,3 +7301,13 @@ As a user, the plain ones worked. The softened ones did not, so "slightly shorte
 Fixed in brain/intents.js. A leading "slightly", "somewhat" or "a bit/little" is dropped before matching. "less stiff", "less robotic", "less corporate", "more human" and "humanize" run the warmer edit. "less casual" runs the professional edit. Cases added to the spoken edits test in test/voice.test.js, which failed before the change.
 
 Left for later. "make it sound smarter", "spice it up", "make it pro", "fix the tone" and Spanish asks like "más corto" still go to the model. `npm test` shows the same 6 sandbox failures (WordNet and demo).
+
+## 2026-12-25 — follow-up conversations, more ways to ask for a repeat (thirty-seventh pass)
+
+Tried 33 ways to ask for a repeat or a recap mid-thread, such as "wait what", "once more", "tell me again", "what was that", "eh?", "I didn't catch that", "sorry, could you repeat that?", "what was my first question" and "what was your answer".
+
+As a user, any wording the earlier recap list did not know went to the model, which paraphrases the answer or answers something new. "what was my first question" only ever knew the latest turn.
+
+Fixed: the recap match in brain/resolve.js now takes those phrasings, and "what was my first question" or "what did I ask first" reads the oldest turn of the thread. Test extended in test/followup.test.js.
+
+Left for later: a bare "sorry?" after an answer is read as an apology ("No worries"), because the question mark is stripped before matching. "what did I ask earlier" and "what was my question" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
