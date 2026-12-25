@@ -520,6 +520,7 @@ test('dictionaryTerm accepts "def", "look up" and "tell me" wordings but not pro
   const { dictionaryTerm } = require('../brain/define');
   assert.strictEqual(dictionaryTerm('def ephemeral'), 'ephemeral');
   assert.strictEqual(dictionaryTerm('look up ephemeral'), 'ephemeral');
+  assert.strictEqual(dictionaryTerm('lookup ephemeral'), 'ephemeral');
   assert.strictEqual(dictionaryTerm('tell me what ephemeral means'), 'ephemeral');
   assert.strictEqual(dictionaryTerm('tell me the meaning of ephemeral'), 'ephemeral');
   assert.strictEqual(dictionaryTerm('what ephemeral means'), 'ephemeral');

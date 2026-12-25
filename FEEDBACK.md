@@ -7261,3 +7261,13 @@ As a user, the generated types held up. The typed asks still missed common wordi
 Fixed in brain/intents.js with two new templates for the Java and TypeScript tasks. Cases added to the existing DTO test in test/voice.test.js, which failed on them before the change.
 
 Left for later. "json to python dataclass", Go structs, C# classes, "make a type for this" and "json -> java" still go to the model. A 20 digit id still becomes a double. `npm test` shows the same 6 sandbox failures (WordNet and demo) as before.
+
+## 2026-12-25 — translation and definitions (thirty-ninth pass)
+
+Tried 66 phrasings across typed translation asks, definitions, synonyms and antonyms, such as "translate hello to spanish", "how do you say thank you in japanese", "what does ephemeral mean in english", "words that mean sad", "a better word than good" and "dictionary ephemeral".
+
+As a user, the dictionary rules held up well. The one miss was "lookup ephemeral" written as one word, which went to the language model while "look up ephemeral" used WordNet.
+
+Fixed: the dictionary rule now accepts "lookup". Test extended in test/brain.test.js.
+
+Left for later: typed translation asks ("translate hello to spanish", "how do you say thank you in japanese") are not parsed and go to the model, which is honest but slower. "whats ephemeral" and "dictionary ephemeral" are not treated as definitions, because "what is X" is ambiguous. `npm test` shows 6 failures that also appear without my change, from the missing WordNet data in this sandbox.
