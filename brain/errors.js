@@ -916,6 +916,24 @@ const KNOWN = [
     explain: 'A row in the file has more or fewer columns than the header, usually because of an extra comma, an unquoted text field, or a different separator.',
     fix: ['The message names the line. Open the file at that line and look for stray commas or quotes.', 'If the file uses semicolons or tabs, pass `sep=";"` or `sep="\\t"` to `read_csv`.', 'To skip bad rows while you investigate, use `on_bad_lines="skip"`.'],
   },
+  {
+    match: /Failed to execute goal org\.apache\.maven/,
+    title: 'Maven build failed',
+    explain: 'That line only says which Maven step stopped. The real reason is printed a few lines above it (a compile error, a failing test, a missing dependency) or after the words "Caused by".',
+    fix: ['Scroll up to the first `[ERROR]` line, it names the file, line or test that broke.', 'Run `mvn -e clean verify` for the full stack trace.', 'If it says it could not resolve a dependency, check the version and that you are online or your `settings.xml` mirror works.'],
+  },
+  {
+    match: /JAVA_HOME (?:is not set|environment variable is not defined|is set to an invalid)/i,
+    title: 'JAVA_HOME is not set',
+    explain: 'The tool (Maven, Gradle or a script) could not find where Java is installed.',
+    fix: ['Find your JDK with `/usr/libexec/java_home` on macOS, or `which java` on Linux.', 'Set it in your shell profile, for example `export JAVA_HOME=$(/usr/libexec/java_home)`, then open a new terminal.'],
+  },
+  {
+    match: /git: '[^']+' is not a git command/,
+    title: 'Mistyped git command',
+    explain: 'Git does not have a command with that name. It usually suggests the closest one right below the message.',
+    fix: ['Read the "The most similar command is" line under the error and use that.', 'Run `git help -a` to list real commands.'],
+  },
 ];
 
 function lookupKnown(text) {

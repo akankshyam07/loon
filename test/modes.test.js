@@ -247,6 +247,9 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)'), /Invalid JSON \(Python\)/);
   assert.match(lookupKnown("Failed to configure a DataSource: 'url' attribute is not specified"), /no database settings/);
   assert.match(lookupKnown("error: src refspec main does not match any"), /nothing to push/);
+  assert.match(lookupKnown('[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project demo'), /Maven build failed/);
+  assert.match(lookupKnown('Error: JAVA_HOME is not set and no java command could be found in your PATH.'), /JAVA_HOME/);
+  assert.match(lookupKnown("git: 'comit' is not a git command. See 'git --help'."), /Mistyped git command/);
   assert.match(lookupKnown("Your branch and 'origin/main' have diverged"), /diverged/);
   assert.match(lookupKnown('Whitelabel Error Page\nThis application has no explicit mapping for /error, so you are seeing this as a fallback.'), /Whitelabel Error Page \(Spring Boot\)/);
   assert.match(lookupKnown('java.sql.SQLSyntaxErrorException: ORA-00942: table or view does not exist'), /Oracle database error/);

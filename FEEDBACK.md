@@ -7271,3 +7271,13 @@ As a user, the dictionary rules held up well. The one miss was "lookup ephemeral
 Fixed: the dictionary rule now accepts "lookup". Test extended in test/brain.test.js.
 
 Left for later: typed translation asks ("translate hello to spanish", "how do you say thank you in japanese") are not parsed and go to the model, which is honest but slower. "whats ephemeral" and "dictionary ephemeral" are not treated as definitions, because "what is X" is ambiguous. `npm test` shows 6 failures that also appear without my change, from the missing WordNet data in this sandbox.
+
+## 2026-12-25 — developer help, error table (thirty-fifth pass)
+
+Tried 40 pasted errors across Maven, Gradle, Java, MySQL, git, Python, Rust, React, Docker, npm and shell, such as "Failed to execute goal org.apache.maven", "JAVA_HOME is not set", "git: 'comit' is not a git command" and "Segmentation fault".
+
+As a user, the table held up. The misses were ones a Spring developer hits daily. A Maven "Failed to execute goal" line, a missing JAVA_HOME and a mistyped git command all went to the model, which is slow for a one line message.
+
+Fixed: three new table entries with short fixes. Test lines added in test/modes.test.js, and the three inputs were misses before the change.
+
+Left for later: Gradle "Task :compileJava FAILED", MySQL "ERROR 1064", `xcode-select` errors and `fatal: bad object HEAD` are still not in the table. `npm test` shows the same 6 failures with and without this change, from the missing WordNet data in this sandbox.
