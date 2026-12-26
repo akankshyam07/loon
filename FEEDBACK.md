@@ -7401,3 +7401,13 @@ As a user, the common wording still missed. Arrows ("json -> java"), "json respo
 Fixed in brain/intents.js with three small templates. Cases added to the existing DTO test in test/voice.test.js, and they were questions before the change.
 
 Left for later. Go, C# and Python targets, "make a type for this" and "convert this to java" still go to the model. "format this json" and "minify json" could be answered in code. `npm test` shows the same 6 sandbox failures (WordNet and demo) as before.
+
+## 2026-12-26 — page kinds, private sites missing from the list (twenty-fifth pass)
+
+Tried 90 hostnames a person might have open, such as budgeting apps, brokers, money transfer sites, Apple and Google account pages and admin consoles, with an empty page body.
+
+As a user, 47 of them were not treated as private, so Loon would read the page if asked. The worst were app.monarchmoney.com, my.ynab.com, my.wealthsimple.com, app.questrade.com, webull.com, interactivebrokers.com, remitly.com, westernunion.com, account.apple.com and admin.google.com.
+
+Fixed in SENSITIVE_DOMAINS in extension/lib/page-kind.js, adding the budgeting, broker, transfer and account admin hosts above. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later. Pharmacy sites (walgreens.com, cvs.com), github.com settings pages, signin.ebay.com style sign-in hosts on shared domains and patient.info are not covered. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -254,6 +254,10 @@ test('page kinds: sensitive wins, shops and articles are recognized', async () =
   for (const host of ['crypto.com', 'exchange.gemini.com', 'metamask.io', 'acme.workday.com', 'www.doctolib.fr', 'www.etoro.com', 'www.bnpparibas.net', 'app.mercury.com']) {
     assert.strictEqual(page('<p>Welcome</p>', `https://${host}/`).kind, 'sensitive', host);
   }
+  // Budgeting apps, brokers, money transfer sites and account admin consoles
+  for (const host of ['app.monarchmoney.com', 'my.ynab.com', 'my.wealthsimple.com', 'app.questrade.com', 'www.webull.com', 'www.interactivebrokers.com', 'www.remitly.com', 'www.westernunion.com', 'app.privacy.com', 'www.mymedicare.gov', 'account.apple.com', 'admin.google.com', 'admin.microsoft.com']) {
+    assert.strictEqual(page('<p>Welcome</p>', `https://${host}/`).kind, 'sensitive', host);
+  }
   // Shops that price in kr, zł, Kč, yen or a trailing $ are still shops
   // A single product page without JSON-LD has one price and a cart button
   assert.strictEqual(page('<h1>Wireless mouse</h1><p>$19.99</p><button>Add to cart</button>').kind, 'shopping');

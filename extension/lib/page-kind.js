@@ -31,6 +31,9 @@
     'huntington.com', 'fifththird.com', 'lendingclub.com', 'zelle.com', 'okx.com', 'bybit.com', 'kucoin.com', 'blockchain.com',
     'bitstamp.net', 'humana.com', 'unitedhealthcare.com', 'optum.com', 'onlinesbi.com',
     'cra-arc.gc.ca', 'portal.office.com', 'accounts.spotify.com', 'id.atlassian.com', 'messages.google.com', 'messenger.com',
+    'monarchmoney.com', 'ynab.com', 'wealthsimple.com', 'questrade.com', 'webull.com', 'tastytrade.com', 'interactivebrokers.com',
+    'transferwise.com', 'remitly.com', 'westernunion.com', 'moneygram.com', 'privacy.com', 'mymedicare.gov',
+    'account.apple.com', 'idmsa.apple.com', 'signin.ebay.com', 'admin.google.com', 'admin.microsoft.com', 'myapps.microsoft.com',
     'myaccount.microsoft.com', 'login.xero.com', 'quickbooks.intuit.com', 'my.sutterhealth.org', 'my.clevelandclinic.org',
   ];
   // Country sites of the same banks (wellsfargo.com.au, hsbc.co.uk, chase.co.uk); a look-alike such as
