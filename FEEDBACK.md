@@ -7351,3 +7351,13 @@ As a user, almost everything parsed correctly. The misses were Indian and UK sty
 Fixed: parseQuantity now reads kgs, gms, ltr, ltrs and lt. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: two bare prices in one string ("$20.00 $15.00") use the first one, and a price range uses the low end. Both should be decided deliberately. `npm test` shows the same 6 sandbox failures as earlier passes (WordNet and demo data).
+
+## 2026-12-26 — selection chips and classification, sums and lettered markers (thirty-eighth pass)
+
+Tried 75 selections such as "a + b", "(a)", "x ≥ 5", "x²", "O(n log n)", "Cmd+Shift+P", "COVID-19", "12/25/2026", "tl;dr", "w/o" and "FYI".
+
+As a user, a sum like "a + b" or a lettered marker like "(a)" got the Define chip as if it were a word. Defining "x ≥ 5" makes no sense.
+
+Fixed in extension/lib/classify.js. A spaced math operator (+ * / ≠ ≥ ≤ < > × ÷ ^ −), "(a)" and "x²" now count as not a word, so they get Explain. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later. "E = mc²" still gets Define because an older test pins it. "Mon, Jan 5" is a word too. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

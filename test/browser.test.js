@@ -30,6 +30,8 @@ test('bare javac, zsh, HTTP and Chrome error names get the error chips, and an e
   for (const t of ['$1,200 USD', '€9.99 EUR']) assert.strictEqual(classifySelection(t), 'sentence', t);
   for (const t of ['app.py', 'index.html', 'Main.java', 'src/app.ts:42', '$5 per lb', '£4 / kg']) assert.strictEqual(classifySelection(t), 'sentence', t);
   for (const t of ['GET /api/users', 'POST /login', 'DELETE /items/42']) assert.strictEqual(classifySelection(t), 'code', t);
+  // Sums, equations and lettered markers are not words to look up
+  for (const t of ['a + b', 'x ≥ 5', '(a)', 'x²']) assert.strictEqual(classifySelection(t), 'sentence', t);
   assert.strictEqual(classifySelection('[12]'), 'sentence');
   assert.strictEqual(classifySelection('[1, 2]'), 'json');
   for (const t of ['npm i', 'npm ci', 'pnpm i']) assert.strictEqual(classifySelection(t), 'code', t);
