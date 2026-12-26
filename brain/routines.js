@@ -306,8 +306,8 @@ const ACTION_RULES = [
 function parseAction(rest, { pageUrl = null } = {}) {
   const text = rest.trim().replace(/^(?:(?:to|and|then|please|pls)\s+)+/i, '');
   let m;
-  if ((m = text.match(/^remind me (?:to |about |of )?(.+)$/i))) {
-    const message = /^(?:to|about|of)$/i.test(m[1]) ? '' : tidyMessage(m[1]); // "remind me to" with nothing after it
+  if ((m = text.match(/^remind me(?:\s+(?:to |about |of )?(.+))?$/i))) {
+    const message = !m[1] || /^(?:to|about|of)$/i.test(m[1]) ? '' : tidyMessage(m[1]); // "remind me" or "remind me to" with nothing after it
     return { action: 'reminder', payload: { message }, understood: Boolean(message) };
   }
   if ((m = text.match(/^(?:tell|ask|notify|ping) me to (.+)$/i))) return { action: 'notify', payload: { message: `Time to ${tidyMessage(m[1])}` }, understood: true };

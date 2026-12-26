@@ -7421,3 +7421,13 @@ As a user, the worst gap was asks Loon cannot do that still reached the model, w
 Fixed: the honest instant answers in brain/resolve.js now cover "turn up/down the volume or music", "send an email, text or message to a person" and "text mom ...". Tests added in test/brain.test.js, with "send a message to a queue in rabbitmq" and "text editor shortcuts" still going to the model.
 
 Left for later: "refresh the page", "pin this", "zoom in", "speak slower", "louder", "what's my battery", "what's my ip" and "google pizza near me" still reach the model. The 3 failures in `npm test` are the usual WordNet ones from the sandbox install.
+
+## 2026-12-26 — routines, bare "remind me" (thirty-first pass)
+
+Tried 24 routine sentences such as "remind me daily at noon", "every weekday at 8:30am open github.com", "every 2 hours remind me to drink water", "every day at half past 9", "every tues at 3", "every wed & fri at 7am", "every day at 25:00" and one with an emoji.
+
+As a user, most were read correctly. The odd one was "remind me daily at noon". The card became a plain notice reading "Remind me", not a reminder waiting for its text.
+
+Fixed in brain/routines.js. A bare "remind me" is now a reminder with an empty message, so the card asks what to remind. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later. "daily at 9am" alone makes a notice with an empty message. "open github.com" is a notice, not an open-link action. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

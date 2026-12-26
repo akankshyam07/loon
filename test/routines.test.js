@@ -709,3 +709,8 @@ test('"snooze my routines for 2 hours" is a timed pause, bare "snooze" stays wit
   assert.strictEqual(R.parseRoutineCommand('snooze'), null);
   assert.strictEqual(R.parseRoutineCommand('snooze my alarm'), null);
 });
+
+test('routines: a bare "remind me" is a reminder card with no message, not a notice reading "Remind me"', () => {
+  const r = R.parseRoutine('remind me daily at noon', { now: NOW });
+  assert.deepStrictEqual([r.action, r.payload.message, r.understood], ['reminder', '', false]);
+});
