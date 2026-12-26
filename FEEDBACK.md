@@ -7371,3 +7371,13 @@ As a user, the worst problem was that "pair my browser" and "how do I delete my 
 Fixed in brain/resolve.js. A new instant answer points at **Pair browser…** in the cat menu (with the Load unpacked step), at the History… menu item and at Settings → Memory. Bare "open history" and "show my memory" only match as the first message. "delete all my memories" and "clear my history" were already caught by parseCommand, so they are untouched. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later. "stop napping", "stop following my cursor", "change the model", "how do i update loon", "how do i uninstall loon" and "where are my notes" still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-26 — onboarding, name box (fourteenth pass)
+
+Tried 50 name, allergy and interest answers such as "sam!!", "Dr. Strange", "😀 Sam", "idk", "none of your business", "my mom calls me Sam", "tree nuts; eggs", "n/a" and "-".
+
+As a user, most answers were cleaned well. The miss was "people call me Sam" and "folks call me Sam", which Loon saved as "Call me people call me Sam". "hey loon its sam" was saved as "loon its sam".
+
+Fixed in NAME_LEAD in brain/personal.js. "people", "folks", "my colleagues, coworkers or classmates" now count as the subject of "call me", and a greeting may name Loon. Test added in test/personal.test.js and checked to fail before the change.
+
+Left for later. "Name - Sam" is saved with the label. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

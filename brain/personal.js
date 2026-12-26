@@ -239,7 +239,7 @@ const list = (text, split = LIST_SPLIT) => ((DECLINE_LEAD.test(tidy(text, 200)) 
 const joinList = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0] || '');
 
 // "Hi, I'm Ada", "my name's Ada" and "you can call me Ada" are typed into the name box; only the name is kept.
-const NAME_LEAD = /^(?:(?:(?:hi|hello|hey|yo)\b[\s,!.]*|(?:you can |please |just |everyone |everybody |they |(?:my )?(?:friends|family|mom|mum|dad) )*calls? me\b[\s,:]*|(?:you can )?(?:just )?i go by\b[\s,:]*|my name(?:'s| is)\b[\s,:]*|name(?:'s| is|\b:)[\s,:]*|just\b[\s,]*|(?:it'?s|this is|that'?s) me\b[\s,:]*|this is\b\s*|it(?:'?s| is)\b\s*|i'?m\b\s*|i am\b\s*))+/i;
+const NAME_LEAD = /^(?:(?:(?:hi|hello|hey|yo)(?: loon)?\b[\s,!.]*|(?:you can |please |just |everyone |everybody |they |people |folks |(?:my )?(?:friends|family|mom|mum|dad|colleagues|coworkers|classmates) )*calls? me\b[\s,:]*|(?:you can )?(?:just )?i go by\b[\s,:]*|my name(?:'s| is)\b[\s,:]*|name(?:'s| is|\b:)[\s,:]*|just\b[\s,]*|(?:it'?s|this is|that'?s) me\b[\s,:]*|this is\b\s*|it(?:'?s| is)\b\s*|i'?m\b\s*|i am\b\s*))+/i;
 
 // answers: { name, role, length, tone, diets: [], allergies, interests } (every one optional) → what the review screen
 // shows: { facts: [text] (saved pinned), personal: patch for cleanPersonal, role }. Plain code, no model.

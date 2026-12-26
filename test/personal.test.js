@@ -525,3 +525,9 @@ test('onboardingResult keeps one name from "it is Ada" and "Ada from Ohio"', () 
   assert.deepStrictEqual(onboardingResult({ name: 'it is Ada' }).facts, ['Call me Ada']);
   assert.deepStrictEqual(onboardingResult({ name: 'Ada from Ohio' }).facts, ['Call me Ada']);
 });
+
+test('onboarding reads "people call me", "folks call me" and a greeting that names Loon', () => {
+  assert.deepStrictEqual(onboardingResult({ name: 'people call me Sam' }).facts, ['Call me Sam']);
+  assert.deepStrictEqual(onboardingResult({ name: 'my coworkers call me Sam' }).facts, ['Call me Sam']);
+  assert.deepStrictEqual(onboardingResult({ name: 'hey loon, I am Sam' }).facts, ['Call me Sam']);
+});
