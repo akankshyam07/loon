@@ -7341,3 +7341,13 @@ As a user, the miss was the casual conversion with an article. "an inch in cm", 
 Fixed in brain/calc.js. A leading "a", "an" or "one" before a unit now means 1, and "N unit is how many unit" is read as a conversion. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later. "3 dozen", "1 000 000 / 3" with space grouping, "sin(30)", "round 3.14159" and "how many days until christmas" still go to the model. `npm test` shows the same sandbox failures as earlier passes.
+
+## 2026-12-26 — shopping and unit price, abbreviated units (thirty-ninth pass)
+
+Tried 75 size strings and 15 price strings, including "1 pint", "12 pack", "6 x 330ml", "1/2 gallon", "Net wt 12 oz (340g)", "Case of 24", "1 kg 200 g", "Pack of 12 - 16.9 fl oz", "$5.00 - $7.00" and "Was $20 Now $15".
+
+As a user, almost everything parsed correctly. The misses were Indian and UK style abbreviations such as "2 kgs", "250 gms", "1 ltr" and "3 lt". Those products read as no size at all, so they dropped out of the price per unit ranking without a word.
+
+Fixed: parseQuantity now reads kgs, gms, ltr, ltrs and lt. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: two bare prices in one string ("$20.00 $15.00") use the first one, and a price range uses the low end. Both should be decided deliberately. `npm test` shows the same 6 sandbox failures as earlier passes (WordNet and demo data).

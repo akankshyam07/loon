@@ -1036,3 +1036,11 @@ test('menu: fried snacks and sweets are not offered as the lightest picks', () =
   assert.match(lightest, /Greek Salad/);
   for (const it of items.slice(0, 6)) assert.ok(food.score(it).heaviness >= 2, it.name);
 });
+
+test('parseQuantity reads kgs, gms, ltr and lt as weights and volumes', () => {
+  const q = (s) => shopping.parseQuantity(s);
+  assert.deepEqual(q('2 kgs'), { amount: 2000, unit: 'g' });
+  assert.deepEqual(q('250 gms'), { amount: 250, unit: 'g' });
+  assert.deepEqual(q('1 ltr'), { amount: 1000, unit: 'ml' });
+  assert.deepEqual(q('3 lt'), { amount: 3000, unit: 'ml' });
+});

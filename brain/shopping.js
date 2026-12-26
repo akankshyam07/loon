@@ -4,14 +4,14 @@
 // Exact conversion constants to base units (g, ml).
 const UNITS = {
   mg: ['g', 0.001], g: ['g', 1], kg: ['g', 1000], oz: ['g', 28.349523125], lb: ['g', 453.59237], lbs: ['g', 453.59237],
-  ml: ['ml', 1], cl: ['ml', 10], l: ['ml', 1000], floz: ['ml', 29.5735295625], gal: ['ml', 3785.411784], qt: ['ml', 946.352946], pt: ['ml', 473.176473], gr: ['g', 1], gm: ['g', 1],
+  ml: ['ml', 1], cl: ['ml', 10], l: ['ml', 1000], floz: ['ml', 29.5735295625], gal: ['ml', 3785.411784], qt: ['ml', 946.352946], pt: ['ml', 473.176473], gr: ['g', 1], gm: ['g', 1], ltr: ['ml', 1000], lt: ['ml', 1000],
 };
 const WORDS = {
   milligram: 'mg', gram: 'g', kilogram: 'kg', kilo: 'kg', ounce: 'oz', pound: 'lb', milliliter: 'ml', millilitre: 'ml', liter: 'l', litre: 'l',
   fluidounce: 'floz', gallon: 'gal', quart: 'qt', pint: 'pt',
 };
 const NUMBER_WORDS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12 };
-const MEASURE = /(\d+(?:[.,]\d+)?)[\s-]?(fl\.?\s?oz|fluid ounces?|(?:milli|kilo)?grams?|kilos?|milli?lit(?:er|re)s?|lit(?:er|re)s?|ounces?|pounds?|gallons?|quarts?|pints?|mg|kg|gr|gm|g|lbs?|oz|ml|cl|l|gal|qt|pt)\b/gi;
+const MEASURE = /(\d+(?:[.,]\d+)?)[\s-]?(fl\.?\s?oz|fluid ounces?|(?:milli|kilo)?grams?|kilos?|milli?lit(?:er|re)s?|lit(?:er|re)s?|ounces?|pounds?|gallons?|quarts?|pints?|mg|kgs?|gr|gms?|g|lbs?|oz|ml|cl|ltrs?|lt|l|gal|qt|pt)\b/gi;
 // Two measures add up only when they sit side by side ("2 lb 4 oz"), not in "16 oz (1 lb)".
 const VULGAR = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
 const ADJACENT = /^\.?\s*(?:and|,)?\s*$/;
