@@ -90,6 +90,8 @@ async function run(ctx, check) {
       return null;
     }
     await waitFor(async () => (await tierCount()) > before, timeoutMs, 250);
+    // The count can rise before this answer is done, so also wait for the last answer to carry its tier.
+    await waitFor(async () => Boolean((await lastAnswer())?.tier), Math.min(timeoutMs, 8000), 100);
     return lastAnswer();
   }
   const closeBubble = async () => {
@@ -154,13 +156,13 @@ async function run(ctx, check) {
 
     await selectAndWait('#fr');
     const translated = await clickChip('translate', 60000);
-    check('Translate runs on the offline translator', /cat/i.test(translated?.text) && /offline translator/.test(translated?.tier), translated?.text.slice(0, 70));
+    check('Translate runs on the offline translator', /cat/i.test(translated?.text) && /offline translator/.test(translated?.tier), `${translated?.tier || 'no tier'} · ${translated?.text?.slice(0, 70) ?? 'no answer'}`);
 
     await selectAndWait('#s1');
     const explained = await clickChip('explain');
     if (process.env.LOON_SHOTS) fs.writeFileSync(path.join(process.env.LOON_SHOTS, 'bubble-explain.png'), (await bubbleWin.webContents.capturePage()).toPNG());
     if (process.env.LOON_SHOTS) {
-      await bubble(`[...document.querySelectorAll('button[title="More actions"]')].pop().click()`);
+      await bubble(`[...document.querySelectorAll('button[title="More actions"]')].pop()?.click()`);
       await wait(300);
       fs.writeFileSync(path.join(process.env.LOON_SHOTS, 'bubble-menu.png'), (await bubbleWin.webContents.capturePage()).toPNG());
     }
@@ -168,10 +170,12 @@ async function run(ctx, check) {
       /on your Mac/.test(explained?.tier) && /<context source="selection"/.test(resolver.lastPrompt || ''), explained?.text.slice(0, 70));
 
     const deeperBefore = await tierCount();
-    await bubble(`[...document.querySelectorAll('.answer-tools button')].find((b) => b.textContent === 'Go deeper').click()`);
-    await waitFor(async () => (await tierCount()) > deeperBefore, 200000, 250);
-    const deeper = await lastAnswer();
-    check('Go deeper gives a longer answer', deeper && deeper.text.length > explained.text.length, `${explained?.text.length} → ${deeper?.text.length} chars`);
+    // The button comes with the finished answer. A missing one (a slow model on a loaded runner) fails this check
+    // and lets the rest of the part run, instead of throwing in the bubble and ending it.
+    const deeperClicked = await waitFor(() => bubble(`(() => { const b = [...document.querySelectorAll('.answer-tools button')].find((x) => x.textContent === 'Go deeper'); b?.click(); return Boolean(b); })()`), 30000, 500);
+    if (deeperClicked) await waitFor(async () => (await tierCount()) > deeperBefore, 200000, 250);
+    const deeper = deeperClicked ? await lastAnswer() : null;
+    check('Go deeper gives a longer answer', deeper && explained && deeper.text.length > explained.text.length, deeperClicked ? `${explained?.text.length} → ${deeper?.text.length} chars` : 'no "Go deeper" button after the answer');
 
     await select('#secret');
     await waitFor(() => /\[redacted:card\]/.test(companion.session.packet?.text || ''), 5000);
@@ -221,9 +225,18 @@ async function run(ctx, check) {
     await closeBubble();
 
     // ---- nudges + code selections ----
-    companion.resetNudges();
-    await page.goto(`${base}/code.html`);
-    check('code page: the cat offers help with a "?" nudge', await waitFor(() => cat('window.__loon.nudge'), 5000));
+    // The cat drops a nudge unless it is idle with the bubble closed, and main shows each page's nudge only once. After
+    // the quiz the cat can still be settling on a loaded runner, so let it finish before the page loads.
+    // A nudge sent while the cat is mid-move is lost, so a miss gets two more page loads, each with fresh nudge state.
+    let nudged = false;
+    for (let attempt = 0; attempt < 3 && !nudged; attempt++) {
+      await waitFor(async () => (await cat('window.__loon.state')) === 'idle', 10000);
+      companion.resetNudges();
+      await page.goto(`${base}/code.html`);
+      nudged = await waitFor(() => cat('window.__loon.nudge'), 6000);
+    }
+    const reported = companion.activePage; // the last page report main accepted: shows which tab it saw when the nudge is missing
+    check('code page: the cat offers help with a "?" nudge', nudged, `${nudged ? 'shown' : 'not shown'} · cat ${await cat('window.__loon.state')} · page ${reported?.url?.split('/').pop()} · kind ${reported?.kind} · dense ${reported?.dense} · sensitive ${reported?.sensitive}`);
     await selectAndWait('#trace');
     check('a stack trace gets error chips', (await chips()).includes('explain_error'));
     await closeBubble();

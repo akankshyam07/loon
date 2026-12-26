@@ -244,3 +244,24 @@ test('mid-conversation, "which one…?" is a follow-up, not a question about the
   assert.strictEqual(t.calls.length, before + 1);
   assert.match(t.last().prompt, /compare TCP and UDP/);
 });
+
+test('"say that again" and "what did I just ask" are answered from the thread in code', async () => {
+  const t = setup();
+  const history = [{ question: 'what is a mutex', answer: 'A lock for threads.', target: 'local' }];
+  const run = (question, past) => t.resolver.run('ask', { question, text: '' }, { onText() {}, question, firstInThread: !past.length, history: past });
+  assert.strictEqual((await run('say that again', history)).text, 'A lock for threads.');
+  assert.strictEqual((await run('what did you just say?', history)).text, 'A lock for threads.');
+  assert.strictEqual((await run('what did I just ask you', history)).text, 'You asked: "what is a mutex"');
+  assert.strictEqual((await run('say that again', history)).tier, 'code');
+  for (const q of ['huh?', 'pardon', 'sorry what?', 'one more time', 'read that back to me', 'say that one more time']) {
+    assert.strictEqual((await run(q, history)).text, 'A lock for threads.', q);
+  }
+  for (const q of ['wait what', 'once more', 'tell me again', 'what was that', 'eh?', "I didn't catch that", 'i missed that', 'what was your answer', 'sorry, could you repeat that?']) {
+    assert.strictEqual((await run(q, history)).text, 'A lock for threads.', q);
+  }
+  const longer = [{ question: 'what is a mutex', answer: 'A lock for threads.' }, { question: 'and a semaphore?', answer: 'A counter lock.' }];
+  assert.strictEqual((await run('what was my first question?', longer)).text, 'You asked: "what is a mutex"');
+  assert.strictEqual((await run('what did I ask first', longer)).text, 'You asked: "what is a mutex"');
+  assert.strictEqual(t.calls.length, 0, 'no model call');
+  assert.strictEqual((await run('say that again', [])).tier, 'local', 'nothing to repeat on a first turn');
+});
