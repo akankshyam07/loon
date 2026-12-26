@@ -7391,3 +7391,13 @@ As a user, nearly all of them returned the WordNet entry instantly. The miss was
 Fixed in dictionaryTerm in brain/define.js. The tail "in simple/plain/easy words, terms or english" is now dropped like "in english". Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later. "what is ephemeral", "what's a serendipity", "what do u mean by ephemeral" and "ephemeral meaning in hindi" still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-26 — developer help, JSON to DTO typed asks (seventh pass)
+
+Tried 41 typed asks such as "json -> java", "create dto from this json response", "java model class", "typescript type from this", "json to go struct", "json to python dataclass", "format this json" and "gimme a dto".
+
+As a user, the common wording still missed. Arrows ("json -> java"), "json response" as the source, "java model" as a word for a DTO and "typescript type from this" all went to the model as free questions.
+
+Fixed in brain/intents.js with three small templates. Cases added to the existing DTO test in test/voice.test.js, and they were questions before the change.
+
+Left for later. Go, C# and Python targets, "make a type for this" and "convert this to java" still go to the model. "format this json" and "minify json" could be answered in code. `npm test` shows the same 6 sandbox failures (WordNet and demo) as before.
