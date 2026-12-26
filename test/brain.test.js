@@ -768,12 +768,12 @@ test('ladder: calls, orders, system and tab controls, scores and "delete this ch
   const brain = { modelId: () => 'fake', chat: async () => { asked++; return { text: 'model' }; }, chatStream: async () => { asked++; return { text: 'model' }; } };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loon-'));
   const resolver = new Resolver({ brain, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
-  for (const q of ['call mom', 'text sarah', 'order a pizza', 'lock my screen', 'open a new tab', 'play despacito on spotify', 'who won the game last night', 'delete this chat']) {
+  for (const q of ['call mom', 'text sarah', 'order a pizza', 'lock my screen', 'open a new tab', 'play despacito on spotify', 'who won the game last night', 'delete this chat', 'turn up the volume', 'Turn the music down', 'send an email to bob', 'text mom i’m running late', 'send a message to my boss saying hi']) {
     const out = await resolver.ask(q, { onText: () => {}, firstInThread: false });
     assert.strictEqual(out.tier, 'code', q);
   }
   assert.strictEqual(asked, 0);
-  for (const q of ['call it something else', 'text me the summary', 'order by date in sql', 'lock file in npm', 'delete this row from the table']) {
+  for (const q of ['call it something else', 'text me the summary', 'order by date in sql', 'lock file in npm', 'delete this row from the table', 'send a message to a queue in rabbitmq', 'text editor shortcuts']) {
     assert.notStrictEqual((await resolver.ask(q, { onText: () => {}, firstInThread: false })).tier, 'code', q);
   }
 });

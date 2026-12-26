@@ -7411,3 +7411,13 @@ As a user, 47 of them were not treated as private, so Loon would read the page i
 Fixed in SENSITIVE_DOMAINS in extension/lib/page-kind.js, adding the budgeting, broker, transfer and account admin hosts above. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later. Pharmacy sites (walgreens.com, cvs.com), github.com settings pages, signin.ebay.com style sign-in hosts on shared domains and patient.info are not covered. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-26 — voice intents, things Loon cannot do (twenty-third pass)
+
+Tried 40 spoken asks such as "scroll down", "turn up the volume", "send an email to bob", "text mom i'm late", "go back", "zoom in", "speak slower", "what's my battery" and "meow".
+
+As a user, the worst gap was asks Loon cannot do that still reached the model, which may say it did them. "Turn up the volume" and "turn the music down" were missed because the volume rule only knew "volume up". "Send an email to bob" and "text mom I'm late" were missed because the call and text rule only accepted a bare name.
+
+Fixed: the honest instant answers in brain/resolve.js now cover "turn up/down the volume or music", "send an email, text or message to a person" and "text mom ...". Tests added in test/brain.test.js, with "send a message to a queue in rabbitmq" and "text editor shortcuts" still going to the model.
+
+Left for later: "refresh the page", "pin this", "zoom in", "speak slower", "louder", "what's my battery", "what's my ip" and "google pizza near me" still reach the model. The 3 failures in `npm test` are the usual WordNet ones from the sandbox install.
