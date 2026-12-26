@@ -1016,3 +1016,11 @@ test('commands: typed remember typos still save, and "forget what you know about
   assert.deepStrictEqual(parseCommand("rember that I'm vegan", NOW), { action: 'remember', text: "I'm vegan" });
   assert.deepStrictEqual(parseCommand('forget what you know about my sister', NOW), { action: 'forget', text: 'my sister', all: false });
 });
+
+test('commands: a bare "tomorrow" reminder rings at 9am, not at the time of day it was typed', () => {
+  const late = new Date(2026, 11, 26, 1, 6);
+  const r = parseCommand('remind me tomorrow to email sam', late);
+  assert.strictEqual(r.title, 'email sam');
+  assert.strictEqual(new Date(r.when).getTime(), new Date(2026, 11, 27, 9, 0).getTime());
+  assert.strictEqual(new Date(parseCommand('remind me tomorrow at 3 to run', late).when).getTime(), new Date(2026, 11, 27, 15, 0).getTime());
+});

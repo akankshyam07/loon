@@ -7311,3 +7311,13 @@ As a user, any wording the earlier recap list did not know went to the model, wh
 Fixed: the recap match in brain/resolve.js now takes those phrasings, and "what was my first question" or "what did I ask first" reads the oldest turn of the thread. Test extended in test/followup.test.js.
 
 Left for later: a bare "sorry?" after an answer is read as an apology ("No worries"), because the question mark is stripped before matching. "what did I ask earlier" and "what was my question" still go to the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-26 — reminders, timers and focus (eleventh pass)
+
+Tried 35 phrasings such as "remind me tonight to take out trash", "timer 5", "set a 25 minute pomodoro", "remind me on the 3rd to pay rent", "remind me 10 minutes before the meeting", "tmrw", "wake me up at 7am" and "remind me at midnight to sleep". Most were handled well.
+
+As a user, the one clear miss was a bare "remind me tomorrow to email sam". It was set for the same time of day tomorrow, so typed at 1am it would ring at 1am, while "next monday" rang at noon. That is a surprise nobody would expect.
+
+Fixed: a bare "tomorrow" with no time now rings at 9am, in extractWhen in brain/commands.js. "in 2 days" and "tomorrow at 3" are unchanged. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later: "remind me 10 minutes before the meeting" has no time to anchor to and is saved with no time. "remind me to drink water every hour" is still a one-time reminder with "every hour" in the title. "cancel my reminders", "what reminders do i have", "snooze 10 minutes", "stop the timer" and the typo "rimind me" are not parsed and go to the model. I also looked at writing tools first and found the typed edit asks well covered. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

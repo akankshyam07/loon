@@ -51,6 +51,8 @@ function extractWhen(text, now = new Date(), { morning = false } = {}) {
   }
   // "morning" is 6am in chrono; 9am is a kinder reminder time.
   if (/morning/i.test(found.text) && !found.start.isCertain('hour')) date.setHours(9, 0, 0, 0);
+  // chrono keeps the current time of day for a bare "tomorrow", so a reminder typed at 1am would ring at 1am.
+  if (/^tomorrow$/i.test(found.text.trim()) && !found.start.isCertain('hour')) date.setHours(9, 0, 0, 0);
   if (date < now && !found.start.isCertain('day')) date.setTime(date.getTime() + DAY);
   return { date, rest, end: found.end ? found.end.date() : null };
 }
