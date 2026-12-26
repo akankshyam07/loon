@@ -7331,3 +7331,13 @@ As a user, the vegetarian and protein lists looked right. The weak spot was "lig
 Fixed: the heavy word list in brain/food.js now knows onion rings, wings, nachos, quesadilla, melt, buffalo, sticks, tots, corn dog, calzone, samosas, churros, donuts, doughnuts, waffles, pancakes and French toast. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later: "Chicken Caesar Salad" still ranks high in lightest because "salad" outweighs the dressing and cheese. Spring rolls and falafel are not weighted since they can be baked or fried. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-26 — typed questions and instant answers, "an inch in cm" (ninth pass)
+
+Tried 70 typed asks such as "what is 15% of 80", "20% tip on 45.50", "5 ft 10 in to cm", "half of 150", "$45 split 3 ways", "how many tablespoons in a cup", "an inch in cm" and "1 mile is how many feet". Percentages, tips, splits and the "how many" forms all held up.
+
+As a user, the miss was the casual conversion with an article. "an inch in cm", "a mile in km" and "a pound in grams" returned nothing and went to the model, while "how many cm in an inch" worked. "1 mile is how many feet" missed too.
+
+Fixed in brain/calc.js. A leading "a", "an" or "one" before a unit now means 1, and "N unit is how many unit" is read as a conversion. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later. "3 dozen", "1 000 000 / 3" with space grouping, "sin(30)", "round 3.14159" and "how many days until christmas" still go to the model. `npm test` shows the same sandbox failures as earlier passes.

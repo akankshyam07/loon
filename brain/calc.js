@@ -118,6 +118,7 @@ function calc(question) {
   const cash = (n) => (money ? money[0] + n.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ',') : fmt(n));
   const body = q.slice(lead.length).replace(/\bfl\.?\s*oz\b|\bfluid ounces?\b/g, 'floz').replace(/[$€£]\s*(?=\d)/g, '').replace(/\s*(?:dollars|euros|bucks)$/, '')
     .replace(/^how many (\w+) (?:are |is )?(?:in|per) (?:(?:a|an|one) |(\d+(?:\.\d+)?) )?(\w+)$/, (_, to, n, from) => `${n || 1} ${from} to ${to}`)
+    .replace(/^(?:a|an|one) (\w+) (to|in|into|as) (\w+)$/, '1 $1 $2 $3').replace(/^(\d+(?:\.\d+)?) (\w+) (?:is|are|equals?) how many (\w+)$/, '$1 $2 to $3')
     .replace(/^how many (\w+) (?:is|are) (\d+(?:\.\d+)?) (\w+)$/, '$2 $3 to $1').replace(/^how long is (\d+(?:\.\d+)?) (\w+) in (\w+)$/, '$1 $2 to $3').replace(/^to\s+/, '').replace(/°|\s+degrees?(?=\s+[cfk]\b|\s+(?:celsius|fahrenheit|kelvin))/g, '').replace(/\bpercent(?:age)?\b/g, '%').replace(/\b(?:miles|mile|mi) per hour\b/g, 'mph').replace(/\b(?:kilometers|kilometres|km) per hour\b/g, 'kph').replace(/\b(?:meters|metres|m) per second\b/g, 'mps').replace(/\bkm\/h\b/g, 'kph').replace(/\bm\/s\b/g, 'mps')
     .replace(/^remainder of (\d+)\s*\/\s*(\d+)$/, '$1 mod $2')
     .replace(/^(?:(\d+)\s*(?:factorial|!)|factorial of\s+(\d+))$/, (_, a, b) => `${a || b} factorial`)

@@ -893,3 +893,11 @@ test('calc does a percent then a sum, and hours at a rate', () => {
   assert.strictEqual(calc('40 hours at $22.5/hr'), '$900.00.');
   assert.strictEqual(calc('8 hrs at 15 an hour'), '120.');
 });
+
+test('calc converts "an inch in cm" and "1 mile is how many feet" like the how-many forms', () => {
+  const { calc } = require('../brain/calc');
+  assert.match(calc('an inch in cm'), /^1 inch is about 2\.54 cm/);
+  assert.match(calc('a pound in grams'), /453\.5924 grams/);
+  assert.match(calc('what is a stone in pounds'), /1 stone is about 14 pounds/);
+  assert.match(calc('1 mile is how many feet'), /5,280 feet/);
+});
