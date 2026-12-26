@@ -7361,3 +7361,13 @@ As a user, a sum like "a + b" or a lettered marker like "(a)" got the Define chi
 Fixed in extension/lib/classify.js. A spaced math operator (+ * / ≠ ≥ ≤ < > × ÷ ^ −), "(a)" and "x²" now count as not a word, so they get Explain. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later. "E = mc²" still gets Define because an older test pins it. "Mon, Jan 5" is a word too. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-26 — settings UI, pairing, History and Memory (twenty-sixth pass)
+
+Tried 28 typed asks such as "how do i pair the browser", "pair my browser", "how do I connect chrome", "how do I install the extension", "where is the history", "open history", "how do I delete my memory", "where is my memory", "stop napping", "change the model" and "how do i uninstall loon", through the resolver with a model stub that always says "Sure, done!".
+
+As a user, the worst problem was that "pair my browser" and "how do I delete my memory" got a cheerful "Done!" while nothing happened. A person would think the browser was paired or the memory was gone. Nobody told me where pairing, History or Memory live.
+
+Fixed in brain/resolve.js. A new instant answer points at **Pair browser…** in the cat menu (with the Load unpacked step), at the History… menu item and at Settings → Memory. Bare "open history" and "show my memory" only match as the first message. "delete all my memories" and "clear my history" were already caught by parseCommand, so they are untouched. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later. "stop napping", "stop following my cursor", "change the model", "how do i update loon", "how do i uninstall loon" and "where are my notes" still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

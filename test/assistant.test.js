@@ -948,6 +948,19 @@ test('typed asks for focus mode, privacy mode, hotkeys and Settings point at the
   assert.strictEqual((await ask('privacy mode on', false)).tier, 'local');
 });
 
+test('typed asks to pair the browser, find History or manage Memory point at the real place instead of reaching the model', async () => {
+  const dir = tmp();
+  const brain = { modelId: () => 'fake', hasSmart: () => false, chat: async (_p, { onText }) => onText('[mood:happy] Sure, done!') };
+  const resolver = new Resolver({ brain, settings: { privacy: true }, cacheFile: path.join(dir, 'c.json'), countsFile: path.join(dir, 'n.json') });
+  const ask = (q, firstInThread = true) => resolver.ask(q, { onText: () => {}, firstInThread });
+  for (const [q, want] of [['how do i pair the browser', /Pair browser/], ['pair my browser', /Pair browser/], ['how do I connect chrome', /Pair browser/], ['how do I install the extension', /Load unpacked/], ['where is the history', /History…/], ['how do I delete my memory', /Settings → \*\*Memory/], ['where is my memory', /Memory/]]) {
+    const out = await ask(q);
+    assert.strictEqual(out.tier, 'code', q);
+    assert.match(out.text, want, q);
+  }
+  assert.strictEqual((await ask('open history', false)).tier, 'local');
+});
+
 test('"forget X and remember Y" is a swap, not one long forget topic', () => {
   assert.deepStrictEqual(parseCommand("forget i'm vegetarian and remember i'm vegan"), { action: 'forget', text: "i'm vegetarian", all: false, remember: "i'm vegan" });
   assert.deepStrictEqual(parseCommand('please forget my old address, remember that I live in Oslo now'), { action: 'forget', text: 'my old address', all: false, remember: 'I live in Oslo now' });

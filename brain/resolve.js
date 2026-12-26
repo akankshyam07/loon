@@ -287,6 +287,19 @@ const CODE_ANSWERS = [
     }),
   },
   {
+    // Pairing, History and Memory each have one place. The model said "done!" to "pair my browser" and paired nothing.
+    match: /^(?:(?:can|could) you )?(?:(?:how (?:do i|to|can i) )?(?:pair|connect|link) (?:the |my |loon (?:to |with )?(?:the |my )?)?(?:browser|chrome|extension|loon extension)|how (?:do i|to|can i) (?:install|add|set up|get) (?:the |loon'?s )?(?:loon )?(?:chrome |browser )?extension|(?:where(?:'?s| is) (?:the |my )?|(?:open|show|find) (?:the |my )?)(?:loon )?(?:history|chat history|past chats|old chats|memory|memories|pairing code)|how (?:do i|to|can i) (?:see|find|open|view|delete|clear|edit|reset) (?:the |my )?(?:loon )?(?:history|chat history|past chats|old chats|memory|memories))$/,
+    openingOnly: /^(?:open|show) (?:the |my )?(?:history|memory)$/,
+    answer: (key) => ({
+      mood: 'happy',
+      text: /extension|browser|chrome|pairing|pair\b/.test(key)
+        ? 'Right-click me and pick **Pair browser…** to copy the code. Then click the Loon icon in Chrome and paste it. Install the extension first from chrome://extensions → Developer mode → Load unpacked.'
+        : /memor/.test(key)
+          ? 'Settings → **Memory** lists everything I remember. Edit a line, delete one, or press **Forget everything**.'
+          : 'Right-click me and pick **History…**. It lists your chats from the last 90 days, and you can search, continue or clear them.',
+    }),
+  },
+  {
     // Reminders and timers live in the Reminders app. Loon cannot list, cancel or snooze them, and the model would say it did.
     match: /^(?:(?:can|could|would) you )?(?:(?:(?:cancel|delete|remove|clear|turn off|dismiss|stop|end)(?: all)?(?: (?:my|the|that|this))?(?: \d+[ -]?(?:min(?:ute)?s?|sec(?:ond)?s?|hours?|hrs?))? (?:timer|alarm|reminder)s?(?: (?:to|for|about) .+)?)|snooze(?: (?:it|that|the (?:timer|alarm|reminder)))?(?: (?:for )?\d+ ?(?:min(?:ute)?s?|hours?|hrs?))?|(?:what|which|show(?: me)?|list)(?: (?:are|is))?(?: my| the)? (?:timer|alarm|reminder)s?(?: (?:do i have|are (?:set|left|pending)|i have|is set))?(?: (?:today|tomorrow|right now))?|do i have any (?:timer|alarm|reminder)s?(?: (?:set|today|tomorrow|pending))?|how (?:much time|long) (?:is )?left (?:on|for) (?:my|the) (?:timer|alarm)|(?:is|are) (?:my|the) (?:timer|alarm|reminder)s? (?:still )?(?:running|set|on)|what time is (?:my|the) (?:timer|alarm|reminder)(?: set(?: for)?)?)$/,
     answer: () => ({ mood: 'happy', text: 'My timers and reminders go into your **Reminders** app, so I can\'t list, cancel or snooze them. Open Reminders to change them. I can set a new one: "remind me in 10 minutes to stretch".' }),
