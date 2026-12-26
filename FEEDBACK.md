@@ -7381,3 +7381,13 @@ As a user, most answers were cleaned well. The miss was "people call me Sam" and
 Fixed in NAME_LEAD in brain/personal.js. "people", "folks", "my colleagues, coworkers or classmates" now count as the subject of "call me", and a greeting may name Loon. Test added in test/personal.test.js and checked to fail before the change.
 
 Left for later. "Name - Sam" is saved with the label. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-26 — translation and definitions, "in simple words" tails (fortieth pass)
+
+Tried 40 typed dictionary asks such as "whats ephemeral mean", "define: serendipity", "what does carpe diem mean", "define ephemeral 😀", "what does ephemeral mean? thanks", "meaning ephemeral" and "what does ephemeral mean in simple words".
+
+As a user, nearly all of them returned the WordNet entry instantly. The miss was a tail that asks for plain wording. "what does ephemeral mean in simple words" skipped the instant definition and went to the model.
+
+Fixed in dictionaryTerm in brain/define.js. The tail "in simple/plain/easy words, terms or english" is now dropped like "in english". Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later. "what is ephemeral", "what's a serendipity", "what do u mean by ephemeral" and "ephemeral meaning in hindi" still reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

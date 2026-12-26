@@ -76,7 +76,7 @@ function dictionaryTerm(question) {
   const m = String(question || '').trim().replace(/[’‘]/g, "'")
     .replace(/^(?:(?:hey|ok|okay) )?(?:loon[,\s]+)?(?:(?:please|pls|plz|can (?:you|u)|could (?:you|u)|would (?:you|u))\s+)*(?:do (?:you|u) know (?=wh?[au]t ))?(?:(?:tell|give|show) me (?=(?:the |a )|wh?[au]t ))?/i, '')
     .replace(/[\s?!.\p{Extended_Pictographic}]*$/u, '')
-    .replace(/(?:,? (?:please|pls|for me|in english|exactly|lol|again|thanks|thx|btw|tho|loon))+$/i, '')
+    .replace(/(?:,? (?:please|pls|for me|in (?:plain |simple |easy )?(?:english|words|terms)|exactly|lol|again|thanks|thx|btw|tho|loon))+$/i, '')
     .replace(/[\s?!.]*$/, '').replace(/ (?:even|actually|really|exactly)(?= means?$)/i, '').match(DICTIONARY_ASK);
   const term = m && (m[1] || m[2] || m[3]);
   // "what does AI mean" is an acronym question, and WordNet would answer with a sloth or an army agency.
