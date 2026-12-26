@@ -1029,3 +1029,10 @@ test('the table crowns no value winner when the verdict cannot rank value', () =
   assert.doesNotMatch(shopping.renderTable(mixed), /🏆/);
   assert.doesNotMatch(shopping.renderTable(shopping.analyze([{ name: 'Tide 92 oz', price: 19.99, currency: 'USD' }])), /🏆|💸/);
 });
+
+test('menu: fried snacks and sweets are not offered as the lightest picks', () => {
+  const items = food.extractMenu('Onion Rings $7\nMozzarella Sticks $8\nTuna Melt $11\nBuffalo Wings $12\nChurros $6\nChicken Quesadilla $12\nGreek Salad $9');
+  const lightest = food.recommend(items, 'lightest', { count: 1 }).text;
+  assert.match(lightest, /Greek Salad/);
+  for (const it of items.slice(0, 6)) assert.ok(food.score(it).heaviness >= 2, it.name);
+});

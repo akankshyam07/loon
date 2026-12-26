@@ -7321,3 +7321,13 @@ As a user, the one clear miss was a bare "remind me tomorrow to email sam". It w
 Fixed: a bare "tomorrow" with no time now rings at 9am, in extractWhen in brain/commands.js. "in 2 days" and "tomorrow at 3" are unchanged. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later: "remind me 10 minutes before the meeting" has no time to anchor to and is saved with no time. "remind me to drink water every hour" is still a one-time reminder with "every hour" in the title. "cancel my reminders", "what reminders do i have", "snooze 10 minutes", "stop the timer" and the typo "rimind me" are not parsed and go to the model. I also looked at writing tools first and found the typed edit asks well covered. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-26 — food and menu, fried snacks and sweets (forty-second pass)
+
+Tried a 37 dish mixed menu through extractMenu and recommend for lightest, protein and vegetarian, plus 25 single dish names such as "Onion Rings", "Buffalo Wings", "Tuna Melt", "Churros", "Nachos Supreme" and "Chicken Quesadilla".
+
+As a user, the vegetarian and protein lists looked right. The weak spot was "lightest". Most fried snacks and sweets had no weight at all, so onion rings, mozzarella sticks, wings, a tuna melt, churros and donuts ranked as light as steamed dumplings.
+
+Fixed: the heavy word list in brain/food.js now knows onion rings, wings, nachos, quesadilla, melt, buffalo, sticks, tots, corn dog, calzone, samosas, churros, donuts, doughnuts, waffles, pancakes and French toast. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: "Chicken Caesar Salad" still ranks high in lightest because "salad" outweighs the dressing and cheese. Spring rolls and falafel are not weighted since they can be baked or fried. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
