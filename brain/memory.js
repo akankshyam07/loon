@@ -224,11 +224,14 @@ class Memory {
 
   // "forget that I'm vegetarian" → removes facts that share most of those words.
   forget(text) {
-    const FILLER = new Set(['that', 'the', 'not', 'any', 'more', 'anymore', 'forget', 'about', 'please', 'this', 'what']);
-    const words = [...new Set((text.toLowerCase().match(/[a-z]{3,}/g) || []).filter((w) => !FILLER.has(w)))];
+    const FILLER = new Set(['that', 'the', 'not', 'any', 'more', 'anymore', 'forget', 'about', 'please', 'this', 'what', 'just', 'said', 'told', 'last', 'thing', 'things', 'earlier', 'before', 'you']);
+    // Whole words only, so "forget my cat" keeps "I live in a location with…" and a name in another script still counts.
+    const stem = (w) => w.replace(/s$/, '');
+    const words = [...new Set((text.toLowerCase().match(/\p{L}{3,}/gu) || []).filter((w) => !FILLER.has(w)).map(stem))];
     const removed = this.all().filter((e) => {
-      const hits = words.filter((w) => e.text.toLowerCase().includes(w)).length;
-      return hits && hits >= Math.ceil(words.length / 2);
+      const have = new Set((e.text.toLowerCase().match(/\p{L}{3,}/gu) || []).map(stem));
+      const hits = words.filter((w) => have.has(w)).length;
+      return hits && hits >= Math.ceil(words.length * 0.6);
     });
     for (const e of removed) this.remove(e.id);
     return removed;
@@ -542,10 +545,10 @@ class Memory {
     this.db.exec('DELETE FROM feedback');
   }
 
-  // Newest first when there's no query; otherwise BM25 with a gentle preference for recent episodes.
-  searchEpisodes(query = '', limit = 5) {
+  // Newest first when there's no query (oldest first with `oldest`); otherwise BM25 with a gentle preference for recent episodes.
+  searchEpisodes(query = '', limit = 5, oldest = false) {
     const match = ftsQuery(query);
-    if (!match) return this.db.prepare('SELECT at, kind, title, text, scope FROM episodes ORDER BY at DESC LIMIT ?').all(limit);
+    if (!match) return this.db.prepare(`SELECT at, kind, title, text, scope FROM episodes ORDER BY at ${oldest ? 'ASC' : 'DESC'} LIMIT ?`).all(limit);
     const now = this.now();
     return this.db.prepare(`SELECT e.at, e.kind, e.title, e.text, e.scope, bm25(episodes_fts, 3.0, 1.0, 1.0) AS rank
       FROM episodes_fts JOIN episodes e ON e.id = episodes_fts.rowid WHERE episodes_fts MATCH ? ORDER BY rank LIMIT 30`).all(match)
