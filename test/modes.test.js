@@ -1041,6 +1041,13 @@ test('menu: fried snacks and sweets are not offered as the lightest picks', () =
   for (const it of items.slice(0, 6)) assert.ok(food.score(it).heaviness >= 2, it.name);
 });
 
+test('menu: pizza, lasagna, cake and Caesar salad are not offered as the lightest picks', () => {
+  const items = food.extractMenu('Pepperoni Pizza $14\nLasagna $15\nChocolate Cake $8\nChicken Caesar Salad $13\nGrilled Salmon $22');
+  assert.match(food.recommend(items, 'lightest', { count: 1 }).text, /Grilled Salmon/);
+  for (const it of items.slice(0, 4)) assert.ok(food.score(it).heaviness >= 0, it.name);
+  assert.ok(food.score(items[0]).heaviness >= 2 && food.score(items[1]).heaviness >= 2 && food.score(items[2]).heaviness >= 2);
+});
+
 test('parseQuantity reads kgs, gms, ltr and lt as weights and volumes', () => {
   const q = (s) => shopping.parseQuantity(s);
   assert.deepEqual(q('2 kgs'), { amount: 2000, unit: 'g' });

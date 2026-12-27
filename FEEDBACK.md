@@ -7511,3 +7511,13 @@ As a user, the worst problem was a silent wrong schedule. "every two weeks on mo
 Fixed in brain/routines.js. The day and week intervals now accept the same number words as the hour and minute intervals. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later. "every half hour", "every 1.5 hours", "every couple of days" and "todos los dias" are not read, and a bare "every fortnight" picks today's weekday. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-27 — food and menu, pizza, lasagna, cake and Caesar salad (forty-third pass)
+
+Tried 44 single dish names such as "Pepperoni Pizza", "Lasagna", "Chocolate Cake", "Chicken Caesar Salad", "Cobb Salad", "Gelato", "Apple Crumble", "Pad Thai" and "Fish Tacos" through extractMenu and score.
+
+As a user, "lightest" would suggest a Caesar salad, pizza or lasagna over a grilled salmon, since none of them had any weight. Caesar and Cobb salads only got the light bonus from the word "salad".
+
+Fixed: the heavy word list in brain/food.js now knows pizza, lasagna, lasagne, cake, crumble, gelato, caesar and cobb. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later. Biryani is read as vegetarian because nothing in the meat list names it. Tikka, tacos and burritos still carry no weight. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
