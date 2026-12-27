@@ -496,6 +496,13 @@ test('redaction hides "pin number is", "password was" and "set my password to" v
   assert.equal(redact('password to log in').count, 0);
 });
 
+test('redaction hides a password or pin written with a contraction', () => {
+  for (const s of ["My password's hunter2", "my pin's 4821", "the password\u2019s Tr0ub4dor3"]) {
+    assert.doesNotMatch(redact(s).text, /hunter|4821|Tr0ub4dor/);
+  }
+  assert.equal(redact("The password's incorrect, password's reset").count, 0);
+});
+
 test('redaction hides a password written as "password for X: value"', () => {
   for (const s of ['the new password for gmail: Tr0ub4dor&3', 'pw for wifi: abc123xyz', 'Passwort für Netflix: Geheim123']) {
     const { text, count } = redact(s);

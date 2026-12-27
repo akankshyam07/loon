@@ -7431,3 +7431,13 @@ As a user, most were read correctly. The odd one was "remind me daily at noon". 
 Fixed in brain/routines.js. A bare "remind me" is now a reminder with an empty message, so the card asks what to remind. Test added in test/routines.test.js and checked to fail before the change.
 
 Left for later. "daily at 9am" alone makes a notice with an empty message. "open github.com" is a notice, not an open-link action. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-27 — memory and privacy, redaction of contractions (thirty-ninth pass)
+
+Tried 33 messy lines such as "my password is Tr0ub4dor&3 ok", cards with dashes, connection strings, private keys, Spanish and German password phrases, "export OPENAI_API_KEY=sk-abc123", cookies and "My password's hunter2".
+
+As a user, nearly everything was hidden. The leak was the contraction. "My password's hunter2" and "my pin's 4821" went to the model with the secret showing.
+
+Fixed in the "password to/was/is" rule in brain/redact.js, which now also accepts 's (straight or curly). It still needs a digit in the value, so "the password's incorrect" and "password's reset" stay readable. Test added in test/browser.test.js and checked to fail before the change.
+
+Left for later. "pass hunter2", "pw's hunter2" and "my login is bob / hunter2" are not redacted, and values without a digit after a contraction still show. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

@@ -98,7 +98,7 @@ const RULES = [
   },
   {
     kind: 'secret',
-    re: /\b((?:pin|passcode|password|passwd|pass)(?:\s+(?:number|code))?\s+(?:was|to|is)\s+)(?!\[redacted)(?=[^\s"',;]*\d)([^\s"',;]{4,})/gi,
+    re: /\b((?:pin|passcode|password|passwd|pass)(?:\s+(?:number|code))?(?:\s+(?:was|to|is)|['\u2019]s)\s+)(?!\[redacted)(?=[^\s"',;]*\d)([^\s"',;]{4,})/gi,
     // needs a digit in the value so "password to log in" stays readable
     replace: (m, head) => `${head}[redacted:secret]`,
   },
