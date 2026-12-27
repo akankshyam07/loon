@@ -7461,3 +7461,13 @@ As a user, the common shorthand "make it pro" and "be more polite" went to the m
 Fixed in brain/intents.js. "make it pro" and "be more polite/professional/formal" now run the professional edit. Cases added to the spoken edits test in test/voice.test.js, which failed before the change.
 
 Left for later. "make it sound smarter", "spice it up", "fix the tone", "make it funnier", "be more concise by half" and Spanish asks like "más corto" still go to the model, which is fine for the open-ended ones. The same 6 sandbox failures (WordNet and demo) show in `npm test`.
+
+## 2026-12-27 — translation and definitions, "what do u mean by" (forty-first pass)
+
+Tried 45 typed asks such as "translate hello to spanish", "how do you say thank you in japanese", "spanish for dog", "ephemeral meaning in hindi", "what do u mean by ephemeral", "define the word ephemeral" and "what does ephemeral mean exactly lol".
+
+As a user, the dictionary asks held up. The one miss was the texting spelling "what do u mean by ephemeral", which skipped the instant definition. Typed translation into other languages goes to the model, which is fine because the offline translator only translates into English.
+
+Fixed in DICTIONARY_ASK in brain/define.js, which now accepts "u" like the other phrases do. Test added in test/brain.test.js and checked to fail before the change.
+
+Left for later. "what is the word X", "use X in a sentence" and "how do you pronounce X" reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

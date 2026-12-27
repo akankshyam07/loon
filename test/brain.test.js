@@ -445,6 +445,7 @@ test('dictionaryTerm ignores polite openers, "in english" tails and emoji', () =
   assert.strictEqual(dictionaryTerm('what does ephemeral mean in english'), 'ephemeral');
   assert.strictEqual(dictionaryTerm('whats ephemeral mean'), 'ephemeral');
   assert.strictEqual(dictionaryTerm('what does ephemeral mean in simple words'), 'ephemeral');
+  assert.strictEqual(dictionaryTerm('what do u mean by ephemeral'), 'ephemeral');
   assert.strictEqual(dictionaryTerm('define ephemeral in plain terms'), 'ephemeral');
   assert.strictEqual(dictionaryTerm('define ephemeral 🤔'), 'ephemeral');
   assert.strictEqual(dictionaryTerm('definition: ephemeral'), 'ephemeral');
