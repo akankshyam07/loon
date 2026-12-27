@@ -7501,3 +7501,13 @@ As a user, a plain "repeat your answer" or "what was my question" went to the mo
 Fixed: the thread recap in brain/resolve.js now also reads "repeat/say/show the or your last answer or reply", "what did u say", "what was my or the (previous) question" and "1st question". Test extended in test/followup.test.js and checked to fail before the change. "what was the question before that" and "my last question?" still go to the model, since they need the second last turn or a bare noun phrase.
 
 Left for later: "what did I ask you before that" and "show that again". The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install, the same as on main.
+
+## 2026-12-27 — routines, spelled-out counts (thirty-second pass)
+
+Tried 28 routine phrasings such as "every weekday at 8:30 open github", "every mon wed fri at 6pm gym", "every other day at 7 take vitamins", "every fortnight", "every two weeks on monday at 9 sync" and "every three days water plants".
+
+As a user, the worst problem was a silent wrong schedule. "every two weeks on monday at 9 sync" became a weekly routine titled "Two weeks sync", and "every three days water plants" was not understood at all. Digits worked, number words did not.
+
+Fixed in brain/routines.js. The day and week intervals now accept the same number words as the hour and minute intervals. Test added in test/routines.test.js and checked to fail before the change.
+
+Left for later. "every half hour", "every 1.5 hours", "every couple of days" and "todos los dias" are not read, and a bare "every fortnight" picks today's weekday. The 6 failures in `npm test` are the WordNet and demo ones from the sandbox install.

@@ -597,6 +597,15 @@ test('"every fortnight" is every 14 days and "until" with an interval is not sil
   assert.ok(R.parseSchedule('every 2 hours from 9am to 6pm remind me to drink water', NOW).schedule.window);
 });
 
+test('spelled-out counts work for days and weeks, not only digits', () => {
+  const w = R.parseSchedule('every two weeks on monday at 9', NOW).schedule;
+  assert.strictEqual(w.every, 14);
+  assert.deepStrictEqual(w.days, [1]);
+  const d = R.parseRoutine('every three days water the plants', { now: NOW });
+  assert.strictEqual(d.schedule.every, 3);
+  assert.strictEqual(d.label, 'Water the plants');
+});
+
 test('"every 1st" means the date, and "half past 8" is read as a clock time', () => {
   const m = R.parseRoutine('every 1st of the month pay rent', { now: NOW });
   assert.strictEqual(m.schedule.monthDay, 1);

@@ -124,8 +124,8 @@ function parseSchedule(input, now = new Date(), { allowOnce = false } = {}) {
     || take(state, /\b(?:every|each)\s+(\d{1,2})(?:st|nd|rd|th)\b(?!\s+days?\b)(?:\s+of\s+the\s+month)?/i)
     // No day named: today's date, the same way a bare "weekly" means today's weekday. The confirm card shows it.
     || take(state, /\b(?:monthly|(?:every|each)\s+month)\b/i);
-  const everyN = take(state, /\bevery\s+(other|second|\d+)(?:st|nd|rd|th)?\s+days?\b/i);
-  const everyWeeks = take(state, /\bevery\s+(other|second|\d+)\s+weeks?\b/i) || take(state, /\b(?:bi-?weekly|fortnight(?:ly)?|every\s+fortnight)\b/i);
+  const everyN = take(state, new RegExp(`\\bevery\\s+(other|second|${COUNT})(?:st|nd|rd|th)?\\s+days?\\b`, 'i'));
+  const everyWeeks = take(state, new RegExp(`\\bevery\\s+(other|second|${COUNT})\\s+weeks?\\b`, 'i')) || take(state, /\b(?:bi-?weekly|fortnight(?:ly)?|every\s+fortnight)\b/i);
   const except = take(state, new RegExp(String.raw`\b(?:except(?:\s+on)?|but\s+not|excluding|other\s+than)\s+(${DAY_WORD}(?:(?:\s*(?:,|and|&|or)\s*|\s+)${DAY_WORD})*)\b`, 'i'));
   let days = null;
   // A named day wins, so "every friday say have a good weekend" keeps its message.
@@ -195,14 +195,14 @@ function parseSchedule(input, now = new Date(), { allowOnce = false } = {}) {
   }
   if (everyWeeks) {
     // One weekday only: the 14-day cycle starts on the next such day, so a second day would drift off it.
-    const weeks = /^\d+$/.test(everyWeeks[1] || '') ? Number(everyWeeks[1]) : 2;
+    const weeks = everyWeeks[1] && !/^second$/i.test(everyWeeks[1]) ? countWord(everyWeeks[1]) : 2;
     if (days && days.length > 1) return { schedule: null, rest: tidyRest(state.text) };
     const first = new Date(now.getFullYear(), now.getMonth(), now.getDate(), ...hm(time));
     while (first.getTime() <= at || first.getDay() !== (days ? days[0] : now.getDay())) first.setDate(first.getDate() + 1);
     return done({ type: 'daily', time, days: [first.getDay()], every: weeks * 7, anchor: isoDay(first) });
   }
   if (everyN) {
-    const every = /^(?:other|second)$/i.test(everyN[1]) ? 2 : Number(everyN[1]);
+    const every = /^second$/i.test(everyN[1]) ? 2 : countWord(everyN[1]);
     const [h, m] = hm(time);
     const first = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m);
     if (first.getTime() <= at) first.setDate(first.getDate() + 1);
