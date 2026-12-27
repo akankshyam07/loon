@@ -929,6 +929,30 @@ const KNOWN = [
     fix: ['Find your JDK with `/usr/libexec/java_home` on macOS, or `which java` on Linux.', 'Set it in your shell profile, for example `export JAVA_HOME=$(/usr/libexec/java_home)`, then open a new terminal.'],
   },
   {
+    match: /Execution failed for task ':|Task :[\w:-]*compile\w*(?:Java|Kotlin)\w* FAILED/i,
+    title: 'Gradle compile task failed',
+    explain: 'Gradle stopped because the compiler found errors in your code. The real cause is printed above this line.',
+    fix: ['Scroll up to the first `error:` line and fix that one, later errors are often side effects.', 'Run `./gradlew compileJava --stacktrace` for more detail.'],
+  },
+  {
+    match: /ERROR 1064 \(42000\)|You have an error in your SQL syntax/i,
+    title: 'MySQL syntax error',
+    explain: 'MySQL could not parse the query. The error quotes the text right where it got lost.',
+    fix: ['Look at the text after "near" in the message, the mistake is just before it.', 'Check for a reserved word used as a column name (wrap it in backticks), a missing comma or an unclosed quote.'],
+  },
+  {
+    match: /xcode-select: error|invalid active developer path|xcrun: error: invalid active developer path/i,
+    title: 'Xcode command line tools missing',
+    explain: 'macOS cannot find the developer tools that git, make and compilers need, often after a macOS update.',
+    fix: ['Run `xcode-select --install` and accept the install window.', 'If it still fails, run `sudo xcode-select --reset`.'],
+  },
+  {
+    match: /fatal: bad object (?:HEAD|refs\/)|error: object file .* is empty|fatal: loose object [0-9a-f]+ .*corrupt/i,
+    title: 'Corrupt git repository',
+    explain: 'Git found a broken or empty object file, usually after a crash or a sync tool touched the .git folder.',
+    fix: ['Copy your working files somewhere safe first.', 'Easiest repair is a fresh `git clone` and copying your changes over.', 'If you want to try repairing, remove the empty object files named in the error and run `git fsck`.'],
+  },
+  {
     match: /git: '[^']+' is not a git command/,
     title: 'Mistyped git command',
     explain: 'Git does not have a command with that name. It usually suggests the closest one right below the message.',

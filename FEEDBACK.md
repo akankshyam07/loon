@@ -7441,3 +7441,13 @@ As a user, nearly everything was hidden. The leak was the contraction. "My passw
 Fixed in the "password to/was/is" rule in brain/redact.js, which now also accepts 's (straight or curly). It still needs a digit in the value, so "the password's incorrect" and "password's reset" stay readable. Test added in test/browser.test.js and checked to fail before the change.
 
 Left for later. "pass hunter2", "pw's hunter2" and "my login is bob / hunter2" are not redacted, and values without a digit after a contraction still show. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-27 — developer help, error table (thirty-sixth pass)
+
+Tried 32 pasted errors such as ValueError, EADDRINUSE, 429, Rust borrow errors, React key warnings, Hydration failures, pip not found and CORS. The table held up on 28 of them.
+
+As a user, the four misses were the ones an earlier pass left for later. A Gradle "Task :compileJava FAILED", a MySQL "ERROR 1064", an `xcode-select` error and "fatal: bad object HEAD" all went to the model for a one line message.
+
+Fixed: four new table entries with short fixes in brain/errors.js. Test lines added in test/modes.test.js, and the four inputs missed before the change.
+
+Left for later: Spring "APPLICATION FAILED TO START" variants and Docker daemon errors were not checked this time. `npm test` shows the same 6 sandbox failures (WordNet and demo) as before.

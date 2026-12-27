@@ -250,6 +250,10 @@ test('errors: fingerprint ignores paths/values; known errors answer from the tab
   assert.match(lookupKnown('[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project demo'), /Maven build failed/);
   assert.match(lookupKnown('Error: JAVA_HOME is not set and no java command could be found in your PATH.'), /JAVA_HOME/);
   assert.match(lookupKnown("git: 'comit' is not a git command. See 'git --help'."), /Mistyped git command/);
+  assert.match(lookupKnown('> Task :compileJava FAILED'), /Gradle compile/);
+  assert.match(lookupKnown("ERROR 1064 (42000): You have an error in your SQL syntax; check the manual"), /MySQL syntax/);
+  assert.match(lookupKnown('xcode-select: error: invalid developer directory'), /Xcode command line/);
+  assert.match(lookupKnown('fatal: bad object HEAD'), /Corrupt git/);
   assert.match(lookupKnown("Your branch and 'origin/main' have diverged"), /diverged/);
   assert.match(lookupKnown('Whitelabel Error Page\nThis application has no explicit mapping for /error, so you are seeing this as a fallback.'), /Whitelabel Error Page \(Spring Boot\)/);
   assert.match(lookupKnown('java.sql.SQLSyntaxErrorException: ORA-00942: table or view does not exist'), /Oracle database error/);
