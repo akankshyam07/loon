@@ -7531,3 +7531,13 @@ As a user, two things went wrong without any warning. Misspelling tomorrow as "t
 Fixed in brain/commands.js. The common misspellings count as tomorrow, and "day after tomorrow" becomes two days out at 9 in the morning. Test extended in test/assistant.test.js and checked to fail before the change.
 
 Left for later. "tonite" is not read, "remind me in 0 minutes" has no time, and "every hour" repeats still become a one-off reminder with no time. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-27 — typed questions and instant answers, relative dates (tenth pass)
+
+Tried 78 typed asks such as "what time is it in tokyo", "time in la", "what is the date today", "how many days until christmas", "2 weeks from today", "what day is next monday", "when is thanksgiving", "17 mod 5", "10 km in miles" and "$1,200 * 12". Clocks, time zones, sums and conversions all answered in code.
+
+As a user, the annoying misses were date asks that depend on today. "2 weeks from today", "a week from now", "what day is next monday" and "what is the date on friday" went to the model, which does not know today's date and can guess.
+
+Fixed in brain/worldtime.js. A bare "N days or weeks from today" now works, and "next", "this" or "on" with a weekday gives the date. "Next" skips today and the others include it. Test added in test/brain.test.js and checked to fail before the change. The 5 other failures in `npm test` are the WordNet and demo ones from the sandbox install.
+
+Left for later: "what week is it", "is it the weekend", "how many hours ahead is tokyo", "time in cdmx", "Rio de Janeiro", "when is thanksgiving" and "when is easter" still go to the model. "10 choose 2" and "how much is 3 dozen" too. Conversions say "about" even for exact ones like 1 day in seconds.

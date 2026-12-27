@@ -43,9 +43,10 @@ function worldTime(key, now = new Date()) {
 }
 
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-const FAR = /^(?:what (?:day|date) (?:is it|will it be)|what(?:'s| is) the date) (?:in|after) (\d{1,4}|a|one) (day|week)s?(?: from now| from today)?$|^what (?:day|date) (?:is it|is|will it be) (\d{1,4}|a|one) (day|week)s? from (?:now|today)$|^what(?:'s| is) (?:the date )?(\d{1,4}|a|one) (day|week)s? from (?:now|today)$/;
+const FAR = /^(?:what (?:day|date) (?:is it|will it be)|what(?:'s| is) the date) (?:in|after) (\d{1,4}|a|one) (day|week)s?(?: from now| from today)?$|^what (?:day|date) (?:is it|is|will it be) (\d{1,4}|a|one) (day|week)s? from (?:now|today)$|^what(?:'s| is) (?:the date )?(\d{1,4}|a|one) (day|week)s? from (?:now|today)$|^(?:the date )?(\d{1,4}|a|one) (day|week)s? from (?:now|today)$/;
 const AGO = /^what (?:day|date) (?:was it|was) (\d{1,4}|a|one) (day|week)s? ago$|^what(?:'s| is| was) (\d{1,4}|a|one) (day|week)s? ago$/;
 const NEAR = /^what (?:day|date) (?:is|was)(?: it)? (the day after tomorrow|the day before yesterday)$|^what(?:'s| is| was) (the day after tomorrow|the day before yesterday)(?:'s date)?$/;
+const NEXT_DAY = /^(?:what (?:day|date) is|what(?:'s| is) the date|what date is|when is) (next|this|on) (sunday|monday|tuesday|wednesday|thursday|friday|saturday)$/;
 const YEAR_LEFT = /^(?:how many )?days (?:are )?left (?:in|of) (?:the|this) year$/;
 const UNTIL = /^(?:how (?:many days|long)|days) (?:is it |are there )?(?:until|till|to|before) (?:next )?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)$/;
 
@@ -69,8 +70,8 @@ function dateMath(key, now = new Date()) {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const far = FAR.exec(key);
   if (far) {
-    const n = far[1] || far[3] || far[5];
-    const unit = far[2] || far[4] || far[6];
+    const n = far[1] || far[3] || far[5] || far[7];
+    const unit = far[2] || far[4] || far[6] || far[8];
     const count = /^\d/.test(n) ? Number(n) : 1;
     const target = new Date(today);
     target.setDate(today.getDate() + count * (unit === 'week' ? 7 : 1));
@@ -95,6 +96,14 @@ function dateMath(key, now = new Date()) {
   if (YEAR_LEFT.test(key)) {
     const days = Math.round((new Date(today.getFullYear(), 11, 31) - today) / 864e5);
     return days === 0 ? 'Today is the last day of the year.' : `${days} day${days === 1 ? '' : 's'} left in ${today.getFullYear()}.`;
+  }
+  const upcoming = NEXT_DAY.exec(key);
+  if (upcoming) {
+    const name = upcoming[2];
+    const strict = upcoming[1] === 'next';
+    const target = new Date(today);
+    target.setDate(today.getDate() + ((DAYS.indexOf(name) - today.getDay() + 7) % 7 || (strict ? 7 : 0)));
+    return `${strict ? 'Next ' : ''}${name.replace(/^./, (c) => c.toUpperCase())} is ${target.toLocaleDateString([], { month: 'long', day: 'numeric' })}.`;
   }
   const until = UNTIL.exec(key);
   if (until) {

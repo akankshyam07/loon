@@ -109,6 +109,12 @@ test('dateMath answers days until a calendar date or a fixed holiday', () => {
   assert.strictEqual(dateMath('when is halloween', day), 'Sunday, October 31.');
   assert.strictEqual(dateMath('how many weeks until dec 25', day), '39 days (about 6 weeks) until Friday, December 25.');
   assert.strictEqual(dateMath('when is a good time', day), null);
+  assert.strictEqual(dateMath('2 weeks from today', day), '2 weeks from now is Monday, November 30.');
+  assert.strictEqual(dateMath('a week from now', day), '1 week from now is Monday, November 23.');
+  assert.strictEqual(dateMath('what day is next monday', day), 'Next Monday is November 23.');
+  assert.strictEqual(dateMath('what is the date on friday', day), 'Friday is November 20.');
+  assert.strictEqual(dateMath('what date is this monday', day), 'Monday is November 16.');
+  assert.strictEqual(dateMath('what day is friday', day), null);
 });
 
 test('ladder: instant answers survive smart quotes, "?!", "right now" and a wake word', async () => {
