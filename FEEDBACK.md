@@ -7521,3 +7521,13 @@ As a user, "lightest" would suggest a Caesar salad, pizza or lasagna over a gril
 Fixed: the heavy word list in brain/food.js now knows pizza, lasagna, lasagne, cake, crumble, gelato, caesar and cobb. Test added in test/modes.test.js and checked to fail before the change.
 
 Left for later. Biryani is read as vegetarian because nothing in the meat list names it. Tikka, tacos and burritos still carry no weight. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-27 — reminders, timers and calendar, misspelled tomorrow (thirteenth pass)
+
+Tried 12 typed asks such as "remind me tomorow to buy milk", "remind me tommorow at 5pm to call mom", "remind me the day after tomorrow to call mom", "remind me tonite to sleep" and "remind me in 0 minutes to x".
+
+As a user, two things went wrong without any warning. Misspelling tomorrow as "tomorow" or "tommorow" left the word in the title and set no day. "the day after tomorrow" was read as plain tomorrow, so the reminder rang a day early.
+
+Fixed in brain/commands.js. The common misspellings count as tomorrow, and "day after tomorrow" becomes two days out at 9 in the morning. Test extended in test/assistant.test.js and checked to fail before the change.
+
+Left for later. "tonite" is not read, "remind me in 0 minutes" has no time, and "every hour" repeats still become a one-off reminder with no time. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

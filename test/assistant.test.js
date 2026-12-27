@@ -22,6 +22,10 @@ test('commands: reminders, events, open, find, notes, memory; questions fall thr
   assert.strictEqual(at5.when.getDate(), 30); // today, since 5pm hasn't happened yet
   assert.strictEqual(parseCommand('remind me to water plants', NOW).when, null);
   assert.strictEqual(parseCommand('remind me tomorrow to buy milk', NOW).title, 'buy milk');
+  for (const w of ['tomorow', 'tommorow']) assert.strictEqual(parseCommand('remind me ' + w + ' to buy milk', NOW).title, 'buy milk', w + ' is tomorrow');
+  const later = parseCommand('remind me the day after tomorrow to call mom', NOW);
+  assert.strictEqual(later.title, 'call mom');
+  assert.deepStrictEqual([later.when.getDate(), later.when.getHours()], [2, 9], 'day after tomorrow is Oct 2 at 9');
   for (const w of ['tmrw', 'tmrrw', '2moro']) assert.strictEqual(parseCommand('remind me ' + w + ' to buy milk', NOW).when.getHours(), 9, w + ' means tomorrow at 9');
   assert.strictEqual(parseCommand('remind me to', NOW), null);
   // Event names drop "called", "on my calendar" and the dangling "on" left by the date.
