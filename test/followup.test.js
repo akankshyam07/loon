@@ -262,6 +262,13 @@ test('"say that again" and "what did I just ask" are answered from the thread in
   const longer = [{ question: 'what is a mutex', answer: 'A lock for threads.' }, { question: 'and a semaphore?', answer: 'A counter lock.' }];
   assert.strictEqual((await run('what was my first question?', longer)).text, 'You asked: "what is a mutex"');
   assert.strictEqual((await run('what did I ask first', longer)).text, 'You asked: "what is a mutex"');
+  for (const q of ['repeat your answer', 'repeat the last answer', 'show me the reply', 'wait what did u say']) {
+    assert.strictEqual((await run(q, longer)).text, 'A counter lock.', q);
+  }
+  for (const q of ['what was my question', 'what was the previous question', 'what did i ask u']) {
+    assert.strictEqual((await run(q, longer)).text, 'You asked: "and a semaphore?"', q);
+  }
+  assert.strictEqual((await run('what was my 1st question', longer)).text, 'You asked: "what is a mutex"');
   assert.strictEqual(t.calls.length, 0, 'no model call');
   assert.strictEqual((await run('say that again', [])).tier, 'local', 'nothing to repeat on a first turn');
 });

@@ -7491,3 +7491,13 @@ As a user, nearly all were read as history asks. The miss was "what was my first
 Fixed: parseCommand reads first, earliest and oldest question wordings as a history ask with `oldest`, searchEpisodes can list oldest first, and the card is headed "Oldest". Tests added in test/assistant.test.js.
 
 Left for later: "how many chats do i have" and "how many questions have i asked" still go to the model. "reopen that chat about taxes" and a bare "📜 history" are not matched. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.
+
+## 2026-12-27 — follow-up conversations, repeat and recap asks (thirty-eighth pass)
+
+Tried 29 ways to ask for a repeat or a recap after an answer, such as "repeat your answer", "repeat the last answer", "show me the reply", "wait what did u say", "what was my question", "what was the previous question", "what did i ask u" and "what was my 1st question".
+
+As a user, a plain "repeat your answer" or "what was my question" went to the model, which can paraphrase or answer the old question again. That is slow and the wording drifts. The usual phrasings ("say that again", "huh?", "what did I just ask") already worked.
+
+Fixed: the thread recap in brain/resolve.js now also reads "repeat/say/show the or your last answer or reply", "what did u say", "what was my or the (previous) question" and "1st question". Test extended in test/followup.test.js and checked to fail before the change. "what was the question before that" and "my last question?" still go to the model, since they need the second last turn or a bare noun phrase.
+
+Left for later: "what did I ask you before that" and "show that again". The 6 failures in `npm test` here are the WordNet and demo ones from the sandbox install, the same as on main.

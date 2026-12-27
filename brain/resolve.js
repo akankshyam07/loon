@@ -333,9 +333,9 @@ function normalize(text) {
 function recapFromThread(key, history) {
   const last = history[history.length - 1];
   if (!last || !last.answer) return null;
-  if (/^(?:(?:(?:sorry|wait),? )?(?:can|could) you )?(?:say|repeat|read|tell me)(?: (?:that|it|this))?(?: (?:again|back(?: to me)?|one more time|once more))$|^(?:(?:(?:sorry|wait),? )?(?:can|could) you )?(?:say|repeat|read) (?:that|it|this)$|^(?:repeat|say again|come again|pardon(?: me)?|huh|eh|(?:sorry|wait),? what|what|what was that|what did you (?:just )?say|what (?:was|is) (?:your|the) (?:last )?(?:answer|reply)|one more time|once more|again|i (?:didn'?t|did not) (?:catch|hear|get) that|i missed that)$/.test(key)) return last.answer;
-  if (/^what (?:was|is) my (?:last|previous) (?:question|message)$|^what did i (?:just )?(?:ask|say)(?: you)?(?: (?:just )?(?:now|before))?$/.test(key) && last.question) return `You asked: "${last.question}"`;
-  if (/^what (?:was|is) my (?:first|original) (?:question|message)$|^what did i (?:ask|say)(?: you)? first$/.test(key) && history[0].question) return `You asked: "${history[0].question}"`;
+  if (/^(?:(?:(?:sorry|wait),? )?(?:can|could) you )?(?:say|repeat|read|tell me)(?: (?:that|it|this))?(?: (?:again|back(?: to me)?|one more time|once more))$|^(?:(?:(?:sorry|wait),? )?(?:can|could) you )?(?:say|repeat|read) (?:that|it|this)$|^(?:repeat|say|show|read) (?:me )?(?:the |your )(?:last |previous )?(?:answer|reply)$|^(?:repeat|say again|come again|pardon(?: me)?|huh|eh|(?:sorry|wait),? what|what|what was that|(?:(?:sorry|wait),? )?what did (?:you|u) (?:just )?say|what (?:was|is) (?:your|the) (?:last )?(?:answer|reply)|one more time|once more|again|i (?:didn'?t|did not) (?:catch|hear|get) that|i missed that)$/.test(key)) return last.answer;
+  if (/^what (?:was|is) my (?:last|previous) (?:question|message)$|^what was (?:my|the) (?:(?:last|previous) )?question$|^what did i (?:just )?(?:ask|say)(?: (?:you|u))?(?: (?:just )?(?:now|before))?$/.test(key) && last.question) return `You asked: "${last.question}"`;
+  if (/^what (?:was|is) my (?:first|1st|original) (?:question|message)$|^what did i (?:ask|say)(?: you)? first$/.test(key) && history[0].question) return `You asked: "${history[0].question}"`;
   return null;
 }
 
