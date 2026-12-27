@@ -323,7 +323,8 @@ function renderTable(analysis) {
   const rows = ranked.map((i) => {
     const badges = [valueRanked && i === bestValue && '🏆 value', items.length > 1 && i === cheapest && '💸 cheapest', valueRanked && i === bestPerUnit && i !== bestValue && '⚖️ per unit'].filter(Boolean);
     const per = i.unitPrice != null && i.quantity.unit === unit ? money(i, i.unitPrice * UNIT_FACTOR[unit]) : '—';
-    return `| ${short(i.name)} | ${money(i)} | ${per} | ${[...badges, ...i.warnings].join(', ')} |`;
+    // The bubble splits table cells on every pipe, so a name like "Brand | Product" would shift the columns.
+    return `| ${short(i.name).replace(/\s*\|\s*/g, ' / ')} | ${money(i)} | ${per} | ${[...badges, ...i.warnings].join(', ')} |`;
   });
   const header = `| Item | Price | ${unit ? UNIT_LABEL[unit] : 'Per unit'} | |\n|---|---|---|---|`;
   const warnings = pageWarnings.length ? `\n\n${pageWarnings.map((w) => `⚠️ ${w}`).join('\n')}` : '';

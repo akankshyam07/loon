@@ -7541,3 +7541,13 @@ As a user, the annoying misses were date asks that depend on today. "2 weeks fro
 Fixed in brain/worldtime.js. A bare "N days or weeks from today" now works, and "next", "this" or "on" with a weekday gives the date. "Next" skips today and the others include it. Test added in test/brain.test.js and checked to fail before the change. The 5 other failures in `npm test` are the WordNet and demo ones from the sandbox install.
 
 Left for later: "what week is it", "is it the weekend", "how many hours ahead is tokyo", "time in cdmx", "Rio de Janeiro", "when is thanksgiving" and "when is easter" still go to the model. "10 choose 2" and "how much is 3 dozen" too. Conversions say "about" even for exact ones like 1 day in seconds.
+
+## 2026-12-27 — shopping comparison table (fortieth pass)
+
+Tried 12 product lists through analyze, verdict and renderTable, including duplicate names, ties, a NaN price, a $0 item, a very low rating on the cheapest item, a "was" price, count packs and names with a pipe.
+
+As a user, the verdicts read sensibly. The visible problem was that a product name such as "Acme | Oat Milk 1L" broke the table in the bubble. The bubble splits cells on every pipe, so the price and unit price columns shifted by one.
+
+Fixed: renderTable swaps a pipe in a name for a slash. Test added in test/modes.test.js and checked to fail before the change.
+
+Left for later: the same product listed twice (for example as a sponsored result) shows twice in the table. Two items with the same unit price still crown the cheaper sticker price as "the best value", without saying it is a tie. `npm test` shows the same 6 sandbox failures as earlier passes (WordNet and demo data).

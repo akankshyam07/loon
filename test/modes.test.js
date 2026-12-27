@@ -1055,3 +1055,11 @@ test('parseQuantity reads kgs, gms, ltr and lt as weights and volumes', () => {
   assert.deepEqual(q('1 ltr'), { amount: 1000, unit: 'ml' });
   assert.deepEqual(q('3 lt'), { amount: 3000, unit: 'ml' });
 });
+
+test('a product name with a pipe does not shift the table columns', () => {
+  const analysis = shopping.analyze([
+    { name: 'Acme | Oat Milk 1L', price: 2, sizeText: '1 L' },
+    { name: 'Other Oat Milk', price: 3, sizeText: '1 L' },
+  ]);
+  for (const row of shopping.renderTable(analysis).split('\n')) assert.strictEqual(row.split('|').length, 6);
+});
