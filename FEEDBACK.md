@@ -7471,3 +7471,13 @@ As a user, the dictionary asks held up. The one miss was the texting spelling "w
 Fixed in DICTIONARY_ASK in brain/define.js, which now accepts "u" like the other phrases do. Test added in test/brain.test.js and checked to fail before the change.
 
 Left for later. "what is the word X", "use X in a sentence" and "how do you pronounce X" reach the model. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-27 — reminders, timers and calendar, "tmrw" (twelfth pass)
+
+Tried 38 typed asks such as "remind me in 5 min to check oven", "set a timer for an hour and a half", "timer for 1h30m", "wake me up in 20 minutes", "remind me tmrw to buy milk", "add dentist to my calendar friday 3pm" and "remind me to drink water every hour".
+
+As a user, nearly all were read correctly. The odd one was "remind me tmrw to buy milk". The shorthand "tmrw" was not understood like "tmr" and "tmw", so the reminder rang exactly 24 hours from now instead of at 9 in the morning.
+
+Fixed in brain/commands.js, where "tmrw", "tmrrw" and "2moro" now count as tomorrow. Test added in test/assistant.test.js and checked to fail before the change.
+
+Left for later. "cancel my timer", "how much time is left on my timer", "list my reminders" and "snooze 10 minutes" reach the model. "remind me to drink water every hour" becomes a reminder with no time and the repeat words in the title. "remind me in 0 minutes" has no time either. "tomorow" is not read as tomorrow. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.

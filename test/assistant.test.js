@@ -22,6 +22,7 @@ test('commands: reminders, events, open, find, notes, memory; questions fall thr
   assert.strictEqual(at5.when.getDate(), 30); // today, since 5pm hasn't happened yet
   assert.strictEqual(parseCommand('remind me to water plants', NOW).when, null);
   assert.strictEqual(parseCommand('remind me tomorrow to buy milk', NOW).title, 'buy milk');
+  for (const w of ['tmrw', 'tmrrw', '2moro']) assert.strictEqual(parseCommand('remind me ' + w + ' to buy milk', NOW).when.getHours(), 9, w + ' means tomorrow at 9');
   assert.strictEqual(parseCommand('remind me to', NOW), null);
   // Event names drop "called", "on my calendar" and the dangling "on" left by the date.
   for (const [q, title] of [['put a meeting on my calendar tomorrow at 2pm called standup', 'standup'], ['create an event called birthday party on dec 20', 'birthday party'], ['add flight to nyc on jan 3 at 6:45am to my calendar', 'flight to nyc']]) {
