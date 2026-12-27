@@ -7451,3 +7451,13 @@ As a user, the four misses were the ones an earlier pass left for later. A Gradl
 Fixed: four new table entries with short fixes in brain/errors.js. Test lines added in test/modes.test.js, and the four inputs missed before the change.
 
 Left for later: Spring "APPLICATION FAILED TO START" variants and Docker daemon errors were not checked this time. `npm test` shows the same 6 sandbox failures (WordNet and demo) as before.
+
+## 2026-12-27 — writing tools, short tone asks (fourteenth pass)
+
+Tried 40 typed edit asks on a selection, such as "make it sound smarter", "spice it up", "make it pro", "be more polite", "fix the tone", "make it funnier", "trim it" and "cut the fluff".
+
+As a user, the common shorthand "make it pro" and "be more polite" went to the model as free questions, so my text came back without the replace and copy actions.
+
+Fixed in brain/intents.js. "make it pro" and "be more polite/professional/formal" now run the professional edit. Cases added to the spoken edits test in test/voice.test.js, which failed before the change.
+
+Left for later. "make it sound smarter", "spice it up", "fix the tone", "make it funnier", "be more concise by half" and Spanish asks like "más corto" still go to the model, which is fine for the open-ended ones. The same 6 sandbox failures (WordNet and demo) show in `npm test`.
