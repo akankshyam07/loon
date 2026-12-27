@@ -447,6 +447,7 @@ test('memory store: profile, BM25 recall with site boost, budget, history search
   memory.logEpisode({ kind: 'ask', title: 'best rice cooker under $80', text: 'The Zojirushi is pricier but...', scope: 'amazon.com' });
   assert.strictEqual(memory.searchEpisodes('kubernetes')[0].title, 'Explain · Kubernetes pods');
   assert.strictEqual(memory.searchEpisodes('')[0].title, 'best rice cooker under $80');
+  assert.strictEqual(memory.searchEpisodes('', 5, true)[0].title, 'Explain · Kubernetes pods'); // oldest first
   assert.deepStrictEqual(memory.searchEpisodes('volcano'), []);
   clock += 91 * 86400000;
   memory.open(memory.file); // old history is dropped on open
@@ -1037,4 +1038,13 @@ test('commands: a bare "tomorrow" reminder rings at 9am, not at the time of day 
   assert.strictEqual(r.title, 'email sam');
   assert.strictEqual(new Date(r.when).getTime(), new Date(2026, 11, 27, 9, 0).getTime());
   assert.strictEqual(new Date(parseCommand('remind me tomorrow at 3 to run', late).when).getTime(), new Date(2026, 11, 27, 15, 0).getTime());
+});
+
+test('"what was my first question" lists the oldest history instead of going to the model', () => {
+  const { parseCommand } = require('../brain/commands');
+  const { formatHistory } = require('../main/actions');
+  for (const t of ['what was my first question', 'what was the first thing i asked you', 'my oldest search']) {
+    assert.deepStrictEqual(parseCommand(t), { action: 'recall', query: '', oldest: true }, t);
+  }
+  assert.match(formatHistory([{ at: 0, title: 'hi', text: '' }], '', 0, true), /^\*\*Oldest\*\*/);
 });

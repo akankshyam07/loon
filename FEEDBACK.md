@@ -7481,3 +7481,13 @@ As a user, nearly all were read correctly. The odd one was "remind me tmrw to bu
 Fixed in brain/commands.js, where "tmrw", "tmrrw" and "2moro" now count as tomorrow. Test added in test/assistant.test.js and checked to fail before the change.
 
 Left for later. "cancel my timer", "how much time is left on my timer", "list my reminders" and "snooze 10 minutes" reach the model. "remind me to drink water every hour" becomes a reminder with no time and the repeat words in the title. "remind me in 0 minutes" has no time either. "tomorow" is not read as tomorrow. The 6 failures in `npm test` are the usual WordNet and demo ones from the sandbox install.
+
+## 2026-12-27 — history, first and oldest questions (twentieth pass)
+
+Tried 37 phrasings such as "what did i ask yesterday", "did i ask about docker", "continue where we left off", "clear history", "what was my first question", "how many chats do i have" and "reopen that chat about taxes".
+
+As a user, nearly all were read as history asks. The miss was "what was my first question" and "what was the first thing i asked you". They went to the language model, which cannot see past chats and would invent an answer.
+
+Fixed: parseCommand reads first, earliest and oldest question wordings as a history ask with `oldest`, searchEpisodes can list oldest first, and the card is headed "Oldest". Tests added in test/assistant.test.js.
+
+Left for later: "how many chats do i have" and "how many questions have i asked" still go to the model. "reopen that chat about taxes" and a bare "📜 history" are not matched. The 6 failing tests in `npm test` here are the WordNet and demo ones from the sandbox install.

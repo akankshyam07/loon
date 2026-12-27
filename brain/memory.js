@@ -545,10 +545,10 @@ class Memory {
     this.db.exec('DELETE FROM feedback');
   }
 
-  // Newest first when there's no query; otherwise BM25 with a gentle preference for recent episodes.
-  searchEpisodes(query = '', limit = 5) {
+  // Newest first when there's no query (oldest first with `oldest`); otherwise BM25 with a gentle preference for recent episodes.
+  searchEpisodes(query = '', limit = 5, oldest = false) {
     const match = ftsQuery(query);
-    if (!match) return this.db.prepare('SELECT at, kind, title, text, scope FROM episodes ORDER BY at DESC LIMIT ?').all(limit);
+    if (!match) return this.db.prepare(`SELECT at, kind, title, text, scope FROM episodes ORDER BY at ${oldest ? 'ASC' : 'DESC'} LIMIT ?`).all(limit);
     const now = this.now();
     return this.db.prepare(`SELECT e.at, e.kind, e.title, e.text, e.scope, bm25(episodes_fts, 3.0, 1.0, 1.0) AS rank
       FROM episodes_fts JOIN episodes e ON e.id = episodes_fts.rowid WHERE episodes_fts MATCH ? ORDER BY rank LIMIT 30`).all(match)

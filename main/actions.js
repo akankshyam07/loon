@@ -239,7 +239,7 @@ class Actions {
         }
         case 'recall':
           if (command.about) return { ok: true, message: require('../brain/graph').formatAbout(this.memory.about(command.about), command.about), markdown: true };
-          return { ok: true, message: command.facts ? formatFacts(this.memory.all()) : formatHistory(this.memory.searchEpisodes(command.query), command.query) + (command.resume ? '\n\nTo reopen one, use Settings → History → Continue.' : ''), markdown: true };
+          return { ok: true, message: command.facts ? formatFacts(this.memory.all()) : formatHistory(this.memory.searchEpisodes(command.query, 5, command.oldest), command.query, Date.now(), command.oldest) + (command.resume ? '\n\nTo reopen one, use Settings → History → Continue.' : ''), markdown: true };
         case 'focus':
           message = this.onFocus(command.minutes);
           break;
@@ -323,9 +323,9 @@ function formatNotes(entries, query) {
   return lines.join('\n');
 }
 
-function formatHistory(episodes, query, now = Date.now()) {
+function formatHistory(episodes, query, now = Date.now(), oldest = false) {
   if (!episodes.length) return query ? `I don't have anything about "${query}" in your history.` : 'Your history is empty so far.';
-  const lines = [query ? `**About "${query}"**` : '**Recently**', ''];
+  const lines = [query ? `**About "${query}"**` : oldest ? '**Oldest**' : '**Recently**', ''];
   for (const e of episodes) {
     lines.push(`- **${e.title}** · ${ago(e.at, now)}${e.scope ? ` · ${e.scope}` : ''}`);
     if (e.text) lines.push(`  ${e.text.replace(/\s+/g, ' ').slice(0, 140)}${e.text.length > 140 ? '…' : ''}`);
